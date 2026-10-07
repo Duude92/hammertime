@@ -83,6 +83,8 @@
   <ItemGroup>
     <Compile Remove="BaseTool.cs" />
     <Compile Remove="Brush\Brushes\TextBrush.cs" />
+    <Compile Remove="Brush\BrushSidebarPanel.cs" />
+    <Compile Remove="Brush\BrushSidebarPanel.Designer.cs" />
     <Compile Remove="Brush\BrushTool.cs" />
     <Compile Remove="Clip\ClipTool.cs" />
     <Compile Remove="Draggable\BaseDraggableTool.cs" />
@@ -99,6 +101,7 @@
     <Compile Remove="WrapTexture\WrapTextureTool.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Remove="Brush\BrushSidebarPanel.resx" />
     <EmbeddedResource Remove="Entity\EntitySidebarPanel.resx" />
     <EmbeddedResource Remove="Selection\SelectToolSidebarPanel.resx" />
     <EmbeddedResource Remove="Texture\TextureBrowser.resx" />
