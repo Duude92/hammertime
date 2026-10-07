@@ -208,4 +208,7 @@
 <ItemGroup>
   <None Include="..\Resources\plugins\**" CopyToOutputDirectory="PreserveNewest" LinkBase="plugins\" />
 </ItemGroup>
+<ItemGroup>
+  <Compile Remove="Program.Av.cs" />
+</ItemGroup>
 </Project>
