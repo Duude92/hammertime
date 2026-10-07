@@ -6,7 +6,6 @@ using Sledge.Common.Translations;
 using Sledge.Shell.Forms;
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Sledge.Shell.Commands
 {
