@@ -81,6 +81,12 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="QuickForm.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="QuickForm.resx" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.4" />
     <PackageReference Include="Avalonia.Diagnostics" Version="11.3.4" />
     <PackageReference Include="System.Resources.Extensions" Version="7.0.0" />
