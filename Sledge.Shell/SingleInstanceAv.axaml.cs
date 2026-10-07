@@ -13,7 +13,7 @@ public partial class SingleInstanceAv : Application
 {
 	private CompositionContainer _container;
 
-	internal ShellAv Shell { get; set; }
+	internal Shell Shell { get; set; }
 	public SingleInstanceAv() : this(null)
 	{
 		AvaloniaXamlLoader.Load(this);
@@ -37,7 +37,7 @@ public partial class SingleInstanceAv : Application
 		}
 
 
-		Shell = _container.GetExport<Forms.ShellAv>().Value;
+		Shell = _container.GetExport<Forms.Shell>().Value;
 
 
 		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

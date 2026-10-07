@@ -9,7 +9,7 @@
         ExtendClientAreaTitleBarHeightHint="30"
         Width="824"
         Height="562"
-        x:Class="Sledge.Shell.Forms.ShellAv"
+        x:Class="Sledge.Shell.Forms.Shell"
         Title="Shell">
   <Window.Styles>
     <Style Selector="TabControl>TabItem">

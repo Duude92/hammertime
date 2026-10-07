@@ -21,14 +21,14 @@ namespace Sledge.Shell.Registers
 	public class BottomTabRegister : IStartupHook, IInitialiseHook
 	{
 		// The bottom tab register needs direct access to the shell
-		private readonly Lazy<Forms.ShellAv> _shell;
+		private readonly Lazy<Forms.Shell> _shell;
 		private readonly IEnumerable<Lazy<IBottomTabComponent>> _bottomTabComponents;
 
 		private readonly List<IBottomTabComponent> _components;
 
 		[ImportingConstructor]
 		internal BottomTabRegister(
-			[Import] Lazy<Forms.ShellAv> shell,
+			[Import] Lazy<Forms.Shell> shell,
 			[ImportMany] IEnumerable<Lazy<IBottomTabComponent>> bottomTabComponents
 		)
 		{

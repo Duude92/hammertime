@@ -29,7 +29,7 @@ namespace Sledge.Shell.Forms
 	[Export("Shell", typeof(Window))]
 	[Export(typeof(ISettingsContainer))]
 	[AutoTranslate]
-	internal partial class ShellAv : Window, ISettingsContainer
+	internal partial class Shell : Window, ISettingsContainer
 	{
 		private readonly object _lock = new object();
 
@@ -45,7 +45,7 @@ namespace Sledge.Shell.Forms
 
 		internal StackPanel ToolStrip => TopToolStripPanel;
 
-		public ShellAv()
+		public Shell()
 		{
 
 			InitializeComponent();
@@ -53,7 +53,7 @@ namespace Sledge.Shell.Forms
 		}
 
 		[ImportingConstructor]
-		public ShellAv(
+		public Shell(
 			[Import] Lazy<Bootstrapper> bootstrapper,
 			[Import] Lazy<DocumentRegister> documentRegister,
 			[Import] Lazy<ITranslationStringProvider> translation
@@ -472,7 +472,12 @@ namespace Sledge.Shell.Forms
 			store.Set("OpenDocuments", _openDocuments?.ToArray());
 		}
 
-		private class LoadedDocument
+        internal void Close()
+        {
+            throw new NotImplementedException();
+        }
+
+        private class LoadedDocument
 		{
 			public string Loader { get; set; }
 			public string FileName { get; set; }

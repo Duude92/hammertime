@@ -23,7 +23,7 @@ namespace Sledge.Shell.Registers
 	internal class MenuRegister : IStartupHook, IInitialiseHook
 	{
 		// The menu register needs direct access to the shell
-		[Import] private Forms.ShellAv _shell;
+		[Import] private Forms.Shell _shell;
 
 		// Store the context (the menu register is one of the few things that should need static access to the context)
 		[Import] private IContext _context;

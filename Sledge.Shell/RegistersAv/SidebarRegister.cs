@@ -29,7 +29,7 @@ namespace Sledge.Shell.Registers
 		private List<SidebarComponent> _left;
 		private List<SidebarComponent> _right;
 
-		private Forms.ShellAv Shell => (Forms.ShellAv)_shell.Value;
+		private Forms.Shell Shell => (Forms.Shell)_shell.Value;
 
 		[ImportingConstructor]
 		public SidebarRegister(
@@ -105,7 +105,7 @@ namespace Sledge.Shell.Registers
 
 		public void LoadValues(ISettingsStore store)
 		{
-			((Forms.ShellAv)_shell.Value).Invoke(delegate
+			((Forms.Shell)_shell.Value).Invoke(delegate
 			{
 				var controls = _left.Union(_right).ToDictionary(x => x.ID, x => x);
 				foreach (var sv in store.GetKeys())

@@ -24,7 +24,7 @@ namespace Sledge.Shell.Registers
     public class ToolRegister : IStartupHook, IHotkeyProvider
     {
         // The tool register needs direct access to the shell
-        [Import] private Forms.ShellAv _shell;
+        [Import] private Forms.Shell _shell;
         [ImportMany] private IEnumerable<Lazy<ITool>> _tools;
 
         public async Task OnStartup()

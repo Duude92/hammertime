@@ -17,7 +17,7 @@ namespace Sledge.Shell.Registers
 	public class StatusRegister : IInitialiseHook
 	{
 		// The menu register needs direct access to the shell
-		[Import] private Forms.ShellAv _shell;
+		[Import] private Forms.Shell _shell;
 
 		[ImportMany] private IEnumerable<Lazy<IStatusItem>> _statusItems;
 

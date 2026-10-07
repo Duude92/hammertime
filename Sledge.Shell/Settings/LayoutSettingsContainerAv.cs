@@ -14,7 +14,7 @@ namespace Sledge.Shell.Settings
 	[Export(typeof(ISettingsContainer))]
 	public class LayoutSettingsContainer : ISettingsContainer
 	{
-		[Import] private Forms.ShellAv _shell;
+		[Import] private Forms.Shell _shell;
 
 		// Settings provider
 
