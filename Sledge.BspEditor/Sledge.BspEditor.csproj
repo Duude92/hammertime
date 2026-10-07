@@ -78,6 +78,10 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Components\ClipboardSidebarPanel.axaml" />
+    <None Remove="Controls\Layout\ViewportWindow.axaml" />
+    <None Remove="Environment\Controls\EnvironmentCollectionEditor.axaml" />
+    <None Remove="Environment\Controls\EnvironmentSelectionForm.axaml" />
     <None Remove="Translations\Sledge.BspEditor.zh_cn.json" />
   </ItemGroup>
   <ItemGroup>
@@ -117,6 +121,21 @@
       <Name>Sledge.Shell</Name>
       <Private>True</Private>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Components\ClipboardSidebarPanel.axaml.cs" />
+    <Compile Remove="Components\IMapDocumentControl.Av.cs" />
+    <Compile Remove="Components\MapDocumentContainer.Av.cs" />
+    <Compile Remove="Components\MapDocumentControlHost.Av.cs" />
+    <Compile Remove="Controls\Layout\MapDocumentControlWindowConfiguration.Av.cs" />
+    <Compile Remove="Controls\Layout\ViewportWindow.axaml.cs" />
+    <Compile Remove="Controls\TableSplitControl.Av.cs" />
+    <Compile Remove="Documents\BspSourceDocumentLoader.Av.cs" />
+    <Compile Remove="Environment\Controls\EnvironmentCollectionEditor.axaml.cs" />
+    <Compile Remove="Environment\Controls\EnvironmentSelectionForm.axaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Components\MapDocumentControlHost.Av.resx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
