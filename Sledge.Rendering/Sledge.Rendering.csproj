@@ -129,6 +129,7 @@
     <None Remove="Shaders\ShadowOverlay.vert.hlsl" />
     <None Remove="Shaders\SwapchainOverlay.frag.hlsl" />
     <None Remove="Shaders\SwapchainOverlay.vert.hlsl" />
+    <None Remove="Viewports\ViewportAv.axaml" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />

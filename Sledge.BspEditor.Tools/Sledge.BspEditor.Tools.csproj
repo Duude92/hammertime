@@ -78,23 +78,53 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <AvaloniaXaml Remove="Brush\Brushes\Controls\BooleanControl.axaml" />
+    <AvaloniaXaml Remove="Brush\Brushes\Controls\BrushControl.axaml" />
+    <AvaloniaXaml Remove="Brush\Brushes\Controls\FontChooserControl.axaml" />
+    <AvaloniaXaml Remove="Brush\Brushes\Controls\NumericControl.axaml" />
+    <AvaloniaXaml Remove="Brush\Brushes\Controls\TextControl.axaml" />
+    <AvaloniaXaml Remove="Brush\BrushSidebarPanel.axaml" />
     <AvaloniaXaml Remove="Entity\EntitySidebarPanel.axaml" />
+    <AvaloniaXaml Remove="Prefab\Prefabs\PrefabSidebarPanel.axaml" />
     <AvaloniaXaml Remove="Selection\SelectToolSidebarPanel.axaml" />
+    <AvaloniaXaml Remove="ShadowBake\ShadowBakeTool.axaml" />
+    <AvaloniaXaml Remove="Texture\TextureSidebarPanel.axaml" />
+    <AvaloniaXaml Remove="Texture\TextureToolSidebarPanel.axaml" />
+    <AvaloniaXaml Remove="Vertex\Controls\VertexEditFaceControl.axaml" />
+    <AvaloniaXaml Remove="Vertex\Controls\VertexErrorsSidebarPanel.axaml" />
+    <AvaloniaXaml Remove="Vertex\Controls\VertexPointControl.axaml" />
+    <AvaloniaXaml Remove="Vertex\Controls\VertexScaleControl.axaml" />
+    <AvaloniaXaml Remove="Vertex\Controls\VertexSidebarPanel.axaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="BaseTool.Av.cs" />
+    <Compile Remove="Brush\Brushes\Controls\BooleanControl.axaml.cs" />
+    <Compile Remove="Brush\Brushes\Controls\BrushControl.axaml.cs" />
+    <Compile Remove="Brush\Brushes\Controls\FontChooserControl.axaml.cs" />
+    <Compile Remove="Brush\Brushes\Controls\NumericControl.axaml.cs" />
+    <Compile Remove="Brush\Brushes\Controls\TextControl.axaml.cs" />
     <Compile Remove="Brush\Brushes\TextBrush.Av.cs" />
+    <Compile Remove="Brush\BrushSidebarPanel.axaml.cs" />
     <Compile Remove="Brush\BrushTool.Av.cs" />
     <Compile Remove="Clip\ClipTool.Av.cs" />
     <Compile Remove="Draggable\BaseDraggableTool.Av.cs" />
     <Compile Remove="Entity\EntitySidebarPanel.axaml.cs" />
     <Compile Remove="Entity\EntityTool.Av.cs" />
+    <Compile Remove="Prefab\Prefabs\PrefabSidebarPanel.axaml.cs" />
     <Compile Remove="Prefab\PrefabTool.Av.cs" />
     <Compile Remove="Selection\SelectTool.Av.cs" />
     <Compile Remove="Selection\SelectToolSidebarPanel.axaml.cs" />
+    <Compile Remove="ShadowBake\ShadowBakeTool.axaml.cs" />
     <Compile Remove="Texture\TextureBrowser.Av.cs" />
     <Compile Remove="Texture\TextureBrowser.Av.Designer.cs" />
+    <Compile Remove="Texture\TextureSidebarPanel.axaml.cs" />
+    <Compile Remove="Texture\TextureToolSidebarPanel.axaml.cs" />
     <Compile Remove="ToolCursors.Av.cs" />
+    <Compile Remove="Vertex\Controls\VertexEditFaceControl.axaml.cs" />
+    <Compile Remove="Vertex\Controls\VertexErrorsSidebarPanel.axaml.cs" />
+    <Compile Remove="Vertex\Controls\VertexPointControl.axaml.cs" />
+    <Compile Remove="Vertex\Controls\VertexScaleControl.axaml.cs" />
+    <Compile Remove="Vertex\Controls\VertexSidebarPanel.axaml.cs" />
     <Compile Remove="WrapTexture\WrapTextureTool.Av.cs" />
   </ItemGroup>
   <ItemGroup>
