@@ -148,6 +148,7 @@
     <None Remove="Registers\**" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="Commands\OpenTranslator.cs" />
     <Compile Remove="Components\CommandMenuItemProvider.cs" />
     <Compile Remove="Components\LogComponent.cs" />
     <Compile Remove="ControlExtensions.cs" />

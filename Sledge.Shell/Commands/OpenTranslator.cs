@@ -1,11 +1,11 @@
 ﻿using System.ComponentModel.Composition;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
 using Sledge.Shell.Forms;
-using Avalonia.Controls;
 
 namespace Sledge.Shell.Commands
 {
@@ -18,13 +18,13 @@ namespace Sledge.Shell.Commands
     [AutoTranslate]
     public class OpenTranslator : ICommand
     {
-        private readonly Window _shell;
+        private readonly Form _shell;
 
         public string Name { get; set; } = "Sledge translator...";
         public string Details { get; set; } = "Open the translator app";
 
         [ImportingConstructor]
-        public OpenTranslator([Import("Shell")] Window shell)
+        public OpenTranslator([Import("Shell")] Form shell)
         {
             _shell = shell;
         }

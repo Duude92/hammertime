@@ -106,6 +106,7 @@
     <AvaloniaXaml Remove="SingleInstanceAv.axaml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="Commands\OpenTranslator.Av.cs" />
     <Compile Remove="Components\CommandMenuItemProvider.Av.cs" />
     <Compile Remove="Components\LogComponent.Av.cs" />
     <Compile Remove="ControlExtensionsAv.cs" />
