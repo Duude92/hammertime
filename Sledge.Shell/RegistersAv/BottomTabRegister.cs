@@ -1,0 +1,107 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using LogicAndTrick.Oy;
+using Sledge.Common.Logging;
+using Sledge.Common.Shell.Components;
+using Sledge.Common.Shell.Context;
+using Sledge.Common.Shell.Hooks;
+using static Sledge.Shell.ControlExtensionsAv;
+
+namespace Sledge.Shell.Registers
+{
+	/// <summary>
+	/// The bottom register controls bottom tabs
+	/// </summary>
+	[Export(typeof(IStartupHook))]
+	[Export(typeof(IInitialiseHook))]
+	public class BottomTabRegister : IStartupHook, IInitialiseHook
+	{
+		// The bottom tab register needs direct access to the shell
+		private readonly Lazy<Forms.ShellAv> _shell;
+		private readonly IEnumerable<Lazy<IBottomTabComponent>> _bottomTabComponents;
+
+		private readonly List<IBottomTabComponent> _components;
+
+		[ImportingConstructor]
+		internal BottomTabRegister(
+			[Import] Lazy<Forms.ShellAv> shell,
+			[ImportMany] IEnumerable<Lazy<IBottomTabComponent>> bottomTabComponents
+		)
+		{
+			_shell = shell;
+			_bottomTabComponents = bottomTabComponents;
+
+			_components = new List<IBottomTabComponent>();
+		}
+
+		public Task OnStartup()
+		{
+			// Register the exported sidebar components
+			foreach (var export in _bottomTabComponents)
+			{
+				Log.Debug("Bottom tabs", "Loaded: " + export.Value.GetType().FullName);
+				_components.Add(export.Value);
+			}
+
+			Initialise();
+
+			// Subscribe to context changes
+			Oy.Subscribe<IContext>("Context:Changed", ContextChanged);
+
+			return Task.CompletedTask;
+		}
+
+		public Task OnInitialise()
+		{
+			_shell.Value.InvokeLater(() =>
+			{
+				foreach (var tab in _shell.Value.BottomTabs.Items.OfType<TabItem>())
+				{
+					if (!(tab.Tag is IBottomTabComponent btc)) continue;
+					tab.Header = btc.Title;
+				}
+			});
+
+			return Task.CompletedTask;
+		}
+
+		private void Initialise()
+		{
+			_shell.Value.Invoke(delegate
+			{
+				_shell.Value.BottomTabs.Items.Clear();
+				foreach (var btc in _components)
+				{
+					var page = new TabItem { Tag = btc, IsVisible = false, Header = btc.Title, MinWidth = 50 };
+					page.Content = ((Control)btc.Control);
+					_shell.Value.BottomTabs.Items.Add(page);
+				}
+			});
+		}
+
+		private Task ContextChanged(IContext context)
+		{
+			_shell.Value.Invoke(delegate
+			{
+				//_shell.Value.BottomTabs.SuspendLayout();
+				foreach (var tab in _shell.Value.BottomTabs.Items.OfType<TabItem>())
+				{
+					var btc = tab.Tag as IBottomTabComponent;
+					if (btc == null) continue;
+
+					var iic = btc.IsInContext(context);
+					var vis = tab.IsVisible;
+					tab.Header = btc.Title;
+
+					if (iic != vis) tab.IsVisible = iic;
+				}
+				//_shell.Value.BottomTabs.ResumeLayout();
+			});
+			return Task.CompletedTask;
+		}
+	}
+}

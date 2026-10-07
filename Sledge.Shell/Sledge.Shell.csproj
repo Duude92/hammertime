@@ -81,6 +81,65 @@
     <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup>
+    <AvaloniaXaml Remove="RegistersAv\**" />
+    <Compile Remove="RegistersAv\**" />
+    <EmbeddedResource Remove="RegistersAv\**" />
+    <None Remove="RegistersAv\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaXaml Remove="Forms\AddLanguageForm.axaml" />
+    <AvaloniaXaml Remove="Forms\ExceptionWindowAv.axaml" />
+    <AvaloniaXaml Remove="Forms\SaveChangesForm.axaml" />
+    <AvaloniaXaml Remove="Forms\SettingsForm.axaml" />
+    <AvaloniaXaml Remove="Forms\ShellAv.axaml" />
+    <AvaloniaXaml Remove="Forms\TranslationForm.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\BooleanEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\ColorEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\DropdownEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\EnumEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\FileAssociationsEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\HotkeysEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\LanguageSelectionEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\NumericEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\SliderEditor.axaml" />
+    <AvaloniaXaml Remove="Settings\Editors\TextEditor.axaml" />
+    <AvaloniaXaml Remove="SingleInstanceAv.axaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Components\CommandMenuItemProvider.Av.cs" />
+    <Compile Remove="Components\LogComponent.Av.cs" />
+    <Compile Remove="ControlExtensionsAv.cs" />
+    <Compile Remove="Controls\DockedPanelAv.cs" />
+    <Compile Remove="Controls\SidebarPanelAv.cs" />
+    <Compile Remove="Forms\AddLanguageForm.axaml.cs" />
+    <Compile Remove="Forms\BaseFormAv.cs" />
+    <Compile Remove="Forms\ExceptionWindowAv.axaml.cs" />
+    <Compile Remove="Forms\SaveChangesForm.axaml.cs" />
+    <Compile Remove="Forms\SettingsForm.axaml.cs" />
+    <Compile Remove="Forms\ShellAv.axaml.cs" />
+    <Compile Remove="Forms\TranslationForm.axaml.cs" />
+    <Compile Remove="Input\KeyboardStateAv.cs" />
+    <Compile Remove="Settings\Editors\BooleanEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\ColorEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\DefaultSettingEditorAv.cs" />
+    <Compile Remove="Settings\Editors\DropdownEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\EnumEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\FileAssociationsEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\HotkeysEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\LanguageSelectionEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\NumericEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\SliderEditor.axaml.cs" />
+    <Compile Remove="Settings\Editors\TextEditor.axaml.cs" />
+    <Compile Remove="Settings\LayoutSettingsContainerAv.cs" />
+    <Compile Remove="Settings\SettingsProviderAv.cs" />
+    <Compile Remove="SingleInstanceAv.axaml.cs" />
+    <Compile Remove="StartupAv.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Forms\BaseFormAv.resx" />
+    <EmbeddedResource Remove="Settings\Editors\DefaultSettingEditorAv.resx" />
+  </ItemGroup>
+  <ItemGroup>
     <None Remove="Translations\Sledge.Shell.zh_cn.json" />
   </ItemGroup>
   <ItemGroup>
