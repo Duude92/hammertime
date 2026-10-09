@@ -114,17 +114,26 @@
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
+	<ItemGroup>
+		<Compile Include="..\Sledge.Rendering\**\*.cs" />
+
+		<Compile Remove="..\Sledge.Rendering\obj\**" />
+
+		<Compile Remove="obj\**" />
+		<EmbeddedResource Remove="obj\**" />
+		<None Remove="obj\**" />
+	</ItemGroup>
   <ItemGroup>
-    <Compile Remove="Engine\Engine.cs" />
-    <Compile Remove="Overlay\OverlayBuilder.cs" />
-    <Compile Remove="Overlay\OverlayRenderer.cs" />
-    <Compile Remove="Viewports\IViewport.cs" />
-    <Compile Remove="Viewports\Viewport.cs" />
+    <Compile Remove="..\Sledge.Rendering\Engine\Engine.cs" />
+    <Compile Remove="..\Sledge.Rendering\Overlay\OverlayBuilder.cs" />
+    <Compile Remove="..\Sledge.Rendering\Overlay\OverlayRenderer.cs" />
+    <Compile Remove="..\Sledge.Rendering\Viewports\IViewport.cs" />
+    <Compile Remove="..\Sledge.Rendering\Viewports\Viewport.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="Shaders\ShadowOverlay.vert.hlsl" />
-    <None Remove="Shaders\SwapchainOverlay.frag.hlsl" />
-    <None Remove="Shaders\SwapchainOverlay.vert.hlsl" />
+    <None Remove="..\Sledge.Rendering\Shaders\ShadowOverlay.vert.hlsl" />
+    <None Remove="..\Sledge.Rendering\Shaders\SwapchainOverlay.frag.hlsl" />
+    <None Remove="..\Sledge.Rendering\Shaders\SwapchainOverlay.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -167,67 +176,64 @@
     <PackageReference Include="Veldrid.ImageSharp" Version="4.9.0" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\ShadowOverlay.frag.hlsl" />
-    <EmbeddedResource Include="Shaders\ShadowOverlay.vert.hlsl" />
-    <EmbeddedResource Include="Shaders\Skybox.frag.hlsl" />
-    <EmbeddedResource Include="Shaders\Skybox.vert.hlsl" />
-    <EmbeddedResource Include="Shaders\SwapchainOverlay.frag.hlsl" />
-    <EmbeddedResource Include="Shaders\SwapchainOverlay.vert.hlsl" />
-    <EmbeddedResource Include="Shaders\Wireframe.frag.hlsl" />
-    <EmbeddedResource Include="Shaders\Wireframe.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\ShadowOverlay.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\ShadowOverlay.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Skybox.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Skybox.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\SwapchainOverlay.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\SwapchainOverlay.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Wireframe.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Wireframe.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.csproj">
-      <Project>{5D414AC8-8B93-489F-9960-877923400FED}</Project>
-      <Name>Sledge.Common</Name>
-    </ProjectReference>
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Overlay.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\Overlay.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Overlay.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\Overlay.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Billboard.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\Billboard.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Billboard.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\Billboard.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\Billboard.geom.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\Billboard.geom.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedOpaque.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedOpaque.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedOpaque.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedOpaque.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedAlpha.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedAlpha.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedAlpha.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedAlpha.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedModel.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedModel.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\TexturedModel.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\TexturedModel.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\WireframeModel.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\WireframeModel.vert.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\WireframeModel.frag.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\WireframeModel.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\imgui.frag.hlsl" />
+    <EmbeddedResource Include="..\Sledge.Rendering\Shaders\imgui.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Shaders\imgui.frag.hlsl" />
-    <EmbeddedResource Include="Shaders\imgui.vert.hlsl" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="cimgui.dll">
+    <Content Include="..\Sledge.Rendering\cimgui.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
   </ItemGroup>
 </Project>
