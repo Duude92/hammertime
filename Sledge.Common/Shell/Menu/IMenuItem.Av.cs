@@ -1,10 +1,6 @@
 ﻿using System.Threading.Tasks;
 using Sledge.Common.Shell.Context;
-#if AVALONIA
-using Image = Avalonia.Media.Imaging.Bitmap;
-#else
-using Image = System.Drawing.Image;
-#endif
+using Avalonia.Media;
 
 namespace Sledge.Common.Shell.Menu
 {
@@ -31,7 +27,7 @@ namespace Sledge.Common.Shell.Menu
         /// <summary>
         /// The icon for the menu item. Can be null.
         /// </summary>
-        Image Icon { get; }
+        IImage Icon { get; }
         
         /// <summary>
         /// True if this item should be shown in the toolbar.

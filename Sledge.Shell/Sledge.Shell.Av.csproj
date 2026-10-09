@@ -145,6 +145,7 @@
     <Compile Remove="Commands\OpenTranslator.cs" />
     <Compile Remove="Components\CommandMenuItemProvider.cs" />
     <Compile Remove="Components\LogComponent.cs" />
+    <Compile Remove="Components\RecentFilesMenuItemProvider.cs" />
     <Compile Remove="ControlExtensions.cs" />
     <Compile Remove="Controls\ClosableTabControl.cs" />
     <Compile Remove="Controls\DockedPanel.cs" />

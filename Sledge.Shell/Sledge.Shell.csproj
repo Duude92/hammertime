@@ -109,6 +109,7 @@
     <Compile Remove="Commands\OpenTranslator.Av.cs" />
     <Compile Remove="Components\CommandMenuItemProvider.Av.cs" />
     <Compile Remove="Components\LogComponent.Av.cs" />
+    <Compile Remove="Components\RecentFilesMenuItemProvider.Av.cs" />
     <Compile Remove="ControlExtensionsAv.cs" />
     <Compile Remove="Controls\DockedPanelAv.cs" />
     <Compile Remove="Controls\SidebarPanelAv.cs" />

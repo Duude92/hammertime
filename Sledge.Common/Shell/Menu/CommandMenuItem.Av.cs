@@ -1,12 +1,8 @@
 ﻿using System.Threading.Tasks;
+using Avalonia.Media;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
-#if AVALONIA
-using Image = Avalonia.Media.Imaging.Bitmap;
-#else
-using Image = System.Drawing.Image;
-#endif
 
 
 namespace Sledge.Common.Shell.Menu
@@ -26,11 +22,11 @@ namespace Sledge.Common.Shell.Menu
         public string Path { get; }
         public string Group { get; }
         public string OrderHint { get; }
-        public Image Icon { get; }
+        public IImage Icon { get; }
         public string ShortcutText { get; }
         public bool IsToggle => (_command as IMenuItemExtendedProperties)?.IsToggle == true;
 
-        public CommandMenuItem(ICommand command, string section, string path, string group, string orderHint, Image icon, string shortcutText, bool allowedInToolbar)
+        public CommandMenuItem(ICommand command, string section, string path, string group, string orderHint, IImage icon, string shortcutText, bool allowedInToolbar)
         {
             Section = section;
             Path = path;
