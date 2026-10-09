@@ -234,7 +234,7 @@
     <PackageReference Include="System.Resources.Extensions" Version="7.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.Av.csproj" />
+    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Forms\BaseFormAv.cs">

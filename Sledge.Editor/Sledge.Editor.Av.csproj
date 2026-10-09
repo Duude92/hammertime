@@ -117,8 +117,8 @@
     <ProjectReference Include="..\Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor\Sledge.BspEditor.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.Av.csproj" />
+	  <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+	  <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.Av.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.4" />

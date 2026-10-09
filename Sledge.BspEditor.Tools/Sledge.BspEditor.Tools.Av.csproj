@@ -132,8 +132,8 @@
     <ProjectReference Include="..\Sledge.BspEditor.Editing\Sledge.BspEditor.Editing.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor\Sledge.BspEditor.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.Av.csproj" />
-    <ProjectReference Include="..\Sledge.DataStructures\Sledge.DataStructures.csproj">
+	  <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+	  <ProjectReference Include="..\Sledge.DataStructures\Sledge.DataStructures.csproj">
       <Project>{26A974C9-E495-4FA3-8E87-1E00019D04F5}</Project>
       <Name>Sledge.DataStructures</Name>
     </ProjectReference>
