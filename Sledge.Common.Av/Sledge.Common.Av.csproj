@@ -93,9 +93,16 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Colour.cs" />
-    <Compile Remove="Shell\Menu\CommandMenuItem.cs" />
-    <Compile Remove="Shell\Menu\IMenuItem.cs" />
+	  <Compile Include="..\Sledge.Common\**\*.cs" />
+	  
+	  <AvaloniaXaml Remove="obj\**" />
+	  <Compile Remove="..\Sledge.Common\obj\**" />
+	  <Compile Remove="obj\**" />
+	  <EmbeddedResource Remove="obj\**" />
+	  <None Remove="obj\**" />
+    <Compile Remove="..\Sledge.Common\Colour.cs" />
+    <Compile Remove="..\Sledge.Common\Shell\Menu\CommandMenuItem.cs" />
+    <Compile Remove="..\Sledge.Common\Shell\Menu\IMenuItem.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.4" />
