@@ -81,27 +81,10 @@ namespace Sledge.Shell.Registers
                 foreach (var tl in toolsInContext)
                 {
 
-                    object icon = tl.Name;
-
-                    if (!string.IsNullOrEmpty(tl.ImageName))
-                    {
-
-                        var uri = new Uri($"avares://{tl.Namespace}/Resources/" + tl.ImageName + ".png");
-                        try
-                        {
-                            icon = new Bitmap(AssetLoader.Open(uri));
-                            Console.Write(1);
-                        }
-                        catch
-                        {
-                        }
-                    }
-
-
 
                     var toolButton = new Button()
                     {
-                        Content = icon is string ? icon : new Image { Source = (Bitmap)icon },
+                        Content = tl.Icon,
                         Name = tl.Name,
                         //IsChecked = tl == activeTool,
 

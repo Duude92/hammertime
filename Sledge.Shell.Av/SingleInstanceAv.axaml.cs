@@ -13,7 +13,7 @@ public partial class SingleInstanceAv : Application
 {
 	private CompositionContainer _container;
 
-	internal Shell Shell { get; set; }
+    internal Forms.Shell Shell { get; set; }
 	public SingleInstanceAv() : this(null)
 	{
 		AvaloniaXamlLoader.Load(this);

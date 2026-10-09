@@ -387,24 +387,11 @@ namespace Sledge.Shell.Registers
 
 				MenuItem = menuItem;
 
-				Bitmap icon = null;
-				Uri uri = null;
-
-				if (!string.IsNullOrEmpty(menuItem.IconName))
-				{
-
-					uri = new Uri($"avares://{menuItem.Namespace}/Resources/" + menuItem.IconName + ".png");
-					if (!AssetLoader.Exists(uri))
-						uri = new Uri($"avares://{menuItem.Namespace}/Resources/" + menuItem.IconName.ToLower() + ".png");
-					if (AssetLoader.Exists(uri))
-						icon = new Bitmap(AssetLoader.Open(uri));
-				}
-
 
 				MenuMenuItem = new MenuItem
 				{
 					Header = new TextBlock { Text = menuItem.Name },
-					Icon = new Image { Source = icon },
+					Icon = new Image { Source = menuItem.Icon },
 					Tag = this,
 					//TODO:: Implement HotKey
 					//ShortcutKeyDisplayString = menuItem.ShortcutText,
@@ -420,7 +407,7 @@ namespace Sledge.Shell.Registers
 
 					ToolbarButton = new Button//(menuItem.Name, menuItem.Icon)
 					{
-						Content = new Image { Source = icon },
+						Content = new Image { Source = menuItem.Icon },
 						Tag = this,
 						Width = 20,
 						Height = 20,

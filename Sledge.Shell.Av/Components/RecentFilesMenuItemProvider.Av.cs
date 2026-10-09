@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
@@ -10,14 +11,9 @@ using Sledge.Common.Shell.Settings;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
 using System.Globalization;
 using System.IO;
-using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Sledge.Shell.Components
 {
@@ -124,7 +120,7 @@ namespace Sledge.Shell.Components
             public string ID => $"Sledge.Shell.RecentFile[{_index}]";
             public string Name => System.IO.Path.GetFileName(_file.Location);
             public string Description => _file.Location;
-            public Image Icon => GetIcon(_index + 1);
+            public IImage Icon => GetIcon(_index + 1);
             public bool AllowedInToolbar => false;
             public string Section => "File";
             public string Path => "";
