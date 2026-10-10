@@ -54,9 +54,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Shell.Av", "Sledge.S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Rendering.Av", "Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.Av.csproj", "{BA17E712-6B41-4D79-9B13-9C1E7B8001C5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Tools.Av", "Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.Av.csproj", "{117FCC87-1482-419B-BA0F-4D351D2DC841}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Tools.Av", "Sledge.BspEditor.Tools.Av\Sledge.BspEditor.Tools.Av.csproj", "{117FCC87-1482-419B-BA0F-4D351D2DC841}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Editor.Av", "Sledge.Editor\Sledge.Editor.Av.csproj", "{896D60FD-0836-44F2-99DB-39A880A466A2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Editor.Av", "Sledge.Editor.Av\Sledge.Editor.Av.csproj", "{896D60FD-0836-44F2-99DB-39A880A466A2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.QuickForms.Av", "Sledge.QuickForms.Av\Sledge.QuickForms.Av.csproj", "{82F694B7-9684-482B-B279-8AA10F2E469D}"
 EndProject
