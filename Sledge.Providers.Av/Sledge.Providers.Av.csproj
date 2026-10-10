@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Providers</RootNamespace>
     <AssemblyName>Sledge.Providers</AssemblyName>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net6.0-windows7.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
     <Platforms>AnyCPU;x86;x64</Platforms>
@@ -80,14 +80,24 @@
   <PropertyGroup>
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Remove="Texture\Vtf\**" />
-    <EmbeddedResource Remove="Texture\Vtf\**" />
-    <None Remove="Texture\Vtf\**" />
+	<ItemGroup>
+		<Compile Include="..\Sledge.Providers\**\*.cs" />
+
+		<Compile Remove="..\Sledge.Providers\obj\**" />
+
+		<Compile Remove="obj\**" />
+		<EmbeddedResource Remove="obj\**" />
+		<None Remove="obj\**" />
+
+	</ItemGroup>
+		<ItemGroup>
+    <Compile Remove="..\Sledge.Providers\Texture\Vtf\**" />
+    <EmbeddedResource Remove="..\Sledge.Providers\Texture\Vtf\**" />
+    <None Remove="..\Sledge.Providers\Texture\Vtf\**" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Remove="Texture\Pk3Provider.cs" />
-    <Compile Remove="Texture\VmtProvider.cs" />
+    <Compile Remove="..\Sledge.Providers\Texture\Pk3Provider.cs" />
+    <Compile Remove="..\Sledge.Providers\Texture\VmtProvider.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -124,6 +134,6 @@
     <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
+    <None Include="..\Sledge.Providers\app.config" />
   </ItemGroup>
 </Project>

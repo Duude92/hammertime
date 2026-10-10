@@ -75,7 +75,7 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <PropertyGroup>
-    <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
+    <GeneratedAssemblyInfoFile>..\Sledge.BspEditor\assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
 	<ItemGroup>
 		<Compile Include="..\Sledge.BspEditor\**\*.cs" />
@@ -124,7 +124,7 @@
       <Project>{1C2C012D-DBA5-4C7F-994F-E3034AC60DCC}</Project>
       <Name>Sledge.FileSystem</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Providers\Sledge.Providers.Av.csproj">
+    <ProjectReference Include="..\Sledge.Providers.Av\Sledge.Providers.Av.csproj">
       <Project>{c7bd4ac8-1f8d-4520-af2d-d279c0601ab4}</Project>
       <Name>Sledge.Providers</Name>
     </ProjectReference>

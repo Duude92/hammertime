@@ -66,7 +66,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Av", "Sled
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Editing.Av", "Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj", "{CED6C22F-7776-4A8D-AB49-BF43EBD9298A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Providers.Av", "Sledge.Providers\Sledge.Providers.Av.csproj", "{21F965F4-6BD2-47B0-A313-8B2E95232F95}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Providers.Av", "Sledge.Providers.Av\Sledge.Providers.Av.csproj", "{21F965F4-6BD2-47B0-A313-8B2E95232F95}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Common.Av", "Sledge.Common.Av\Sledge.Common.Av.csproj", "{9EB21867-957D-4BE3-BA75-E60BFE0F6A3F}"
 EndProject
