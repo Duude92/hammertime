@@ -401,7 +401,7 @@ namespace Sledge.BspEditor.Components
 		//				var data = _activeDocument.Map.Root.Data.Get<EntityData>().First();
 		//				var skyname = data?.Get<string>("skyname", null);
 
-						var environment = _activeDocument.Environment;
+						//var environment = _activeDocument.Environment;
 
 		//				var sky = environment.GetSkyboxes().FirstOrDefault(x => x.Name == skyname);
 		//				if (sky == null) return;

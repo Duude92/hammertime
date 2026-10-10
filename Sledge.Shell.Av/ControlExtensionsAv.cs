@@ -59,7 +59,13 @@ namespace Sledge.Shell
 			control.InvokeSync(action);
 		}
 
-		public static Task InvokeLaterAsync(this Control control, Func<Task> action)
+        public static void InvokeLater(this System.Windows.Forms.Control control, Action action)
+        {
+            if (!control.IsHandleCreated) return;
+            control.BeginInvoke(action);
+        }
+
+        public static Task InvokeLaterAsync(this Control control, Func<Task> action)
 		{
 			var tcs = new TaskCompletionSource<int>();
 			control.InvokeAsync(async () =>
@@ -88,7 +94,13 @@ namespace Sledge.Shell
 			return await dialog;
 		}
 
-		public static void Add(this Avalonia.Controls.Controls controls, Control newControl, int row, int column)
+        public static async Task<System.Windows.Forms.DialogResult> ShowDialogAsync(this System.Windows.Forms.Form form)
+        {
+            await Task.Yield();
+            return form.ShowDialog();
+        }
+
+        public static void Add(this Avalonia.Controls.Controls controls, Control newControl, int row, int column)
 		{
 			var rowBinding = new Binding($"{row}");
 			var colBinding = new Binding($"{column}");

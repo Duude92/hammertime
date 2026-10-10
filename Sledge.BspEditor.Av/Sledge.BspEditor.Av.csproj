@@ -85,6 +85,12 @@
 		<Compile Remove="obj\**" />
 		<EmbeddedResource Remove="obj\**" />
 		<None Remove="obj\**" />
+		<Compile Remove="..\Sledge.BspEditor\Components\ClipboardSidebarPanel.cs" />
+		<Compile Remove="..\Sledge.BspEditor\Components\ClipboardSidebarPanel.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindow.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindow.cs" />
+		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindowWF.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindowWF.cs" />
 	</ItemGroup>
   <ItemGroup>
     <None Remove="..\Sledge.BspEditor\Translations\Sledge.BspEditor.zh_cn.json" />
@@ -105,6 +111,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HammerTime.GoldSource\HammerTime.GoldSource.csproj" />
     <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj">
       <Project>{5d414ac8-8b93-489f-9960-877923400fed}</Project>
       <Name>Sledge.Common</Name>
@@ -117,7 +124,7 @@
       <Project>{1C2C012D-DBA5-4C7F-994F-E3034AC60DCC}</Project>
       <Name>Sledge.FileSystem</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Providers\Sledge.Providers.csproj">
+    <ProjectReference Include="..\Sledge.Providers\Sledge.Providers.Av.csproj">
       <Project>{c7bd4ac8-1f8d-4520-af2d-d279c0601ab4}</Project>
       <Name>Sledge.Providers</Name>
     </ProjectReference>

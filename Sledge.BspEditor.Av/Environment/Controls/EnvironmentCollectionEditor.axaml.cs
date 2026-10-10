@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Sledge.BspEditor.Environment;
 using Sledge.BspEditor.Environment.Goldsource;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
