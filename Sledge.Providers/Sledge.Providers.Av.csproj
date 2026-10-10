@@ -97,7 +97,7 @@
     <Reference Include="System.Numerics" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.csproj">
+    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj">
       <Project>{5D414AC8-8B93-489F-9960-877923400FED}</Project>
       <Name>Sledge.Common</Name>
     </ProjectReference>
@@ -113,7 +113,7 @@
       <Project>{BB1AF818-8CCA-4BC8-A4A8-B7A0627B68DD}</Project>
       <Name>Sledge.Packages</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Rendering\Sledge.Rendering.Av.csproj" />
+    <ProjectReference Include="..\Sledge.Rendering.Av\Sledge.Rendering.Av.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Sledge.Formats" Version="1.3.3" />
