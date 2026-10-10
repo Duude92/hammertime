@@ -1,0 +1,273 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CED6C22F-7776-4A8D-AB49-BF43EBD9298A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Sledge.BspEditor.Editing</RootNamespace>
+    <AssemblyName>Sledge.BspEditor.Editing</AssemblyName>
+    <TargetFramework>net6.0-windows7.0</TargetFramework>
+    <FileAlignment>512</FileAlignment>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>CS0169</NoWarn>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>CS0169</NoWarn>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug %28Extra%29|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug %28Extra%29\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
+    <NoWarn>CS0169</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug %28Extra%29|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug %28Extra%29\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
+    <NoWarn>CS0169</NoWarn>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
+  </PropertyGroup>
+	<ItemGroup>
+		<Compile Include="..\Sledge.BspEditor.Editing\**\*.cs" />
+
+		<Compile Remove="..\Sledge.BspEditor.Editing\obj\**" />
+
+		<Compile Remove="obj\**" />
+		<EmbeddedResource Remove="obj\**" />
+		<None Remove="obj\**" />
+	</ItemGroup>
+  <ItemGroup>
+    <None Remove="..\Sledge.BspEditor.Editing\Resources\Menu_Interrupt.png" />
+    <None Remove="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.zh_cn.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Sledge.Formats.Map">
+      <HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HammerTime.Formats.Copy\HammerTime.Formats.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj">
+      <Project>{d27bb6a7-fe81-45b5-9b68-b23e4169f16d}</Project>
+      <Name>Sledge.BspEditor.Rendering</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj">
+      <Project>{37c3fe6b-16f4-431f-ab67-fba7c681ccee}</Project>
+      <Name>Sledge.BspEditor</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj">
+      <Project>{5d414ac8-8b93-489f-9960-877923400fed}</Project>
+      <Name>Sledge.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.DataStructures\Sledge.DataStructures.csproj">
+      <Project>{26a974c9-e495-4fa3-8e87-1e00019d04f5}</Project>
+      <Name>Sledge.DataStructures</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.FileSystem\Sledge.FileSystem.csproj">
+      <Project>{1C2C012D-DBA5-4C7F-994F-E3034AC60DCC}</Project>
+      <Name>Sledge.FileSystem</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Providers\Sledge.Providers.csproj">
+      <Project>{C7BD4AC8-1F8D-4520-AF2D-D279C0601AB4}</Project>
+      <Name>Sledge.Providers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.QuickForms.Av\Sledge.QuickForms.Av.csproj">
+      <Project>{7FED88F3-717C-408A-85D9-28DD125DB61A}</Project>
+      <Name>Sledge.QuickForms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Rendering.Av\Sledge.Rendering.Av.csproj">
+      <Project>{4DA7F88D-64FF-4036-8A11-6175169DA851}</Project>
+      <Name>Sledge.Rendering</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj">
+      <Project>{1e0beb41-cf2e-4f48-838e-452c1dcf575f}</Project>
+      <Name>Sledge.Shell</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.4" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.4" />
+    <PackageReference Include="Avalonia.Win32" Version="11.3.4" />
+    <PackageReference Include="LogicAndTrick.Oy">
+      <Version>1.2.0</Version>
+    </PackageReference>
+    <PackageReference Include="Sledge.Formats" Version="1.3.3" />
+    <PackageReference Include="System.Numerics.Vectors">
+      <Version>4.6.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.Reactive">
+      <Version>4.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
+    <PackageReference Include="System.Text.Json" Version="9.0.8" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Resources/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="..\Sledge.BspEditor.Editing\Commands\OpenAboutWindow.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Commands\PasteSpecial.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Compile\CompileOutputComponent.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.Designer.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.Designer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.resx" />
+    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.resx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Sledge.BspEditor.Editing\app.config" />
+    <None Include="..\Sledge.BspEditor.Editing\Resources\Button_ColourPicker.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_AutosizeViews.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Carve.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelection2D.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelection3D.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelectionAll.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CheckForProblems.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_EntityReport.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_GoToBrushID.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_GoToCoordinates.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideClipTextures.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideNullTextures.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideSelected.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideUnselected.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Hollow.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_LoadPointfile.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_MapProperties.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ObjectProperties.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_PasteSpecial.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_QuickLoadPointfile.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Redo.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Interrupt.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Run.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowBrushID.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowHidden.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowInformation.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowLogicalTree.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_SnapSelection.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_SnapSelectionIndividual.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TextureLock.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TextureScalingLock.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TieToEntity.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TieToWorld.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Transform.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Undo.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_UnloadPointfile.png" />
+    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.en.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.zh_cn.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="..\Sledge.BspEditor.Editing\Specifications\Goldsource.vdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.fr.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.it.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Sledge.BspEditor.Editing\Resources\sledge_large.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="..\Sledge.BspEditor.Editing\Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="..\Sledge.BspEditor.Editing\Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
