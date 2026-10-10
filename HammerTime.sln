@@ -52,7 +52,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HammerTime.GoldSource", "Ha
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Shell.Av", "Sledge.Shell.Av\Sledge.Shell.Av.csproj", "{9BB8DE41-1D70-4B83-9EE7-4B58EF17FB62}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Rendering.Av", "Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.Av.csproj", "{BA17E712-6B41-4D79-9B13-9C1E7B8001C5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Rendering.Av", "Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj", "{BA17E712-6B41-4D79-9B13-9C1E7B8001C5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.BspEditor.Tools.Av", "Sledge.BspEditor.Tools.Av\Sledge.BspEditor.Tools.Av.csproj", "{117FCC87-1482-419B-BA0F-4D351D2DC841}"
 EndProject

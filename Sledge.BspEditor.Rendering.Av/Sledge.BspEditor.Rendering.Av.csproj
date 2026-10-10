@@ -76,17 +76,26 @@
   <PropertyGroup>
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
+	<ItemGroup>
+		<Compile Include="..\Sledge.BspEditor.Rendering\**\*.cs" />
+
+		<Compile Remove="..\Sledge.BspEditor.Rendering\obj\**" />
+
+		<Compile Remove="obj\**" />
+		<EmbeddedResource Remove="obj\**" />
+		<None Remove="obj\**" />
+	</ItemGroup>
   <ItemGroup>
-    <Compile Remove="Viewport\MapViewport.cs" />
-    <Compile Remove="Viewport\OrthographicCameraViewportListener.cs" />
-    <Compile Remove="Viewport\PerspectiveCameraNavigationViewportListener.cs" />
-    <Compile Remove="Viewport\RightClickMenuBuilder.cs" />
-    <Compile Remove="Viewport\RightClickViewportListener.cs" />
-    <Compile Remove="Viewport\ViewportEvent.cs" />
-    <Compile Remove="Viewport\ViewportMapDocumentControl.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\MapViewport.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\OrthographicCameraViewportListener.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\PerspectiveCameraNavigationViewportListener.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\RightClickMenuBuilder.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\RightClickViewportListener.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\ViewportEvent.cs" />
+    <Compile Remove="..\Sledge.BspEditor.Rendering\Viewport\ViewportMapDocumentControl.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="Translations\Sledge.BspEditor.Rendering.zh_cn.json" />
+    <None Remove="..\Sledge.BspEditor.Rendering\Translations\Sledge.BspEditor.Rendering.zh_cn.json" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -99,12 +108,12 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sledge.BspEditor\Sledge.BspEditor.csproj">
+    <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj">
       <Project>{37c3fe6b-16f4-431f-ab67-fba7c681ccee}</Project>
       <Name>Sledge.BspEditor</Name>
       <Private>True</Private>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Common\Sledge.Common.csproj">
+    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj">
       <Project>{5d414ac8-8b93-489f-9960-877923400fed}</Project>
       <Name>Sledge.Common</Name>
     </ProjectReference>
@@ -120,33 +129,33 @@
       <Project>{C7BD4AC8-1F8D-4520-AF2D-D279C0601AB4}</Project>
       <Name>Sledge.Providers</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Rendering\Sledge.Rendering.csproj">
+    <ProjectReference Include="..\Sledge.Rendering.Av\Sledge.Rendering.Av.csproj">
       <Project>{4da7f88d-64ff-4036-8a11-6175169da851}</Project>
       <Name>Sledge.Rendering</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj">
+    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj">
       <Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>
       <Name>Sledge.Shell</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <Content Include="Translations\Sledge.BspEditor.Rendering.en.json">
+    <Content Include="..\Sledge.BspEditor.Rendering\Translations\Sledge.BspEditor.Rendering.en.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.fr.json">
+    <Content Include="..\Sledge.BspEditor.Rendering\Translations\Sledge.BspEditor.Rendering.fr.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Sprites\lightbulb.spr">
+    <Content Include="..\Sledge.BspEditor.Rendering\Sprites\lightbulb.spr">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Sprites\speaker.spr">
+    <Content Include="..\Sledge.BspEditor.Rendering\Sprites\speaker.spr">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.it.json">
+    <Content Include="..\Sledge.BspEditor.Rendering\Translations\Sledge.BspEditor.Rendering.it.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.zh_cn.json">
+    <Content Include="..\Sledge.BspEditor.Rendering\Translations\Sledge.BspEditor.Rendering.zh_cn.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
