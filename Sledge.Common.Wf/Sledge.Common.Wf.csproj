@@ -6,10 +6,10 @@
     <RootNamespace>Sledge.Common</RootNamespace>
     <PackageId>Sledge.Common.Wf</PackageId>
     <Authors>Sledge.Common</Authors>
-    <Product>Sledge.Common</Product>
+    <Product>Sledge.Common.Wf</Product>
 
     <Configurations>Debug;Release;Debug %28Extra%29</Configurations>
-    <AssemblyName>Sledge.Common</AssemblyName>
+    <AssemblyName>Sledge.Common.Wf</AssemblyName>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProductVersion>8.0.30703</ProductVersion>

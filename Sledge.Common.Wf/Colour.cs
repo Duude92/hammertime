@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Drawing;
 
-namespace Sledge.Common
+namespace Sledge.Windows.Common
 {
     /// <summary>
     /// Common extension methods for colours
