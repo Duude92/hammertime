@@ -1,82 +1,82 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{117FCC87-1482-419B-BA0F-4D351D2DC841}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Sledge.BspEditor.Tools</RootNamespace>
-    <AssemblyName>Sledge.BspEditor.Tools</AssemblyName>
-    <TargetFramework>net6.0-windows7.0</TargetFramework>
-    <FileAlignment>512</FileAlignment>
-    <Platforms>AnyCPU;x86;x64</Platforms>
-    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+	<PropertyGroup>
+		<Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+		<Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+		<ProjectGuid>{117FCC87-1482-419B-BA0F-4D351D2DC841}</ProjectGuid>
+		<OutputType>Library</OutputType>
+		<AppDesignerFolder>Properties</AppDesignerFolder>
+		<RootNamespace>Sledge.BspEditor.Tools</RootNamespace>
+		<AssemblyName>Sledge.BspEditor.Tools</AssemblyName>
+		<TargetFramework>net6.0-windows7.0</TargetFramework>
+		<FileAlignment>512</FileAlignment>
+		<Platforms>AnyCPU;x86;x64</Platforms>
+		<GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
 
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <NoWarn>CS4014</NoWarn>
-    <UseVSHostingProcess>true</UseVSHostingProcess>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <NoWarn>CS4014</NoWarn>
-    <UseVSHostingProcess>true</UseVSHostingProcess>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug %28Extra%29|AnyCPU'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\Debug %28Extra%29\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
-    <NoWarn>CS4014</NoWarn>
-    <DebugType>full</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug %28Extra%29|x64'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\Debug %28Extra%29\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
-    <NoWarn>CS4014</NoWarn>
-    <DebugType>full</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <PropertyGroup>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-  </PropertyGroup>
-  <PropertyGroup>
-    <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
-  </PropertyGroup>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\</OutputPath>
+		<DefineConstants>DEBUG;TRACE</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+		<NoWarn>CS4014</NoWarn>
+		<UseVSHostingProcess>true</UseVSHostingProcess>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+		<DebugSymbols>true</DebugSymbols>
+		<DebugType>full</DebugType>
+		<Optimize>false</Optimize>
+		<OutputPath>bin\Debug\</OutputPath>
+		<DefineConstants>DEBUG;TRACE</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+		<NoWarn>CS4014</NoWarn>
+		<UseVSHostingProcess>true</UseVSHostingProcess>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\</OutputPath>
+		<DefineConstants>TRACE</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+		<DebugType>pdbonly</DebugType>
+		<Optimize>true</Optimize>
+		<OutputPath>bin\Release\</OutputPath>
+		<DefineConstants>TRACE</DefineConstants>
+		<ErrorReport>prompt</ErrorReport>
+		<WarningLevel>4</WarningLevel>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug %28Extra%29|AnyCPU'">
+		<DebugSymbols>true</DebugSymbols>
+		<OutputPath>bin\Debug %28Extra%29\</OutputPath>
+		<DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
+		<NoWarn>CS4014</NoWarn>
+		<DebugType>full</DebugType>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<ErrorReport>prompt</ErrorReport>
+		<CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug %28Extra%29|x64'">
+		<DebugSymbols>true</DebugSymbols>
+		<OutputPath>bin\Debug %28Extra%29\</OutputPath>
+		<DefineConstants>TRACE;DEBUG;DEBUG_EXTRA</DefineConstants>
+		<NoWarn>CS4014</NoWarn>
+		<DebugType>full</DebugType>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<ErrorReport>prompt</ErrorReport>
+		<CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+	</PropertyGroup>
+	<PropertyGroup>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	</PropertyGroup>
+	<PropertyGroup>
+		<GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
+	</PropertyGroup>
 	<ItemGroup>
 		<Compile Include="..\Sledge.BspEditor.Tools\**\*.cs" />
 
@@ -86,162 +86,163 @@
 		<EmbeddedResource Remove="obj\**" />
 		<None Remove="obj\**" />
 	</ItemGroup>
-  <ItemGroup>
-    <AvaloniaResource Include="..\Sledge.BspEditor.Tools\Resources\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Remove="..\Sledge.BspEditor.Tools\BaseTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Brush\Brushes\TextBrush.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Clip\ClipTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Draggable\BaseDraggableTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntityTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Prefab\PrefabTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectTool.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\ToolCursors.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Tools\WrapTexture\WrapTextureTool.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.resx" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="..\Sledge.BspEditor.Tools\Resources\Tool_Path.png" />
-    <None Remove="..\Sledge.BspEditor.Tools\Resources\Tool_Prefab.png" />
-    <None Remove="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.zh_cn.json" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="Sledge.Formats.Map">
-      <HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.Composition" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
-	  <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
-	  <ProjectReference Include="..\Sledge.DataStructures\Sledge.DataStructures.csproj">
-      <Project>{26A974C9-E495-4FA3-8E87-1E00019D04F5}</Project>
-      <Name>Sledge.DataStructures</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Sledge.Providers.Av\Sledge.Providers.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Rendering.Av\Sledge.Rendering.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Cursor_Rotate.cur" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_Cordon.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_IgnoreGrouping.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_ReplaceTextures.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Path.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Prefab.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.zh_cn.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Wrap.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_VM.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.en.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.fr.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.it.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Test.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Brush.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Select.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Camera.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_LargerGrid.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_SmallerGrid.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_SnapToGrid.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Clip.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Cordon.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Decal.png" />
-    <Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Entity.png" />
-    <None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Texture.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="LogicAndTrick.Oy">
-      <Version>1.2.0</Version>
-    </PackageReference>
-    <PackageReference Include="Microsoft.Msagl.GraphViewerGDI" Version="1.1.7" />
-    <PackageReference Include="Poly2Tri">
-      <Version>1.0.1</Version>
-    </PackageReference>
-    <PackageReference Include="RectpackSharp" Version="1.2.0" />
-    <PackageReference Include="Sledge.Formats.Texture" Version="1.1.0" />
-    <PackageReference Include="System.Numerics.Vectors">
-      <Version>4.6.1</Version>
-    </PackageReference>
-    <PackageReference Include="System.Reactive">
-      <Version>4.1.0</Version>
-    </PackageReference>
-    <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Update="PathTool\Forms\NodeProperties.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="PathTool\Forms\PathProperties.cs" />
-    <Compile Update="ImageRender\ImageRenderSideBarPanel.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Prefab\Prefabs\NewPrefabDialog.cs" />
-    <Compile Update="Prefab\Prefabs\PrefabSidebarPanel.cs" />
-    <Compile Update="Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Update="CameraTool\ShadowBakeTool.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Texture\TextureApplicationControl.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Texture\TextureBrowser.Av.cs">
-      <SubType>Form</SubType>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
+	<ItemGroup>
+		<AvaloniaResource Include="..\Sledge.BspEditor.Tools\Resources\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Remove="..\Sledge.BspEditor.Tools\BaseTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Brush\Brushes\TextBrush.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Brush\BrushTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Clip\ClipTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Draggable\BaseDraggableTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Entity\EntityTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Prefab\PrefabTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectTool.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.Designer.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\ToolCursors.cs" />
+		<Compile Remove="..\Sledge.BspEditor.Tools\WrapTexture\WrapTextureTool.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Brush\BrushSidebarPanel.resx" />
+		<EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Entity\EntitySidebarPanel.resx" />
+		<EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Selection\SelectToolSidebarPanel.resx" />
+		<EmbeddedResource Remove="..\Sledge.BspEditor.Tools\Texture\TextureBrowser.resx" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="..\Sledge.BspEditor.Tools\Resources\Tool_Path.png" />
+		<None Remove="..\Sledge.BspEditor.Tools\Resources\Tool_Prefab.png" />
+		<None Remove="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.zh_cn.json" />
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="Sledge.Formats.Map">
+			<HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
+		</Reference>
+		<Reference Include="System" />
+		<Reference Include="System.ComponentModel.Composition" />
+		<Reference Include="System.Core" />
+		<Reference Include="System.Drawing" />
+		<Reference Include="System.Numerics" />
+		<Reference Include="System.Windows.Forms" />
+		<Reference Include="System.Xml.Linq" />
+		<Reference Include="System.Data.DataSetExtensions" />
+		<Reference Include="Microsoft.CSharp" />
+		<Reference Include="System.Data" />
+		<Reference Include="System.Net.Http" />
+		<Reference Include="System.Xml" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />
+		<ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj" />
+		<ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
+		<ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+		<ProjectReference Include="..\Sledge.DataStructures\Sledge.DataStructures.csproj">
+			<Project>{26A974C9-E495-4FA3-8E87-1E00019D04F5}</Project>
+			<Name>Sledge.DataStructures</Name>
+		</ProjectReference>
+		<ProjectReference Include="..\Sledge.Providers.Av\Sledge.Providers.Av.csproj" />
+		<ProjectReference Include="..\Sledge.Rendering.Av\Sledge.Rendering.Av.csproj" />
+		<ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="app.config" />
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Cursor_Rotate.cur" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_Cordon.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_IgnoreGrouping.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_ReplaceTextures.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Path.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Prefab.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.zh_cn.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Wrap.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_VM.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.en.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.fr.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="..\Sledge.BspEditor.Tools\Translations\Sledge.BspEditor.Tools.it.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Test.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Brush.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Select.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Camera.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_LargerGrid.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_SmallerGrid.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Menu_SnapToGrid.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Clip.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Cordon.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Decal.png" />
+		<Content Include="..\Sledge.BspEditor.Tools\Resources\Tool_Entity.png" />
+		<None Include="..\Sledge.BspEditor.Tools\Resources\Tool_Texture.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Avalonia" Version="11.3.4" />
+		<PackageReference Include="LogicAndTrick.Oy">
+			<Version>1.2.0</Version>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Msagl.GraphViewerGDI" Version="1.1.7" />
+		<PackageReference Include="Poly2Tri">
+			<Version>1.0.1</Version>
+		</PackageReference>
+		<PackageReference Include="RectpackSharp" Version="1.2.0" />
+		<PackageReference Include="Sledge.Formats.Texture" Version="1.1.0" />
+		<PackageReference Include="System.Numerics.Vectors">
+			<Version>4.6.1</Version>
+		</PackageReference>
+		<PackageReference Include="System.Reactive">
+			<Version>4.1.0</Version>
+		</PackageReference>
+		<PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Update="PathTool\Forms\NodeProperties.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="PathTool\Forms\PathProperties.cs" />
+		<Compile Update="ImageRender\ImageRenderSideBarPanel.cs">
+			<SubType>UserControl</SubType>
+		</Compile>
+		<Compile Update="Prefab\Prefabs\NewPrefabDialog.cs" />
+		<Compile Update="Prefab\Prefabs\PrefabSidebarPanel.cs" />
+		<Compile Update="Properties\Resources.Designer.cs">
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Update="CameraTool\ShadowBakeTool.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="Texture\TextureApplicationControl.cs">
+			<SubType>Form</SubType>
+		</Compile>
+		<Compile Update="Texture\TextureBrowser.Av.cs">
+			<SubType>Form</SubType>
+		</Compile>
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Update="Properties\Resources.resx">
+			<Generator>ResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+	</ItemGroup>
 </Project>
