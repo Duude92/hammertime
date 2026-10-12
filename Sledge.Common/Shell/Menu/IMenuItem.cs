@@ -1,5 +1,4 @@
-﻿using System.Drawing;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Sledge.Common.Shell.Context;
 
 namespace Sledge.Common.Shell.Menu
@@ -23,11 +22,6 @@ namespace Sledge.Common.Shell.Menu
         /// A description of the menu item
         /// </summary>
         string Description { get; }
-        
-        /// <summary>
-        /// The icon for the menu item. Can be null.
-        /// </summary>
-        Image Icon { get; }
         
         /// <summary>
         /// True if this item should be shown in the toolbar.
