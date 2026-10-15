@@ -493,7 +493,7 @@ namespace Sledge.Shell.Registers
 
 				// Add to the toolbar as well
 				// Items with no icon are never allowed
-				if (item.AllowedInToolbar && item.Icon != null)
+				if (item.AllowedInToolbar && ((Sledge.Common.Wf.Shell.Menu.IMenuItem)item).Icon != null)
 				{
 					AddToolbarItem(itemNode);
 				}
@@ -578,7 +578,7 @@ namespace Sledge.Shell.Registers
 
 				MenuItem = menuItem;
 
-				MenuMenuItem = new ToolStripMenuItem(menuItem.Name, menuItem.Icon)
+				MenuMenuItem = new ToolStripMenuItem(menuItem.Name, ((Sledge.Common.Wf.Shell.Menu.IMenuItem)menuItem).Icon)
 				{
 					Tag = this,
 					ShortcutKeyDisplayString = menuItem.ShortcutText,
@@ -590,7 +590,7 @@ namespace Sledge.Shell.Registers
 
 				if (menuItem.AllowedInToolbar)
 				{
-					ToolbarButton = new ToolStripButton(menuItem.Name, menuItem.Icon)
+					ToolbarButton = new ToolStripButton(menuItem.Name, ((Sledge.Common.Wf.Shell.Menu.IMenuItem)menuItem).Icon)
 					{
 						Tag = this,
 						DisplayStyle = ToolStripItemDisplayStyle.Image,
