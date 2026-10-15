@@ -76,6 +76,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WindowsForms", "WindowsForm
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Common.Wf", "Sledge.Common.Wf\Sledge.Common.Wf.csproj", "{F5601CFA-4057-4065-BD32-943A38819DB0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sledge.Rendering.Wf", "Sledge.Rendering.Wf\Sledge.Rendering.Wf.csproj", "{951AFDDF-E011-4557-8574-A31B7C4DB0BB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug (Extra)|Any CPU = Debug (Extra)|Any CPU
@@ -740,6 +742,30 @@ Global
 		{F5601CFA-4057-4065-BD32-943A38819DB0}.Release|x64.Build.0 = Release|x64
 		{F5601CFA-4057-4065-BD32-943A38819DB0}.Release|x86.ActiveCfg = Release|x86
 		{F5601CFA-4057-4065-BD32-943A38819DB0}.Release|x86.Build.0 = Release|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|Any CPU.ActiveCfg = Debug|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|Any CPU.Build.0 = Debug|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|Mixed Platforms.ActiveCfg = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|Mixed Platforms.Build.0 = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|x64.ActiveCfg = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|x64.Build.0 = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|x86.ActiveCfg = Debug|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug (Extra)|x86.Build.0 = Debug|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|Mixed Platforms.ActiveCfg = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|Mixed Platforms.Build.0 = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|x64.ActiveCfg = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|x64.Build.0 = Debug|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|x86.ActiveCfg = Debug|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Debug|x86.Build.0 = Debug|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|Mixed Platforms.ActiveCfg = Release|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|Mixed Platforms.Build.0 = Release|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|x64.ActiveCfg = Release|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|x64.Build.0 = Release|x64
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|x86.ActiveCfg = Release|x86
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -756,6 +782,7 @@ Global
 		{21F965F4-6BD2-47B0-A313-8B2E95232F95} = {EE94BDC1-D112-442A-BECC-E01530F17938}
 		{9EB21867-957D-4BE3-BA75-E60BFE0F6A3F} = {EE94BDC1-D112-442A-BECC-E01530F17938}
 		{F5601CFA-4057-4065-BD32-943A38819DB0} = {E021306E-9A65-4918-843A-E7B52C8A9241}
+		{951AFDDF-E011-4557-8574-A31B7C4DB0BB} = {E021306E-9A65-4918-843A-E7B52C8A9241}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C5833E45-8695-4F71-A3AD-D1C1980E6A2F}

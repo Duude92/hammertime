@@ -2,7 +2,7 @@
 
 namespace Sledge.Rendering.Viewports.ViewportResolver
 {
-	internal class MultisampledResolver : IViewportResolver
+	public class MultisampledResolver : IViewportResolver
 	{
 		public void ResolveTexture(CommandList commandList, Texture src, Texture dst)
 		{

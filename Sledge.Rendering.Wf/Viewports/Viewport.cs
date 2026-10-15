@@ -31,11 +31,10 @@ namespace Sledge.Rendering.Viewports
 
 		public Control Control => this;
 		public Framebuffer ViewportFramebuffer { get; private set; }
-		public ViewportOverlay Overlay { get; }
+		public IViewportOverlay Overlay { get; }
 		public Resources.Texture ViewportRenderTexture { get; private set; }
 		public bool IsFocused => _isFocused;
-
-		private bool _isFocused;
+        private bool _isFocused;
 		private int _unfocusedCounter = 0;
 		private ICamera _camera;
 		private GraphicsDevice _device;
@@ -73,7 +72,21 @@ namespace Sledge.Rendering.Viewports
 
 			Overlay = new ViewportOverlay(this);
 		}
-		public void InitFramebuffer(TextureSampleCount sampleCount)
+
+        event EventHandler IViewport.Disposed
+        {
+            add
+            {
+				Control.Disposed += value;
+            }
+
+            remove
+            {
+				Control.Disposed -= value;
+            }
+        }
+
+        public void InitFramebuffer(TextureSampleCount sampleCount)
 		{
 			InitFramebuffer((uint)Width, (uint)Height, sampleCount);
 		}

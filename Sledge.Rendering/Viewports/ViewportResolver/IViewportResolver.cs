@@ -2,7 +2,7 @@
 
 namespace Sledge.Rendering.Viewports.ViewportResolver
 {
-	internal interface IViewportResolver
+	public interface IViewportResolver
 	{
 		void ResolveTexture(CommandList commandList, Texture src, Texture dst);
 	}

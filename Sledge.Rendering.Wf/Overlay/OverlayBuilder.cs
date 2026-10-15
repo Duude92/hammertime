@@ -13,7 +13,7 @@ using Veldrid;
 
 namespace Sledge.Rendering.Overlay
 {
-    public class ViewportOverlay : IRenderable, IUpdateable
+    public class ViewportOverlay : IViewportOverlay
     {
         private readonly IViewport _viewport;
 

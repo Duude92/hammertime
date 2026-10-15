@@ -1,23 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Numerics;
-using System.Threading;
-using System.Windows.Forms;
-using SharpDX.Direct3D;
+﻿using SharpDX.Direct3D;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Interfaces;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Renderables;
 using Sledge.Rendering.Viewports;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Diagnostics;
+using System.Linq;
+using System.Numerics;
+using System.Threading;
+using System.Windows.Forms;
 using Veldrid;
 
 namespace Sledge.Rendering.Engine
 {
 	public class Engine : IDisposable
 	{
-		internal static Engine Instance { get; } = new Engine();
+		public static Engine Instance { get; } = new Engine();
 		public static EngineInterface Interface { get; } = new EngineInterface();
 
 		public GraphicsDevice Device { get; }
@@ -25,7 +26,7 @@ namespace Sledge.Rendering.Engine
 		public Scene Scene { get; }
 		internal bool IsShadowsEnabled { get; set; } = false;
 		internal Vector3 LightAngle { get; set; } = Vector3.Zero;
-		internal RenderContext Context { get; }
+		public RenderContext Context { get; }
 
 		private CancellationTokenSource _token;
 
@@ -366,12 +367,14 @@ namespace Sledge.Rendering.Engine
 
 		internal event EventHandler<IViewport> ViewportCreated;
 		internal event EventHandler<IViewport> ViewportDestroyed;
-
-		internal IViewport CreateViewport()
+        [Import]
+        private ExportFactory<IViewport> _viewportFactory;
+        internal IViewport CreateViewport()
 		{
 			lock (_lock)
 			{
-				var control = new Viewports.Viewport(Device, _options, _sampleCount);
+				var control = _viewportFactory.CreateExport().Value;
+				//var control = new Viewports.Viewport(Device, _options, _sampleCount);
 				control.Disposed += DestroyViewport;
 
 				if (!_renderTargets.Any()) Start();
@@ -400,7 +403,7 @@ namespace Sledge.Rendering.Engine
 				Scene.Remove((IRenderable)t.Overlay);
 				Scene.Remove((IUpdateable)t.Overlay);
 
-				t.Control.Disposed -= DestroyViewport;
+				t.Disposed -= DestroyViewport;
 				t.Dispose();
 			}
 		}

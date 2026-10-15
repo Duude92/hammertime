@@ -6,23 +6,23 @@ using Veldrid;
 
 namespace Sledge.Rendering.Viewports
 {
-    public interface IViewport : IRenderTarget
+    public interface IViewport : IRenderTarget, IDisposable
     {
         int ID { get; }
 
         int Width { get; }
         int Height { get; }
-        Control Control { get; }
         bool IsFocused { get; }
 
         ICamera Camera { get; set; }
-        ViewportOverlay Overlay { get; }
+        IViewportOverlay Overlay { get; }
         Framebuffer ViewportFramebuffer { get; }
 		public Resources.Texture ViewportRenderTexture { get; }
 		void InitFramebuffer(TextureSampleCount sampleCount);
         void ResolveRenderTexture(CommandList commandList);
 
-		void Update(long frame);
+        void Update(long frame);
         event EventHandler<long> OnUpdate;
+        event EventHandler Disposed;
     }
 }
