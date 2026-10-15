@@ -184,7 +184,7 @@ namespace Sledge.BspEditor.Controls.Layout
 
         public List<MapDocumentControlWindowConfiguration> Configurations { get; }
 
-        public LayoutSettings(IEnumerable<MapDocumentControlWindowConfiguration> configs)
+        public LayoutSettings(IEnumerable<IMapDocumentControlWindowConfiguration> configs)
         {
             InitializeComponent();
             LoadPreviews();

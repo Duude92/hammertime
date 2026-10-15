@@ -136,39 +136,6 @@
     <EmbeddedResource Remove="Components\MapDocumentControlHost.Av.resx" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
-    <None Include="Resources\SquareGrid.png" />
-    <Content Include="Resources\DottedGrid.png" />
-    <Content Include="Resources\Menu_Delete.png" />
-    <Content Include="Resources\File_Folder.png" />
-    <Content Include="Resources\File_Generic.png" />
-    <Content Include="Resources\File_Mdl.png" />
-    <Content Include="Resources\File_Mp3.png" />
-    <Content Include="Resources\File_Txt.png" />
-    <Content Include="Resources\File_Wav.png" />
-    <Content Include="Resources\Menu_Group.png" />
-    <Content Include="Resources\Menu_NewWindow.png" />
-    <Content Include="Resources\Menu_SelectNone.png" />
-    <Content Include="Resources\Menu_Copy.png" />
-    <Content Include="Resources\Menu_Cut.png" />
-    <Content Include="Resources\Menu_Paste.png" />
-    <Content Include="Resources\Menu_SelectAll.png" />
-    <Content Include="Resources\Menu_Ungroup.png" />
-    <Content Include="Resources\Menu_WindowSettings.png" />
-    <Content Include="Translations\Sledge.BspEditor.en.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.fr.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.it.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.zh_cn.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy" Version="1.2.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Sledge.Formats" Version="1.3.3" />
