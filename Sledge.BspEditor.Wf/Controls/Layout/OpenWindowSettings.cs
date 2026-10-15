@@ -21,12 +21,12 @@ namespace Sledge.BspEditor.Controls.Layout
     [AllowToolbar(false)]
     public class OpenWindowSettings : BaseCommand
     {
-        private readonly Lazy<MapDocumentControlHost> _host;
+        private readonly Lazy<IMapDocumentControlHost> _host;
         private readonly Lazy<ITranslationStringProvider> _translator;
 
         [ImportingConstructor]
         public OpenWindowSettings(
-            [Import] Lazy<MapDocumentControlHost> host,
+            [Import] Lazy<IMapDocumentControlHost> host,
             [Import] Lazy<ITranslationStringProvider> translator
         )
         {

@@ -36,7 +36,7 @@ namespace Sledge.BspEditor.Documents
         }
 
         /// <inheritdoc />
-        public object Control => MapDocumentControlHost.Instance;
+        public object Control => IMapDocumentControlHost.Instance;
 
         /// <inheritdoc />
         public bool HasUnsavedChanges { get; set; }
