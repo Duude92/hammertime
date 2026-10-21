@@ -20,6 +20,7 @@ namespace Sledge.Rendering.Viewports
 		public Resources.Texture ViewportRenderTexture { get; }
 		void InitFramebuffer(TextureSampleCount sampleCount);
         void ResolveRenderTexture(CommandList commandList);
+        T GetControl<T>() where T : class;
 
         void Update(long frame);
         event EventHandler<long> OnUpdate;
