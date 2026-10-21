@@ -16,7 +16,7 @@ using Sledge.Rendering.Viewports;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
-	public class ViewportMapDocumentControl : IMapDocumentControl, IHotkeyFilter
+	public class ViewportMapDocumentControl : IViewportMapDocumentControl
 	{
 		private readonly EngineInterface _engine;
 		private readonly IViewport _viewport;
@@ -63,8 +63,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 			_viewport = _engine.CreateViewport();
 			_viewport.Camera = _camera;
-			_viewport.Control.Dock = DockStyle.Fill;
-			Control.Controls.Add(_viewport.Control);
+			_viewport.GetControl<Control>().Dock = DockStyle.Fill;
+			Control.Controls.Add(_viewport.GetControl<Control>());
 
 			_mapViewport = new MapViewport(_viewport);
 			_mapViewport.Listeners.AddRange(listeners.SelectMany(x => x.Create(_mapViewport)));

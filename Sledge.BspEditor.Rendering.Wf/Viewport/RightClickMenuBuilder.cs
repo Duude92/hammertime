@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
@@ -7,10 +8,10 @@ using Sledge.Rendering.Cameras;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
-	public class RightClickMenuBuilder
+	public class RightClickMenuBuilder : IMenuBuilder
 	{
 		public ViewportEvent Event { get; }
-		public MapViewport Viewport { get; }
+		public IMapViewport Viewport { get; }
 		public bool Intercepted { get; set; }
 		private List<ToolStripItem> Items { get; }
 		public bool IsEmpty => Items.Count == 0;
@@ -31,19 +32,19 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			};
 }
 
-public ToolStripMenuItem CreateCommandItem(string commandId, object parameters = null)
+public object CreateCommandItem(string commandId, object parameters = null)
 {
 	return new CommandItem(commandId, parameters);
 }
 
-public ToolStripMenuItem AddCommand(string commandId, object parameters = null)
+public object AddCommand(string commandId, object parameters = null)
 {
-	var mi = CreateCommandItem(commandId, parameters);
+	var mi = CreateCommandItem(commandId, parameters) as ToolStripMenuItem;
 	Items.Add(mi);
 	return mi;
 }
 
-public ToolStripMenuItem AddCallback(string description, Action callback)
+public object AddCallback(string description, Action callback)
 {
 	var mi = new ToolStripMenuItem(description);
 	mi.Click += (s, e) => callback();
@@ -51,23 +52,23 @@ public ToolStripMenuItem AddCallback(string description, Action callback)
 	return mi;
 }
 
-public ToolStripSeparator AddSeparator()
+public object AddSeparator()
 {
 	var mi = new ToolStripSeparator();
 	Items.Add(mi);
 	return mi;
 }
 
-public ToolStripMenuItem AddGroup(string description)
+public object AddGroup(string description)
 {
 	var g = new ToolStripMenuItem(description);
 	Items.Add(g);
 	return g;
 }
 
-public void Add(params ToolStripItem[] items)
+public void Add(params object[] items)
 {
-	Items.AddRange(items);
+	Items.AddRange(items.OfType<ToolStripItem>());
 }
 
 public void Clear()

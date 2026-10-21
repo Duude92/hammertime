@@ -12,21 +12,22 @@ using Sledge.Shell.Registers;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
-	public class MapViewport
+	public class MapViewport : IMapViewport
 	{
 		public List<IViewportEventListener> Listeners { get; private set; }
 		public IViewport Viewport { get; private set; }
 
-		public Control Control => Viewport.Control;
+		public Control Control => Viewport.GetControl<Control>();
 		public int Height => Control.Height;
 		public int Width => Control.Width;
 
 		public bool Is2D => Viewport.Camera.Type == CameraType.Orthographic;
 		public bool Is3D => Viewport.Camera.Type == CameraType.Perspective;
+		public T GetControl<T>() where T : class => Viewport.GetControl<T>();
 
-		#region Input Locking
+        #region Input Locking
 
-		private object _inputLock;
+        private object _inputLock;
 
 		public bool IsUnlocked(object context)
 		{
@@ -52,15 +53,17 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			Viewport = viewport;
 			Listeners = new List<IViewportEventListener>();
 
-			viewport.Control.MouseWheel += OnMouseWheel;
-			viewport.Control.MouseEnter += OnMouseEnter;
-			viewport.Control.MouseLeave += OnMouseLeave;
-			viewport.Control.MouseMove += OnMouseMove;
-			viewport.Control.MouseUp += OnMouseUp;
-			viewport.Control.MouseDown += OnMouseDown;
-			viewport.Control.MouseDoubleClick += OnMouseDoubleClick;
-			viewport.Control.KeyDown += OnKeyDown;
-			viewport.Control.KeyUp += OnKeyUp;
+			var control = viewport.GetControl<Control>();
+
+            control.MouseWheel += OnMouseWheel;
+			control.MouseEnter += OnMouseEnter;
+			control.MouseLeave += OnMouseLeave;
+			control.MouseMove += OnMouseMove;
+			control.MouseUp += OnMouseUp;
+			control.MouseDown += OnMouseDown;
+			control.MouseDoubleClick += OnMouseDoubleClick;
+			control.KeyDown += OnKeyDown;
+			control.KeyUp += OnKeyUp;
 			viewport.OnUpdate += OnUpdate;
 			Oy.Subscribe("BspEditor:Viewport:Paste", async () =>
 			{
@@ -135,7 +138,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		private void OnMouseEnter(object sender, EventArgs e)
 		{
 			if (!DialogRegister.IsAnyDialogFocused())
-				Viewport.Control.Focus();
+				Viewport.GetControl<Control>().Focus();
 
 			ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.MouseEnter(v));
 		}
@@ -226,7 +229,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		private void OnMouseDown(object sender, MouseEventArgs e)
 		{
-			Viewport.Control.Focus();
+			Viewport.GetControl<Control>().Focus();
 
 			if (!_lastMouseLocationKnown)
 			{
