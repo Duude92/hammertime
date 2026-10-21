@@ -77,7 +77,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			}
 			return this;
 		}
-		public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			//_head.IsDragging = true;
 
@@ -87,18 +87,18 @@ namespace Sledge.BspEditor.Tools.Draggable
 			//base.StartDrag(document, viewport, camera, e, position);
 			return;
 		}
-		public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			//_head.MoveTo(position);
 			//base.Drag(document, viewport, camera, e, lastPosition, position);
 		}
 
 
-		public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position) => false;
+		public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position) => false;
 		//_head.CanDrag(document, viewport, camera, e, position);
 
 
-		public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			return;
 			throw new NotImplementedException();
@@ -110,7 +110,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			return _sphereHandles;
 		}
 
-		public override void Highlight(MapDocument document, MapViewport viewport)
+		public override void Highlight(MapDocument document, IMapViewport viewport)
 		{
 			return;
 			throw new NotImplementedException();
@@ -202,7 +202,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			im.AddLine(center, arrowPoint2, color);
 		}
 
-		public override void Unhighlight(MapDocument document, MapViewport viewport)
+		public override void Unhighlight(MapDocument document, IMapViewport viewport)
 		{
 			return;
 		}

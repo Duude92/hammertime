@@ -23,7 +23,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
         {
         }
 
-        protected override void SetCursorForHandle(MapViewport viewport, ResizeHandle handle)
+        protected override void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
         {
             var ct = handle.GetCursorType();
             switch (handle)
@@ -37,10 +37,10 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
                     ct = Cursors.SizeNS;
                     break;
             }
-            viewport.Control.Cursor = ct;
+            viewport.GetControl<Control>().Cursor = ct;
         }
 
-        public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e,
             Vector3 position)
         {
@@ -48,21 +48,21 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
             base.StartDrag(document, viewport, camera, e, position);
         }
 
-        public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e,
             Vector3 lastPosition, Vector3 position)
         {
             _skewEnd = position;
         }
 
-        public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e, Vector3 position)
         {
             _skewStart = _skewEnd = null;
             base.EndDrag(document, viewport, camera, e, position);
         }
 
-        public Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
+        public Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
         {
             var shearUpDown = Handle == ResizeHandle.Left || Handle == ResizeHandle.Right;
             var shearTopRight = Handle == ResizeHandle.Top || Handle == ResizeHandle.Right;

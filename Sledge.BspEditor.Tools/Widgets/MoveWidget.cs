@@ -179,7 +179,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 			return plane.EvalAtPoint(end) < 0.5f ? (origin - worldDirection) : end;
 
 		}
-		protected override Matrix4x4? GetTransformationMatrix(MapViewport viewport)
+		protected override Matrix4x4? GetTransformationMatrix(IMapViewport viewport)
 		{
 			if (_mouseMovePoint == null || _mouseDownPoint == null) return null;
 

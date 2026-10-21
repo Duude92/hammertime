@@ -15,9 +15,9 @@ namespace Sledge.BspEditor.Tools
 
         private BaseTool ActiveTool => _activeTool.TryGetTarget(out var t) ? t : null;
 
-        public MapViewport Viewport { get; set; }
+        public IMapViewport Viewport { get; set; }
 
-        public ToolViewportListener(MapViewport viewport)
+        public ToolViewportListener(IMapViewport viewport)
         {
             Viewport = viewport;
 

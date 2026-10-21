@@ -129,7 +129,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 		{
 			yield break;
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.Button == MouseButtons.Left)
 			{
@@ -139,7 +139,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			}
 			base.MouseDown(document, viewport, camera, e);
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (e.Button == MouseButtons.Left)
 			{
@@ -179,7 +179,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			base.MouseDown(document, viewport, camera, e);
 		}
 
-		private List<PathNodeHandle> GetClicked(MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		private List<PathNodeHandle> GetClicked(IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			var l = camera.EyeLocation;
 			var pos = new Vector3((float)l.X, (float)l.Y, (float)l.Z);
@@ -195,7 +195,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			return clicked.ToList();
 
 		}
-		private List<PathNodeHandle> GetClicked(MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		private List<PathNodeHandle> GetClicked(IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			var spheres = States.OfType<PathState>();
 
@@ -209,7 +209,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			return clicked;
 		}
 
-		private static List<PathNodeHandle> GetClickedAt(MapViewport viewport, IEnumerable<PathState> spheres, Vector3 pos, Vector3 p, int d)
+		private static List<PathNodeHandle> GetClickedAt(IMapViewport viewport, IEnumerable<PathState> spheres, Vector3 pos, Vector3 p, int d)
 		{
 			return (from point in spheres.SelectMany(s => s.Handles)
 					let c = viewport.Viewport.Camera.WorldToScreen(point.Origin)
@@ -225,7 +225,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			spheres.SelectMany(s => s.Handles).ToList().ForEach(x => x.IsSelected = points.Contains(x) ? !x.IsSelected : (toggle && x.IsSelected));
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			_shiftPressed = e.KeyCode == Keys.ShiftKey;
 			_controlPressed = e.KeyCode == Keys.ControlKey;
@@ -246,7 +246,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 		}
 
 
-		private void ConfirmSelection(MapDocument document, MapViewport viewport)
+		private void ConfirmSelection(MapDocument document, IMapViewport viewport)
 		{
 			if (box.State.Action != BoxAction.Drawn) return;
 			var bbox = box.State.GetSelectionBox();
@@ -264,11 +264,11 @@ namespace Sledge.BspEditor.Tools.PathTool
 			Select(inBox, toggle);
 			return inBox.Any();
 		}
-		protected override void KeyUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			base.KeyUp(document, viewport, camera, e);
 		}
-		protected override void KeyUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			_shiftPressed = (!(e.KeyCode == Keys.ShiftKey) && _shiftPressed);
 			_controlPressed = (!(e.KeyCode == Keys.ControlKey) && _controlPressed);
@@ -276,7 +276,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			base.KeyUp(document, viewport, camera, e);
 		}
 
-		protected override void DragStart(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void DragStart(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			base.DragStart(document, viewport, camera, e);
 		}

@@ -117,7 +117,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 
         #endregion
 
-        protected override Matrix4x4? GetTransformationMatrix(MapViewport viewport)
+        protected override Matrix4x4? GetTransformationMatrix(IMapViewport viewport)
         {
             if (_mouseMovePoint == null || _mouseDownPoint == null) return null;
 

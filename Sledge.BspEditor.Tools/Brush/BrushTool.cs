@@ -109,7 +109,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			{
 				_updatePreview = true;
 			});
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", x =>
+			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", x =>
 			{
 				x.Clear();
 				x.AddCallback(String.Format(CreateObject, _activeBrush?.Name), () =>
@@ -176,7 +176,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			return "BrushTool";
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
 			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
@@ -194,7 +194,7 @@ namespace Sledge.BspEditor.Tools.Brush
 				box.State.End += translate;
 			}
 		}
-		protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
 			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
@@ -251,7 +251,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			return created.FirstOrDefault();
 		}
 
-		private void Confirm(MapDocument document, MapViewport viewport)
+		private void Confirm(MapDocument document, IMapViewport viewport)
 		{
 			if (box.State.Action != BoxAction.Drawn) return;
 			var bbox = new Box(box.State.Start, box.State.End);
@@ -272,7 +272,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			}
 		}
 
-		private void Cancel(MapDocument document, MapViewport viewport)
+		private void Cancel(MapDocument document, IMapViewport viewport)
 		{
 			box.RememberedDimensions = new Box(box.State.Start, box.State.End);
 			_preview = null;

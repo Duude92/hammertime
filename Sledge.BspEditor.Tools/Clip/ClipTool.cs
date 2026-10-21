@@ -118,7 +118,7 @@ namespace Sledge.BspEditor.Tools.Clip
             return ClipState.None;
         }
 
-        protected override void MouseDown(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             _prevState = _state;
 
@@ -135,12 +135,12 @@ namespace Sledge.BspEditor.Tools.Clip
             }
         }
 
-        protected override void MouseUp(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseUp(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             _state = _state == ClipState.Drawing ? _prevState : ClipState.Drawn;
         }
 
-        protected override void MouseMove(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseMove(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             var viewport = vp;
 
@@ -192,27 +192,27 @@ namespace Sledge.BspEditor.Tools.Clip
 
             if (st != ClipState.None || _state != ClipState.None && _state != ClipState.Drawn)
             {
-                viewport.Control.Cursor = Cursors.Cross;
+                viewport.GetControl<Control>().Cursor = Cursors.Cross;
             }
             else
             {
-                viewport.Control.Cursor = Cursors.Default;
+                viewport.GetControl<Control>().Cursor = Cursors.Default;
             }
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
             OnKeyDown(document, viewport, e);
             base.KeyDown(document, viewport, camera, e);
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             OnKeyDown(document, viewport, e);
             base.KeyDown(document, viewport, camera, e);
         }
 
-        private void OnKeyDown(MapDocument document, MapViewport viewport, ViewportEvent e)
+        private void OnKeyDown(MapDocument document, IMapViewport viewport, ViewportEvent e)
         {
             if (e.KeyCode == Keys.Enter && _state != ClipState.None)
             {

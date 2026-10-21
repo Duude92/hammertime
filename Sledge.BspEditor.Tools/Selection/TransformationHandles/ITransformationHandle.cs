@@ -9,7 +9,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
     public interface ITransformationHandle : IDraggable
     {
         string Name { get; }
-        Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc);
+        Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc);
         TextureTransformationType GetTextureTransformationType(MapDocument doc);
     }
 }

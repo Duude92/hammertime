@@ -171,7 +171,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 				}
 			});
 
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
 			{
 				b.Clear();
 				b.AddCommand("BspEditor:Edit:Paste");
@@ -228,7 +228,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			HandleKeyDown(e);
 			base.KeyDown(document, viewport, camera, e);
@@ -259,7 +259,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 			}
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			HandleKeyDown(e);
 			base.KeyDown(document, viewport, camera, e);
@@ -639,7 +639,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		#region Point selection
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera,
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera,
 			ViewportEvent e)
 		{
 			var toggle = KeyboardState.Ctrl;
@@ -940,18 +940,18 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 				return _selfArray ?? (_selfArray = IsMidpoint ? new[] { MidpointStart, MidpointEnd } : new[] { this });
 			}
 
-			public override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+			public override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 			{
 				e.Handled = true;
 				Tool.PointMouseDown(camera, this);
 			}
 
-			public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+			public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 			{
 				Tool.PointClick(camera, this);
 			}
 
-			public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+			public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 			{
 				const int width = 5;
 				var screenPosition = camera.WorldToScreen(Position);
@@ -959,37 +959,37 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 				return diff.X < width && diff.Y < width;
 			}
 
-			protected virtual void SetMoveCursor(MapViewport viewport)
+			protected virtual void SetMoveCursor(IMapViewport viewport)
 			{
-				viewport.Control.Cursor = Cursors.SizeAll;
+				viewport.GetControl<Control>().Cursor = Cursors.SizeAll;
 			}
 
-			public override void Highlight(MapDocument document, MapViewport viewport)
+			public override void Highlight(MapDocument document, IMapViewport viewport)
 			{
 				IsHighlighted = true;
 				SetMoveCursor(viewport);
 			}
 
-			public override void Unhighlight(MapDocument document, MapViewport viewport)
+			public override void Unhighlight(MapDocument document, IMapViewport viewport)
 			{
 				IsHighlighted = false;
-				viewport.Control.Cursor = Cursors.Default;
+				viewport.GetControl<Control>().Cursor = Cursors.Default;
 			}
 
-			public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+			public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 			{
 				Tool.StartPointDrag(camera, e, Position);
 				base.StartDrag(document, viewport, camera, e, position);
 			}
 
-			public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+			public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 			{
 				position = Tool.SnapIfNeeded(camera.Expand(position));
 				Tool.PointDrag(camera, e, lastPosition, position);
 				base.Drag(document, viewport, camera, e, lastPosition, position);
 			}
 
-			public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+			public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 			{
 				position = Tool.SnapIfNeeded(camera.Expand(position));
 				Tool.EndPointDrag(camera, e, position);

@@ -49,7 +49,7 @@ namespace Sledge.BspEditor.Tools.Draggable
             }
         }
 
-        public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e, Vector3 position)
         {
             const int padding = 2;
@@ -60,7 +60,7 @@ namespace Sledge.BspEditor.Tools.Draggable
         
         }
 
-        protected override Vector3 GetResizeOrigin(MapViewport viewport, OrthographicCamera camera, Vector3 position)
+        protected override Vector3 GetResizeOrigin(IMapViewport viewport, OrthographicCamera camera, Vector3 position)
         {
             var st = camera.Flatten(BoxState.Start);
             var ed = camera.Flatten(BoxState.End);

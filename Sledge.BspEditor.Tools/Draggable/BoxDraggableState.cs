@@ -87,26 +87,26 @@ namespace Sledge.BspEditor.Tools.Draggable
             // 
         }
 
-        public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             State.Action = BoxAction.Idle;
         }
 
-        public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             return true;
         }
-        public override bool CanDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position) => _canDragInPerspective;
-		public override void Highlight(MapDocument document, MapViewport viewport)
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position) => _canDragInPerspective;
+		public override void Highlight(MapDocument document, IMapViewport viewport)
         {
             //
         }
 
-        public override void Unhighlight(MapDocument document, MapViewport viewport)
+        public override void Unhighlight(MapDocument document, IMapViewport viewport)
         {
             //
         }
-		public override void StartDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
 		{
 			State.Viewport = viewport;
 			State.Action = BoxAction.Drawing;
@@ -118,14 +118,14 @@ namespace Sledge.BspEditor.Tools.Draggable
 			State.End = State.Start + wid;
 			base.StartDrag(document, viewport, camera, e, position);
 		}
-		public override void Drag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public override void Drag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			State.End = (position);
 
 			base.Drag(document, viewport, camera, e, lastPosition, position);
 		}
 
-		public override void EndDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
+		public override void EndDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
 		{
 			State.Viewport = null;
 			State.Action = BoxAction.Drawn;
@@ -147,7 +147,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			float GetNewThickness(float thickness, float endValue) => thickness == 0 ? endValue + gridData.Step : endValue;
 		}
 
-		public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             State.Viewport = viewport;
             State.Action = BoxAction.Drawing;
@@ -160,13 +160,13 @@ namespace Sledge.BspEditor.Tools.Draggable
             base.StartDrag(document, viewport, camera, e, position);
         }
 
-        public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+        public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
         {
             State.End = Tool.SnapIfNeeded(camera.Expand(position)) + camera.GetUnusedCoordinate(State.End);
             base.Drag(document, viewport, camera, e, lastPosition, position);
         }
 
-        public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             State.Viewport = null;
             State.Action = BoxAction.Drawn;

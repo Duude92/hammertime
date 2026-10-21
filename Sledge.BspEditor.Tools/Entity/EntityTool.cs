@@ -153,7 +153,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override IEnumerable<Subscription> Subscribe()
 		{
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
 			{
 				b.Clear();
 				b.AddCallback(String.Format(CreateObject, _activeEntity), () => CreateEntity(_location));
@@ -167,7 +167,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		// 3D interaction
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.Button != MouseButtons.Left) return;
 
@@ -185,17 +185,17 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		// 2D interaction
 
-		protected override void MouseEnter(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseEnter(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.Control.Cursor = Cursors.Cross;
+			viewport.GetControl<Control>().Cursor = Cursors.Cross;
 		}
 
-		protected override void MouseLeave(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseLeave(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.Control.Cursor = Cursors.Cross;
+			viewport.GetControl<Control>().Cursor = Cursors.Cross;
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
 
@@ -204,7 +204,7 @@ namespace Sledge.BspEditor.Tools.Entity
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (e.Button != MouseButtons.Left) return;
 			_state = EntityState.Drawn;
@@ -212,7 +212,7 @@ namespace Sledge.BspEditor.Tools.Entity
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void MouseMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (!Control.MouseButtons.HasFlag(MouseButtons.Left)) return;
 			if (_state != EntityState.Moving) return;
@@ -220,7 +220,7 @@ namespace Sledge.BspEditor.Tools.Entity
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			switch (e.KeyCode)
 			{

@@ -102,7 +102,7 @@ namespace Sledge.BspEditor.Tools.Texture
 
         protected override IEnumerable<Subscription> Subscribe()
         {
-            yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+            yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
             {
                 b.Intercepted = true;
             });
@@ -140,7 +140,7 @@ namespace Sledge.BspEditor.Tools.Texture
             await base.ToolDeselected();
         }
 
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             var vp = viewport;
             if (vp == null || (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right)) return;

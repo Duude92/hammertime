@@ -203,7 +203,7 @@ namespace Sledge.BspEditor.Tools.Vertex
 		/// <param name="viewport">The viewport that was clicked</param>
 		/// <param name="camera"></param>
 		/// <param name="e">The click event</param>
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.Button != MouseButtons.Left) return;
 			// First, get the ray that is cast from the clicked point along the viewport frustrum
@@ -243,7 +243,7 @@ namespace Sledge.BspEditor.Tools.Vertex
 			return GetLineIntersections(document, box).FirstOrDefault();
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			// Get the first element that intersects with the box, selecting or deselecting as needed
 			var closestObject = SelectionTest(document, camera, e) as Solid;

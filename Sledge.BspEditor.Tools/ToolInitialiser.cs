@@ -11,11 +11,11 @@ namespace Sledge.BspEditor.Tools
     {
         public Task OnInitialise()
         {
-            Oy.Subscribe<MapViewport>("MapViewport:Created", MapViewportCreated);
+            Oy.Subscribe<IMapViewport>("IMapViewport:Created", IMapViewportCreated);
             return Task.CompletedTask;
         }
 
-        private Task MapViewportCreated(MapViewport viewport)
+        private Task IMapViewportCreated(IMapViewport viewport)
         {
             var itl = new ToolViewportListener(viewport);
             viewport.Listeners.Add(itl);

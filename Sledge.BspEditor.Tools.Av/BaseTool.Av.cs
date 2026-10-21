@@ -197,7 +197,7 @@ namespace Sledge.BspEditor.Tools
 
         #region Viewport event listeners
 
-        private bool ChildAction(Action<BaseTool, MapViewport, ViewportEvent> action, MapViewport viewport, ViewportEvent ev)
+        private bool ChildAction(Action<BaseTool, IMapViewport, ViewportEvent> action, IMapViewport viewport, ViewportEvent ev)
         {
             foreach (var child in Children.Where(x => x.Active))
             {
@@ -207,7 +207,7 @@ namespace Sledge.BspEditor.Tools
             return false;
         }
 
-        public void MouseEnter(MapViewport viewport, ViewportEvent e)
+        public void MouseEnter(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -219,7 +219,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseEnter(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseLeave(MapViewport viewport, ViewportEvent e)
+        public void MouseLeave(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -231,7 +231,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseLeave(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseDown(MapViewport viewport, ViewportEvent e)
+        public void MouseDown(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -243,7 +243,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseDown(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseClick(MapViewport viewport, ViewportEvent e)
+        public void MouseClick(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -254,7 +254,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseClick(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseDoubleClick(MapViewport viewport, ViewportEvent e)
+        public void MouseDoubleClick(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -266,7 +266,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseDoubleClick(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseUp(MapViewport viewport, ViewportEvent e)
+        public void MouseUp(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -278,7 +278,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseUp(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseWheel(MapViewport viewport, ViewportEvent e)
+        public void MouseWheel(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -290,7 +290,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseWheel(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void MouseMove(MapViewport viewport, ViewportEvent e)
+        public void MouseMove(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -302,7 +302,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) MouseMove(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void DragStart(MapViewport viewport, ViewportEvent e)
+        public void DragStart(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -314,7 +314,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) DragStart(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void DragMove(MapViewport viewport, ViewportEvent e)
+        public void DragMove(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -326,7 +326,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) DragMove(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void DragEnd(MapViewport viewport, ViewportEvent e)
+        public void DragEnd(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -338,7 +338,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) DragEnd(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void KeyPress(MapViewport viewport, ViewportEvent e)
+        public void KeyPress(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -350,7 +350,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) KeyPress(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void KeyDown(MapViewport viewport, ViewportEvent e)
+        public void KeyDown(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -362,7 +362,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) KeyDown(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void KeyUp(MapViewport viewport, ViewportEvent e)
+        public void KeyUp(IMapViewport viewport, ViewportEvent e)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -374,7 +374,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) KeyUp(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, e);
         }
 
-        public void UpdateFrame(MapViewport viewport, long frame)
+        public void UpdateFrame(IMapViewport viewport, long frame)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return;
@@ -386,7 +386,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) UpdateFrame(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, frame);
         }
 
-        public bool FilterHotkey(MapViewport viewport, string hotkey, Keys keys)
+        public bool FilterHotkey(IMapViewport viewport, string hotkey, Keys keys)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return false;
@@ -402,38 +402,38 @@ namespace Sledge.BspEditor.Tools
             return false;
         }
 
-        protected virtual void MouseEnter(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseEnter(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseLeave(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseLeave(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseClick(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseClick(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseDoubleClick(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseDoubleClick(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseWheel(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseWheel(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void MouseMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void MouseMove(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void DragStart(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void DragStart(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void DragMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void DragMove(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void DragEnd(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void DragEnd(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void KeyPress(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void KeyPress(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void KeyUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
-        protected virtual void KeyUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
-        protected virtual void UpdateFrame(MapDocument document, MapViewport viewport, OrthographicCamera camera, long frame) { }
-        protected virtual void UpdateFrame(MapDocument document, MapViewport viewport, PerspectiveCamera camera, long frame) { }
-        protected virtual bool FilterHotkey(MapDocument document, MapViewport viewport, OrthographicCamera camera, string hotkey, Keys keys) => false;
-        protected virtual bool FilterHotkey(MapDocument document, MapViewport viewport, PerspectiveCamera camera, string hotkey, Keys keys) => false;
+        protected virtual void MouseEnter(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseEnter(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseLeave(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseLeave(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseClick(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseClick(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseDoubleClick(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseDoubleClick(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseWheel(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseWheel(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void MouseMove(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void DragStart(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void DragStart(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void DragMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void DragMove(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void DragEnd(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void DragEnd(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void KeyPress(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void KeyPress(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void KeyUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e) { }
+        protected virtual void KeyUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
+        protected virtual void UpdateFrame(MapDocument document, IMapViewport viewport, OrthographicCamera camera, long frame) { }
+        protected virtual void UpdateFrame(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, long frame) { }
+        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, OrthographicCamera camera, string hotkey, Keys keys) => false;
+        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, string hotkey, Keys keys) => false;
 
         #endregion
 

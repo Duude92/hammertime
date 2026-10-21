@@ -29,13 +29,13 @@ namespace Sledge.BspEditor.Tools.Cordon
             }
         }
 
-        public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e, Vector3 position)
         {
             //
         }
 
-        public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e, Vector3 position)
         {
             return false;

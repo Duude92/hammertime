@@ -156,7 +156,7 @@ namespace Sledge.BspEditor.Tools.Prefab
 		//protected override IEnumerable<Subscription> Subscribe()
 		//{
 		//	//yield return null;
-		//	//yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+		//	//yield return Oy.Subscribe<RightClickMenuBuilder>("IMapViewport:RightClick", b =>
 		//	//{
 		//	//	b.AddCommand("PrefabTool:CreatePrefab");
 		//	//});
@@ -322,7 +322,7 @@ namespace Sledge.BspEditor.Tools.Prefab
 				await Convert(builder, document, child, resourceCollector);
 			}
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			var tf = document.Map.Data.GetOne<DisplayFlags>() ?? new DisplayFlags();
 			IgnoreOptions iopt = (tf.HideClipTextures ? IgnoreOptions.IgnoreClip : IgnoreOptions.None) | (tf.HideNullTextures ? IgnoreOptions.IgnoreNull : IgnoreOptions.None);

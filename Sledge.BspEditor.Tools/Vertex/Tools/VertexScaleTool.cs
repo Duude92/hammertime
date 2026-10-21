@@ -109,13 +109,13 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
             }
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
             HandleKeyDown(e);
             base.KeyDown(document, viewport, camera, e);
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             HandleKeyDown(e);
             base.KeyDown(document, viewport, camera, e);
@@ -243,7 +243,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
         #region Point selection
 
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             var toggle = KeyboardState.Ctrl;
 
@@ -388,27 +388,27 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
                 return _selfArray ?? (_selfArray = new[] {this});
             }
 
-            public override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+            public override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
             {
                 e.Handled = true;
             }
 
-            public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+            public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
             {
                 // 
             }
 
-            public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+            public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
             {
                 return false;
             }
 
-            public override void Highlight(MapDocument document, MapViewport viewport)
+            public override void Highlight(MapDocument document, IMapViewport viewport)
             {
                 IsHighlighted = true;
             }
 
-            public override void Unhighlight(MapDocument document, MapViewport viewport)
+            public override void Unhighlight(MapDocument document, IMapViewport viewport)
             {
                 IsHighlighted = false;
             }
@@ -449,7 +449,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
                 Width = 10;
             }
 
-            public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+            public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
             {
                 Position = _vmScaleTool.SnapIfNeeded(camera.Expand(position) + camera.GetUnusedCoordinate(Position));
                 OnDragMoved();

@@ -234,13 +234,13 @@ namespace Sledge.BspEditor.Tools.Selection
 			return _handles[(int)CurrentTransformationMode];
 		}
 
-		public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+		public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
 			ViewportEvent e, Vector3 position)
 		{
 			return false;
 		}
 
-		public Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, MapDocument doc)
+		public Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, MapDocument doc)
 		{
 			if (State.Action != BoxAction.Resizing) return null;
 			var tt = Tool.CurrentDraggable as ITransformationHandle;

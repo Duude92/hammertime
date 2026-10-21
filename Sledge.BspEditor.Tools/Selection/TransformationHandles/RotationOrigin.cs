@@ -21,12 +21,12 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
             Width = 8;
         }
 
-        protected override void SetMoveCursor(MapViewport viewport)
+        protected override void SetMoveCursor(IMapViewport viewport)
         {
-            viewport.Control.Cursor = Cursors.Cross;
+            viewport.GetControl<Control>().Cursor = Cursors.Cross;
         }
 
-        public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera,
+        public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,
             ViewportEvent e, Vector3 lastPosition, Vector3 position)
         {
             Position = _tool.SnapToSelection(camera.Expand(position) + camera.GetUnusedCoordinate(Position), camera);

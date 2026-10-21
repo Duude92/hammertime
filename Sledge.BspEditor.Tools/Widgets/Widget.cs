@@ -52,7 +52,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 		public Vector3 Pivot { get; private set; }
 		public BoxState State { get; set; }
 
-		protected MapViewport ActiveViewport { get; private set; }
+		protected IMapViewport ActiveViewport { get; private set; }
 
 		public delegate void TransformEventHandler(Widget sender, Matrix4x4? transformation);
 		public event TransformEventHandler Transforming;
@@ -61,7 +61,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 		public abstract bool IsUniformTransformation { get; }
 		public abstract bool IsScaleTransformation { get; }
 
-		public void SetViewport(MapViewport viewport)
+		public void SetViewport(IMapViewport viewport)
 		{
 			if (viewport?.Viewport.Camera is PerspectiveCamera)
 				ActiveViewport = viewport;
@@ -90,28 +90,28 @@ namespace Sledge.BspEditor.Tools.Widgets
 		public override Image GetIcon() { return null; }
 		public override string GetName() { return "Widget"; }
 
-		protected override void MouseEnter(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseEnter(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			ActiveViewport = viewport;
 			base.MouseEnter(document, viewport, camera, e);
 		}
 
-		protected override void MouseEnter(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseEnter(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			ActiveViewport = viewport;
 			base.MouseEnter(document, viewport, camera, e);
 		}
 
-		protected override void MouseLeave(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseLeave(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			ActiveViewport = null;
 			base.MouseLeave(document, viewport, camera, e);
 		}
 
-		protected override void MouseLeave(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseLeave(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			ActiveViewport = null;
-			viewport.Control.Cursor = Cursors.Default;
+			viewport.GetControl<Control>().Cursor = Cursors.Default;
 
 			base.MouseLeave(document, viewport, camera, e);
 		}
@@ -145,7 +145,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 		}
 
 
-		private bool MouseOver(AxisType type, ViewportEvent ev, MapViewport viewport)
+		private bool MouseOver(AxisType type, ViewportEvent ev, IMapViewport viewport)
 		{
 			var cache = _cachedLines.FirstOrDefault(x => x.Viewport == viewport.Viewport);
 			if (cache == null) return false;
@@ -156,7 +156,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 
 
 
-		protected override void MouseMove(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseMove(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (viewport != ActiveViewport) return;
 
@@ -181,7 +181,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 			}
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (viewport != ActiveViewport) return;
 
@@ -197,7 +197,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 			viewport.AquireInputLock(this);
 		}
 
-		protected override void MouseUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (viewport != ActiveViewport) return;
 
@@ -210,13 +210,13 @@ namespace Sledge.BspEditor.Tools.Widgets
 			viewport.ReleaseInputLock(this);
 		}
 
-		protected override void MouseWheel(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseWheel(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (viewport != ActiveViewport) return;
 			if (_mouseDown != AxisType.None) e.Handled = true;
 		}
 
-		protected abstract Matrix4x4? GetTransformationMatrix(MapViewport viewport);
+		protected abstract Matrix4x4? GetTransformationMatrix(IMapViewport viewport);
 		protected abstract void UpdateCache(IViewport viewport, PerspectiveCamera camera);
 
 		protected void AddLine(Widget.AxisType type, Vector3 start, Vector3 end, Plane test, CachedLines cache)

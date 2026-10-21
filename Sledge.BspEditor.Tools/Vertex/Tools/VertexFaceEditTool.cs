@@ -213,7 +213,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
             return new Polygon(face.Vertices.Select(x => x.Position)).GetIntersectionPoint(line);
         }
         
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera,
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera,
             ViewportEvent e)
         {
             if (e.Button != MouseButtons.Left) return;

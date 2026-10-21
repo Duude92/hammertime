@@ -177,7 +177,7 @@ namespace Sledge.BspEditor.Tools.Selection
 					if (x.HasDataChanges && x.AffectedData.Any(d => d is SelectionOptions)) IgnoreGroupingPossiblyChanged(document);
 				}
 			});
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
 			{
 				var camera = b.Viewport.Viewport.Camera;
 				var document = GetDocument();
@@ -240,46 +240,46 @@ namespace Sledge.BspEditor.Tools.Selection
 					var bottom = flat.Y == 1 ? "AlignXMin" : (flat.Y == 2 ? "AlignYMin" : "AlignZMin");
 					var top = flat.Y == 1 ? "AlignXMax" : (flat.Y == 2 ? "AlignYMax" : "AlignZMax");
 
-					var group = b.AddGroup(Align);
+					var group = b.AddGroup(Align) as ToolStripMenuItem;
 
-					var l = b.CreateCommandItem($"BspEditor:Tools:{left}");
+					var l = b.CreateCommandItem($"BspEditor:Tools:{left}") as ToolStripMenuItem;
 					l.Text = Left;
 					group.DropDownItems.Add(l);
 
-					var r = b.CreateCommandItem($"BspEditor:Tools:{right}");
+					var r = b.CreateCommandItem($"BspEditor:Tools:{right}") as ToolStripMenuItem;
 					r.Text = Right;
 					group.DropDownItems.Add(r);
 
-					var u = b.CreateCommandItem($"BspEditor:Tools:{top}");
+					var u = b.CreateCommandItem($"BspEditor:Tools:{top}") as ToolStripMenuItem;
 					u.Text = Top;
 					group.DropDownItems.Add(u);
 
-					var d = b.CreateCommandItem($"BspEditor:Tools:{bottom}");
+					var d = b.CreateCommandItem($"BspEditor:Tools:{bottom}") as ToolStripMenuItem;
 					d.Text = Bottom;
 					group.DropDownItems.Add(d);
 
 					var horizontal = flat.X == 1 ? "FlipX" : (flat.X == 2 ? "FlipY" : "FlipZ");
 					var vertical = flat.Y == 2 ? "FlipY" : (flat.Y == 3 ? "FlipZ" : "FlipX");
 
-					group = b.AddGroup(Flip);
+					group = b.AddGroup(Flip) as ToolStripMenuItem;
 
-					var h = b.CreateCommandItem($"BspEditor:Tools:{horizontal}");
+					var h = b.CreateCommandItem($"BspEditor:Tools:{horizontal}") as ToolStripMenuItem;
 					h.Text = Horizontally;
 					group.DropDownItems.Add(h);
 
-					var v = b.CreateCommandItem($"BspEditor:Tools:{vertical}");
+					var v = b.CreateCommandItem($"BspEditor:Tools:{vertical}") as ToolStripMenuItem;
 					v.Text = Vertically;
 					group.DropDownItems.Add(v);
 
-					group = b.AddGroup(Rotate);
+					group = b.AddGroup(Rotate) as ToolStripMenuItem;
 
 					var axis = expand.X == 0 ? Vector3.UnitX : (expand.Y == 0 ? -Vector3.UnitY : Vector3.UnitZ);
 
-					var cw = b.CreateCommandItem("BspEditor:Tools:Rotate", new { Axis = axis, Angle = -90f });
+					var cw = b.CreateCommandItem("BspEditor:Tools:Rotate", new { Axis = axis, Angle = -90f }) as ToolStripMenuItem;
 					cw.Text = Clockwise;
 					group.DropDownItems.Add(cw);
 
-					var acw = b.CreateCommandItem("BspEditor:Tools:Rotate", new { Axis = axis, Angle = 90f });
+					var acw = b.CreateCommandItem("BspEditor:Tools:Rotate", new { Axis = axis, Angle = 90f }) as ToolStripMenuItem;
 					acw.Text = AntiClockwise;
 					group.DropDownItems.Add(acw);
 				}
@@ -289,7 +289,7 @@ namespace Sledge.BspEditor.Tools.Selection
 		}
 
 		private bool _lastIgnoreGroupingValue;
-		private MapViewport _lastSelectedViewport;
+		private IMapViewport _lastSelectedViewport;
 
 		private void IgnoreGroupingPossiblyChanged(MapDocument document)
 		{
@@ -453,7 +453,7 @@ namespace Sledge.BspEditor.Tools.Selection
 
 		#region 3D interaction
 
-		protected override void MouseDoubleClick(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDoubleClick(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (document.Selection.IsEmpty) return;
 			Oy.Publish("Context:Add", new ContextInfo("BspEditor:ObjectProperties"));
@@ -466,7 +466,7 @@ namespace Sledge.BspEditor.Tools.Selection
 		/// <param name="viewport">The viewport that was clicked</param>
 		/// <param name="camera"></param>
 		/// <param name="e">The click event</param>
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.Button != MouseButtons.Left) return;
 			var tf = document.Map.Data.GetOne<DisplayFlags>() ?? new DisplayFlags();
@@ -493,14 +493,14 @@ namespace Sledge.BspEditor.Tools.Selection
 			_lastSelectedViewport = viewport;
 		}
 
-		protected override void MouseUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			IntersectingObjectsFor3DSelection = null;
 			ChosenItemFor3DSelection = null;
 			viewport.ReleaseInputLock(this);
 		}
 
-		protected override void MouseWheel(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseWheel(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			// If we're not in 3D cycle mode, carry on
 			if (IntersectingObjectsFor3DSelection == null || ChosenItemFor3DSelection == null)
@@ -550,7 +550,7 @@ namespace Sledge.BspEditor.Tools.Selection
 
 		#region 2D interaction
 
-		protected override void OnDraggableClicked(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+		protected override void OnDraggableClicked(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
 		{
 			var ctrl = KeyboardState.Ctrl;
 			if (draggable == _emptyBox || ctrl)
@@ -574,7 +574,7 @@ namespace Sledge.BspEditor.Tools.Selection
 			}
 		}
 
-		protected override void OnDraggableDragStarted(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+		protected override void OnDraggableDragStarted(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
 		{
 			var ctrl = KeyboardState.Ctrl;
 
@@ -593,7 +593,7 @@ namespace Sledge.BspEditor.Tools.Selection
 			}
 		}
 
-		protected override void OnDraggableDragMoved(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
+		protected override void OnDraggableDragMoved(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
 		{
 			base.OnDraggableDragMoved(document, viewport, camera, e, previousPosition, position, draggable);
 			if (_selectionBox.State.Action == BoxAction.Resizing && draggable is ITransformationHandle)
@@ -614,7 +614,7 @@ namespace Sledge.BspEditor.Tools.Selection
 			}
 		}
 
-		protected override void OnDraggableDragEnded(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+		protected override void OnDraggableDragEnded(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
 		{
 			var task = Task.CompletedTask;
 			if (_selectionBox.State.Action == BoxAction.Resizing && draggable is ITransformationHandle)
@@ -690,7 +690,7 @@ namespace Sledge.BspEditor.Tools.Selection
 			return GetLineIntersections(document, box, filter).FirstOrDefault();
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			if (e.KeyCode == Keys.Enter) Confirm(document);
 			else if (e.KeyCode == Keys.Escape) Cancel(document);
@@ -710,7 +710,7 @@ namespace Sledge.BspEditor.Tools.Selection
 
 		#region Box confirm/cancel
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (e.KeyCode == Keys.Enter) Confirm(document);
 			else if (e.KeyCode == Keys.Escape) Cancel(document);
