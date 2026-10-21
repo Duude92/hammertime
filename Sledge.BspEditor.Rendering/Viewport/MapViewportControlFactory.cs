@@ -16,8 +16,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 	{
 		private readonly IEnumerable<Lazy<IViewportEventListenerFactory>> _viewportEventListenerFactories;
 		private readonly Lazy<EngineInterface> _engine;
+        private readonly IViewportMapDocumentControlFactory _viewportMapDocumentControlFactory;
 
-		public string Perspective { get; set; }
+        public string Perspective { get; set; }
 		public string OrthographicTop { get; set; }
 		public string OrthographicFront { get; set; }
 		public string OrthographicSide { get; set; }
@@ -29,21 +30,23 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		[ImportingConstructor]
 		public MapViewportControlFactory(
 			[ImportMany] IEnumerable<Lazy<IViewportEventListenerFactory>> viewportEventListenerFactories,
-			[Import] Lazy<EngineInterface> engine
-		)
+			[Import] Lazy<EngineInterface> engine,
+			[Import] IViewportMapDocumentControlFactory viewportMapDocumentControlFactory
+        )
 		{
 			_viewportEventListenerFactories = viewportEventListenerFactories;
 			_engine = engine;
+			_viewportMapDocumentControlFactory = viewportMapDocumentControlFactory;
 		}
 
 		public IMapDocumentControl Create()
 		{
-			return new ViewportMapDocumentControl(_engine.Value, _viewportEventListenerFactories.Select(x => x.Value));
-		}
+			return _viewportMapDocumentControlFactory.Create(_engine.Value, _viewportEventListenerFactories.Select(x => x.Value));
+        }
 
 		public bool IsType(IMapDocumentControl control)
 		{
-			return control is ViewportMapDocumentControl;
+			return control is IViewportMapDocumentControl;
 		}
 
 		public Dictionary<string, string> GetStyles()
@@ -62,7 +65,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public bool IsStyle(IMapDocumentControl control, string style, DisplayFlags displayFlags)
 		{
-			if (control is not ViewportMapDocumentControl vpControl) return false;
+			if (control is not IViewportMapDocumentControl vpControl) return false;
 			if(vpControl.Camera is PerspectiveCamera camera)
 			{
 				if(style == "PerspectiveCamera/View") return true;
