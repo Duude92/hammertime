@@ -4,6 +4,6 @@ namespace Sledge.BspEditor.Rendering.Viewport
 {
     public interface IViewportEventListenerFactory
     {
-        IEnumerable<IViewportEventListener> Create(MapViewport viewport);
+        IEnumerable<IViewportEventListener> Create(IMapViewport viewport);
     }
 }
