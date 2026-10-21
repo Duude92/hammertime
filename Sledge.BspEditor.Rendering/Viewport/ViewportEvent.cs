@@ -6,7 +6,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 {
     public class ViewportEvent : EventArgs
     {
-        public MapViewport Sender { get; set; }
+        public IMapViewport Sender { get; set; }
         public bool Handled { get; set; }
 
         // Key
@@ -43,12 +43,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
         public Vector3 CameraPosition { get; set; }
         public decimal CameraZoom { get; set; }
 
-        public ViewportEvent(MapViewport sender, EventArgs e = null)
+        public ViewportEvent(IMapViewport sender, EventArgs e = null)
         {
             Sender = sender;
         }
 
-        public ViewportEvent(MapViewport sender, KeyEventArgs e)
+        public ViewportEvent(IMapViewport sender, KeyEventArgs e)
         {
             Sender = sender;
             Modifiers = e.Modifiers;
@@ -59,13 +59,13 @@ namespace Sledge.BspEditor.Rendering.Viewport
             KeyValue = e.KeyValue;
         }
 
-        public ViewportEvent(MapViewport sender, KeyPressEventArgs e)
+        public ViewportEvent(IMapViewport sender, KeyPressEventArgs e)
         {
             Sender = sender;
             KeyChar = e.KeyChar;
         }
 
-        public ViewportEvent(MapViewport sender, MouseEventArgs e)
+        public ViewportEvent(IMapViewport sender, MouseEventArgs e)
         {
             Sender = sender;
             Button = e.Button;
