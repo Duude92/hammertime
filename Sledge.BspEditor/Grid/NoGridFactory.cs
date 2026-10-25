@@ -15,7 +15,7 @@ namespace Sledge.BspEditor.Grid
     {
         public string Name { get; set; }
         public string Details { get; set; }
-        public Image Icon => null;
+        public object Icon => null;
 
         public async Task<IGrid> Create(IEnvironment environment)
         {

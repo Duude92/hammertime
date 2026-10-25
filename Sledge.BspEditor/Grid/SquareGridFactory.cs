@@ -20,7 +20,7 @@ namespace Sledge.BspEditor.Grid
 	{
 		public string Name { get; set; }
 		public string Details { get; set; }
-		public virtual Image Icon => Resources.SquareGrid;
+		public virtual object Icon => Resources.SquareGrid;
 
 		[Setting] public static int GridHideSmallerThan { get; set; } = 4;
 		[Setting] public static int GridHideFactor { get; set; } = 8;
