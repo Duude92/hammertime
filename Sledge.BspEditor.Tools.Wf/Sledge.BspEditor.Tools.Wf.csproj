@@ -149,11 +149,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Sledge.BspEditor.Editing\Sledge.BspEditor.Editing.csproj">
-      <Project>{D33E1027-1956-44C4-B920-85281F703704}</Project>
-      <Name>Sledge.BspEditor.Editing</Name>
-      <Private>True</Private>
-    </ProjectReference>
+    <ProjectReference Include="..\Sledge.BspEditor.Editing.Wf\Sledge.BspEditor.Editing.Wf.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Editing\Sledge.BspEditor.Editing.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Wf\Sledge.BspEditor.Rendering.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Wf\Sledge.BspEditor.Wf.csproj" />
