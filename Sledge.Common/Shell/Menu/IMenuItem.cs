@@ -22,7 +22,12 @@ namespace Sledge.Common.Shell.Menu
         /// A description of the menu item
         /// </summary>
         string Description { get; }
-        
+
+        /// <summary>
+        /// The icon for the menu item. Can be null.
+        /// </summary>
+        object Icon { get; }
+
         /// <summary>
         /// True if this item should be shown in the toolbar.
         /// </summary>

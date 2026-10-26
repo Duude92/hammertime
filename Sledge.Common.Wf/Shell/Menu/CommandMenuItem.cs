@@ -21,7 +21,7 @@ namespace Sledge.Common.Shell.Menu
         public string Path { get; }
         public string Group { get; }
         public string OrderHint { get; }
-        public Image Icon { get; }
+        public object Icon { get; }
         public string ShortcutText { get; }
         public bool IsToggle => (_command as IMenuItemExtendedProperties)?.IsToggle == true;
 
