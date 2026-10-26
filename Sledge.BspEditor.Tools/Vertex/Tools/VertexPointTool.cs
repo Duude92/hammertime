@@ -11,7 +11,6 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
-using Sledge.BspEditor.Tools.Vertex.Controls;
 using Sledge.BspEditor.Tools.Vertex.Selection;
 using Sledge.Common;
 using Sledge.Common.Logging;
@@ -34,7 +33,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 	{
 		public static readonly Capability VertexPointToolCapability = Capability.Create("VertexPointTool");
 
-		[Import] private VertexPointControl _control;
+		[Import("VertexPointControl")] private IVertexPointControl _control;
 
 		public enum VisiblePoints
 		{
@@ -45,9 +44,9 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		public override string OrderHint => "A";
 		public override string GetName() => "Point manipulation";
-		public override Control Control => _control;
+        public override T GetControl<T>() => _control is T ? (T)_control : default(T);
 
-		private readonly BoxDraggableState _boxState;
+        private readonly BoxDraggableState _boxState;
 		private ConcurrentDictionary<VertexSolid, VertexList> _vertices;
 
 		private VisiblePoints _showPoints;

@@ -19,9 +19,9 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
         public VertexSelection Selection { get; set; }
         [Import] public VertexTool Parent { get; set; }
         
-        public override Image GetIcon() => null;
+        public override object GetIcon() => null;
         public abstract Task SelectionChanged();
-        public abstract Control Control { get; }
+        public abstract T GetControl<T>() where T : IControl;
         public string Title { get; set; }
 
         protected void Invalidate()

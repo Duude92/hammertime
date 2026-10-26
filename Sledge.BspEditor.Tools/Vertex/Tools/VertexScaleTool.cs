@@ -9,8 +9,8 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
-using Sledge.BspEditor.Tools.Vertex.Controls;
 using Sledge.BspEditor.Tools.Vertex.Selection;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
@@ -29,12 +29,12 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
     {
         public static readonly Capability VertexScaleToolCapability = Capability.Create("VertexScaleTool");
 
-		[Import] private VertexScaleControl _control;
+		[Import] private IVertexScaleControl _control;
 
         public override string OrderHint => "D";
         public override string GetName() => "Point scaling";
-        public override Control Control => _control;
-        
+        public override T GetControl<T>() => _control is T ? (T)_control : default(T);
+
         private readonly BoxDraggableState _boxState;
         private readonly Dictionary<VertexSolid, VertexList> _vertices;
         private readonly ScaleOrigin _origin;
