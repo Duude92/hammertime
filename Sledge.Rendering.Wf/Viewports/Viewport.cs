@@ -43,7 +43,7 @@ namespace Sledge.Rendering.Viewports
 		private Texture _mainSceneColorTexture;
 		private Texture _viewportResolvedTexture;
 
-		public event EventHandler<long> OnUpdate;
+        public event EventHandler<long> OnUpdate;
 
 		public Viewport(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
 		{
@@ -200,5 +200,17 @@ namespace Sledge.Rendering.Viewports
 		{
 			_viewportResolver.ResolveTexture(commandList, _mainSceneColorTexture, _viewportResolvedTexture);
 		}
-	}
+
+        public T GetControl<T>() where T : class
+        {
+            if (this is T t)
+            {
+                return t;
+            }
+            else
+            {
+                return null;
+            }
+        }
+    }
 }
