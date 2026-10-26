@@ -72,5 +72,10 @@ namespace Sledge.Shell
             await Task.Yield();
             return form.ShowDialog();
         }
+        public static async Task<DialogResult> ShowDialogAsync(this IForm form)
+        {
+            await Task.Yield();
+            return form.ShowDialog();
+        }
     }
 }
