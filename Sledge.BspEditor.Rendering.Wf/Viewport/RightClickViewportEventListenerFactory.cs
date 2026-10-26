@@ -6,7 +6,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
     [Export(typeof(IViewportEventListenerFactory))]
     public class RightClickViewportEventListenerFactory : IViewportEventListenerFactory
     {
-        public IEnumerable<IViewportEventListener> Create(MapViewport viewport)
+        public IEnumerable<IViewportEventListener> Create(IMapViewport viewport)
         {
             yield return new RightClickViewportListener(viewport);
         }

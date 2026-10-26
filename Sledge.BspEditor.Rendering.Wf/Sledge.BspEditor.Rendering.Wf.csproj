@@ -86,9 +86,6 @@
     <Compile Remove="Viewport\ViewportMapDocumentControl.Av.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="Translations\Sledge.BspEditor.Rendering.zh_cn.json" />
-  </ItemGroup>
-  <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.Core" />
@@ -119,27 +116,6 @@
       <Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>
       <Name>Sledge.Shell</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
-    <Content Include="Translations\Sledge.BspEditor.Rendering.en.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.fr.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Sprites\lightbulb.spr">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Sprites\speaker.spr">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.it.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Translations\Sledge.BspEditor.Rendering.zh_cn.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy">

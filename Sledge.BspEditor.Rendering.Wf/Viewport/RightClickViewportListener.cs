@@ -7,11 +7,11 @@ namespace Sledge.BspEditor.Rendering.Viewport
     public class RightClickViewportListener : IViewportEventListener
     {
         public string OrderHint => "U";
-        public MapViewport Viewport { get; set; }
+        public IMapViewport Viewport { get; set; }
 
         private readonly ContextMenuStrip _contextMenu;
 
-        public RightClickViewportListener(MapViewport viewport)
+        public RightClickViewportListener(IMapViewport viewport)
         {
             Viewport = viewport;
             _contextMenu = new ContextMenuStrip();
@@ -27,11 +27,11 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private async Task OpenMenu(ViewportEvent e)
         {
-            var mb = new RightClickMenuBuilder(Viewport, e);
+            var mb = new RightClickMenuBuilder(Viewport as MapViewport, e);
             await Oy.Publish("MapViewport:RightClick", mb);
             if (mb.Intercepted || mb.IsEmpty) return;
             mb.Populate(_contextMenu);
-            _contextMenu.Show(Viewport.Control, e.X, e.Y);
+            _contextMenu.Show(Viewport.GetControl<Control>(), e.X, e.Y);
         }
 
         public bool IsActive()

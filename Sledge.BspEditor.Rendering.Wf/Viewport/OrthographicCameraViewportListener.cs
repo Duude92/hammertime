@@ -12,11 +12,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
     public class OrthographicCameraViewportListener : IViewportEventListener
     {
         public string OrderHint => "W";
-        public MapViewport Viewport { get; set; }
+        public IMapViewport Viewport { get; set; }
+        private MapViewport viewport => Viewport as MapViewport;
 
-        private OrthographicCamera Camera => Viewport.Viewport.Camera as OrthographicCamera;
+        private OrthographicCamera Camera => viewport.Viewport.Camera as OrthographicCamera;
 
-        public OrthographicCameraViewportListener(MapViewport viewport)
+        public OrthographicCameraViewportListener(IMapViewport viewport)
         {
             Viewport = viewport;
         }
@@ -28,11 +29,11 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         public void UpdateFrame(long frame)
         {
-            Viewport.Control.InvokeLater(() =>
+            viewport.GetControl<Control>().InvokeLater(() =>
             {
-                if (Viewport.Viewport.IsFocused && _mouseDown != null && Control.MouseButtons.HasFlag(MouseButtons.Left) && !KeyboardState.IsKeyDown(Keys.Space))
+                if (viewport.Viewport.IsFocused && _mouseDown != null && Control.MouseButtons.HasFlag(MouseButtons.Left) && !KeyboardState.IsKeyDown(Keys.Space))
                 {
-                    var pt = Viewport.Control.PointToClient(Control.MousePosition);
+                    var pt = viewport.GetControl<Control>().PointToClient(Control.MousePosition);
                     var pos = Camera.Position;
                     if (pt.X < ScrollPadding)
                     {
@@ -40,9 +41,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
                         mx = mx * mx + ScrollStart;
                         pos.X -= mx / Camera.Zoom;
                     }
-                    else if (pt.X > Viewport.Width - ScrollPadding)
+                    else if (pt.X > viewport.Width - ScrollPadding)
                     {
-                        var mx = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.X - (Viewport.Width - ScrollPadding));
+                        var mx = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.X - (viewport.Width - ScrollPadding));
                         mx = mx * mx + ScrollStart;
                         pos.X += mx / Camera.Zoom;
                     }
@@ -52,9 +53,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
                         my = my * my + ScrollStart;
                         pos.Y += my / Camera.Zoom;
                     }
-                    else if (pt.Y > Viewport.Height - ScrollPadding)
+                    else if (pt.Y > viewport.Height - ScrollPadding)
                     {
-                        var my = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.Y - (Viewport.Height - ScrollPadding));
+                        var my = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.Y - (viewport.Height - ScrollPadding));
                         my = my * my + ScrollStart;
                         pos.Y -= my / Camera.Zoom;
                     }
@@ -72,8 +73,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             if (e.KeyCode == Keys.Space)
             {
-                Viewport.Control.Cursor = Cursors.Default;
-                Viewport.Control.Capture = false;
+                viewport.GetControl<Control>().Cursor = Cursors.Default;
+                viewport.GetControl<Control>().Capture = false;
                 e.Handled = true;
             }
         }
@@ -82,12 +83,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             if (e.KeyCode == Keys.Space)
             {
-                Viewport.Control.Cursor = Cursors.SizeAll;
+                viewport.GetControl<Control>().Cursor = Cursors.SizeAll;
                 if (!CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick)
                 {
-                    Viewport.Control.Capture = true;
-                    var p = e.Sender.Control.PointToClient(Cursor.Position);
-                    _mouseDown = new Vector3(p.X, Viewport.Height - p.Y, 0);
+                    viewport.GetControl<Control>().Capture = true;
+                    var p = e.Sender.GetControl<Control>().PointToClient(Cursor.Position);
+                    _mouseDown = new Vector3(p.X, viewport.Height - p.Y, 0);
                 }
                 e.Handled = true;
             }
@@ -99,16 +100,16 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 switch (e.KeyCode)
                 {
                     case Keys.Left:
-                        shift.X = -Viewport.Width / Camera.Zoom / 4;
+                        shift.X = -viewport.Width / Camera.Zoom / 4;
                         break;
                     case Keys.Right:
-                        shift.X = Viewport.Width / Camera.Zoom / 4;
+                        shift.X = viewport.Width / Camera.Zoom / 4;
                         break;
                     case Keys.Up:
-                        shift.Y = Viewport.Height / Camera.Zoom / 4;
+                        shift.Y = viewport.Height / Camera.Zoom / 4;
                         break;
                     case Keys.Down:
-                        shift.Y = -Viewport.Height / Camera.Zoom / 4;
+                        shift.Y = -viewport.Height / Camera.Zoom / 4;
                         break;
                 }
 
@@ -142,10 +143,10 @@ namespace Sledge.BspEditor.Rendering.Viewport
             var space = KeyboardState.IsKeyDown(Keys.Space);
             if (space || mmouse)
             {
-                Viewport.Control.Cursor = Cursors.SizeAll;
+                viewport.Control.Cursor = Cursors.SizeAll;
                 if (lmouse || mmouse || !CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick)
                 {
-                    var point = new Vector3(e.X, Viewport.Height - e.Y, 0);
+                    var point = new Vector3(e.X, viewport.Height - e.Y, 0);
                     if (_mouseDown != null)
                     {
                         var difference = _mouseDown.Value - point;
@@ -184,7 +185,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             else if (e.Button == MouseButtons.Middle)
             {
                 e.Handled = true;
-                Viewport.Control.Cursor = Cursors.Default;
+                viewport.Control.Cursor = Cursors.Default;
             }
         }
 
@@ -201,9 +202,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
             else if (e.Button == MouseButtons.Middle)
             {
                 e.Handled = true;
-                Viewport.Control.Cursor = Cursors.SizeAll;
+                viewport.Control.Cursor = Cursors.SizeAll;
             }
-            _mouseDown = new Vector3(e.X, Viewport.Height - e.Y, 0);
+            _mouseDown = new Vector3(e.X, viewport.Height - e.Y, 0);
         }
 
         public void MouseClick(ViewportEvent e)
@@ -235,7 +236,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             if (KeyboardState.IsKeyDown(Keys.Space))
             {
-                Viewport.Control.Cursor = Cursors.SizeAll;
+                viewport.Control.Cursor = Cursors.SizeAll;
             }
 
             Oy.Publish("MapDocument:ViewportZoomStatus:UpdateValue", Camera.Zoom);
@@ -243,7 +244,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         public void MouseLeave(ViewportEvent e)
         {
-            Viewport.Control.Cursor = Cursors.Default;
+            viewport.Control.Cursor = Cursors.Default;
 
             Oy.Publish("MapDocument:ViewportZoomStatus:UpdateValue", 0f);
             Oy.Publish<Vector3?>("MapDocument:ViewportMouseLocationStatus:UpdateValue", null);

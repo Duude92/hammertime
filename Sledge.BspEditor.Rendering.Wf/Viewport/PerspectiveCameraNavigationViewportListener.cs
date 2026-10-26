@@ -22,7 +22,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
 	public class PerspectiveCameraNavigationViewportListener : IViewportEventListener, IOverlayRenderable
 	{
         public string OrderHint => FreeLook ? "A" : "W";
-        public MapViewport Viewport { get; set; }
+        public IMapViewport Viewport { get; set; }
+        private MapViewport viewport => Viewport as MapViewport;
 
         private int LastKnownX { get; set; }
         private int LastKnownY { get; set; }
@@ -53,7 +54,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		private Keys _tiltDownKey => _settingsContainer.TiltDownKey;
         private Keys _freeLookKey => _settingsContainer.FreeLookKey;
 
-		public PerspectiveCameraNavigationViewportListener(MapViewport vp)
+		public PerspectiveCameraNavigationViewportListener(IMapViewport vp)
         {
             LastKnownX = 0;
             LastKnownY = 0;
@@ -218,7 +219,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             if (FreeLook && CursorVisible)
             {
                 CursorClip = Cursor.Clip;
-                Cursor.Clip = Viewport.Control.RectangleToScreen(new Rectangle(0, 0, Viewport.Width, Viewport.Height));
+                Cursor.Clip = Viewport.GetControl<Control>().RectangleToScreen(new Rectangle(0, 0, viewport.Width, viewport.Height));
                 SetCapture(true);
                 Viewport.AquireInputLock(this);
             }
@@ -233,9 +234,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void SetCapture(bool capture)
         {
-            Viewport.Control.InvokeSync(() =>
+            Viewport.GetControl<Control>().InvokeSync(() =>
             {
-                Viewport.Control.Capture = capture;
+                Viewport.GetControl<Control>().Capture = capture;
                 if (capture && CursorVisible)
                 {
                     CursorVisible = false;
@@ -310,9 +311,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 Camera.Tilt(dy * scale);
             }
 
-            LastKnownX = Viewport.Width/2;
-            LastKnownY = Viewport.Height/2;
-            Cursor.Position = Viewport.Control.PointToScreen(new Point(LastKnownX, LastKnownY));
+            LastKnownX = viewport.Width/2;
+            LastKnownY = viewport.Height/2;
+            Cursor.Position = viewport.GetControl<Control>().PointToScreen(new Point(LastKnownX, LastKnownY));
         }
 
         public void MouseWheel(ViewportEvent e)
@@ -372,9 +373,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             if (FreeLook)
             {
-                LastKnownX = Viewport.Width/2;
-                LastKnownY = Viewport.Height/2;
-                Cursor.Position = Viewport.Control.PointToScreen(new Point(LastKnownX, LastKnownY));
+                LastKnownX = viewport.Width/2;
+                LastKnownY = viewport.Height/2;
+                Cursor.Position = viewport.GetControl<Control>().PointToScreen(new Point(LastKnownX, LastKnownY));
             }
             else
             {
