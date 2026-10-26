@@ -3,7 +3,7 @@ using System.ComponentModel.Composition;
 
 namespace Sledge.BspEditor.Tools.Brush.Brushes.Controls
 {
-    [Export]
+    [Export(typeof(IBrushControlFactory))]
     internal class BrushControlFactory : IBrushControlFactory
     {
         public T Create<T>(IBrush brush, Action<T> configure = null) where T : IBrushControl
