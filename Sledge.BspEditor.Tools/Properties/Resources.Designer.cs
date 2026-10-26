@@ -19,10 +19,10 @@ namespace Sledge.BspEditor.Tools.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Sledge.BspEditor.Tools.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
-        internal static byte[] Cursor_Rotate {
+        public static byte[] Cursor_Rotate {
             get {
                 object obj = ResourceManager.GetObject("Cursor_Rotate", resourceCulture);
                 return ((byte[])(obj));
@@ -73,7 +73,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_Cordon {
+        public static System.Drawing.Bitmap Menu_Cordon {
             get {
                 object obj = ResourceManager.GetObject("Menu_Cordon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -83,7 +83,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_IgnoreGrouping {
+        public static System.Drawing.Bitmap Menu_IgnoreGrouping {
             get {
                 object obj = ResourceManager.GetObject("Menu_IgnoreGrouping", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -93,7 +93,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_LargerGrid {
+        public static System.Drawing.Bitmap Menu_LargerGrid {
             get {
                 object obj = ResourceManager.GetObject("Menu_LargerGrid", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -103,7 +103,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_ReplaceTextures {
+        public static System.Drawing.Bitmap Menu_ReplaceTextures {
             get {
                 object obj = ResourceManager.GetObject("Menu_ReplaceTextures", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -113,7 +113,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_SmallerGrid {
+        public static System.Drawing.Bitmap Menu_SmallerGrid {
             get {
                 object obj = ResourceManager.GetObject("Menu_SmallerGrid", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -123,7 +123,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Menu_SnapToGrid {
+        public static System.Drawing.Bitmap Menu_SnapToGrid {
             get {
                 object obj = ResourceManager.GetObject("Menu_SnapToGrid", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -133,7 +133,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Brush {
+        public static System.Drawing.Bitmap Tool_Brush {
             get {
                 object obj = ResourceManager.GetObject("Tool_Brush", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -143,7 +143,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Camera {
+        public static System.Drawing.Bitmap Tool_Camera {
             get {
                 object obj = ResourceManager.GetObject("Tool_Camera", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -153,7 +153,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Clip {
+        public static System.Drawing.Bitmap Tool_Clip {
             get {
                 object obj = ResourceManager.GetObject("Tool_Clip", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -163,7 +163,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Cordon {
+        public static System.Drawing.Bitmap Tool_Cordon {
             get {
                 object obj = ResourceManager.GetObject("Tool_Cordon", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -173,7 +173,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Decal {
+        public static System.Drawing.Bitmap Tool_Decal {
             get {
                 object obj = ResourceManager.GetObject("Tool_Decal", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -183,7 +183,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Entity {
+        public static System.Drawing.Bitmap Tool_Entity {
             get {
                 object obj = ResourceManager.GetObject("Tool_Entity", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -193,7 +193,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Path {
+        public static System.Drawing.Bitmap Tool_Path {
             get {
                 object obj = ResourceManager.GetObject("Tool_Path", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -203,7 +203,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Prefab {
+        public static System.Drawing.Bitmap Tool_Prefab {
             get {
                 object obj = ResourceManager.GetObject("Tool_Prefab", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -213,7 +213,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Select {
+        public static System.Drawing.Bitmap Tool_Select {
             get {
                 object obj = ResourceManager.GetObject("Tool_Select", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -223,7 +223,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Test {
+        public static System.Drawing.Bitmap Tool_Test {
             get {
                 object obj = ResourceManager.GetObject("Tool_Test", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -233,7 +233,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Texture {
+        public static System.Drawing.Bitmap Tool_Texture {
             get {
                 object obj = ResourceManager.GetObject("Tool_Texture", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -243,7 +243,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_VM {
+        public static System.Drawing.Bitmap Tool_VM {
             get {
                 object obj = ResourceManager.GetObject("Tool_VM", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
@@ -253,7 +253,7 @@ namespace Sledge.BspEditor.Tools.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Tool_Wrap {
+        public static System.Drawing.Bitmap Tool_Wrap {
             get {
                 object obj = ResourceManager.GetObject("Tool_Wrap", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));

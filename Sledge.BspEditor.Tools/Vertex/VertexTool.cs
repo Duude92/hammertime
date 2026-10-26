@@ -144,7 +144,7 @@ namespace Sledge.BspEditor.Tools.Vertex
 
 		#region Tool switching
 
-		internal VertexSubtool CurrentSubTool
+		public VertexSubtool CurrentSubTool
 		{
 			get { return Children.OfType<VertexSubtool>().FirstOrDefault(x => x.Active); }
 			set

@@ -3,7 +3,7 @@ using Sledge.BspEditor.Primitives.MapObjects;
 
 namespace Sledge.BspEditor.Tools.ShadowBake.BVH
 {
-	internal class BVHLeaf : BVHAbstract
+	public class BVHLeaf : BVHAbstract
 	{
 		public readonly Solid Solid;
 

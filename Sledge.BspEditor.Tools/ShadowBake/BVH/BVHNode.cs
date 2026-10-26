@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace Sledge.BspEditor.Tools.ShadowBake.BVH
 {
-	partial class BVHNode : BVHAbstract
+	public partial class BVHNode : BVHAbstract
 	{
 		public  BVHAbstract Left;
 		public  BVHAbstract Right;

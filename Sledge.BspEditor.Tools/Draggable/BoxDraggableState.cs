@@ -28,7 +28,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 
 		private bool _canDragInPerspective;
 
-		internal BoxState State { get; set; }
+		public BoxState State { get; set; }
 
         public bool RenderBoxText { get; set; } = true;
         public bool RenderBox { get; set; } = true;
