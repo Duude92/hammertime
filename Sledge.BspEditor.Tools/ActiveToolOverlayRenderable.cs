@@ -23,22 +23,22 @@ namespace Sledge.BspEditor.Tools
     [Export(typeof(IStartupHook))]
     public class ActiveToolRenderable : IOverlayRenderable, IDynamicRenderable, IStartupHook
     {
-        private readonly WeakReference<BaseTool> _activeTool = new WeakReference<BaseTool>(null);
-        private BaseTool ActiveTool => _activeTool.TryGetTarget(out var t) ? t : null;
+        private readonly WeakReference<IBaseTool> _activeTool = new WeakReference<IBaseTool>(null);
+        private IBaseTool ActiveTool => _activeTool.TryGetTarget(out var t) ? t : null;
 		[ImportMany] private IEnumerable<Lazy<ITool>> _tools;
-        private IEnumerable<BaseTool> _components;
+        private IEnumerable<IBaseTool> _components;
 
 
 		public Task OnStartup()
         {
             Oy.Subscribe<ITool>("Tool:Activated", ToolActivated);
-            _components = _tools.Where(t => t.Value is BaseTool).Select(t => t.Value as BaseTool);
+            _components = _tools.Where(t => t.Value is IBaseTool).Select(t => t.Value as IBaseTool);
 			return Task.CompletedTask;
         }
 
         private Task ToolActivated(ITool tool)
         {
-            _activeTool.SetTarget(tool as BaseTool);
+            _activeTool.SetTarget(tool as IBaseTool);
             return Task.CompletedTask;
         }
 

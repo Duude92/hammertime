@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -23,7 +22,7 @@ using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools
 {
-    public abstract class BaseTool : ITool
+    public abstract class BaseTool : ITool, IBaseTool
     {
         public enum ToolUsage
         {
@@ -34,8 +33,8 @@ namespace Sledge.BspEditor.Tools
         /// <summary>
         /// To render tool by default, without activating it
         /// </summary>
-        public bool RenderedByDefault = false;
-        public Image Icon => GetIcon();
+        public bool RenderedByDefault { get; protected set; } = false;
+        public object Icon => GetIcon();
         public string Name => GetName();
         public abstract Capability ToolCapability { get; }
 		public virtual bool IsInContext(IContext context)
@@ -135,7 +134,7 @@ namespace Sledge.BspEditor.Tools
 
         protected List<BaseTool> Children { get; private set; }
 
-        public abstract Image GetIcon();
+        public abstract object GetIcon();
         public abstract string GetName();
 
         protected BaseTool()
