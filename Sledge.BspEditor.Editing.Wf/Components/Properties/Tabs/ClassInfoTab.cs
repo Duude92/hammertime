@@ -35,7 +35,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 	/// </summary>
 	[AutoTranslate]
 	[Export(typeof(IObjectPropertyEditorTab))]
-	public partial class ClassInfoTab : UserControl, IObjectPropertyEditorTab
+	public partial class ClassInfoTab : UserControl, IObjectPropertyEditorTab, IClassInfoTab
 	{
 		private readonly IEnumerable<Lazy<IObjectPropertyEditor>> _smartEditControls;
 		private readonly IObjectPropertyEditor _defaultControl;
@@ -194,7 +194,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
 					// Brand new key, mark it as added and add it to the list.
 					if (newKey == null) newKey = new Property(splitvalue[0], VariableType.String);
-					var value = GetDefaultOption(newKey);
+					var value = IClassInfoTab.GetDefaultOption(newKey);
 					_tableValues.Add(new TableValue(newKey, splitvalue[0], new[] { splitvalue[1] ?? "" }) { IsAdded = value != null ? true : false });
 				}
 				UpdateTable();
@@ -616,7 +616,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 					else if (newKey != null)
 					{
 						// Brand new key, mark it as added and add it to the list.
-						var value = GetDefaultOption(newKey);
+						var value = IClassInfoTab.GetDefaultOption(newKey);
 
 						_tableValues.Add(new TableValue(newKey, key, new[] { value }) { IsAdded = value != null ? true : false });
 					}
@@ -625,19 +625,6 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
 			UpdateTable();
 			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
-		}
-		public static string GetDefaultOption(Property key)
-		{
-			if (((string.IsNullOrEmpty(key.DefaultValue) || string.IsNullOrWhiteSpace(key.DefaultValue))) &&
-				!((key.VariableType == VariableType.Sprite || key.VariableType == VariableType.Studio)))
-				if (key.Options.Count > 0)
-					return key.Options.First().Key;
-			if ((string.IsNullOrEmpty(key.DefaultValue) && key.VariableType == VariableType.Integer && key.Name == "renderamt"))
-			{
-				return "255";
-			}
-
-			return key.DefaultValue;
 		}
 
 		/// <summary>

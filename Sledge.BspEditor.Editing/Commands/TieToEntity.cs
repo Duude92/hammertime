@@ -145,7 +145,7 @@ namespace Sledge.BspEditor.Editing.Commands
 				{
 					var newKey = defaultEntityClass.Properties.FirstOrDefault(x => (x.Name ?? "").ToLower() == property);
 
-					var value = ClassInfoTab.GetDefaultOption(newKey);
+					var value = IClassInfoTab.GetDefaultOption(newKey);
 
 					existing.EntityData.Properties.Add(property, value);
 				}

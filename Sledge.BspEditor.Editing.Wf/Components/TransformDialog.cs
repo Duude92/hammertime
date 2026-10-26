@@ -1,22 +1,18 @@
 ﻿using System;
 using System.Numerics;
 using System.Windows.Forms;
+using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
 using Sledge.Shell;
+using static Sledge.BspEditor.Editing.DialogApi.ITransformDialog;
 
 namespace Sledge.BspEditor.Editing.Components
 {
-	public partial class TransformDialog : Form, IManualTranslate
+	public partial class TransformDialog : Form, IManualTranslate, ITransformDialog
 	{
-		public enum TransformType
-		{
-			Rotate,
-			Translate,
-			Scale
-		}
 
-		public class CannotScaleByZeroException : Exception { }
+
 
 		private readonly Box _source;
 		private decimal _zeroValue = 0;

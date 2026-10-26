@@ -21,13 +21,14 @@ namespace Sledge.BspEditor.Editing.Commands
     public class EditVisgroups : BaseCommand
     {
         [Import] private Lazy<ITranslationStringProvider> _translator;
+        [Import] private Lazy<IVisgroupEditFormFactory> _formFactory;
 
         public override string Name { get; set; } = "Edit visgroups";
         public override string Details { get; set; } = "View and edit map visgroups";
 
         protected override async Task Invoke(MapDocument document, CommandParameters parameters)
         {
-            using (var vg = new VisgroupEditForm(document))
+            var vg = _formFactory.Value.Create(document);
             {
                 _translator.Value.Translate(vg);
                 if (vg.ShowDialog() == DialogResult.OK)

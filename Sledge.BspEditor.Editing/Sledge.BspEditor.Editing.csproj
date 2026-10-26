@@ -164,8 +164,6 @@
     <AvaloniaXaml Remove="Components\MapInformationDialog.axaml" />
     <AvaloniaXaml Remove="Components\MapTreeWindow.axaml" />
     <AvaloniaXaml Remove="Components\PasteSpecialDialog.axaml" />
-    <AvaloniaXaml Remove="Components\Visgroup\VisgroupPanel.axaml" />
-    <AvaloniaXaml Remove="Components\Visgroup\VisgroupSidebarPanel.axaml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="Commands\OpenAboutWindow.Av.cs" />
@@ -177,8 +175,6 @@
     <Compile Remove="Components\MapInformationDialog.axaml.cs" />
     <Compile Remove="Components\MapTreeWindow.axaml.cs" />
     <Compile Remove="Components\PasteSpecialDialog.axaml.cs" />
-    <Compile Remove="Components\Visgroup\VisgroupPanel.axaml.cs" />
-    <Compile Remove="Components\Visgroup\VisgroupSidebarPanel.axaml.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
@@ -246,7 +242,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
+      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>

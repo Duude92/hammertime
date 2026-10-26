@@ -11,7 +11,7 @@ using Vg = Sledge.BspEditor.Primitives.MapData.Visgroup;
 
 namespace Sledge.BspEditor.Editing.Components.Visgroup
 {
-    public partial class VisgroupEditForm : Form, IManualTranslate
+    public partial class VisgroupEditForm : Form, IManualTranslate, IVisgroupEditForm
     {
         private readonly List<Vg> _visgroups;
         private readonly List<Vg> _deleted; 

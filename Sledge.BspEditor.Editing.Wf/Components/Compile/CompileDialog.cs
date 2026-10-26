@@ -6,13 +6,14 @@ using System.Windows.Forms;
 using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Editing.Components.Compile.Profiles;
 using Sledge.BspEditor.Editing.Components.Compile.Specification;
+using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.Common.Translations;
 using Sledge.QuickForms;
 using Sledge.Shell;
 
 namespace Sledge.BspEditor.Editing.Components.Compile
 {
-	public sealed partial class CompileDialog : Form, IManualTranslate
+	public sealed partial class CompileDialog : Form, IManualTranslate, ICompileDialog
 	{
 		private CompileSpecification _specification;
 		private readonly BuildProfileRegister _buildProfileRegister;

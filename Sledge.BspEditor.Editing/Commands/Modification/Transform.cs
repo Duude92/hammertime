@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Components;
+using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.BspEditor.Editing.Properties;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Mutation;
@@ -28,6 +29,7 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
     public class Transform : BaseCommand
     {
         [Import] private Lazy<ITranslationStringProvider> _translator;
+        [Import] private Lazy<ITransformDialogFactory> _dialogFactory;
 
         public override string Name { get; set; } = "Transform";
         public override string Details { get; set; } = "Transform the current selection";
@@ -45,7 +47,7 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
             var objects = document.Selection.GetSelectedParents().ToList();
             var box = document.Selection.GetSelectionBoundingBox();
 
-            using (var dialog = new TransformDialog(box))
+            var dialog = _dialogFactory.Value.Create(box);
             {
                 _translator.Value.Translate(dialog);
                 if (dialog.ShowDialog() == DialogResult.OK)
@@ -61,18 +63,18 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
 
                         // Check for texture transform
                         var tl = document.Map.Data.GetOne<TransformationFlags>() ?? new TransformationFlags();
-                        if (dialog.Type == TransformDialog.TransformType.Rotate || dialog.Type == TransformDialog.TransformType.Translate)
+                        if (dialog.Type == ITransformDialog.TransformType.Rotate || dialog.Type == ITransformDialog.TransformType.Translate)
                         {
                             if (tl.TextureLock) transaction.Add(new TransformTexturesUniform(transform, objects.SelectMany(x => x.FindAll())));
                         }
-                        else if (dialog.Type == TransformDialog.TransformType.Scale)
+                        else if (dialog.Type == ITransformDialog.TransformType.Scale)
                         {
                             if (tl.TextureScaleLock) transaction.Add(new TransformTexturesScale(transform, objects.SelectMany(x => x.FindAll())));
                         }
 
                         await MapDocumentOperation.Perform(document, transaction);
                     }
-                    catch (TransformDialog.CannotScaleByZeroException)
+                    catch (ITransformDialog.CannotScaleByZeroException)
                     {
                         MessageBox.Show(ErrorCannotScaleByZeroMessage, ErrorCannotScaleByZeroTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
