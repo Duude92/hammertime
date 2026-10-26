@@ -23,20 +23,21 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class ConeBrush : IBrush, IInitialiseHook
     {
-        private NumericControl _numSides;
-        
+        private INumericControl _numSides;
+        [Import] private IBrushControlFactory _brushControlFactory;
+
         public string NumberOfSides { get; set; }
 
         public Task OnInitialise()
         {
-            _numSides = new NumericControl(this) { LabelText = NumberOfSides };
+            _numSides = _brushControlFactory.Create<INumericControl>(this, c => c.LabelText = NumberOfSides);
             return Task.CompletedTask;
         }
 
         public string Name { get; set; } = "Cone";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _numSides;
         }

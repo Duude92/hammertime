@@ -79,11 +79,12 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
             }
 
             ControlPanel.Text = t.Title;
-            if (t.Control != null)
+            if (t.GetControl<IControl>() != null)
             {
-                ControlPanel.Controls.Add(t.Control);
-                ControlPanel.Height = t.Control.PreferredSize.Height;
-                t.Control.Dock = DockStyle.Top;
+                var control = t.GetControl<IControl>() as Control;
+                ControlPanel.Controls.Add(control);
+                ControlPanel.Height = control.PreferredSize.Height;
+                control.Dock = DockStyle.Top;
             }
         }
         

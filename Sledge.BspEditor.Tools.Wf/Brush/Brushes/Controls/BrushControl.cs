@@ -1,10 +1,10 @@
 ﻿using System.Windows.Forms;
+using static Sledge.BspEditor.Tools.Brush.Brushes.Controls.IBrushControl;
 
 namespace Sledge.BspEditor.Tools.Brush.Brushes.Controls
 {
-    public class BrushControl : UserControl
+    public abstract class BrushControl :UserControl, IBrushControl
     {
-        public delegate void ValuesChangedEventHandler(object sender, IBrush brush);
 
         public event ValuesChangedEventHandler ValuesChanged;
 

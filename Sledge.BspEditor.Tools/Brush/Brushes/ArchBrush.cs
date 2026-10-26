@@ -24,14 +24,14 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class ArchBrush : IBrush, IInitialiseHook
     {
-        private NumericControl _numSides;
-        private NumericControl _wallWidth;
-        private NumericControl _arc;
-        private NumericControl _startAngle;
-        private NumericControl _addHeight;
-        private BooleanControl _curvedRamp;
-        private NumericControl _tiltAngle;
-        private BooleanControl _tiltInterp;
+        private INumericControl _numSides;
+        private INumericControl _wallWidth;
+        private INumericControl _arc;
+        private INumericControl _startAngle;
+        private INumericControl _addHeight;
+        private IBooleanControl _curvedRamp;
+        private INumericControl _tiltAngle;
+        private IBooleanControl _tiltInterp;
 
         private const decimal Atan2 = 63.4m;
 
@@ -44,16 +44,18 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
         public string TiltAngle { get; set; }
         public string TiltInterpolation { get; set; }
 
+        [Import] private IBrushControlFactory _brushControlFactory = null;
+
         public async Task OnInitialise()
         {
-            _numSides = new NumericControl(this) { LabelText = NumberOfSides };
-            _wallWidth = new NumericControl(this) { LabelText = WallWidth, Minimum = 1, Maximum = 1024, Value = 32, Precision = 1 };
-            _arc = new NumericControl(this) { LabelText = Arc, Minimum = 1, Maximum = 360 * 4, Value = 360 };
-            _startAngle = new NumericControl(this) { LabelText = StartAngle, Minimum = 0, Maximum = 359, Value = 0 };
-            _addHeight = new NumericControl(this) { LabelText = AddHeight, Minimum = -1024, Maximum = 1024, Value = 0, Precision = 1 };
-            _curvedRamp = new BooleanControl(this) { LabelText = CurvedRamp, Checked = false };
-            _tiltAngle = new NumericControl(this) { LabelText = TiltAngle, Minimum = -Atan2, Maximum = Atan2, Value = 0, Enabled = false, Precision = 1 };
-            _tiltInterp = new BooleanControl(this) { LabelText = TiltInterpolation, Checked = false, Enabled = false };
+            _numSides = _brushControlFactory.Create<INumericControl>(this, c => c.LabelText = NumberOfSides);
+            _wallWidth = _brushControlFactory.Create<INumericControl>(this, c => { c.LabelText = WallWidth; c.Minimum = 1; c.Maximum = 1024; c.Value = 32; c.Precision = 1; });
+            _arc = _brushControlFactory.Create<INumericControl>(this, c => {c.LabelText = Arc; c.Minimum = 1; c.Maximum = 360 * 4; c.Value = 360; });
+            _startAngle = _brushControlFactory.Create<INumericControl>(this, c => { c.LabelText = StartAngle; c.Minimum = 0; c.Maximum = 359; c.Value = 0; });
+            _addHeight = _brushControlFactory.Create<INumericControl>(this, c => { c.LabelText = AddHeight; c.Minimum = -1024; c.Maximum = 1024; c.Value = 0; c.Precision = 1; });
+            _curvedRamp = _brushControlFactory.Create<IBooleanControl>(this, c => { c.LabelText = CurvedRamp; c.Checked = false; });
+            _tiltAngle = _brushControlFactory.Create<INumericControl>(this, c => { c.LabelText = TiltAngle; c.Minimum = -Atan2; c.Maximum = Atan2; c.Value = 0; c.Enabled = false; c.Precision = 1; });
+            _tiltInterp = _brushControlFactory.Create<IBooleanControl>(this, c => { c.LabelText = TiltInterpolation; c.Checked = false; c.Enabled = false; });
 
             _curvedRamp.ValuesChanged += (s, b) => _tiltAngle.Enabled = _tiltInterp.Enabled = _curvedRamp.GetValue();
         }
@@ -61,7 +63,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
         public string Name { get; set; } = "Arch";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _numSides;
             yield return _wallWidth;

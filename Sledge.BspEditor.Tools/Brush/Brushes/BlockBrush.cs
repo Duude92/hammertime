@@ -20,7 +20,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
         public string Name { get; set; } = "Block";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield break;
         }

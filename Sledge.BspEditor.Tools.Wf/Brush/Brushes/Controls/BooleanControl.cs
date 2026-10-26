@@ -2,7 +2,7 @@
 
 namespace Sledge.BspEditor.Tools.Brush.Brushes.Controls
 {
-    public partial class BooleanControl : BrushControl
+    public partial class BooleanControl : BrushControl, IBooleanControl
     {
         private bool _value;
 

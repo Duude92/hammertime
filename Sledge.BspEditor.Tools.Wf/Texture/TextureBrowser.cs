@@ -20,7 +20,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace Sledge.BspEditor.Tools.Texture
 {
-	public partial class TextureBrowser : Form, IManualTranslate
+	public partial class TextureBrowser : Form, IManualTranslate, ITextureBrowser
 	{
 		private readonly MapDocument _document;
 		private TextureListPanel _textureList;

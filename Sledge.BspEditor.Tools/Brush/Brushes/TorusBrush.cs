@@ -24,18 +24,19 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class TorusBrush : IBrush, IInitialiseHook
     {
-        private NumericControl _crossSides;
-        private NumericControl _crossRadius;
-        private BooleanControl _crossMakeHollow;
-        private NumericControl _crossArc;
-        private NumericControl _crossStartAngle;
-        private NumericControl _crossWallWidth;
+        [Import] private IBrushControlFactory _controlFactory;
+        private INumericControl _crossSides;
+        private INumericControl _crossRadius;
+        private IBooleanControl _crossMakeHollow;
+        private INumericControl _crossArc;
+        private INumericControl _crossStartAngle;
+        private INumericControl _crossWallWidth;
 
-        private NumericControl _ringSides;
-        private NumericControl _ringArc;
-        private NumericControl _ringStartAngle;
+        private INumericControl _ringSides;
+        private INumericControl _ringArc;
+        private INumericControl _ringStartAngle;
 
-        private NumericControl _rotationHeight;
+        private INumericControl _rotationHeight;
 
         public string CrossSectionSides { get; set; }
         public string RingWidth { get; set; }
@@ -50,16 +51,16 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
 
         public Task OnInitialise()
         {
-            _crossSides = new NumericControl(this) { LabelText = CrossSectionSides };
-            _crossRadius = new NumericControl(this) { LabelText = RingWidth, Minimum = 16, Maximum = 1024, Value = 32, Precision = 1 };
-            _crossStartAngle = new NumericControl(this) { LabelText = CrossSectionStart, Minimum = 0, Maximum = 359, Value = 0 };
-            _crossMakeHollow = new BooleanControl(this) { LabelText = MakeHollow, Checked = false };
-            _crossArc = new NumericControl(this) { LabelText = CrossSectionArc, Minimum = 1, Maximum = 360, Value = 360, Enabled = false };
-            _crossWallWidth = new NumericControl(this) { LabelText = HollowWallWidth, Minimum = 1, Maximum = 1024, Value = 16, Precision = 1, Enabled = false};
-            _ringSides = new NumericControl(this) { LabelText = RingSides };
-            _ringArc = new NumericControl(this) { LabelText = RingArc, Minimum = 1, Maximum = 1080, Value = 360 };
-            _ringStartAngle = new NumericControl(this) { LabelText = RingStart, Minimum = 0, Maximum = 359, Value = 0 };
-            _rotationHeight = new NumericControl(this) { LabelText = RotationHeight, Minimum = -1024, Maximum = 1024, Value = 0, Precision = 1};
+            _crossSides = _controlFactory.Create<INumericControl>(this, c => c.LabelText = CrossSectionSides);
+            _crossRadius = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = RingWidth; c.Minimum = 16; c.Maximum = 1024; c.Value = 32; c.Precision = 1; });
+            _crossStartAngle = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = CrossSectionStart; c.Minimum = 0; c.Maximum = 359; c.Value = 0; });
+            _crossMakeHollow = _controlFactory.Create<IBooleanControl>(this, c => { c.LabelText = MakeHollow; c.Checked = false; });
+            _crossArc = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = CrossSectionArc; c.Minimum = 1; c.Maximum = 360; c.Value = 360; c.Enabled = false; });
+            _crossWallWidth = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = HollowWallWidth; c.Minimum = 1; c.Maximum = 1024; c.Value = 16; c.Precision = 1; c.Enabled = false; });
+            _ringSides = _controlFactory.Create<INumericControl>(this, c => c.LabelText = RingSides);
+            _ringArc = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = RingArc; c.Minimum = 1; c.Maximum = 1080; c.Value = 360; });
+            _ringStartAngle = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = RingStart; c.Minimum = 0; c.Maximum = 359; c.Value = 0; });
+            _rotationHeight = _controlFactory.Create<INumericControl>(this, c => { c.LabelText = RotationHeight; c.Minimum = -1024; c.Maximum = 1024; c.Value = 0; c.Precision = 1; });
             _crossMakeHollow.ValuesChanged += (s, b) => _crossWallWidth.Enabled = _crossArc.Enabled = _crossMakeHollow.GetValue();
 
             return Task.CompletedTask;
@@ -69,7 +70,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
 
         public bool CanRound => false;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _crossSides;
             yield return _crossRadius;

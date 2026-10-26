@@ -2,7 +2,7 @@
 
 namespace Sledge.BspEditor.Tools.Brush.Brushes.Controls
 {
-    public partial class NumericControl : BrushControl
+    public partial class NumericControl : BrushControl, INumericControl
     {
         private decimal _value;
 

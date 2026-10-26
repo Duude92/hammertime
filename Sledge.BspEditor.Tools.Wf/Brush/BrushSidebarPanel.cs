@@ -24,7 +24,7 @@ namespace Sledge.BspEditor.Tools.Brush
         [Import] private BrushTool _tool;
 
         private IBrush _selectedBrush;
-        private readonly List<BrushControl> _currentControls;
+        private readonly List<IBrushControl> _currentControls;
 
         public string Title { get; set; } = "Brush";
         public object Control => this;
@@ -61,7 +61,7 @@ namespace Sledge.BspEditor.Tools.Brush
             InitializeComponent();
             CreateHandle();
 
-            _currentControls = new List<BrushControl>();
+            _currentControls = new List<IBrushControl>();
 
             Oy.Subscribe<BrushTool>("BrushTool:ResetBrushType", ResetBrushType);
         }
@@ -86,7 +86,7 @@ namespace Sledge.BspEditor.Tools.Brush
         private void UpdateControls()
         {
             _currentControls.ForEach(x => x.ValuesChanged -= ControlValuesChanged);
-            _currentControls.ForEach(x => Controls.Remove(x));
+            _currentControls.ForEach(x => Controls.Remove(x as Control));
             _currentControls.Clear();
 
             if (_selectedBrush == null) return;
@@ -96,7 +96,7 @@ namespace Sledge.BspEditor.Tools.Brush
             _currentControls.AddRange(_selectedBrush.GetControls().Reverse());
             for (var i = 0; i < _currentControls.Count; i++)
             {
-                var ctrl = _currentControls[i];
+                var ctrl = _currentControls[i] as BrushControl;
                 ctrl.Dock = DockStyle.Top;
                 ctrl.ValuesChanged += ControlValuesChanged;
                 Controls.Add(ctrl);

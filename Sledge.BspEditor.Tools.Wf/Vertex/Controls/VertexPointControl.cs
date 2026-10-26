@@ -13,7 +13,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
     [Export]
     [AutoTranslate]
-    public partial class VertexPointControl : UserControl
+    public partial class VertexPointControl : UserControl, IVertexPointControl
     {
         public bool AutomaticallyMerge
         {
@@ -97,6 +97,11 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
         {
             ShowPointsCheckbox.Checked = visiblePoints != VertexPointTool.VisiblePoints.Midpoints;
             ShowMidpointsCheckbox.Checked = visiblePoints != VertexPointTool.VisiblePoints.Vertices;
+        }
+        public void InvokeLater(Action action)
+        {
+            if (!this.IsHandleCreated) return;
+            this.BeginInvoke(action);
         }
     }
 

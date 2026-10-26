@@ -18,6 +18,7 @@ namespace Sledge.BspEditor.Tools.Texture
     {
         private WeakReference<MapDocument> _document;
         [Import] private Lazy<ITranslationStringProvider> _translation;
+        [Import] private ITextureBrowserFactory _textureBrowserFactory;
 
         private readonly TextBox _textBox;
         private readonly Button _browseButton;
@@ -58,7 +59,8 @@ namespace Sledge.BspEditor.Tools.Texture
         {
             if (!_document.TryGetTarget(out var doc)) return;
 
-            using (var tb = new TextureBrowser(doc))
+            var tb = _textureBrowserFactory.Create(doc);
+
             {
                 await tb.Initialise(_translation.Value);
                 tb.SetTextureList(await GetTextureList(doc));

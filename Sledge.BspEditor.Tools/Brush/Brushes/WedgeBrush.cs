@@ -21,9 +21,9 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
         public string Name { get; set; } = "Wedge";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
-            return new List<BrushControl>();
+            return new List<IBrushControl>();
         }
 
         public IEnumerable<IMapObject> Create(UniqueNumberGenerator generator, Box box, string texture, int roundDecimals)

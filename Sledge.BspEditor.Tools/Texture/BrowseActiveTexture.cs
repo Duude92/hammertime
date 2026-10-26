@@ -18,6 +18,7 @@ namespace Sledge.BspEditor.Tools.Texture
     public class BrowseActiveTexture : ICommand
     {
         [Import] private Lazy<ITranslationStringProvider> _translation;
+        [Import] private ITextureBrowserFactory _textureBrowserFactory;
 
         public string Name { get; set; } = "Open texture browser";
         public string Details { get; set; } = "Open texture browser";
@@ -31,8 +32,8 @@ namespace Sledge.BspEditor.Tools.Texture
         {
             var md = context.Get<MapDocument>("ActiveDocument");
             if (md == null) return;
-            using (var tb = new TextureBrowser(md))
-            {
+            var tb = _textureBrowserFactory.Create(md);
+
                 await tb.Initialise(_translation.Value);
                 if (tb.ShowDialog() == DialogResult.OK && !String.IsNullOrWhiteSpace(tb.SelectedTexture))
                 {
@@ -40,7 +41,6 @@ namespace Sledge.BspEditor.Tools.Texture
                     var at = new ActiveTexture {Name = tex};
                     MapDocumentOperation.Perform(md, new TrivialOperation(x => x.Map.Data.Replace(at), x => x.Update(at)));
                 }
-            }
         }
     }
 }
