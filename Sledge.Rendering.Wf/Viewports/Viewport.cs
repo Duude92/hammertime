@@ -1,14 +1,17 @@
-﻿using System;
-using System.Diagnostics;
-using System.Windows.Forms;
-using Sledge.Rendering.Cameras;
+﻿using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports.ViewportResolver;
+using System;
+using System.ComponentModel.Composition;
+using System.Diagnostics;
+using System.Windows.Forms;
 using Veldrid;
 
 namespace Sledge.Rendering.Viewports
 {
-	public class Viewport : Control, IViewport
+	[Export(typeof(IViewport))]
+	[PartCreationPolicy(CreationPolicy.NonShared)]
+    public class Viewport : Control, IViewport
 	{
 		private static int _nextId = 1;
 		private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;

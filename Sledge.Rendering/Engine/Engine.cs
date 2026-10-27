@@ -22,7 +22,8 @@ namespace Sledge.Rendering.Engine
 		public static Engine Instance { get; private set; }
 		public static EngineInterface Interface => Instance._engineInterface.Value;
 		[Import] private Lazy<EngineInterface> _engineInterface;
-		public GraphicsDevice Device { get; }
+		[Import] private IViewportFactory _viewportFactory;
+        public GraphicsDevice Device { get; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
 		internal bool IsShadowsEnabled { get; set; } = false;
@@ -48,7 +49,7 @@ namespace Sledge.Rendering.Engine
 		private Engine()
 		{
 			Instance = this;
-			_options = new GraphicsDeviceOptions
+            _options = new GraphicsDeviceOptions
 			{
 				HasMainSwapchain = false,
 				ResourceBindingModel = ResourceBindingModel.Improved,
@@ -369,15 +370,13 @@ namespace Sledge.Rendering.Engine
 
 		internal event EventHandler<IViewport> ViewportCreated;
 		internal event EventHandler<IViewport> ViewportDestroyed;
-        [Import]
-        private ExportFactory<IViewport> _viewportFactory;
+
         internal IViewport CreateViewport()
 		{
 			lock (_lock)
 			{
-				var control = _viewportFactory.CreateExport().Value;
-				//var control = new Viewports.Viewport(Device, _options, _sampleCount);
-				control.Disposed += DestroyViewport;
+				var control = _viewportFactory.CreateViewport(Device, _options, _sampleCount);
+                control.Disposed += DestroyViewport;
 
 				if (!_renderTargets.Any()) Start();
 				_renderTargets.Add(control);
