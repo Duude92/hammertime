@@ -19,7 +19,9 @@ namespace Sledge.Rendering.Engine
 	[Export]
 	public class EngineInterface
 	{
-		public event EventHandler<IViewport> ViewportCreated
+        [Import("Engine")] private Engine _engineImport;
+
+        public event EventHandler<IViewport> ViewportCreated
 		{
 			add => Engine.Instance.ViewportCreated += value;
 			remove => Engine.Instance.ViewportCreated -= value;

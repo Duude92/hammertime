@@ -16,11 +16,12 @@ using Veldrid;
 
 namespace Sledge.Rendering.Engine
 {
+	[Export("Engine")]
 	public class Engine : IDisposable
 	{
-		public static Engine Instance { get; } = new Engine();
-		public static EngineInterface Interface { get; } = new EngineInterface();
-
+		public static Engine Instance { get; private set; }
+		public static EngineInterface Interface => Instance._engineInterface.Value;
+		[Import] private Lazy<EngineInterface> _engineInterface;
 		public GraphicsDevice Device { get; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
@@ -46,6 +47,7 @@ namespace Sledge.Rendering.Engine
 
 		private Engine()
 		{
+			Instance = this;
 			_options = new GraphicsDeviceOptions
 			{
 				HasMainSwapchain = false,
