@@ -11,9 +11,6 @@ namespace Sledge.BspEditor.Editing.Components
 {
 	public partial class TransformDialog : Form, IManualTranslate, ITransformDialog
 	{
-
-
-
 		private readonly Box _source;
 		private decimal _zeroValue = 0;
 

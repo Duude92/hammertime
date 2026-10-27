@@ -8,8 +8,8 @@ using Sledge.Shell;
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
 	[AutoTranslate]
-	[Export]
-	public partial class VertexEditFaceControl : UserControl
+	[Export("VertexEditFaceControl", typeof(IControl))]
+	public partial class VertexEditFaceControl : UserControl, IControl
 	{
 		#region Translations
 

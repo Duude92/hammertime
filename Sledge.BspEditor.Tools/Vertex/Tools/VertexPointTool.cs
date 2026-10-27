@@ -22,7 +22,6 @@ using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Resources;
 using Sledge.Rendering.Viewports;
-using Sledge.Shell;
 using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Vertex.Tools
@@ -33,7 +32,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 	{
 		public static readonly Capability VertexPointToolCapability = Capability.Create("VertexPointTool");
 
-		[Import("VertexPointControl")] private IVertexPointControl _control;
+		[Import] private IVertexPointControl _control;
 
 		public enum VisiblePoints
 		{

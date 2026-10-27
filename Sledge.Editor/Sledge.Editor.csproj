@@ -116,7 +116,6 @@
     <ProjectReference Include="..\Sledge.BspEditor.Editing.Wf\Sledge.BspEditor.Editing.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Wf\Sledge.BspEditor.Rendering.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Tools.Wf\Sledge.BspEditor.Tools.Wf.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Wf\Sledge.BspEditor.Wf.csproj" />
     <ProjectReference Include="..\Sledge.Common.Wf\Sledge.Common.Wf.csproj" />
     <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj">

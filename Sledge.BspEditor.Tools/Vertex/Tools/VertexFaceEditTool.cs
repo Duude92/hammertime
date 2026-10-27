@@ -34,7 +34,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
     {
         public static readonly Capability VertexFaceEditToolCapability = Capability.Create("VertexFaceEditTool");
 
-        private readonly IVertexPointControl _control;
+        private readonly IControl _control;
 
         public override string OrderHint => "F";
         public override string GetName() => "Face editing";
@@ -45,7 +45,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
         [ImportingConstructor]
         public VertexFaceEditTool(
-            [Import("VertexEditFaceControl")] Lazy<IVertexPointControl> control
+            [Import("VertexEditFaceControl")] Lazy<IControl> control
         )
         {
             _control = control.Value;

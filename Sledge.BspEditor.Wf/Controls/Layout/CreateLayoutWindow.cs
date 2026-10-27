@@ -19,11 +19,11 @@ namespace Sledge.BspEditor.Controls.Layout
     [AllowToolbar(false)]
     public class CreateLayoutWindow : BaseCommand
     {
-        private readonly Lazy<MapDocumentControlHost> _host;
+        private readonly Lazy<IMapDocumentControlHost> _host;
 
         [ImportingConstructor]
         public CreateLayoutWindow(
-            [Import] Lazy<MapDocumentControlHost> host
+            [Import] Lazy<IMapDocumentControlHost> host
         )
         {
             _host = host;
@@ -34,7 +34,7 @@ namespace Sledge.BspEditor.Controls.Layout
         
         protected override Task Invoke(MapDocument document, CommandParameters parameters)
         {
-            _host.Value.CreateNewWindow();
+            (_host.Value as MapDocumentControlHost).CreateNewWindow();
             return Task.CompletedTask;
         }
     }

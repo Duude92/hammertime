@@ -7,11 +7,10 @@ using Sledge.BspEditor.Tools.Vertex.Tools;
 using Sledge.Common.Easings;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Translations;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
-    [Export]
+    [Export(typeof(IVertexPointControl))]
     [AutoTranslate]
     public partial class VertexPointControl : UserControl, IVertexPointControl
     {

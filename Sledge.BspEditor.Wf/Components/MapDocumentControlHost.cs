@@ -27,8 +27,8 @@ namespace Sledge.BspEditor.Components
 	[Export(typeof(IUIShutdownHook))]
 	[Export(typeof(IUIStartupHook))]
 	[Export(typeof(ISettingsContainer))]
-	[Export]
-	public class MapDocumentControlHost : UserControl, ISettingsContainer, IUIShutdownHook, IUIStartupHook
+	[Export(typeof(IMapDocumentControlHost))]
+	public class MapDocumentControlHost : UserControl, ISettingsContainer, IUIShutdownHook, IUIStartupHook, IMapDocumentControlHost
 	{
 		private readonly IEnumerable<Lazy<IMapDocumentControlFactory>> _controlFactories;
 		private readonly Form _shell;
@@ -82,7 +82,7 @@ namespace Sledge.BspEditor.Components
 
 		// Configs
 
-		public IEnumerable<MapDocumentControlWindowConfiguration> GetConfigurations()
+		public IEnumerable<IMapDocumentControlWindowConfiguration> GetConfigurations()
 		{
 			yield return new MapDocumentControlWindowConfiguration(null, MainWindow);
 			foreach (var window in Windows)
@@ -91,9 +91,10 @@ namespace Sledge.BspEditor.Components
 			}
 		}
 
-		public void SetConfigurations(IEnumerable<MapDocumentControlWindowConfiguration> configurations)
+		public void SetConfigurations(IEnumerable<IMapDocumentControlWindowConfiguration> configs)
 		{
-			_shell.InvokeSync(() =>
+			var configurations = configs.OfType<MapDocumentControlWindowConfiguration>().ToList();
+            _shell.InvokeSync(() =>
 			{
 				foreach (var config in configurations)
 				{

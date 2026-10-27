@@ -1,15 +1,16 @@
-﻿using System;
-using System.ComponentModel.Composition;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
+﻿using LogicAndTrick.Oy;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common.Translations;
 using Sledge.Shell;
+using System;
+using System.ComponentModel.Composition;
+using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
     [AutoTranslate]
-    [Export]
-    public partial class VertexScaleControl : UserControl
+    [Export(typeof(IVertexScaleControl))]
+    public partial class VertexScaleControl : UserControl, IVertexScaleControl
     {
         #region Translations
         
