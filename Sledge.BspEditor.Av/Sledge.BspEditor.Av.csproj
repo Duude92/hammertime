@@ -78,24 +78,6 @@
 		<GeneratedAssemblyInfoFile>..\Sledge.BspEditor\assemblyinfo.cs</GeneratedAssemblyInfoFile>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="..\Sledge.BspEditor\**\*.cs" />
-
-		<Compile Remove="..\Sledge.BspEditor\obj\**" />
-
-		<Compile Remove="obj\**" />
-		<EmbeddedResource Remove="obj\**" />
-		<None Remove="obj\**" />
-		<Compile Remove="..\Sledge.BspEditor\Components\ClipboardSidebarPanel.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Components\ClipboardSidebarPanel.Designer.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindow.Designer.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindow.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindowWF.Designer.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\ViewportWindowWF.cs" />
-	</ItemGroup>
-	<ItemGroup>
-		<None Remove="..\Sledge.BspEditor\Translations\Sledge.BspEditor.zh_cn.json" />
-	</ItemGroup>
-	<ItemGroup>
 		<Reference Include="System" />
 		<Reference Include="System.ComponentModel.Composition" />
 		<Reference Include="System.Core" />
@@ -133,59 +115,6 @@
 			<Name>Sledge.Shell</Name>
 			<Private>True</Private>
 		</ProjectReference>
-	</ItemGroup>
-	<ItemGroup>
-		<AvaloniaResource Include="Resources\**" />
-	</ItemGroup>
-	<ItemGroup>
-		<Compile Remove="..\Sledge.BspEditor\Components\IMapDocumentControl.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Components\MapDocumentContainer.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Components\MapDocumentControlHost.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\Layout\MapDocumentControlWindowConfiguration.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Controls\TableSplitControl.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Documents\BspSourceDocumentLoader.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentCollectionEditor.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentCollectionEditor.Designer.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentSelectionForm.cs" />
-		<Compile Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentSelectionForm.Designer.cs" />
-	</ItemGroup>
-	<ItemGroup>
-		<EmbeddedResource Remove="..\Sledge.BspEditor\Components\MapDocumentControlHost.resx" />
-		<EmbeddedResource Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentCollectionEditor.resx" />
-		<EmbeddedResource Remove="..\Sledge.BspEditor\Environment\Controls\EnvironmentSelectionForm.resx" />
-	</ItemGroup>
-	<ItemGroup>
-		<None Include="..\Sledge.BspEditor\app.config" />
-		<None Include="..\Sledge.BspEditor\Resources\SquareGrid.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\DottedGrid.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Delete.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Folder.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Generic.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Mdl.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Mp3.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Txt.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\File_Wav.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Group.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_NewWindow.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_SelectNone.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Copy.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Cut.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Paste.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_SelectAll.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_Ungroup.png" />
-		<Content Include="..\Sledge.BspEditor\Resources\Menu_WindowSettings.png" />
-		<Content Include="..\Sledge.BspEditor\Translations\Sledge.BspEditor.en.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="..\Sledge.BspEditor\Translations\Sledge.BspEditor.fr.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="..\Sledge.BspEditor\Translations\Sledge.BspEditor.it.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-		<Content Include="..\Sledge.BspEditor\Translations\Sledge.BspEditor.zh_cn.json">
-			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</Content>
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Avalonia" Version="11.3.4" />

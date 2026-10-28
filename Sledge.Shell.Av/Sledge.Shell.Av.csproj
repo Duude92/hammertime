@@ -91,9 +91,6 @@
     <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="Translations\Sledge.Shell.zh_cn.json" />
-  </ItemGroup>
-  <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Composition" />
@@ -107,132 +104,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Sledge.Shell\Resources\menu_close.png" />
-    <None Include="..\Sledge.Shell\Resources\menu_new.png" />
-    <None Include="..\Sledge.Shell\Resources\menu_open.png" />
-    <None Include="..\Sledge.Shell\Resources\menu_save.png" />
-    <None Include="..\Sledge.Shell\Resources\menu_saveas.png" />
-    <Content Include="..\Sledge.Shell\Resources\Menu_Export.png" />
-    <Content Include="..\Sledge.Shell\Resources\Menu_Options.png" />
-    <Content Include="..\Sledge.Shell\Translations\Sledge.Shell.en.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.Shell\Translations\Sledge.Shell.fr.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.Shell\Translations\Sledge.Shell.it.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.Shell\Translations\Sledge.Shell.zh_cn.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-	  <None Include="..\Sledge.Shell\**\*.png" />
-	  <Content Include="..\Sledge.Shell\Translations\*.json" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.Shell\Resources\arrow_down.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.Shell\Resources\arrow_up.png" />
-  </ItemGroup>
-  <ItemGroup>
     <AvaloniaResource Include="..\Sledge.Shell\Resources\**" />
-  </ItemGroup>
-  <ItemGroup>
-
-  </ItemGroup>
-  <ItemGroup>
-	  <Compile Include="..\Sledge.Shell\**\*.cs" />
-
-	  <Compile Remove="..\Sledge.Shell\obj\**" />
-	  
-	  <Compile Remove="obj\**" />
-	  <EmbeddedResource Remove="obj\**" />
-	  <None Remove="obj\**" />
-
-	  <Compile Remove="..\Sledge.Shell\Registers\**" />
-	  <EmbeddedResource Remove="..\Sledge.Shell\Registers\**" />
-	  <None Remove="..\Sledge.Shell\Registers\**" />
-	<Compile Remove="..\Sledge.Shell\Commands\OpenTranslator.cs" />
-    <Compile Remove="..\Sledge.Shell\Components\CommandMenuItemProvider.cs" />
-    <Compile Remove="..\Sledge.Shell\Components\LogComponent.cs" />
-    <Compile Remove="..\Sledge.Shell\Components\RecentFilesMenuItemProvider.cs" />
-    <Compile Remove="..\Sledge.Shell\ControlExtensions.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\ClosableTabControl.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\DockedPanel.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\DropdownButton.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\NumericUpDownEx.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\SidebarContainer.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\SidebarContainer.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\SidebarPanel.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\TextSidebarPanel.cs" />
-    <Compile Remove="..\Sledge.Shell\Controls\TextSidebarPanel.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\AddLanguageForm.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\AddLanguageForm.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\BaseForm.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\ExceptionWindow.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\ExceptionWindow.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\SaveChangesForm.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\SaveChangesForm.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\SettingsForm.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\SettingsForm.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\Shell.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\Shell.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\TranslationForm.cs" />
-    <Compile Remove="..\Sledge.Shell\Forms\TranslationForm.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Input\KeyboardState.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\BooleanEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\BooleanEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\ColorEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\ColorEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\DefaultSettingEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\DropdownEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\DropdownEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\EnumEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\EnumEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\FileAssociationsEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\FileAssociationsEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\HotkeysEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\HotkeysEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\LanguageSelectionEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\LanguageSelectionEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\NumericEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\NumericEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\SliderEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\SliderEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\TextEditor.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\Editors\TextEditor.Designer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\LayoutSettingsContainer.cs" />
-    <Compile Remove="..\Sledge.Shell\Settings\SettingsProvider.cs" />
-    <Compile Remove="..\Sledge.Shell\SingleInstance.cs" />
-    <Compile Remove="..\Sledge.Shell\Startup.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Remove="..\Sledge.Shell\Controls\ClosableTabControl.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Controls\SidebarContainer.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Controls\TextSidebarPanel.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\AddLanguageForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\BaseForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\ExceptionWindow.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\SaveChangesForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\SettingsForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\Shell.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Forms\TranslationForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\BooleanEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\ColorEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\DefaultSettingEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\DropdownEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\EnumEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\FileAssociationsEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\HotkeysEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\LanguageSelectionEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\NumericEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\SliderEditor.resx" />
-    <EmbeddedResource Remove="..\Sledge.Shell\Settings\Editors\TextEditor.resx" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="..\Sledge.Shell\Resources\Menu_Export.png" />
-    <None Remove="..\Sledge.Shell\Resources\Menu_Options.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.4" />

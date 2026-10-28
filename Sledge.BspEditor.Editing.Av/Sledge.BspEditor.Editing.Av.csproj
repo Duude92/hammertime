@@ -77,19 +77,6 @@
   <PropertyGroup>
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
-	<ItemGroup>
-		<Compile Include="..\Sledge.BspEditor.Editing\**\*.cs" />
-
-		<Compile Remove="..\Sledge.BspEditor.Editing\obj\**" />
-
-		<Compile Remove="obj\**" />
-		<EmbeddedResource Remove="obj\**" />
-		<None Remove="obj\**" />
-	</ItemGroup>
-  <ItemGroup>
-    <None Remove="..\Sledge.BspEditor.Editing\Resources\Menu_Interrupt.png" />
-    <None Remove="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.zh_cn.json" />
-  </ItemGroup>
   <ItemGroup>
     <Reference Include="Sledge.Formats.Map">
       <HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
@@ -165,109 +152,5 @@
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Resources/**" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Remove="..\Sledge.BspEditor.Editing\Commands\OpenAboutWindow.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Commands\PasteSpecial.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Compile\CompileOutputComponent.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.Designer.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.cs" />
-    <Compile Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.Designer.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\AboutDialog.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\CheckForProblemsDialog.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\EntityReportDialog.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\MapInformationDialog.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\MapTreeWindow.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\PasteSpecialDialog.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupEditForm.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupPanel.resx" />
-    <EmbeddedResource Remove="..\Sledge.BspEditor.Editing\Components\Visgroup\VisgroupSidebarPanel.resx" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Editing\app.config" />
-    <None Include="..\Sledge.BspEditor.Editing\Resources\Button_ColourPicker.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_AutosizeViews.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Carve.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelection2D.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelection3D.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CenterSelectionAll.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_CheckForProblems.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_EntityReport.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_GoToBrushID.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_GoToCoordinates.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideClipTextures.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideNullTextures.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideSelected.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_HideUnselected.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Hollow.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_LoadPointfile.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_MapProperties.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ObjectProperties.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_PasteSpecial.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_QuickLoadPointfile.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Redo.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Interrupt.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Run.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowBrushID.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowHidden.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowInformation.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_ShowLogicalTree.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_SnapSelection.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_SnapSelectionIndividual.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TextureLock.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TextureScalingLock.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TieToEntity.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_TieToWorld.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Transform.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_Undo.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Resources\Menu_UnloadPointfile.png" />
-    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.en.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.zh_cn.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="..\Sledge.BspEditor.Editing\Specifications\Goldsource.vdf">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.fr.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Sledge.BspEditor.Editing\Translations\Sledge.BspEditor.Editing.it.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Sledge.BspEditor.Editing\Resources\sledge_large.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Update="..\Sledge.BspEditor.Editing\Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Update="..\Sledge.BspEditor.Editing\Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
 </Project>
