@@ -28,7 +28,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 {
 	[AutoTranslate]
 	[Export(typeof(VertexSubtool))]
-	public class VertexPointTool : VertexSubtool
+	public class VertexPointTool : VertexSubtool, IControl
 	{
 		public static readonly Capability VertexPointToolCapability = Capability.Create("VertexPointTool");
 

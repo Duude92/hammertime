@@ -12,7 +12,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
     [Export(typeof(IVertexPointControl))]
     [AutoTranslate]
-    public partial class VertexPointControl : UserControl, IVertexPointControl
+    public partial class VertexPointControl : UserControl, IVertexPointControl, IControl
     {
         public bool AutomaticallyMerge
         {
