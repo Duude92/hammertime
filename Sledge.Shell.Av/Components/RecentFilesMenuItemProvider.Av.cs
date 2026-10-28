@@ -120,7 +120,7 @@ namespace Sledge.Shell.Components
             public string ID => $"Sledge.Shell.RecentFile[{_index}]";
             public string Name => System.IO.Path.GetFileName(_file.Location);
             public string Description => _file.Location;
-            public IImage Icon => GetIcon(_index + 1);
+            public object Icon => GetIcon(_index + 1);
             public bool AllowedInToolbar => false;
             public string Section => "File";
             public string Path => "";
