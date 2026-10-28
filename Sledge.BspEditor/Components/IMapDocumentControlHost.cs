@@ -5,7 +5,7 @@ namespace Sledge.BspEditor.Components
 {
     public interface IMapDocumentControlHost
     {
-        public static IMapDocumentControlHost Instance { get; }
+        public static IMapDocumentControlHost Instance { get; set; }
 
         public void SetConfigurations(IEnumerable<IMapDocumentControlWindowConfiguration> configurations);
         public IEnumerable<IMapDocumentControlWindowConfiguration> GetConfigurations();

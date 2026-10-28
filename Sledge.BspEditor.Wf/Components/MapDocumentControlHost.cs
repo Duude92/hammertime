@@ -50,6 +50,7 @@ namespace Sledge.BspEditor.Components
 		{
 			_controlFactories = controlFactories;
 			_shell = shell;
+			IMapDocumentControlHost.Instance = this;
 		}
 
 		public void OnUIStartup()
