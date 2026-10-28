@@ -153,7 +153,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override IEnumerable<Subscription> Subscribe()
 		{
-			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 			{
 				b.Clear();
 				b.AddCallback(String.Format(CreateObject, _activeEntity), () => CreateEntity(_location));

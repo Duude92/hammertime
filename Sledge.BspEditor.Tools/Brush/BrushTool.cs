@@ -109,7 +109,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			{
 				_updatePreview = true;
 			});
-			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", x =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", x =>
 			{
 				x.Clear();
 				x.AddCallback(String.Format(CreateObject, _activeBrush?.Name), () =>

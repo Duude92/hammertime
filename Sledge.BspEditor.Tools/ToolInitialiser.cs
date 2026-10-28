@@ -11,7 +11,7 @@ namespace Sledge.BspEditor.Tools
     {
         public Task OnInitialise()
         {
-            Oy.Subscribe<IMapViewport>("IMapViewport:Created", IMapViewportCreated);
+            Oy.Subscribe<IMapViewport>("MapViewport:Created", IMapViewportCreated);
             return Task.CompletedTask;
         }
 

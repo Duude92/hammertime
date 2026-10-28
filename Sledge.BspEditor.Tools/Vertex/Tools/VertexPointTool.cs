@@ -169,7 +169,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 				}
 			});
 
-			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 			{
 				b.Clear();
 				b.AddCommand("BspEditor:Edit:Paste");

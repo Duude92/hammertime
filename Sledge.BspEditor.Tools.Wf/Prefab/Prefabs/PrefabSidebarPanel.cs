@@ -7,26 +7,13 @@ using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Translations;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Sledge.Formats.Map.Formats;
 using static Sledge.Shell.ControlExtensions;
-using System.ComponentModel.Composition.Hosting;
 using System.IO;
-using Sledge.BspEditor.Modification.Operations.Selection;
-using Sledge.BspEditor.Modification.Operations.Tree;
-using System.Drawing;
-using System.Xml.Linq;
-using Sledge.BspEditor.Modification.Operations.Mutation;
-using System.Numerics;
-using Newtonsoft.Json.Linq;
-using Sledge.BspEditor.Primitives.MapObjects;
-using Sledge.BspEditor.Primitives;
-using System.Reflection;
 
 namespace Sledge.BspEditor.Tools.Prefab
 {
@@ -35,13 +22,10 @@ namespace Sledge.BspEditor.Tools.Prefab
 	[Export(typeof(IInitialiseHook))]
 	[OrderHint("A")]
 
-
 	public partial class PrefabSidebarPanel : UserControl, ISidebarComponent, IInitialiseHook
 	{
 		private WeakReference<MapDocument> _activeDocument = new WeakReference<MapDocument>(null);
-
 		public string Title => "Prefabs";
-
 		public object Control => this;
 		private string[] _files = null;
 		private WorldcraftPrefabLibrary _activeWorldcraftPrefabLibrary;

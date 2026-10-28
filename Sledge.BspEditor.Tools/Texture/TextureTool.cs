@@ -102,7 +102,7 @@ namespace Sledge.BspEditor.Tools.Texture
 
         protected override IEnumerable<Subscription> Subscribe()
         {
-            yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
+            yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
             {
                 b.Intercepted = true;
             });

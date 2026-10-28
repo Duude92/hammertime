@@ -63,11 +63,12 @@ namespace Sledge.BspEditor.Tools.Prefab
 
 		public PrefabTool()
 		{
-			_state = new BoxDraggableState(this);
-
-			_state.BoxColour = Color.Turquoise;
-			_state.FillColour = Color.FromArgb(_selectionBoxBackgroundOpacity, Color.Green);
-			_state.State.Changed += BoxChanged;
+            _state = new BoxDraggableState(this)
+            {
+                BoxColour = Color.Turquoise,
+                FillColour = Color.FromArgb(_selectionBoxBackgroundOpacity, Color.Green)
+            };
+            _state.State.Changed += BoxChanged;
 			States.Add(_state);
 			Usage = ToolUsage.Both;
 
@@ -156,7 +157,7 @@ namespace Sledge.BspEditor.Tools.Prefab
 		//protected override IEnumerable<Subscription> Subscribe()
 		//{
 		//	//yield return null;
-		//	//yield return Oy.Subscribe<RightClickMenuBuilder>("IMapViewport:RightClick", b =>
+		//	//yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
 		//	//{
 		//	//	b.AddCommand("PrefabTool:CreatePrefab");
 		//	//});

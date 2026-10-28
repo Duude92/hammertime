@@ -177,7 +177,7 @@ namespace Sledge.BspEditor.Tools.Selection
 					if (x.HasDataChanges && x.AffectedData.Any(d => d is SelectionOptions)) IgnoreGroupingPossiblyChanged(document);
 				}
 			});
-			yield return Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 			{
 				var camera = b.Viewport.Viewport.Camera;
 				var document = GetDocument();

@@ -45,7 +45,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			Properties = new Dictionary<string, string>();
 		}
 		private Subscription _subscription;
-		private void Subscribe() => _subscription = Oy.Subscribe<IMenuBuilder>("IMapViewport:RightClick", b =>
+		private void Subscribe() => _subscription = Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 		{
 			MenuBuilderSubscribe(b);
 		});
