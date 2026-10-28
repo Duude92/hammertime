@@ -6,7 +6,7 @@
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Rendering</RootNamespace>
-    <AssemblyName>Sledge.Rendering</AssemblyName>
+    <AssemblyName>Sledge.Rendering.Av</AssemblyName>
     <TargetFramework>net6.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
