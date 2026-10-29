@@ -1,4 +1,5 @@
 ﻿using SharpDX.Direct3D;
+using Sledge.Common;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Interfaces;
 using Sledge.Rendering.Pipelines;
@@ -11,7 +12,6 @@ using System.Diagnostics;
 using System.Linq;
 using System.Numerics;
 using System.Threading;
-using System.Windows.Forms;
 using Veldrid;
 
 namespace Sledge.Rendering.Engine
@@ -23,6 +23,7 @@ namespace Sledge.Rendering.Engine
 		public static EngineInterface Interface => Instance._engineInterface.Value;
 		[Import] private Lazy<EngineInterface> _engineInterface;
 		[Import] private IViewportFactory _viewportFactory;
+		[Import("Shell", typeof(IForm))] private IForm _shell;
         public GraphicsDevice Device { get; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
@@ -121,7 +122,7 @@ namespace Sledge.Rendering.Engine
 			AddPipeline(new OverlayPipeline());
 			AddPipeline(new ShadowOverlayPipeline(_lightData));
 
-			Application.ApplicationExit += Shutdown;
+			_shell.ApplicationExit += Shutdown;
 		}
 
 		private void DetectFeatures(GraphicsDevice device)
@@ -131,8 +132,9 @@ namespace Sledge.Rendering.Engine
 			var fl = dxd?.FeatureLevel ?? FeatureLevel.Level_10_0; // Just assume it's DX10, whatever
 			if (fl < FeatureLevel.Level_10_0)
 			{
-				MessageBox.Show($"Sledge requires DirectX 10, but your computer only has version {fl}.", "Unsupported graphics card!");
-				Environment.Exit(1);
+                //MessageBox.Show($"Sledge requires DirectX 10, but your computer only has version {fl}.", "Unsupported graphics card!");
+                throw new NotSupportedException($"Sledge requires DirectX 10, but your computer only has version {fl}.");
+                Environment.Exit(1);
 			}
 			Features.FeatureLevel = fl;
 		}
@@ -172,7 +174,7 @@ namespace Sledge.Rendering.Engine
 		private void Shutdown(object sender, EventArgs e)
 		{
 			Dispose();
-			Application.ApplicationExit -= Shutdown;
+			_shell.ApplicationExit -= Shutdown;
 		}
 
 		// Render loop
