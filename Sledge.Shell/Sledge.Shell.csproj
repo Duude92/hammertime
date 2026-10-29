@@ -7,8 +7,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Shell</RootNamespace>
     <AssemblyName>Sledge.Shell</AssemblyName>
-    <TargetFramework>net6.0-windows7.0</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net6.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
     <Platforms>AnyCPU;x86;x64</Platforms>
@@ -111,8 +110,6 @@
     <Compile Remove="Components\LogComponent.Av.cs" />
     <Compile Remove="Components\RecentFilesMenuItemProvider.Av.cs" />
     <Compile Remove="ControlExtensionsAv.cs" />
-    <Compile Remove="Controls\DockedPanelAv.cs" />
-    <Compile Remove="Controls\SidebarPanelAv.cs" />
     <Compile Remove="Forms\AddLanguageForm.axaml.cs" />
     <Compile Remove="Forms\BaseFormAv.cs" />
     <Compile Remove="Forms\ExceptionWindowAv.axaml.cs" />

@@ -118,10 +118,7 @@
     <ProjectReference Include="..\Sledge.BspEditor.Tools.Wf\Sledge.BspEditor.Tools.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Wf\Sledge.BspEditor.Wf.csproj" />
     <ProjectReference Include="..\Sledge.Common.Wf\Sledge.Common.Wf.csproj" />
-    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj">
-      <Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>
-      <Name>Sledge.Shell</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Shell.Wf\Sledge.Shell.Wf.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy" Version="1.2.0" />
