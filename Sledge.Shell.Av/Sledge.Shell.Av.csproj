@@ -122,6 +122,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Forms\BaseFormAv.cs">
