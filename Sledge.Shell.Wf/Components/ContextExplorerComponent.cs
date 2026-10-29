@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel.Composition;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -7,8 +6,6 @@ using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
-using Sledge.Common.Translations;
-using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace Sledge.Shell.Components
 {
@@ -36,7 +33,7 @@ namespace Sledge.Shell.Components
 
             if (!_control.IsHandleCreated) return;
 
-            _control.BeginInvoke((MethodInvoker) delegate
+            _control.BeginInvoke(() =>
             {
                 _control.BeginUpdate();
                 _control.Items.Clear();
