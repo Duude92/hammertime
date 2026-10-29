@@ -41,5 +41,11 @@ namespace Sledge.Common
             if (!control.IsHandleCreated) return;
             control.BeginInvoke(action);
         }
+        public static async Task<DialogResult> ShowDialogAsync(this IForm form)
+        {
+            await Task.Yield();
+            return form.ShowDialog();
+        }
+
     }
 }

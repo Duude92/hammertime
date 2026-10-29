@@ -11,7 +11,9 @@ namespace Sledge.Common
         Retry,
         Ignore,
         Yes,
-        No
+        No,
+        TryAgain = 10,
+        Continue = 11
     }
     public interface IControl
     {
