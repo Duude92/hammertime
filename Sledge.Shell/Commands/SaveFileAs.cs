@@ -1,11 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.Composition;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
@@ -13,8 +5,15 @@ using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
+using Sledge.Shell.Controls;
 using Sledge.Shell.Properties;
 using Sledge.Shell.Registers;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Sledge.Shell.Commands
 {
@@ -28,8 +27,9 @@ namespace Sledge.Shell.Commands
 	public class SaveFileAs : ICommand, ISettingsContainer
 	{
 		private readonly Lazy<DocumentRegister> _documentRegister;
+        [Import("SaveFileDialogFactory")] private IFileDialogFactory _saveFileDialogFactory;
 
-		public string Name { get; set; } = "Save As...";
+        public string Name { get; set; } = "Save As...";
 		public string Details { get; set; } = "Save As...";
 		string ISettingsContainer.Name => "Sledge.Shell.Commands.SaveFileAs";
 
@@ -65,10 +65,14 @@ namespace Sledge.Shell.Commands
 				{
 					filterIndex = filter.FindIndex(f => f.Contains(_lastExtension)) + 1;
 				}
-
-				using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter), FilterIndex = filterIndex })
-				{
-					if (sfd.ShowDialog() != DialogResult.OK) return;
+				var sfd = _saveFileDialogFactory.CreateFileDialog(d =>
+                {
+                    d.Filter = String.Join("|", filter);
+                    d.FilterIndex = filterIndex;
+                });
+                //using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter), FilterIndex = filterIndex })
+                {
+					if (sfd.ShowDialog() != Common.DialogResult.OK) return;
 					filename = sfd.FileName;
 					_lastExtension = Path.GetExtension(filename);
 				}

@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.Composition;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
+﻿using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
+using Sledge.Shell.Controls;
 using Sledge.Shell.Properties;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Sledge.Shell.Commands
 {
@@ -24,6 +24,8 @@ namespace Sledge.Shell.Commands
     public class OpenFile : ICommand
     {
         private readonly IEnumerable<Lazy<IDocumentLoader>> _loaders;
+        [Import("OpenFileDialogFactory")] private IFileDialogFactory _openFildeDialog;
+
 
         public string Name { get; set; } = "Open";
         public string Details { get; set; } = "Open...";
@@ -43,9 +45,14 @@ namespace Sledge.Shell.Commands
         {
             var filter = _loaders.Select(x => x.Value).Select(x => x.FileTypeDescription + "|" + String.Join(";", x.SupportedFileExtensions.SelectMany(e => e.Extensions).Select(e => "*" + e))).ToList();
             filter.Add("All files|*.*");
-            using (var ofd = new OpenFileDialog { Filter = String.Join("|", filter)})
+
+            var ofd = _openFildeDialog.CreateFileDialog(d =>
             {
-                if (ofd.ShowDialog() != DialogResult.OK) return;
+                d.Filter = String.Join("|", filter);
+            });
+            //using (var ofd = new OpenFileDialog { Filter = String.Join("|", filter)})
+            {
+                if (ofd.ShowDialog() != Common.DialogResult.OK) return;
 
                 await Oy.Publish("Command:Run", new CommandMessage("Internal:OpenDocument", new
                 {

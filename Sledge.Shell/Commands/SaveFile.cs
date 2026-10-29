@@ -1,17 +1,15 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
+using Sledge.Shell.Controls;
 using Sledge.Shell.Properties;
 using Sledge.Shell.Registers;
 
@@ -26,6 +24,7 @@ namespace Sledge.Shell.Commands
     public class SaveFile : ICommand
     {
         private readonly Lazy<DocumentRegister> _documentRegister;
+        [Import("SaveFileDialogFactory")]private IFileDialogFactory _saveFileDialogFactory;
 
         public string Name { get; set; } = "Save";
         public string Details { get; set; } = "Save";
@@ -56,9 +55,13 @@ namespace Sledge.Shell.Commands
                         .Select(x => x.Description + "|" + String.Join(";", x.Extensions.Select(ex => "*" + ex)))
                         .ToList();
 
-                    using (var sfd = new SaveFileDialog {Filter = String.Join("|", filter)})
+                    var sfd = _saveFileDialogFactory.CreateFileDialog(d =>
                     {
-                        if (sfd.ShowDialog() != DialogResult.OK) return;
+                        d.Filter = String.Join("|", filter);
+                    });
+                    //using (var sfd = new SaveFileDialog {Filter = String.Join("|", filter)})
+                    {
+                        if (sfd.ShowDialog() != Common.DialogResult.OK) return;
                         filename = sfd.FileName;
                     }
                 }

@@ -4,7 +4,6 @@ using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
@@ -12,6 +11,7 @@ using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
+using Sledge.Shell.Controls;
 using Sledge.Shell.Properties;
 
 namespace Sledge.Shell.Commands
@@ -32,8 +32,9 @@ namespace Sledge.Shell.Commands
 
 		private string _lastExtension = null;
 		public bool ValuesLoaded { get; private set; } = false;
+		[Import("SaveFileDialogFactory")] private IFileDialogFactory _saveFileDialogFactory;
 
-		[ImportingConstructor]
+        [ImportingConstructor]
 		public Export([ImportMany] IEnumerable<Lazy<IDocumentLoader>> loaders)
 		{
 			_loaders = loaders;
@@ -59,16 +60,20 @@ namespace Sledge.Shell.Commands
 					filterIndex = filter.FindIndex(f => f.Contains(_lastExtension)) + 1;
 				}
 
-
-				using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter), FilterIndex = filterIndex })
-				{
-					if (sfd.ShowDialog() == DialogResult.OK)
+				var sfd = _saveFileDialogFactory.CreateFileDialog(d =>
+                {
+                    d.Filter = String.Join("|", filter);
+                    d.FilterIndex = filterIndex;
+                });
+                //using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter), FilterIndex = filterIndex })
+                {
+					if (sfd.ShowDialog() == Common.DialogResult.OK)
 					{
 						var loader = loaders.FirstOrDefault(x => x.CanLoad(doc.FileName));
 						if (loader != null)
 						{
 							await Oy.Publish("Document:BeforeSave", doc);
-							await loader.Save(doc, sfd.FileName);
+                            await loader.Save(doc, sfd.FileName);
 
 						}
 						_lastExtension = Path.GetExtension(sfd.FileName);
