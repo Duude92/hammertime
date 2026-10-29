@@ -1,36 +1,12 @@
-﻿using System;
+﻿using Sledge.Common;
+using System;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using DialogResult = Sledge.Common.DialogResult;
 namespace Sledge.Shell
 {
     public static class ControlExtensions
     {
-        /// <summary>
-        /// Invoke a delegate synchronously on the UI thread.
-        /// Blocks the UI until complete. Use with caution.
-        /// </summary>
-        /// <param name="control">The control to invoke upon</param>
-        /// <param name="action">The delegate to run</param>
-        public static void InvokeSync(this Control control, Action action)
-        {
-            if (control.InvokeRequired) control.Invoke(new MethodInvoker(() => action()));
-            else action();
-        }
-        
-        /// <summary>
-        /// Invoke a delegate asynchronously on the UI thread and return an awaitable task.
-        /// Awaiting the task will block the UI until complete. Use with caution.
-        /// </summary>
-        /// <param name="control">The control to invoke upon</param>
-        /// <param name="action">The delegate to run</param>
-        /// <returns>The task that will resolve once the delegate is complete</returns>
-        public static async Task InvokeAsync(this Control control, Action action)
-        {
-            var asr = control.BeginInvoke(action);
-            await Task.Factory.FromAsync(asr, control.EndInvoke);
-        }
-        
         /// <summary>
         /// Invoke a delegate asynchronously on the UI thread and return immediately.
         /// The delegate will run at some unknown time. Use carefully.
@@ -70,12 +46,7 @@ namespace Sledge.Shell
         public static async Task<DialogResult> ShowDialogAsync(this Form form)
         {
             await Task.Yield();
-            return form.ShowDialog();
-        }
-        public static async Task<DialogResult> ShowDialogAsync(this IForm form)
-        {
-            await Task.Yield();
-            return form.ShowDialog();
+            return (DialogResult)form.ShowDialog();
         }
     }
 }

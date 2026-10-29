@@ -1,4 +1,5 @@
 ﻿using LogicAndTrick.Oy;
+using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
@@ -22,9 +23,10 @@ namespace Sledge.Shell.Forms
 	/// </summary>
 	[Export]
 	[Export("Shell", typeof(Form))]
+	[Export("Shell", typeof(IForm))]
 	[Export(typeof(ISettingsContainer))]
 	[AutoTranslate]
-	internal partial class Shell : BaseForm, ISettingsContainer
+	internal partial class Shell : BaseForm, ISettingsContainer, IForm
 	{
 		private readonly object _lock = new object();
 
@@ -58,8 +60,13 @@ namespace Sledge.Shell.Forms
             AllowDrop = true;
             this.DragEnter += Shell_DragEnter;
             this.DragDrop += Shell_DragDrop;
-
         }
+        public event EventHandler ApplicationExit
+		{
+			add => Application.ApplicationExit += value;
+            remove => Application.ApplicationExit -= value;
+        }
+
 
         private async void Shell_DragDrop(object sender, DragEventArgs e)
         {
@@ -241,7 +248,7 @@ namespace Sledge.Shell.Forms
 			var unsaved = _documentRegister.Value.OpenDocuments.Where(x => x.HasUnsavedChanges).ToList();
 			if (!unsaved.Any()) return true; // nothing unsaved
 
-			DialogResult result;
+			Common.DialogResult result;
 
 			using (var d = new SaveChangesForm(unsaved))
 			{
@@ -251,10 +258,10 @@ namespace Sledge.Shell.Forms
 			}
 
 			// Don't continue
-			if (result == DialogResult.Cancel) return false;
+			if (result == Common.DialogResult.Cancel) return false;
 
 			// Discard changes and continue
-			if (result == DialogResult.No) return true;
+			if (result == Common.DialogResult.No) return true;
 
 			// Save changes and continue
 			foreach (var doc in unsaved)
@@ -363,13 +370,13 @@ namespace Sledge.Shell.Forms
 			if (doc.HasUnsavedChanges)
 			{
 				var r = MessageBox.Show(this, String.Format(SaveChangesToFile, doc.Name), UnsavedChanges, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-				if (r == DialogResult.Cancel)
+				if (r == System.Windows.Forms.DialogResult.Cancel)
 				{
 					msg.Cancel();
 					return;
 				}
 
-				if (r == DialogResult.Yes)
+				if (r == System.Windows.Forms.DialogResult.Yes)
 				{
 					if (!await SaveDocument(doc))
 					{
@@ -394,7 +401,7 @@ namespace Sledge.Shell.Forms
 
 				using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter) })
 				{
-					if (sfd.ShowDialog() != DialogResult.OK) return false;
+					if (sfd.ShowDialog() != System.Windows.Forms.DialogResult.OK) return false;
 					filename = sfd.FileName;
 				}
 			}
@@ -450,8 +457,12 @@ namespace Sledge.Shell.Forms
 			store.Set("OpenLastFiles", _openLastFiles);
 		}
 
+        Common.DialogResult IForm.ShowDialog()
+        {
+			return (Common.DialogResult)this.ShowDialog();
+        }
 
-		private class LoadedDocument
+        private class LoadedDocument
 		{
 			public string Loader { get; set; }
 			public string FileName { get; set; }
