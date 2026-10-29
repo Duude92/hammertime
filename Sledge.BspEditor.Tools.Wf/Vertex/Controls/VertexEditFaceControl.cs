@@ -2,8 +2,8 @@
 using System.ComponentModel.Composition;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
+using Sledge.Common;
 using Sledge.Common.Translations;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {

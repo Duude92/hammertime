@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Vertex.Selection;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 
 namespace Sledge.BspEditor.Tools.Vertex.Tools
 {
@@ -21,7 +22,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
         
         public override object GetIcon() => null;
         public abstract Task SelectionChanged();
-        public abstract T GetControl<T>() where T : IControl;
+        public abstract T GetControl<T>() where T : IVertexSubControl;
         public string Title { get; set; }
 
         protected void Invalidate()

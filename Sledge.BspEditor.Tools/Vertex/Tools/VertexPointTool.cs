@@ -12,6 +12,7 @@ using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Vertex.Selection;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common;
 using Sledge.Common.Logging;
 using Sledge.Common.Shell.Documents;
@@ -28,7 +29,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 {
 	[AutoTranslate]
 	[Export(typeof(VertexSubtool))]
-	public class VertexPointTool : VertexSubtool, IControl
+	public class VertexPointTool : VertexSubtool, IVertexSubControl
 	{
 		public static readonly Capability VertexPointToolCapability = Capability.Create("VertexPointTool");
 

@@ -5,6 +5,8 @@ using System.Linq;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex.Tools;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
+using Sledge.Common;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
@@ -79,9 +81,9 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
             }
 
             ControlPanel.Text = t.Title;
-            if (t.GetControl<IControl>() != null)
+            if (t.GetControl<IVertexSubControl>() != null)
             {
-                var control = t.GetControl<IControl>() as Control;
+                var control = t.GetControl<IVertexSubControl>() as Control;
                 ControlPanel.Controls.Add(control);
                 ControlPanel.Height = control.PreferredSize.Height;
                 control.Dock = DockStyle.Top;

@@ -1,7 +1,7 @@
 ﻿using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
+using Sledge.Common;
 using Sledge.Common.Translations;
-using Sledge.Shell;
 using System;
 using System.ComponentModel.Composition;
 using System.Windows.Forms;
