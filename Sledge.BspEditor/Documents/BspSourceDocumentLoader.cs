@@ -14,12 +14,12 @@ using Sledge.BspEditor.Primitives;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Providers;
 using Sledge.BspEditor.Providers.Processors;
+using Sledge.Common;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
 using Sledge.Common.Transport;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Documents
 {
@@ -33,7 +33,7 @@ namespace Sledge.BspEditor.Documents
 		private IEnumerable<Lazy<IBspSourceProvider>> _providers;
 		private readonly IEnumerable<Lazy<IBspSourceProcessor>> _processors;
 		private readonly Lazy<EnvironmentRegister> _environments;
-		private readonly Lazy<Form> _shell;
+		private readonly Lazy<IForm> _shell;
 
 		/// <inheritdoc />
 		public string FileTypeDescription { get; set; }
@@ -51,7 +51,7 @@ namespace Sledge.BspEditor.Documents
 			[ImportMany] IEnumerable<Lazy<IBspSourceProvider>> providers,
 			[ImportMany] IEnumerable<Lazy<IBspSourceProcessor>> processors,
 			[Import] Lazy<EnvironmentRegister> environments,
-			[Import("Shell")] Lazy<Form> shell
+			[Import("Shell")] Lazy<IForm> shell
 		)
 		{
 			_providers = providers;
@@ -115,16 +115,16 @@ namespace Sledge.BspEditor.Documents
 			}
 			else if (envs.Count > 1)
 			{
-				DialogResult result = DialogResult.Cancel;
+				Common.DialogResult result = Common.DialogResult.Cancel;
 				await _shell.Value.InvokeAsync(() =>
 				{
 					using (var esf = new EnvironmentSelectionForm(envs))
 					{
-						result = esf.ShowDialog();
-						if (result == DialogResult.OK) chosenEnvironment = esf.SelectedEnvironment;
+						result =(Common.DialogResult)esf.ShowDialog();
+						if (result == Common.DialogResult.OK) chosenEnvironment = esf.SelectedEnvironment;
 					}
 				});
-				if (result != DialogResult.OK) return null;
+				if (result != Common.DialogResult.OK) return null;
 			}
 
 			if (chosenEnvironment?.ID != null) return _environments.Value.GetEnvironment(chosenEnvironment.ID);
@@ -156,9 +156,9 @@ namespace Sledge.BspEditor.Documents
 			{
 				//TODO: Open anyway without collection of classes
 				var result = MessageBox.Show("No FGD file specified\nOpen settings?", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
-				if (result == DialogResult.Cancel)
+				if (result == System.Windows.Forms.DialogResult.Cancel)
 					return null;
-				if (result == DialogResult.Yes)
+				if (result == System.Windows.Forms.DialogResult.Yes)
 				{
 					await Oy.Publish("Command:Run", new CommandMessage("Tools:Settings"));
 					return null;

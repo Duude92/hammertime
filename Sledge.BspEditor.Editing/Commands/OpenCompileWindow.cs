@@ -6,7 +6,6 @@ using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Editing.Components.Compile;
 using Sledge.BspEditor.Editing.Components.Compile.Profiles;
 using Sledge.BspEditor.Editing.Components.Compile.Specification;
 using Sledge.BspEditor.Editing.DialogApi;
@@ -15,7 +14,7 @@ using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
-using Sledge.Shell;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Editing.Commands
 {
@@ -53,7 +52,7 @@ namespace Sledge.BspEditor.Editing.Commands
 
             var cd = _compileDialogFactory.Value.Create(spec, _buildProfileRegister.Value);
             {
-                if (await cd.ShowDialogAsync() == DialogResult.OK)
+                if (await cd.ShowDialogAsync() == Common.DialogResult.OK)
                 {
                     var arguments = cd.SelectedBatchArguments;
                     var batch = await document.Environment.CreateBatch(arguments, new BatchOptions());

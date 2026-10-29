@@ -17,6 +17,7 @@ using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Vertex.Selection;
+using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;

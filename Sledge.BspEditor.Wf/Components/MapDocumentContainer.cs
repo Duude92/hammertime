@@ -4,11 +4,11 @@ using System.Linq;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Controls;
-using Sledge.Shell;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Components
 {
-    public class MapDocumentContainer : UserControl
+    public class MapDocumentContainer : UserControl, IControl
     {
         public int WindowID { get; }
         public TableSplitControl Table { get; }

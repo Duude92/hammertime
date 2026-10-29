@@ -1,5 +1,6 @@
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
+using Sledge.Common;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Hotkeys;
@@ -15,13 +16,13 @@ namespace Sledge.Shell.Commands
     [MenuItem("File", "", "Exit", "M")]
     public class Exit : ICommand
     {
-        private readonly Forms.Shell _shell;
+        private readonly IForm _shell;
 
         public string Name { get; set; } = "Exit";
         public string Details { get; set; } = "Exit";
 
         [ImportingConstructor]
-        internal Exit([Import] Forms.Shell shell)
+        internal Exit([Import("Shell")] IForm shell)
         {
             _shell = shell;
         }

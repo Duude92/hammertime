@@ -7,9 +7,9 @@ using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Editing.Components.Compile.Profiles;
 using Sledge.BspEditor.Editing.Components.Compile.Specification;
 using Sledge.BspEditor.Editing.DialogApi;
+using Sledge.Common;
 using Sledge.Common.Translations;
 using Sledge.QuickForms;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Editing.Components.Compile
 {

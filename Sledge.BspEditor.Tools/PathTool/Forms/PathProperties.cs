@@ -7,14 +7,14 @@ using static Sledge.BspEditor.Tools.Draggable.PathState;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using System.ComponentModel.Composition;
-using static Sledge.Shell.ControlExtensions;
 using LogicAndTrick.Oy;
 using System.ComponentModel;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Tools.PathTool.Forms
 {
 	[Export(typeof(IDialog))]
-	public partial class PathProperties : Form, IDialog
+	public partial class PathProperties : Form, IDialog, IControl
 	{
 		private Vector3 _position;
 		private PathState _state;
