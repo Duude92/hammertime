@@ -39,7 +39,7 @@ namespace Sledge.BspEditor.Components
             else
             {
                 var focused = MapDocumentControls.FirstOrDefault(x => x.Control.IsFocused);
-                if (focused != null) Table.FocusOn(focused.Control.Control);
+                if (focused != null) Table.FocusOn((Control)focused.Control.Control);
             }
         }
 
@@ -55,7 +55,7 @@ namespace Sledge.BspEditor.Components
             }
 
             MapDocumentControls.Add(new CellReference(control, column, row));
-            Table.Controls.Add(control.Control, column, row);
+            Table.Controls.Add((Control)control.Control, column, row);
         }
 
         protected override void Dispose(bool disposing)

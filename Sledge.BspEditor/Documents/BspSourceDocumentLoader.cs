@@ -3,9 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
-using System.Runtime;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Environment;
 using Sledge.BspEditor.Environment.Controls;
@@ -16,7 +14,6 @@ using Sledge.BspEditor.Providers;
 using Sledge.BspEditor.Providers.Processors;
 using Sledge.Common;
 using Sledge.Common.Shell.Commands;
-using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
 using Sledge.Common.Transport;
@@ -46,7 +43,10 @@ namespace Sledge.BspEditor.Documents
 
 		private static int _untitled = 1;
 
-		[ImportingConstructor]
+        [Import] private IEnvironmentSelectionFormFactory _environmentSelectionFormFactory;
+
+
+        [ImportingConstructor]
 		public BspSourceDocumentLoader(
 			[ImportMany] IEnumerable<Lazy<IBspSourceProvider>> providers,
 			[ImportMany] IEnumerable<Lazy<IBspSourceProcessor>> processors,
@@ -115,16 +115,16 @@ namespace Sledge.BspEditor.Documents
 			}
 			else if (envs.Count > 1)
 			{
-				Common.DialogResult result = Common.DialogResult.Cancel;
+				DialogResult result = DialogResult.Cancel;
 				await _shell.Value.InvokeAsync(() =>
 				{
-					using (var esf = new EnvironmentSelectionForm(envs))
+					var esf = _environmentSelectionFormFactory.Create(envs);
 					{
-						result =(Common.DialogResult)esf.ShowDialog();
-						if (result == Common.DialogResult.OK) chosenEnvironment = esf.SelectedEnvironment;
+						result = esf.ShowDialog();
+						if (result == DialogResult.OK) chosenEnvironment = esf.SelectedEnvironment;
 					}
 				});
-				if (result != Common.DialogResult.OK) return null;
+				if (result != DialogResult.OK) return null;
 			}
 
 			if (chosenEnvironment?.ID != null) return _environments.Value.GetEnvironment(chosenEnvironment.ID);
@@ -205,7 +205,8 @@ namespace Sledge.BspEditor.Documents
 		}
 
 		private List<Entity> _entities = new List<Entity>();
-		private void CollectEntitiesRecursively(IMapObject mapObject)
+
+        private void CollectEntitiesRecursively(IMapObject mapObject)
 		{
 			if (mapObject is Entity entity) _entities.Add(entity);
 			foreach (var child in mapObject.Hierarchy)

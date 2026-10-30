@@ -15,6 +15,7 @@ namespace Sledge.BspEditor.Environment
         private readonly IEnumerable<Lazy<IEnvironmentFactory>> _factories;
         private EnvironmentCollection _environments = new EnvironmentCollection();
         public bool ValuesLoaded { get; private set; } = false;
+        [Import] private IEnvironmentCollectionEditorFactory _environmentCollectionEditorFactory;
 
         [ImportingConstructor]
         public EnvironmentRegister([ImportMany] IEnumerable<Lazy<IEnvironmentFactory>> factories)
@@ -49,7 +50,7 @@ namespace Sledge.BspEditor.Environment
         {
             if (key.Type == typeof(EnvironmentCollection))
             {
-                return new EnvironmentCollectionEditor(_factories.Select(x => x.Value));
+                return _environmentCollectionEditorFactory.Create(_factories.Select(x => x.Value));
             }
             return null;
         }

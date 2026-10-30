@@ -80,8 +80,6 @@
   <ItemGroup>
     <None Remove="Components\ClipboardSidebarPanel.axaml" />
     <None Remove="Controls\Layout\ViewportWindow.axaml" />
-    <None Remove="Environment\Controls\EnvironmentCollectionEditor.axaml" />
-    <None Remove="Environment\Controls\EnvironmentSelectionForm.axaml" />
     <None Remove="Translations\Sledge.BspEditor.zh_cn.json" />
   </ItemGroup>
   <ItemGroup>
@@ -131,8 +129,6 @@
     <Compile Remove="Controls\Layout\ViewportWindow.axaml.cs" />
     <Compile Remove="Controls\TableSplitControl.Av.cs" />
     <Compile Remove="Documents\BspSourceDocumentLoader.Av.cs" />
-    <Compile Remove="Environment\Controls\EnvironmentCollectionEditor.axaml.cs" />
-    <Compile Remove="Environment\Controls\EnvironmentSelectionForm.axaml.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Remove="Components\MapDocumentControlHost.Av.resx" />

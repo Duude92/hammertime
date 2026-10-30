@@ -9,8 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.Serialization;
-using Vortice.Mathematics;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using Plane = Sledge.DataStructures.Geometric.Plane;
 
 namespace Sledge.BspEditor.Primitives.MapObjectData
