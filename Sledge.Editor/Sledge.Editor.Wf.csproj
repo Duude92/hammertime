@@ -7,7 +7,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Editor</RootNamespace>
     <TargetFramework>net6.0-windows7.0</TargetFramework>
-    <AssemblyName>Hammertime.Editor</AssemblyName>
+    <AssemblyName>Hammertime.Editor.Wf</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
