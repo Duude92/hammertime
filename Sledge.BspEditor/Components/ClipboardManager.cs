@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
-using System.Numerics;
 using System.Text;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
@@ -46,6 +45,8 @@ namespace Sledge.BspEditor.Components
 
         private static string SerialisedName => "Sledge.BspEditor.Clipboard";
 
+        [Import] private IClipboard _clipboard;
+
         [ImportingConstructor]
         public ClipboardManager(
             [Import] Lazy<MapElementFactory> factory,
@@ -67,7 +68,7 @@ namespace Sledge.BspEditor.Components
 			while (Ring.Count > SizeOfClipboardRing - 1) Ring.RemoveAt(0);
 			Ring.Add(new ClipboardEntry("text", text));
 
-			System.Windows.Forms.Clipboard.SetText(text);
+			_clipboard.SetText(text);
 
 			Oy.Publish("BspEditor:ClipboardChanged", this);
 		}
@@ -81,7 +82,7 @@ namespace Sledge.BspEditor.Components
             var contents = CreateCopyStream(list);
             Ring.Add(new ClipboardEntry(GetDescription(list), contents));
 
-            System.Windows.Forms.Clipboard.SetText(contents);
+            _clipboard.SetText(contents);
             Oy.Publish("BspEditor:ClipboardChanged", this);
         }
 
@@ -104,9 +105,9 @@ namespace Sledge.BspEditor.Components
         }
         public string GetPastedText(MapDocument document)
         {
-			if (!System.Windows.Forms.Clipboard.ContainsText()) return null;
+			if (!_clipboard.ContainsText()) return null;
 
-			var str = System.Windows.Forms.Clipboard.GetText();
+			var str = _clipboard.GetText();
             return str;
 		}
 
@@ -117,9 +118,9 @@ namespace Sledge.BspEditor.Components
 
         public IEnumerable<IMapObject> GetPastedContent(MapDocument document, Func<MapDocument, IMapObject, IMapObject> existingIdTransform)
         {
-            if (!System.Windows.Forms.Clipboard.ContainsText()) return null;
+            if (!_clipboard.ContainsText()) return null;
 
-            var str = System.Windows.Forms.Clipboard.GetText();
+            var str = _clipboard.GetText();
             if (!str.StartsWith(SerialisedName)) return null;
 
             var ecc = ExtractCopyStream(str);
@@ -149,8 +150,8 @@ namespace Sledge.BspEditor.Components
         /// <returns>True if the start of the clipboard stream looks parsable.</returns>
         public bool CanPaste()
         {
-            if (!System.Windows.Forms.Clipboard.ContainsText()) return false;
-            var str = System.Windows.Forms.Clipboard.GetText();
+            if (!_clipboard.ContainsText()) return false;
+            var str = _clipboard.GetText();
             return str.StartsWith(SerialisedName);
         }
 

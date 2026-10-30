@@ -115,11 +115,7 @@
 			<Project>{c7bd4ac8-1f8d-4520-af2d-d279c0601ab4}</Project>
 			<Name>Sledge.Providers</Name>
 		</ProjectReference>
-		<ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj">
-			<Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>
-			<Name>Sledge.Shell</Name>
-			<Private>True</Private>
-		</ProjectReference>
+		<ProjectReference Include="..\Sledge.Shell.Wf\Sledge.Shell.Wf.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Remove="Components\ClipboardSidebarPanel.axaml.cs" />
