@@ -10,6 +10,7 @@ using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.Common;
 using Sledge.Common.Translations;
 using Sledge.QuickForms;
+using DialogResult = System.Windows.Forms.DialogResult;
 
 namespace Sledge.BspEditor.Editing.Components.Compile
 {
