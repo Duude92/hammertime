@@ -42,7 +42,7 @@ namespace Sledge.BspEditor.Controls.Layout
             var lsw = new LayoutSettings(_host.Value.GetConfigurations());
             _translator.Value.Translate(lsw);
             
-            if (await lsw.ShowDialogAsync() == DialogResult.OK)
+            if (await lsw.ShowDialogAsync() == Common.DialogResult.OK)
             {
                 var configs = lsw.Configurations;
                 _host.Value.SetConfigurations(configs);

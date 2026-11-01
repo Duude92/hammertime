@@ -448,7 +448,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 							MessageBoxButtons.YesNo,
 							MessageBoxIcon.Question
 						);
-						if (ask != DialogResult.Yes) return Task.CompletedTask;
+						if (ask != System.Windows.Forms.DialogResult.Yes) return Task.CompletedTask;
 					}
 
 					var exe = Path.Combine(BaseDirectory, GameExe);

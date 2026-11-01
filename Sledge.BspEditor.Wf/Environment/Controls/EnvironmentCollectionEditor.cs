@@ -151,7 +151,7 @@ namespace Sledge.BspEditor.Environment.Controls
 					var des = factory.Deserialise(node);
 					_currentEditor = factory.CreateEditor();
 					translate.Translate(_currentEditor);
-					pnlSettings.Controls.Add(_currentEditor.Control);
+					pnlSettings.Controls.Add(_currentEditor.Control as Control);
 					_currentEditor.Environment = des;
 					_currentEditor.EnvironmentChanged += UpdateEnvironment;
 				}

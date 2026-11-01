@@ -10,6 +10,7 @@ using Sledge.BspEditor.Controls.Layout;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Primitives.MapData;
 using Sledge.BspEditor.Primitives.MapObjectData;
+using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Settings;
@@ -31,7 +32,7 @@ namespace Sledge.BspEditor.Components
 	public class MapDocumentControlHost : UserControl, ISettingsContainer, IUIShutdownHook, IUIStartupHook, IMapDocumentControlHost
 	{
 		private readonly IEnumerable<Lazy<IMapDocumentControlFactory>> _controlFactories;
-		private readonly Form _shell;
+		private readonly IForm _shell;
 		private ContextMenuStrip _contextMenu;
 
 		public static MapDocumentControlHost Instance { get; private set; }
@@ -45,7 +46,7 @@ namespace Sledge.BspEditor.Components
 		[ImportingConstructor]
 		public MapDocumentControlHost(
 			[ImportMany] IEnumerable<Lazy<IMapDocumentControlFactory>> controlFactories,
-			[Import("Shell")] Form shell
+			[Import("Shell")] IForm shell
 		)
 		{
 			_controlFactories = controlFactories;
@@ -137,7 +138,7 @@ namespace Sledge.BspEditor.Components
 				if (mdc == null) continue;
 
 				container.MapDocumentControls.Remove(mdc);
-				mdc.Control.Control.Dispose();
+				((Control)mdc.Control.Control).Dispose();
 			}
 		}
 
@@ -180,7 +181,7 @@ namespace Sledge.BspEditor.Components
 			var window = new ViewportWindow(config);
 			window.Closed += DestroyWindow;
 			Windows.Add(window);
-			window.Show(_shell);
+			window.Show(_shell as Form);
 			return window;
 		}
 

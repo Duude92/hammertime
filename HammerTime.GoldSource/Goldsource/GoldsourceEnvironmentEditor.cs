@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Sledge.Common;
 using Sledge.Common.Logging;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.GameData;
@@ -17,7 +18,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 	public partial class GoldsourceEnvironmentEditor : UserControl, IEnvironmentEditor
 	{
 		public event EventHandler EnvironmentChanged;
-		public Control Control => this;
+		public object Control => this;
 
 		private readonly IGameDataProvider _fgdProvider = Common.Container.Get<IGameDataProvider>("Fgd");
 		private readonly ITexturePackageProvider _wadProvider = Common.Container.Get<ITexturePackageProvider>("Wad3");
@@ -86,7 +87,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 				{
 					Log.Error(this.Name, ex.Message, ex);
 				}
-				this.InvokeLater(() => OnEnvironmentChanged(s, e));
+				(this as IControl).InvokeLater(() => OnEnvironmentChanged(s, e));
 			};
 		}
 
@@ -260,7 +261,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 			using (var fbd = new FolderBrowserDialog())
 			{
 				if (Directory.Exists(txtGameDir.Text)) fbd.SelectedPath = txtGameDir.Text;
-				if (fbd.ShowDialog() == DialogResult.OK)
+				if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					txtGameDir.Text = fbd.SelectedPath;
 				}
@@ -322,7 +323,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 		{
 			using (var ofd = new OpenFileDialog { Filter = FgdFilesLabel + @" (*.fgd)|*.fgd", Multiselect = true })
 			{
-				if (ofd.ShowDialog() == DialogResult.OK)
+				if (ofd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					foreach (var fileName in ofd.FileNames)
 					{
@@ -405,7 +406,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 			using (var fbd = new FolderBrowserDialog())
 			{
 				if (Directory.Exists(txtBuildToolsDirectory.Text)) fbd.SelectedPath = txtBuildToolsDirectory.Text;
-				if (fbd.ShowDialog() == DialogResult.OK)
+				if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					txtBuildToolsDirectory.Text = fbd.SelectedPath;
 				}
@@ -581,7 +582,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 		{
 			using (var ofd = new OpenFileDialog { Filter = WadFilesLabel + @" (*.wad)|*.wad", Multiselect = true })
 			{
-				if (ofd.ShowDialog() != DialogResult.OK) return;
+				if (ofd.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
 
 				foreach (var fileName in ofd.FileNames)
 				{
@@ -626,7 +627,7 @@ namespace Sledge.BspEditor.Environment.Goldsource
 			{
 				cklTexturePackages.Items.Add(item.Key, item.Value);
 			}
-			this.InvokeLater(() => OnEnvironmentChanged(sender, e));
+			(this as IControl).InvokeLater(() => OnEnvironmentChanged(sender, e));
 		}
 
 		private void cordonTextureText_TextChanged(object sender, EventArgs e)

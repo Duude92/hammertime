@@ -31,8 +31,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		public string OrderHint => "M";
 
 		public string Type => "MapViewport";
-		public Control Control { get; }
-
+		public object Control => _control;
+        private Control _control;
 		public ICamera Camera
 		{
 			get => _camera;
@@ -47,7 +47,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		{
 			_engine = engine;
 			_camera = new PerspectiveCamera();
-			Control = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black };
+			_control = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black };
 
 			_subscriptions = new List<Subscription>
 			{
@@ -64,7 +64,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			_viewport = _engine.CreateViewport();
 			_viewport.Camera = _camera;
 			_viewport.GetControl<Control>().Dock = DockStyle.Fill;
-			Control.Controls.Add(_viewport.GetControl<Control>());
+			_control.Controls.Add(_viewport.GetControl<Control>());
 
 			_mapViewport = new MapViewport(_viewport);
 			_mapViewport.Listeners.AddRange(listeners.SelectMany(x => x.Create(_mapViewport)));
