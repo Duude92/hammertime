@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
+using Sledge.BspEditor.IMessageBox;
 using Sledge.Common;
 using Sledge.Common.Translations;
 
@@ -37,7 +38,7 @@ namespace Sledge.BspEditor.Compile
                 {
                     var tlate = Container.Get<ITranslationStringProvider>();
                     var prefix = GetType().FullName;
-                    MessageBox.Show(tlate.GetString(prefix, "ProgramNotFoundMessage"), tlate.GetString(prefix, "ProgramNotFoundTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    IMessageBoxFactory.Show(tlate.GetString(prefix, "ProgramNotFoundMessage"), tlate.GetString(prefix, "ProgramNotFoundTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 batch.Successful = false;
                 await Oy.Publish("Compile:Error", "Process not found: " + Process + "\n");

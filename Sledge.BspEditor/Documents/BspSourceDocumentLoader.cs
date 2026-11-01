@@ -8,6 +8,7 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Environment;
 using Sledge.BspEditor.Environment.Controls;
 using Sledge.BspEditor.Environment.Empty;
+using Sledge.BspEditor.IMessageBox;
 using Sledge.BspEditor.Primitives;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Providers;
@@ -155,10 +156,10 @@ namespace Sledge.BspEditor.Documents
 			if (!gameData.Classes.Any())
 			{
 				//TODO: Open anyway without collection of classes
-				var result = MessageBox.Show("No FGD file specified\nOpen settings?", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
-				if (result == System.Windows.Forms.DialogResult.Cancel)
+				var result = IMessageBoxFactory.Show("No FGD file specified\nOpen settings?", "Warning", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+				if (result == DialogResult.Cancel)
 					return null;
-				if (result == System.Windows.Forms.DialogResult.Yes)
+				if (result == DialogResult.Yes)
 				{
 					await Oy.Publish("Command:Run", new CommandMessage("Tools:Settings"));
 					return null;
@@ -198,7 +199,7 @@ namespace Sledge.BspEditor.Documents
 			if (ex != null)
 			{
 				// This file type is explicitly supported, but the provider rejected it.
-				MessageBox.Show(ex.Message, UnsupportedFileFormat, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				IMessageBoxFactory.Show(ex.Message, UnsupportedFileFormat, MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return null;
 			}
 			throw new NotSupportedException(FileTypeNotSupported);
@@ -255,7 +256,7 @@ namespace Sledge.BspEditor.Documents
 				foreach (var m in result.Messages) messages.Add(m);
 				_shell.Value.InvokeSync(() =>
 				{
-					MessageBox.Show(String.Join(System.Environment.NewLine, messages), LoadResultTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					IMessageBoxFactory.Show(String.Join(System.Environment.NewLine, messages), LoadResultTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				});
 			}
 		}
