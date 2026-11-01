@@ -7,11 +7,9 @@ using Sledge.BspEditor.Primitives.MapObjectData;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Converters;
 using Sledge.BspEditor.Rendering.Resources;
-using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.DataStructures.GameData;
-using Sledge.DataStructures.Geometric;
 using Sledge.FileSystem;
 using Sledge.Rendering.Engine;
 using Sledge.Rendering.Interfaces;
@@ -23,10 +21,7 @@ using System.ComponentModel.Composition;
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
-using System.Reflection.Metadata;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Sledge.BspEditor.Rendering.Scene
 {
