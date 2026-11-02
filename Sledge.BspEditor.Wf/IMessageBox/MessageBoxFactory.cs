@@ -11,7 +11,7 @@ namespace Sledge.BspEditor.IMessageBox
     internal class MessageBoxFactory : IMessageBoxFactory, IInitialiseHook
     {
         
-        public DialogResult Create(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)
+        public DialogResult Create(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon? icon)
         {
             // TODO: proper convertion of enums
             return (DialogResult)SysMessageBox.Show(text, caption, (System.Windows.Forms.MessageBoxButtons)buttons, (System.Windows.Forms.MessageBoxIcon)icon);
