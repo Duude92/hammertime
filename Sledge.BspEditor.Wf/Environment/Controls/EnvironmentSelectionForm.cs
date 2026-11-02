@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Environment.Controls
 {
-    public partial class EnvironmentSelectionForm : Form
+    public partial class EnvironmentSelectionForm : Form, IEnvironmentSelection
     {
         private readonly List<SerialisedEnvironment> _environments;
         public SerialisedEnvironment SelectedEnvironment { get; private set; }
@@ -49,6 +49,11 @@ namespace Sledge.BspEditor.Environment.Controls
             DialogResult = DialogResult.OK;
             SelectedEnvironment = environment;
             Close();
+        }
+
+        Common.DialogResult IEnvironmentSelection.ShowDialog()
+        {
+            return (Common.DialogResult)ShowDialog();
         }
     }
 }
