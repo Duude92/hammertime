@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using LogicAndTrick.Oy;
@@ -391,7 +392,7 @@ namespace Sledge.Shell.Registers
 				MenuMenuItem = new MenuItem
 				{
 					Header = new TextBlock { Text = menuItem.Name },
-					Icon = new Image { Source = menuItem.Icon },
+					Icon = new Image { Source = menuItem.Icon as IImage },
 					Tag = this,
 					//TODO:: Implement HotKey
 					//ShortcutKeyDisplayString = menuItem.ShortcutText,
@@ -407,7 +408,7 @@ namespace Sledge.Shell.Registers
 
 					ToolbarButton = new Button//(menuItem.Name, menuItem.Icon)
 					{
-						Content = new Image { Source = menuItem.Icon },
+						Content = new Image { Source = menuItem.Icon as IImage },
 						Tag = this,
 						Width = 20,
 						Height = 20,
