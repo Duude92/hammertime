@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
+using Avalonia.Controls;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Controls;
 using Sledge.Shell;
@@ -40,7 +41,7 @@ namespace Sledge.BspEditor.Components
             else
             {
                 var focused = MapDocumentControls.FirstOrDefault(x => x.Control.IsFocused);
-                if (focused != null) Table.FocusOn(focused.Control.Control);
+                if (focused != null) Table.FocusOn(focused.Control.Control as Control);
             }
         }
 
@@ -56,7 +57,7 @@ namespace Sledge.BspEditor.Components
             }
 
             MapDocumentControls.Add(new CellReference(control, column, row));
-            Table.Children.Add(control.Control, column, row);
+            Table.Children.Add(control.Control as Control, column, row);
         }
         public void Dispose() => Dispose(true);
         protected void Dispose(bool disposing)
