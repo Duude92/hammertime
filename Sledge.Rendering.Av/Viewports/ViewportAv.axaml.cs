@@ -5,29 +5,69 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Sledge.Rendering.Cameras;
+using Sledge.Rendering.Engine;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports;
 using Sledge.Rendering.Viewports.ViewportResolver;
 using System;
 using System.Diagnostics;
 using Veldrid;
-using static Sledge.Rendering.WinApi;
-namespace Sledge.Rendering;
-public partial class ViewportAv : UserControl
+namespace Sledge.Avalonia.Rendering;
+public partial class ViewportAv : UserControl, IViewport
 {
 	public ViewportAv()
 	{
 		InitializeComponent();
 		this.Background = Brushes.Yellow;
 	}
-	public void CreateViewportHost(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
+
+    public int ID => ViewportHost.ID;
+
+    public ICamera Camera { get => ViewportHost.Camera; set => ViewportHost.Camera = value; }
+
+	public IViewportOverlay Overlay => ViewportHost.Overlay;
+
+    public Framebuffer ViewportFramebuffer => ViewportHost.ViewportFramebuffer;
+
+    public Sledge.Rendering.Resources.Texture ViewportRenderTexture => ViewportHost.ViewportRenderTexture;
+
+    public Swapchain Swapchain => ViewportHost.Swapchain;
+
+    int IViewport.Width => (int)ViewportHost.Width;
+
+    int IViewport.Height => (int)ViewportHost.Height;
+
+    public event EventHandler<long> OnUpdate
+	{
+		add => ViewportHost.OnUpdate += value;
+		remove => ViewportHost.OnUpdate -= value;
+	}
+    public event EventHandler Disposed;
+
+    public void CreateViewportHost(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
 	{
 		ViewportHost.InitViewport(graphics, options, sampleCount);
-		ViewportHost.CreateOverlay();
+		CreateOverlay();
 	}
+    public void CreateOverlay() => ViewportHost.Overlay = new ViewportOverlay(this);
+
+    public void Dispose()
+    {
+		ViewportHost.Dispose();
+        this.Dispose();
+    }
+
+    public T GetControl<T>() where T : class => ViewportHost.Control is T? ViewportHost.Control as T : null;
+    public void InitFramebuffer(TextureSampleCount sampleCount) => ViewportHost.InitFramebuffer(sampleCount);
+
+    public void ResolveRenderTexture(CommandList commandList) => ViewportHost.ResolveRenderTexture(commandList);
+
+    public bool ShouldRender(long frame) => ViewportHost.ShouldRender(frame);
+
+    public void Update(long frame) => ViewportHost.Update(frame);
 }
 
-public class ViewportAvHost : NativeControlHost, IViewport
+public class ViewportAvHost : NativeControlHost
 {
 	private static int _nextId = 1;
 	private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;
@@ -50,8 +90,8 @@ public class ViewportAvHost : NativeControlHost, IViewport
 
 	public Control Control => this.Parent as Control;
 	public Framebuffer ViewportFramebuffer { get; private set; }
-	public ViewportOverlay Overlay { get; private set; }
-	public Resources.Texture ViewportRenderTexture { get; private set; }
+	public IViewportOverlay Overlay { get; set; }
+	public Sledge.Rendering.Resources.Texture ViewportRenderTexture { get; private set; }
 	public new bool IsFocused { get; set; }
 
 	public IntPtr Hwnd { get; private set; }
@@ -74,8 +114,8 @@ public class ViewportAvHost : NativeControlHost, IViewport
 	{
 		var parentHwnd = parent.Handle;
 
-		SetWindowLongPtr(parentHwnd, GWL_EXSTYLE,
-			(IntPtr)(GetWindowLongPtr(parentHwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TRANSPARENT));
+		//SetWindowLongPtr(parentHwnd, GWL_EXSTYLE,
+		//	(IntPtr)(GetWindowLongPtr(parentHwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TRANSPARENT));
 
 		Hwnd = parentHwnd;
 		InitViewport(_device, _options, TextureSampleCount.Count4);
@@ -108,7 +148,6 @@ public class ViewportAvHost : NativeControlHost, IViewport
 		}
 	}
 
-	public void CreateOverlay() => Overlay = new ViewportOverlay(this);
 
 	public void InitViewport(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
 	{
@@ -177,7 +216,7 @@ public class ViewportAvHost : NativeControlHost, IViewport
 			sampleCount);
 		_mainSceneColorTexture = _device.ResourceFactory.CreateTexture(ref mainColorDesc);
 		ViewportFramebuffer = _device.ResourceFactory.CreateFramebuffer(new FramebufferDescription(mainSceneDepthTexture, _mainSceneColorTexture));
-		ViewportRenderTexture = new Sledge.Rendering.Resources.Texture(Engine.Engine.Instance.Context, _viewportResolvedTexture, Rendering.Resources.TextureSampleType.Standard);
+		ViewportRenderTexture = new Sledge.Rendering.Resources.Texture(Engine.Instance.Context, _viewportResolvedTexture, Sledge.Rendering.Resources.TextureSampleType.Standard);
 		if (sampleCount == TextureSampleCount.Count1)
 		{
 			_viewportResolver = new SingleSampleResolver();

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Numerics;
+using Avalonia.Controls;
 using ImGuiNET;
 using Sledge.Common;
 using Sledge.Rendering.Viewports;
@@ -34,7 +35,7 @@ namespace Sledge.Rendering.Overlay
 		private void BeginWindow()
 		{
 			ImGui.SetNextWindowPos(new Vector2(0, 0), ImGuiCond.Always, Vector2.Zero);
-			var vp = (_viewport as Avalonia.Controls.Control).Bounds;
+			var vp = (_viewport as Control).Bounds;
 			ImGui.SetNextWindowSizeConstraints(new Vector2((int)vp.Width, (int)vp.Height), new Vector2((int)vp.Width, (int)vp.Height));
 			ImGui.SetNextWindowBgAlpha(0);
 			ImGui.Begin("Viewport" + _viewportId++, ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoNav);

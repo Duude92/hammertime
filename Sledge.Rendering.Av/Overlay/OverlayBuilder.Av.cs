@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using Avalonia.Controls;
 using ImGuiNET;
 using LogicAndTrick.Oy;
 using Sledge.Rendering.Cameras;
@@ -13,7 +14,7 @@ using Veldrid;
 
 namespace Sledge.Rendering.Overlay
 {
-    public class ViewportOverlay : IRenderable, IUpdateable
+    public class ViewportOverlay : IRenderable, IUpdateable, IViewportOverlay
     {
         private readonly IViewport _viewport;
 
@@ -32,7 +33,7 @@ namespace Sledge.Rendering.Overlay
 
         private void Resize()
         {
-            var wp = (_viewport as Avalonia.Controls.Control).Bounds;
+            var wp = (_viewport as Control).Bounds;
             var vpw = Math.Max(1, wp.Width);
             var vph = Math.Max(1, wp.Height);
 

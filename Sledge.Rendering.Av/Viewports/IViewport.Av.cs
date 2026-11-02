@@ -1,27 +1,10 @@
-﻿using System;
-using Sledge.Rendering.Cameras;
-using Sledge.Rendering.Overlay;
-using Veldrid;
+﻿using Avalonia.Controls;
 
-namespace Sledge.Rendering.Viewports
+namespace Sledge.Avalonia.Rendering.Viewports
 {
-	public interface IViewport : IRenderTarget
-	{
-		int ID { get; }
+    public interface IViewport : Sledge.Rendering.Viewports.IViewport
+    {
+        Control Control { get; }
 
-		float Width { get; }
-		float Height { get; }
-		Avalonia.Controls.Control Control { get; }
-		bool IsFocused { get; }
-
-		ICamera Camera { get; set; }
-		ViewportOverlay Overlay { get; }
-		Framebuffer ViewportFramebuffer { get; }
-		public Resources.Texture ViewportRenderTexture { get; }
-		void InitFramebuffer(TextureSampleCount sampleCount);
-		void ResolveRenderTexture(CommandList commandList);
-
-		void Update(long frame);
-		event EventHandler<long> OnUpdate;
-	}
+    }
 }
