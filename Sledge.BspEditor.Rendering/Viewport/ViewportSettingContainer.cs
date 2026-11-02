@@ -1,7 +1,7 @@
 ﻿using Sledge.Common.Shell.Settings;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Windows.Forms;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
@@ -12,31 +12,31 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public bool ValuesLoaded { get; private set; } = false;
 
-		[Setting("ForwardKey")] public Keys ForwardKey = Keys.W;
-		[Setting("BackwardKey")] public Keys BackwardKey = Keys.S;
-		[Setting("LeftMoveKey")] public Keys LeftKey = Keys.A;
-		[Setting("RightMoveKey")] public Keys RightKey = Keys.D;
-		[Setting("UpMoveKey")] public Keys UpKey = Keys.Q;
-		[Setting("DownMoveKey")] public Keys DownKey = Keys.E;
-		[Setting("PanRightKey")] public Keys PanRightKey = Keys.Right;
-		[Setting("PanLeftKey")] public Keys PanLeftKey = Keys.Left;
-		[Setting("TiltUpKey")] public Keys TiltUpKey = Keys.Up;
-		[Setting("TiltDownKey")] public Keys TiltDownKey = Keys.Down;
-		[Setting("FreeLookKey")] public Keys FreeLookKey = Keys.Z;
+		[Setting("ForwardKey")] public EditorKeys ForwardKey = EditorKeys.W;
+		[Setting("BackwardKey")] public EditorKeys BackwardKey = EditorKeys.S;
+		[Setting("LeftMoveKey")] public EditorKeys LeftKey = EditorKeys.A;
+		[Setting("RightMoveKey")] public EditorKeys RightKey = EditorKeys.D;
+		[Setting("UpMoveKey")] public EditorKeys UpKey = EditorKeys.Q;
+		[Setting("DownMoveKey")] public EditorKeys DownKey = EditorKeys.E;
+		[Setting("PanRightKey")] public EditorKeys PanRightKey = EditorKeys.Right;
+		[Setting("PanLeftKey")] public EditorKeys PanLeftKey = EditorKeys.Left;
+		[Setting("TiltUpKey")] public EditorKeys TiltUpKey = EditorKeys.Up;
+		[Setting("TiltDownKey")] public EditorKeys TiltDownKey = EditorKeys.Down;
+		[Setting("FreeLookKey")] public EditorKeys FreeLookKey = EditorKeys.Z;
 
 		public IEnumerable<SettingKey> GetKeys()
 		{
-			yield return new SettingKey("Controls", "ForwardKey", typeof(Keys));
-			yield return new SettingKey("Controls", "BackwardKey", typeof(Keys));
-			yield return new SettingKey("Controls", "LeftMoveKey", typeof(Keys));
-			yield return new SettingKey("Controls", "RightMoveKey", typeof(Keys));
-			yield return new SettingKey("Controls", "UpMoveKey", typeof(Keys));
-			yield return new SettingKey("Controls", "DownMoveKey", typeof(Keys));
-			yield return new SettingKey("Controls", "PanRightKey", typeof(Keys));
-			yield return new SettingKey("Controls", "PanLeftKey", typeof(Keys));
-			yield return new SettingKey("Controls", "TiltUpKey", typeof(Keys));
-			yield return new SettingKey("Controls", "TiltDownKey", typeof(Keys));
-			yield return new SettingKey("Controls", "FreeLookKey", typeof(Keys));
+			yield return new SettingKey("Controls", "ForwardKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "BackwardKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "LeftMoveKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "RightMoveKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "UpMoveKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "DownMoveKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "PanRightKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "PanLeftKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "TiltUpKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "TiltDownKey", typeof(EditorKeys));
+			yield return new SettingKey("Controls", "FreeLookKey", typeof(EditorKeys));
 		}
 
 		public void LoadValues(ISettingsStore store)

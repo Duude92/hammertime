@@ -37,22 +37,22 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		private long _downMillis;
         private long _lastMillis;
         private readonly Easing _easing;
-        private readonly List<Keys> _downKeys;
+        private readonly List<EditorKeys> _downKeys;
         private readonly IContext _context;
 
 		private ViewportSettingContainer _settingsContainer;
 
-		private Keys _forwardKey => _settingsContainer.ForwardKey;
-        private Keys _backwardKey => _settingsContainer.BackwardKey;
-        private Keys _leftKey => _settingsContainer.LeftKey;
-        private Keys _rightKey => _settingsContainer.RightKey;
-        private Keys _upKey => _settingsContainer.UpKey;
-        private Keys _downKey => _settingsContainer.DownKey;
-		private Keys _panRightKey => _settingsContainer.PanRightKey;
-		private Keys _panLeftKey => _settingsContainer.PanLeftKey;
-		private Keys _tiltUpKey => _settingsContainer.TiltUpKey;
-		private Keys _tiltDownKey => _settingsContainer.TiltDownKey;
-        private Keys _freeLookKey => _settingsContainer.FreeLookKey;
+        private EditorKeys _forwardKey => _settingsContainer.ForwardKey;
+        private EditorKeys _backwardKey => _settingsContainer.BackwardKey;
+        private EditorKeys _leftKey => _settingsContainer.LeftKey;
+        private EditorKeys _rightKey => _settingsContainer.RightKey;
+        private EditorKeys _upKey => _settingsContainer.UpKey;
+        private EditorKeys _downKey => _settingsContainer.DownKey;
+		private EditorKeys _panRightKey => _settingsContainer.PanRightKey;
+		private EditorKeys _panLeftKey => _settingsContainer.PanLeftKey;
+		private EditorKeys _tiltUpKey => _settingsContainer.TiltUpKey;
+		private EditorKeys _tiltDownKey => _settingsContainer.TiltDownKey;
+        private EditorKeys _freeLookKey => _settingsContainer.FreeLookKey;
 
 		public PerspectiveCameraNavigationViewportListener(IMapViewport vp)
         {
@@ -64,7 +64,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             CursorVisible = true;
             Focus = false;
             Viewport = vp;
-            _downKeys = new List<Keys>();
+            _downKeys = new List<EditorKeys>();
             _downMillis = _lastMillis = 0;
             _easing = Easing.FromType(EasingType.Sinusoidal, EasingDirection.Out);
 
@@ -102,7 +102,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             var seconds = (frame - currMillis) / 1000f;
             var units = CameraNavigationViewportSettings.ForwardSpeed * seconds;
 
-            var down = KeyboardState.IsAnyKeyDown(Keys.W, Keys.A, Keys.S, Keys.D);
+            var down = KeyboardState.IsAnyKeyDown(EditorKeys.W, EditorKeys.A, EditorKeys.S, EditorKeys.D);
             if (!down) _downMillis = 0;
             else if (_downMillis == 0) _downMillis = currMillis;
 
@@ -124,7 +124,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             var tilt = 2f;
 
             // These keys are used for hotkeys, don't want the 3D view to move about when trying to use hotkeys.
-            var ignore = !FreeLook && KeyboardState.IsAnyKeyDown(Keys.ShiftKey, Keys.ControlKey, Keys.Alt);
+            var ignore = !FreeLook && KeyboardState.IsAnyKeyDown(EditorKeys.ShiftKey, EditorKeys.ControlKey, EditorKeys.Menu);
             IfKey(_forwardKey, () => Camera.Advance(move), ignore);
             IfKey(_backwardKey, () => Camera.Advance(-move), ignore);
             IfKey(_leftKey, () => Camera.Strafe(-move), ignore);
@@ -133,8 +133,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
             IfKey(_downKey, () => Camera.AscendAbsolute(-move), ignore);
 
             // Arrow keys are not really used for hotkeys all that much, so we allow shift+arrows to match Hammer's keys
-            var shiftDown = KeyboardState.IsKeyDown(Keys.ShiftKey);
-            var otherDown = KeyboardState.IsAnyKeyDown(Keys.ControlKey, Keys.Alt);
+            var shiftDown = KeyboardState.IsKeyDown(EditorKeys.ShiftKey);
+            var otherDown = KeyboardState.IsAnyKeyDown(EditorKeys.ControlKey, EditorKeys.Menu);
 
             IfKey(_panRightKey, () => { if (shiftDown) Camera.Strafe(move); else Camera.Pan(-tilt); }, otherDown);
             IfKey(_panLeftKey, () => { if (shiftDown) Camera.Strafe(-move); else Camera.Pan(tilt); }, otherDown);
@@ -142,7 +142,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             IfKey(_tiltDownKey, () => { if (shiftDown) Camera.Ascend(-move); else Camera.Tilt(tilt); }, otherDown);
         }
 
-        private void IfKey(Keys key, Action action, bool ignoreKeyboard)
+        private void IfKey(EditorKeys key, Action action, bool ignoreKeyboard)
         {
             if (!KeyboardState.IsKeyDown(key))
             {
@@ -199,9 +199,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
             }
             else
             {
-                var left = Control.MouseButtons.HasFlag(MouseButtons.Left);
-                var right = Control.MouseButtons.HasFlag(MouseButtons.Right);
-                var mid = Control.MouseButtons.HasFlag(MouseButtons.Middle);
+                var left = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left);
+                var right = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Right);
+                var mid = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Middle);
 
                 var activeTool = _context.Get<ITool>("ActiveTool");
                 if (activeTool != null && activeTool.GetType().Name == "CameraTool")
@@ -210,7 +210,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 }
                 else
                 {
-                    var space = KeyboardState.IsKeyDown(Keys.Space);
+                    var space = KeyboardState.IsKeyDown(EditorKeys.Space);
                     var req = CameraNavigationViewportSettings.Camera3DPanRequiresMouseClick;
                     FreeLook = (space && (!req || left || right))||(mid);
                 }
@@ -280,8 +280,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             if (!FreeLook) return;
 
-            var left = Control.MouseButtons.HasFlag(MouseButtons.Left);
-            var right = Control.MouseButtons.HasFlag(MouseButtons.Right);
+            var left = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left);
+            var right = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Right);
             var updown = !left && right;
             var forwardback = left && right;
 
@@ -329,13 +329,13 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         public void MouseDown(ViewportEvent e)
         {
-			if (e.Button == MouseButtons.Middle)
+			if (e.Button == EditorMouseButtons.Middle)
 			{
                 FreeLook = true;
 				PositionKnown = false;
 			}
 
-			if (FreeLook && KeyboardState.IsKeyDown(Keys.Space)) e.Handled = true;
+			if (FreeLook && KeyboardState.IsKeyDown(EditorKeys.Space)) e.Handled = true;
             SetFreeLook();
         }
 

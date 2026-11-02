@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
@@ -19,7 +20,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         public void MouseClick(ViewportEvent e)
         {
-            if (e.Button == MouseButtons.Right)
+            if (e.Button == EditorMouseButtons.Right)
             {
                 OpenMenu(e);
             }

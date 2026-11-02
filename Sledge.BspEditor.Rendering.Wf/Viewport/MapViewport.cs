@@ -5,6 +5,8 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
+using Sledge.BspEditor.Rendering.Input.Wf;
+using Sledge.Shell.Input;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Engine;
 using Sledge.Rendering.Viewports;
@@ -151,7 +153,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		}
 
 		private bool _dragging = false;
-		private MouseButtons _dragButton;
+		private EditorMouseButtons _dragButton;
 		private bool _lastMouseLocationKnown = false;
 		private Point _lastMouseLocation = new Point(-1, -1);
 		private Point _mouseDownLocation = new Point(-1, -1);
@@ -162,7 +164,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			{
 				_lastMouseLocation = new Point(e.X, e.Y);
 			}
-			var ve = new ViewportEvent(this, e)
+			var ve = new ViewportEvent(this, new WindowsFormsMouseEvent(e))
 			{
 				Dragging = _dragging,
 				StartX = _mouseDownLocation.X,
@@ -195,7 +197,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			{
 				_lastMouseLocation = new Point(e.X, e.Y);
 			}
-			var ve = new ViewportEvent(this, e)
+			var ve = new ViewportEvent(this, new WindowsFormsMouseEvent(e))
 			{
 				Dragging = _dragging,
 				StartX = _mouseDownLocation.X,
@@ -239,9 +241,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			{
 				_mouseDownLocation = new Point(e.X, e.Y);
 				_dragging = false;
-				_dragButton = e.Button;
+				_dragButton = (EditorMouseButtons)(int)e.Button;
 			}
-			ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.MouseDown(v));
+			ListenerDoEvent(new ViewportEvent(this, new WindowsFormsMouseEvent(e)), (l, v) => l.MouseDown(v));
 			_lastMouseLocationKnown = true;
 			_lastMouseLocation = new Point(e.X, e.Y);
 		}
@@ -253,12 +255,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		private void OnKeyDown(object sender, KeyEventArgs e)
 		{
-			ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.KeyDown(v));
+			ListenerDoEvent(new ViewportEvent(this, new WindowsFormsKeyboardEvent(e)), (l, v) => l.KeyDown(v));
 		}
 
 		private void OnKeyUp(object sender, KeyEventArgs e)
 		{
-			ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.KeyUp(v));
+			ListenerDoEvent(new ViewportEvent(this, new WindowsFormsKeyboardEvent(e)), (l, v) => l.KeyUp(v));
 		}
 
 		private void OnUpdate(object sender, long frame)

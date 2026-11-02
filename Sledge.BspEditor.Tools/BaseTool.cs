@@ -106,7 +106,7 @@ namespace Sledge.BspEditor.Tools
             return closest;
         }
 
-        protected Vector3? GetNudgeValue(Keys k)
+        protected Vector3? GetNudgeValue(EditorKeys k)
         {
             var gridData = GetDocument()?.Map.Data.GetOne<GridData>();
             var useGrid = !KeyboardState.Ctrl && gridData?.SnapToGrid != false;
@@ -114,13 +114,13 @@ namespace Sledge.BspEditor.Tools
             var val = grid != null && !useGrid ? grid.AddStep(Vector3.Zero, Vector3.One) : Vector3.One;
             switch (k)
             {
-                case Keys.Left:
+                case EditorKeys.Left:
                     return new Vector3(-val.X, 0, 0);
-                case Keys.Right:
+                case EditorKeys.Right:
                     return new Vector3(val.X, 0, 0);
-                case Keys.Up:
+                case EditorKeys.Up:
                     return new Vector3(0, val.Y, 0);
-                case Keys.Down:
+                case EditorKeys.Down:
                     return new Vector3(0, -val.Y, 0);
             }
             return null;

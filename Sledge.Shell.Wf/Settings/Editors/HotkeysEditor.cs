@@ -94,7 +94,7 @@ namespace Sledge.Shell.Settings.Editors
 		{
 			e.SuppressKeyPress = true;
 			e.Handled = true;
-			HotkeyCombination.Text = KeyboardState.KeysToString(e.KeyData);
+			HotkeyCombination.Text = KeyboardState.KeysToString(WindowsFormsKeyboardState.ToEditorKey(e.KeyData), WindowsFormsKeyboardState.ToEditorModifiers(e.KeyData));
 		}
 
 		private void HotkeySetButtonClicked(object sender, EventArgs e)
