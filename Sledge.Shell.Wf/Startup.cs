@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.Common;
+using Sledge.Shell.Input;
 
 namespace Sledge.Shell
 {
@@ -62,6 +63,7 @@ namespace Sledge.Shell
 		/// <param name="container">The container</param>
 		public static void Run(CompositionContainer container)
 		{
+			KeyboardState.Provider = new WindowsFormsKeyboardState();
 			Common.Container.Initialise(container);
 
 			Application.EnableVisualStyles();
