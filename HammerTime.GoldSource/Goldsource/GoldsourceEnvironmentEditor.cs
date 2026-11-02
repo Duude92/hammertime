@@ -15,7 +15,7 @@ using Sledge.Shell;
 
 namespace Sledge.BspEditor.Environment.Goldsource
 {
-	public partial class GoldsourceEnvironmentEditor : UserControl, IEnvironmentEditor
+	public partial class GoldsourceEnvironmentEditor : UserControl, IEnvironmentEditor, IControl
 	{
 		public event EventHandler EnvironmentChanged;
 		public object Control => this;

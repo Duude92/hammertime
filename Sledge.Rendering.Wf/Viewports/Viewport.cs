@@ -1,4 +1,5 @@
-﻿using Sledge.Rendering.Cameras;
+﻿using Sledge.Common;
+using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports.ViewportResolver;
 using System;
@@ -11,7 +12,7 @@ namespace Sledge.Rendering.Viewports
 {
 	[Export(typeof(IViewport))]
 	[PartCreationPolicy(CreationPolicy.NonShared)]
-    public class Viewport : Control, IViewport
+    public class Viewport : Control, IViewport, IControl
 	{
 		private static int _nextId = 1;
 		private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;

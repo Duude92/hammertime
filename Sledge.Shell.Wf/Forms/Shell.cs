@@ -23,7 +23,7 @@ namespace Sledge.Shell.Forms
 	/// </summary>
 	[Export]
 	[Export("Shell", typeof(Form))]
-	[Export("Shell", typeof(IApp	))]
+	[Export("Shell", typeof(IApp))]
 	[Export(typeof(ISettingsContainer))]
 	[AutoTranslate]
 	internal partial class Shell : BaseForm, ISettingsContainer, IApp

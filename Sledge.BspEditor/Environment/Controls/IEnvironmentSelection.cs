@@ -9,7 +9,7 @@ namespace Sledge.BspEditor.Environment.Controls
 {
     public interface IEnvironmentSelection
     {
-        SerialisedEnvironment SelectedEnvironment { get; set; }
+        SerialisedEnvironment SelectedEnvironment { get; }
 
         DialogResult ShowDialog();
     }

@@ -9,7 +9,6 @@ using Sledge.DataStructures.GameData;
 using Sledge.FileSystem;
 using Sledge.Providers.GameData;
 using Sledge.Providers.Texture;
-using Sledge.Shell;
 
 namespace HammerTime.Source.BspEditor.Environment
 {

@@ -11,10 +11,11 @@ using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Engine;
 using Sledge.Rendering.Viewports;
 using Sledge.Shell.Registers;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
-	public class MapViewport : IMapViewport
+	public class MapViewport : IMapViewport, IControl
 	{
 		public List<IViewportEventListener> Listeners { get; private set; }
 		public IViewport Viewport { get; private set; }
@@ -25,7 +26,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public bool Is2D => Viewport.Camera.Type == CameraType.Orthographic;
 		public bool Is3D => Viewport.Camera.Type == CameraType.Perspective;
-		public T GetControl<T>() where T : class => Viewport.GetControl<T>();
+
+        public bool InvokeRequired => this.InvokeRequired;
+
+		public bool IsHandleCreated => this.IsHandleCreated;
+
+        public T GetControl<T>() where T : class => Viewport.GetControl<T>();
 
         #region Input Locking
 
@@ -268,6 +274,21 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			ListenerDo(x => x.UpdateFrame(frame));
 		}
 
-		#endregion
-	}
+        public object EndInvoke(IAsyncResult result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public object Invoke(Delegate method)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IAsyncResult BeginInvoke(Delegate method)
+        {
+            throw new NotImplementedException();
+        }
+
+        #endregion
+    }
 }

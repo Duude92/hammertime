@@ -23,7 +23,7 @@ namespace Sledge.Rendering.Engine
 		public static EngineInterface Interface => Instance._engineInterface.Value;
 		[Import] private Lazy<EngineInterface> _engineInterface;
 		[Import] private IViewportFactory _viewportFactory;
-		[Import("Shell", typeof(IApp))] private IApp _shell;
+		[Import("Shell")] private Lazy<IApp> _shell;
         public GraphicsDevice Device { get; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
@@ -46,10 +46,17 @@ namespace Sledge.Rendering.Engine
 		private long _previousFrameTime = DateTime.Now.Ticks;
 		private ViewProjectionBuffer _lightData;
 		private ViewProjectionBuffer _cameraBuffer;
-
-		private Engine()
+		[ImportingConstructor]
+		private Engine(
+                    [Import]  Lazy<EngineInterface> engineInterface,
+        [Import]  IViewportFactory viewportFactory,
+        [Import("Shell")]  Lazy<IApp> shell
+			)
 		{
-			Instance = this;
+			_engineInterface = engineInterface;
+			_viewportFactory = viewportFactory;
+			_shell = shell;
+            Instance = this;
             _options = new GraphicsDeviceOptions
 			{
 				HasMainSwapchain = false,
@@ -122,7 +129,7 @@ namespace Sledge.Rendering.Engine
 			AddPipeline(new OverlayPipeline());
 			AddPipeline(new ShadowOverlayPipeline(_lightData));
 
-			_shell.ApplicationExit += Shutdown;
+			_shell.Value.ApplicationExit += Shutdown;
 		}
 
 		private void DetectFeatures(GraphicsDevice device)
@@ -174,7 +181,7 @@ namespace Sledge.Rendering.Engine
 		private void Shutdown(object sender, EventArgs e)
 		{
 			Dispose();
-			_shell.ApplicationExit -= Shutdown;
+			_shell.Value.ApplicationExit -= Shutdown;
 		}
 
 		// Render loop
