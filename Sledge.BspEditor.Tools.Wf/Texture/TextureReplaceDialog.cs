@@ -286,7 +286,7 @@ namespace Sledge.BspEditor.Tools.Texture
             using (var tb = new TextureBrowser(doc))
             {
                 await tb.Initialise(_translation.Value);
-                if (await tb.ShowDialogAsync() != DialogResult.OK) return;
+                if (await tb.ShowDialogAsync() != Common.DialogResult.OK) return;
                 if (tb.SelectedTexture == null) return;
                 box.Text = tb.SelectedTexture;
             }

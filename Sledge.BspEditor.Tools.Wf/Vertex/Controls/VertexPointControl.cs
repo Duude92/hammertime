@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex.Tools;
+using Sledge.Common;
 using Sledge.Common.Easings;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Translations;

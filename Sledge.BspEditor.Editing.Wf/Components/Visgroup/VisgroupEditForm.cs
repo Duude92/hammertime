@@ -134,7 +134,7 @@ namespace Sledge.BspEditor.Editing.Components.Visgroup
             var vg = (Vg) visgroup.Tag;
             using (var cp = new ColorDialog {Color = vg.Colour})
             {
-                if (cp.ShowDialog() != DialogResult.OK) return;
+                if (cp.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
 
                 ColourPanel.BackColor = visgroup.Colour = vg.Colour = cp.Color;
                 ColourPanel.ForeColor = vg.Colour.GetIdealForegroundColour();

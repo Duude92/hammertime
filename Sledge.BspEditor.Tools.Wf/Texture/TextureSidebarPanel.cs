@@ -8,6 +8,7 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Primitives.MapData;
+using Sledge.Common;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
@@ -15,7 +16,6 @@ using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Translations;
 using Sledge.Providers.Texture;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Tools.Texture
 {
@@ -23,7 +23,7 @@ namespace Sledge.BspEditor.Tools.Texture
     [Export(typeof(ISidebarComponent))]
     [Export(typeof(IInitialiseHook))]
     [OrderHint("B")]
-    public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInitialiseHook
+    public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInitialiseHook, IControl
     {
         public Task OnInitialise()
         {

@@ -195,7 +195,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 		{
 			using (var cp = new ColorDialog { Color = objectColorPanel.BackColor })
 			{
-				if (cp.ShowDialog() != DialogResult.OK) return;
+				if (cp.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
 
 				objectColorPanel.BackColor = cp.Color;
 				_objectColorChanged = true;

@@ -86,15 +86,15 @@ namespace Sledge.BspEditor.Editing.Commands
 					var qf = new QuickForm(EntitySelectedTitle) { Width = 400 }
 						.Label(String.Format(OneEntitySelectedMessage, existingEntities[0].EntityData?.Name))
 						.DialogButtons(
-							(KeepExisting, DialogResult.Yes),
-							(CreateNew, DialogResult.No),
-							(Cancel, DialogResult.Cancel)
+							(KeepExisting, System.Windows.Forms.DialogResult.Yes),
+							(CreateNew, System.Windows.Forms.DialogResult.No),
+							(Cancel, System.Windows.Forms.DialogResult.Cancel)
 						)
 				)
 				{
 					var result = await qf.ShowDialogAsync();
-					if (result == DialogResult.Yes) existing = existingEntities[0];
-					confirmed = result != DialogResult.Cancel;
+					if (result == System.Windows.Forms.DialogResult.Yes) existing = existingEntities[0];
+					confirmed = result != System.Windows.Forms.DialogResult.Cancel;
 				}
 			}
 			else if (existingEntities.Count > 1)
@@ -108,8 +108,8 @@ namespace Sledge.BspEditor.Editing.Commands
 				)
 				{
 					var result = await qf.ShowDialogAsync();
-					if (result == DialogResult.OK) existing = (qf.Object("Entity") as EntityContainer)?.Entity;
-					confirmed = result != DialogResult.Cancel;
+					if (result == System.Windows.Forms.DialogResult.OK) existing = (qf.Object("Entity") as EntityContainer)?.Entity;
+					confirmed = result != System.Windows.Forms.DialogResult.Cancel;
 				}
 			}
 

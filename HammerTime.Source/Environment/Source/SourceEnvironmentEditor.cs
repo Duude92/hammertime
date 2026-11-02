@@ -242,7 +242,7 @@ namespace HammerTime.Source.BspEditor.Environment
 			using (var fbd = new FolderBrowserDialog())
 			{
 				if (Directory.Exists(txtGameDir.Text)) fbd.SelectedPath = txtGameDir.Text;
-				if (fbd.ShowDialog() == DialogResult.OK)
+				if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					txtGameDir.Text = fbd.SelectedPath;
 				}
@@ -304,7 +304,7 @@ namespace HammerTime.Source.BspEditor.Environment
 		{
 			using (var ofd = new OpenFileDialog { Filter = FgdFilesLabel + @" (*.fgd)|*.fgd", Multiselect = true })
 			{
-				if (ofd.ShowDialog() == DialogResult.OK)
+				if (ofd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					foreach (var fileName in ofd.FileNames)
 					{
@@ -387,7 +387,7 @@ namespace HammerTime.Source.BspEditor.Environment
 			using (var fbd = new FolderBrowserDialog())
 			{
 				if (Directory.Exists(txtBuildToolsDirectory.Text)) fbd.SelectedPath = txtBuildToolsDirectory.Text;
-				if (fbd.ShowDialog() == DialogResult.OK)
+				if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 				{
 					txtBuildToolsDirectory.Text = fbd.SelectedPath;
 				}
@@ -553,7 +553,7 @@ namespace HammerTime.Source.BspEditor.Environment
 		{
 			using (var ofd = new OpenFileDialog { Filter = WadFilesLabel + @" (*.wad)|*.wad", Multiselect = true })
 			{
-				if (ofd.ShowDialog() != DialogResult.OK) return;
+				if (ofd.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
 
 				foreach (var fileName in ofd.FileNames)
 				{
