@@ -1,16 +1,17 @@
-﻿using System;
-using System.ComponentModel.Composition;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
+﻿using LogicAndTrick.Oy;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common;
 using Sledge.Common.Translations;
+using System;
+using System.ComponentModel.Composition;
+using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
 	[AutoTranslate]
 	[Export("VertexEditFaceControl", typeof(IControl))]
-	public partial class VertexEditFaceControl : UserControl, IControl
-	{
+	public partial class VertexEditFaceControl : UserControl, IControl, IVertexSubControl
+    {
 		#region Translations
 
 		public string WithSelectedFaces { set => this.InvokeLater(() => WithSelectedFacesLabel.Text = value); }

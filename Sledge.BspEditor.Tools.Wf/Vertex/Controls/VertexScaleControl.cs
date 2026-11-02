@@ -10,7 +10,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
     [AutoTranslate]
     [Export(typeof(IVertexScaleControl))]
-    public partial class VertexScaleControl : UserControl, IVertexScaleControl, IControl
+    public partial class VertexScaleControl : UserControl, IVertexScaleControl, IControl, IVertexSubControl
     {
         #region Translations
         

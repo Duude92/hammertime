@@ -1,19 +1,20 @@
-﻿using System;
-using System.ComponentModel.Composition;
-using System.Drawing;
-using System.Windows.Forms;
-using LogicAndTrick.Oy;
+﻿using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex.Tools;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common;
 using Sledge.Common.Easings;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Translations;
+using System;
+using System.ComponentModel.Composition;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.Vertex.Controls
 {
     [Export(typeof(IVertexPointControl))]
     [AutoTranslate]
-    public partial class VertexPointControl : UserControl, IVertexPointControl, IControl
+    public partial class VertexPointControl : UserControl, IVertexPointControl, IControl, IVertexSubControl
     {
         public bool AutomaticallyMerge
         {
