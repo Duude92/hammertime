@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows.Forms;
 using HammerTime.Source.BspEditor.Environment.Source;
 using Sledge.BspEditor.Environment;
+using Sledge.Common;
 using Sledge.Common.Logging;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.GameData;
@@ -12,10 +13,10 @@ using Sledge.Shell;
 
 namespace HammerTime.Source.BspEditor.Environment
 {
-	public partial class SourceEnvironmentEditor : UserControl, IEnvironmentEditor
+	public partial class SourceEnvironmentEditor : UserControl, IEnvironmentEditor, IControl
 	{
 		public event EventHandler EnvironmentChanged;
-		public Control Control => this;
+		public object Control => this;
 
 		private readonly IGameDataProvider _fgdProvider = Sledge.Common.Container.Get<IGameDataProvider>("Fgd");
 		private readonly ITexturePackageProvider _wadProvider = Sledge.Common.Container.Get<ITexturePackageProvider>("Vmt");
