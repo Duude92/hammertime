@@ -137,10 +137,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			}
 		}
 
-
-		private void OnMouseWheel(object sender, MouseEventArgs e)
+        private void OnMouseWheel(object sender, MouseEventArgs e)
 		{
-			ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.MouseWheel(v));
+			ListenerDoEvent(new ViewportEvent(this, new WindowsFormsMouseEvent(e)), (l, v) => l.MouseWheel(v));
 		}
 
 		private void OnMouseEnter(object sender, EventArgs e)
