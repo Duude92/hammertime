@@ -6,7 +6,7 @@
 		<OutputType>Library</OutputType>
 		<AppDesignerFolder>Properties</AppDesignerFolder>
 		<RootNamespace>Sledge.BspEditor</RootNamespace>
-		<AssemblyName>Sledge.BspEditor</AssemblyName>
+		<AssemblyName>Sledge.BspEditor.Av</AssemblyName>
 		<TargetFramework>net6.0-windows7.0</TargetFramework>
 		<FileAlignment>512</FileAlignment>
 		<Platforms>AnyCPU;x86;x64</Platforms>
@@ -84,7 +84,6 @@
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Numerics" />
 		<Reference Include="System.Web" />
-		<Reference Include="System.Windows.Forms" />
 		<Reference Include="System.Xml.Linq" />
 		<Reference Include="System.Data.DataSetExtensions" />
 		<Reference Include="Microsoft.CSharp" />
@@ -106,10 +105,6 @@
 		<ProjectReference Include="..\Sledge.FileSystem\Sledge.FileSystem.csproj">
 			<Project>{1C2C012D-DBA5-4C7F-994F-E3034AC60DCC}</Project>
 			<Name>Sledge.FileSystem</Name>
-		</ProjectReference>
-		<ProjectReference Include="..\Sledge.Providers.Av\Sledge.Providers.Av.csproj">
-			<Project>{c7bd4ac8-1f8d-4520-af2d-d279c0601ab4}</Project>
-			<Name>Sledge.Providers</Name>
 		</ProjectReference>
 		<ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj">
 			<Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>

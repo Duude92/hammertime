@@ -8,7 +8,7 @@
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Providers</RootNamespace>
-    <AssemblyName>Sledge.Providers</AssemblyName>
+    <AssemblyName>Sledge.Providers.Av</AssemblyName>
     <TargetFramework>net6.0-windows7.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />

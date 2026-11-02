@@ -6,7 +6,7 @@
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Shell</RootNamespace>
-    <AssemblyName>Sledge.Shell</AssemblyName>
+    <AssemblyName>Sledge.Shell.Av</AssemblyName>
     <TargetFramework>net6.0-windows7.0</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <FileAlignment>512</FileAlignment>
