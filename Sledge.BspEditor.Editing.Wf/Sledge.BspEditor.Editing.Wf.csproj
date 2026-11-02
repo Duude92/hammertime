@@ -127,9 +127,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.4" />
-    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.4" />
-    <PackageReference Include="Avalonia.Win32" Version="11.3.4" />
     <PackageReference Include="LogicAndTrick.Oy">
       <Version>1.2.0</Version>
     </PackageReference>
