@@ -214,7 +214,7 @@ namespace Sledge.BspEditor.Editing.Components.Compile
                         {
                             using (var fo = new OpenFileDialog{Filter = Parameter.Filter})
                             {
-                                if (fo.ShowDialog() == DialogResult.OK)
+                                if (fo.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                                 {
                                     file.Text = fo.FileName;
                                 }
@@ -244,7 +244,7 @@ namespace Sledge.BspEditor.Editing.Components.Compile
                         {
                             using (var fo = new FolderBrowserDialog())
                             {
-                                if (fo.ShowDialog() == DialogResult.OK)
+                                if (fo.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                                 {
                                     folder.Text = fo.SelectedPath;
                                 }
@@ -266,7 +266,7 @@ namespace Sledge.BspEditor.Editing.Components.Compile
                         {
                             using (var cp = new ColorDialog{Color = cpanel.BackColor})
                             {
-                                if (cp.ShowDialog() == DialogResult.OK)
+                                if (cp.ShowDialog() == System.Windows.Forms.DialogResult.OK)
                                 {
                                     cpanel.BackColor = cp.Color;
                                     OnValueChanged();

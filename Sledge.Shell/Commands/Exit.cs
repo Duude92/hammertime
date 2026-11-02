@@ -16,13 +16,13 @@ namespace Sledge.Shell.Commands
     [MenuItem("File", "", "Exit", "M")]
     public class Exit : ICommand
     {
-        private readonly IForm _shell;
+        private readonly IApp _shell;
 
         public string Name { get; set; } = "Exit";
         public string Details { get; set; } = "Exit";
 
         [ImportingConstructor]
-        internal Exit([Import("Shell")] IForm shell)
+        internal Exit([Import("Shell")] IApp shell)
         {
             _shell = shell;
         }

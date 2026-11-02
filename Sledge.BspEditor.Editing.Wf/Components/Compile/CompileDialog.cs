@@ -370,7 +370,12 @@ namespace Sledge.BspEditor.Editing.Components.Compile
 			Size = _simpleSize;
 		}
 
-		private class ProfileWrapper
+        Common.DialogResult IForm.ShowDialog()
+        {
+            return (Common.DialogResult)this.ShowDialog();
+        }
+
+        private class ProfileWrapper
 		{
 			public BuildProfile Profile { get; set; }
 			public CompilePreset Preset { get; set; }

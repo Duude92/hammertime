@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace Sledge.BspEditor.Editing.DialogApi
 {
-    public interface ICompileDialog : IControl
+    public interface ICompileDialog : IForm
     {
         public IEnumerable<BatchArgument> SelectedBatchArguments { get; }
     }

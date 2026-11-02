@@ -32,7 +32,7 @@ namespace Sledge.BspEditor.Components
 	public class MapDocumentControlHost : UserControl, ISettingsContainer, IUIShutdownHook, IUIStartupHook, IMapDocumentControlHost
 	{
 		private readonly IEnumerable<Lazy<IMapDocumentControlFactory>> _controlFactories;
-		private readonly IForm _shell;
+		private readonly IApp _shell;
 		private ContextMenuStrip _contextMenu;
 
 		public static MapDocumentControlHost Instance { get; private set; }
@@ -46,7 +46,7 @@ namespace Sledge.BspEditor.Components
 		[ImportingConstructor]
 		public MapDocumentControlHost(
 			[ImportMany] IEnumerable<Lazy<IMapDocumentControlFactory>> controlFactories,
-			[Import("Shell")] IForm shell
+			[Import("Shell")] IApp shell
 		)
 		{
 			_controlFactories = controlFactories;

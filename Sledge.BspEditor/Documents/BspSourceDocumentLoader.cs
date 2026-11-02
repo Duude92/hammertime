@@ -31,7 +31,7 @@ namespace Sledge.BspEditor.Documents
 		private IEnumerable<Lazy<IBspSourceProvider>> _providers;
 		private readonly IEnumerable<Lazy<IBspSourceProcessor>> _processors;
 		private readonly Lazy<EnvironmentRegister> _environments;
-		private readonly Lazy<IForm> _shell;
+		private readonly Lazy<IApp> _shell;
 
 		/// <inheritdoc />
 		public string FileTypeDescription { get; set; }
@@ -52,7 +52,7 @@ namespace Sledge.BspEditor.Documents
 			[ImportMany] IEnumerable<Lazy<IBspSourceProvider>> providers,
 			[ImportMany] IEnumerable<Lazy<IBspSourceProcessor>> processors,
 			[Import] Lazy<EnvironmentRegister> environments,
-			[Import("Shell")] Lazy<IForm> shell
+			[Import("Shell")] Lazy<IApp> shell
 		)
 		{
 			_providers = providers;

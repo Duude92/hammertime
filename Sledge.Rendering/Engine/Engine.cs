@@ -23,7 +23,7 @@ namespace Sledge.Rendering.Engine
 		public static EngineInterface Interface => Instance._engineInterface.Value;
 		[Import] private Lazy<EngineInterface> _engineInterface;
 		[Import] private IViewportFactory _viewportFactory;
-		[Import("Shell", typeof(IForm))] private IForm _shell;
+		[Import("Shell", typeof(IApp))] private IApp _shell;
         public GraphicsDevice Device { get; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
