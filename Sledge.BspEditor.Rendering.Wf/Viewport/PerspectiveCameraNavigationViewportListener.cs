@@ -234,7 +234,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void SetCapture(bool capture)
         {
-            Viewport.GetControl<Control>().InvokeSync(() =>
+            Viewport.GetControl<IControl>().InvokeSync(() =>
             {
                 Viewport.GetControl<Control>().Capture = capture;
                 if (capture && CursorVisible)

@@ -10,16 +10,16 @@ using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Primitives.MapObjectData;
 using Sledge.BspEditor.Primitives.MapObjects;
+using Sledge.Common;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
-using Sledge.Shell;
 
 namespace Sledge.BspEditor.Editing.Components
 {
 	[Export(typeof(IDialog))]
 	[AutoTranslate]
-	public partial class MapTreeWindow : Form, IDialog, IManualTranslate
+	public partial class MapTreeWindow : Form, IDialog, IManualTranslate, IControl	
 	{
 		[Import("Shell", typeof(Form))] private Lazy<Form> _parent;
 		[Import] private IContext _context;
