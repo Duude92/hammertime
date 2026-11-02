@@ -10,6 +10,7 @@ using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports;
+using Sledge.Shell.Input;
 using static Sledge.BspEditor.Tools.Selection.SelectionBoxDraggableState;
 using Plane = Sledge.DataStructures.Geometric.Plane;
 
@@ -185,7 +186,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 		{
 			if (viewport != ActiveViewport) return;
 
-			if (e.Button != MouseButtons.Left || _mouseOver == AxisType.None) return;
+			if (e.Button != EditorMouseButtons.Left || _mouseOver == AxisType.None) return;
 
 			State.OrigStart = State.Start;
 			State.OrigEnd = State.End;

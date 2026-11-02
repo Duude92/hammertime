@@ -32,6 +32,7 @@ using Sledge.Rendering.Engine;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Brush
 {
@@ -178,8 +179,8 @@ namespace Sledge.BspEditor.Tools.Brush
 
 		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
-			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
+			if (e.KeyCode == EditorKeys.Enter) Confirm(document, viewport);
+			else if (e.KeyCode == EditorKeys.Escape) Cancel(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 
@@ -196,8 +197,8 @@ namespace Sledge.BspEditor.Tools.Brush
 		}
 		protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
-			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
+			if (e.KeyCode == EditorKeys.Enter) Confirm(document, viewport);
+			else if (e.KeyCode == EditorKeys.Escape) Cancel(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 		}

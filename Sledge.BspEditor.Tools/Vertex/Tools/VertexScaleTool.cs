@@ -97,12 +97,12 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
         private void HandleKeyDown(ViewportEvent e)
         {
-            if (e.KeyCode == Keys.Enter)
+            if (e.KeyCode == EditorKeys.Enter)
             {
                 Confirm();
                 e.Handled = true;
             }
-            else if (e.KeyCode == Keys.Escape)
+            else if (e.KeyCode == EditorKeys.Escape)
             {
                 Cancel();
                 e.Handled = true;

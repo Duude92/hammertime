@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
+using Sledge.BspEditor.IMessageBox;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Vertex.Selection;
@@ -212,12 +213,12 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		private void HandleKeyDown(ViewportEvent e)
 		{
-			if (e.KeyCode == Keys.Enter)
+			if (e.KeyCode == EditorKeys.Enter)
 			{
 				Confirm();
 				e.Handled = true;
 			}
-			else if (e.KeyCode == Keys.Escape)
+			else if (e.KeyCode == EditorKeys.Escape)
 			{
 				Cancel();
 				e.Handled = true;
@@ -444,7 +445,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		private bool ConfirmMerge()
 		{
-			return MessageBox.Show("Merge vertices?", "Overlapping vertices detected", MessageBoxButtons.YesNo) == DialogResult.Yes;
+			return IMessageBoxFactory.Show("Merge vertices?", "Overlapping vertices detected", IMessageBox.MessageBoxButtons.YesNo) == Common.DialogResult.Yes;
 		}
 
 		private IEnumerable<VertexSolid> CheckMergedVertices()

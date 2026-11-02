@@ -131,7 +131,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 		}
 		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button == MouseButtons.Left)
+			if (e.Button == EditorMouseButtons.Left)
 			{
 				var clicked = GetClicked(viewport, camera, e);
 				Select(clicked, false);
@@ -141,11 +141,11 @@ namespace Sledge.BspEditor.Tools.PathTool
 		}
 		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button == MouseButtons.Left)
+			if (e.Button == EditorMouseButtons.Left)
 			{
 				if (_shiftPressed)
 				{
-					if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
+					if (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right) return;
 					var hl = States.OfType<PathState>().Where(s => s.IsSelected).ToList();
 					var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 
@@ -227,9 +227,9 @@ namespace Sledge.BspEditor.Tools.PathTool
 
 		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			_shiftPressed = e.KeyCode == Keys.ShiftKey;
-			_controlPressed = e.KeyCode == Keys.ControlKey;
-			if (e.KeyCode == Keys.Enter) ConfirmSelection(document, viewport);
+			_shiftPressed = e.KeyCode == EditorKeys.ShiftKey;
+			_controlPressed = e.KeyCode == EditorKeys.ControlKey;
+			if (e.KeyCode == EditorKeys.Enter) ConfirmSelection(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 
@@ -270,8 +270,8 @@ namespace Sledge.BspEditor.Tools.PathTool
 		}
 		protected override void KeyUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			_shiftPressed = (!(e.KeyCode == Keys.ShiftKey) && _shiftPressed);
-			_controlPressed = (!(e.KeyCode == Keys.ControlKey) && _controlPressed);
+			_shiftPressed = (!(e.KeyCode == EditorKeys.ShiftKey) && _shiftPressed);
+			_controlPressed = (!(e.KeyCode == EditorKeys.ControlKey) && _controlPressed);
 
 			base.KeyUp(document, viewport, camera, e);
 		}

@@ -29,6 +29,7 @@ using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Entity
 {
@@ -169,7 +170,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 
 			// Get the ray that is cast from the clicked point along the viewport frustrum
 			var (rs, re) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
@@ -197,7 +198,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
+			if (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right) return;
 
 			_state = EntityState.Moving;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
@@ -206,7 +207,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			_state = EntityState.Drawn;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 			_location = camera.GetUnusedCoordinate(_location) + loc;
@@ -224,11 +225,11 @@ namespace Sledge.BspEditor.Tools.Entity
 		{
 			switch (e.KeyCode)
 			{
-				case Keys.Enter:
+				case EditorKeys.Enter:
 					CreateEntity(document, _location);
 					_state = EntityState.None;
 					break;
-				case Keys.Escape:
+				case EditorKeys.Escape:
 					_state = EntityState.None;
 					break;
 			}

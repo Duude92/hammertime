@@ -27,6 +27,7 @@ using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 using Face = Sledge.BspEditor.Primitives.MapObjectData.Face;
 using KeyboardState = Sledge.Shell.Input.KeyboardState;
 
@@ -143,7 +144,7 @@ namespace Sledge.BspEditor.Tools.Texture
         protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             var vp = viewport;
-            if (vp == null || (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right)) return;
+            if (vp == null || (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right)) return;
 
             var (start, end) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
             var ray = new Line(start, end);
@@ -163,8 +164,8 @@ namespace Sledge.BspEditor.Tools.Texture
 
             if (clickedFace == null) return;
 
-            if (e.Button == MouseButtons.Left) SelectFace(document, camera, clickedFace.Face, clickedFace.Solid);
-            else if (e.Button == MouseButtons.Right) ApplyFace(document, camera, clickedFace.Face, clickedFace.Solid);
+            if (e.Button == EditorMouseButtons.Left) SelectFace(document, camera, clickedFace.Face, clickedFace.Solid);
+            else if (e.Button == EditorMouseButtons.Right) ApplyFace(document, camera, clickedFace.Face, clickedFace.Solid);
         }
 
         private Task SelectFace(MapDocument document, PerspectiveCamera camera, Face face, IMapObject parent)
