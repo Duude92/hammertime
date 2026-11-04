@@ -165,7 +165,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		}
 
 		private bool _dragging = false;
-		private MouseButton _dragButton;
+        private EditorMouseButtons _dragButton;
 		private bool _lastMouseLocationKnown = false;
 		private Point _lastMouseLocation = new Point(-1, -1);
 		private Point _mouseDownLocation = new Point(-1, -1);
@@ -256,7 +256,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			{
 				_mouseDownLocation = new Point(e.X, e.Y);
 				_dragging = false;
-				_dragButton = ev.Properties.IsLeftButtonPressed ? MouseButton.Left : ev.Properties.IsRightButtonPressed ? MouseButton.Right : ev.Properties.IsMiddleButtonPressed ? MouseButton.Middle : MouseButton.None;
+                _dragButton = ev.Properties.IsLeftButtonPressed ? EditorMouseButtons.Left : ev.Properties.IsRightButtonPressed ? EditorMouseButtons.Right : ev.Properties.IsMiddleButtonPressed ? EditorMouseButtons.Middle : EditorMouseButtons.None;
 			}
 			ListenerDoEvent(new ViewportEvent(this, ev), (l, v) => l.MouseDown(v));
 			_lastMouseLocationKnown = true;

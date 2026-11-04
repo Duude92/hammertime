@@ -20,7 +20,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public void MouseClick(ViewportEvent e)
 		{
-			if (e.Button == MouseButton.Right)
+			if (e.Button == EditorMouseButtons.Right)
 			{
 				OpenMenu(e);
 			}

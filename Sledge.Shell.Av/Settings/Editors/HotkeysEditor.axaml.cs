@@ -99,7 +99,7 @@ public partial class HotkeysEditor : UserControl, ISettingEditor
 	{
 		//e.SuppressKeyPress = true;
 		e.Handled = true;
-		HotkeyCombination.Text = KeyboardState.KeysToString(e.Key);
+		HotkeyCombination.Text = KeyboardState.KeysToString(AvaloniaKeyboardState.ToEditorKey(e.Key), AvaloniaKeyboardState.ToEditorModifiers(e.KeyModifiers));
 	}
 
 	private void HotkeySetButtonClicked(object sender, RoutedEventArgs e)

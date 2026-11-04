@@ -37,7 +37,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
         private long _downMillis;
         private long _lastMillis;
         private readonly Easing _easing;
-        private readonly List<Key> _downKey;
+        private readonly List<EditorKeys> _downKey;
         private readonly IContext _context;
 
         public PerspectiveCameraNavigationViewportListener(MapViewport vp)
@@ -50,7 +50,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             CursorVisible = true;
             Focus = false;
             Viewport = vp;
-            _downKey = new List<Key>();
+            _downKey = new List<EditorKeys>();
             _downMillis = _lastMillis = 0;
             _easing = Easing.FromType(EasingType.Sinusoidal, EasingDirection.Out);
 
@@ -87,7 +87,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             var seconds = (frame - currMillis) / 1000f;
             var units = CameraNavigationViewportSettings.ForwardSpeed * seconds;
 
-            var down = KeyboardState.IsAnyKeyDown(Key.W, Key.A, Key.S, Key.D);
+            var down = KeyboardState.IsAnyKeyDown(EditorKeys.W, EditorKeys.A, EditorKeys.S, EditorKeys.D);
             if (!down) _downMillis = 0;
             else if (_downMillis == 0) _downMillis = currMillis;
 
@@ -109,25 +109,25 @@ namespace Sledge.BspEditor.Rendering.Viewport
             var tilt = 2f;
 
             // These Key are used for hotKey, don't want the 3D view to move about when trying to use hotKey.
-            var ignore = !FreeLook && KeyboardState.IsAnyKeyDown(KeyModifiers.Shift, KeyModifiers.Control, KeyModifiers.Alt);
-            IfKey(Key.W, () => Camera.Advance(move), ignore);
-            IfKey(Key.S, () => Camera.Advance(-move), ignore);
-            IfKey(Key.A, () => Camera.Strafe(-move), ignore);
-            IfKey(Key.D, () => Camera.Strafe(move), ignore);
-            IfKey(Key.Q, () => Camera.AscendAbsolute(move), ignore);
-            IfKey(Key.E, () => Camera.AscendAbsolute(-move), ignore);
+            var ignore = !FreeLook && (KeyboardState.Shift || KeyboardState.Ctrl || KeyboardState.Alt);
+            IfKey(EditorKeys.W, () => Camera.Advance(move), ignore);
+            IfKey(EditorKeys.S, () => Camera.Advance(-move), ignore);
+            IfKey(EditorKeys.A, () => Camera.Strafe(-move), ignore);
+            IfKey(EditorKeys.D, () => Camera.Strafe(move), ignore);
+            IfKey(EditorKeys.Q, () => Camera.AscendAbsolute(move), ignore);
+            IfKey(EditorKeys.E, () => Camera.AscendAbsolute(-move), ignore);
 
             // Arrow Key are not really used for hotKey all that much, so we allow shift+arrows to match Hammer's Key
-            var shiftDown = KeyboardState.IsKeyDown(Key.RightShift); //FIXME??
-            var otherDown = KeyboardState.IsAnyKeyDown(KeyModifiers.Control, KeyModifiers.Alt);
+            var shiftDown = KeyboardState.Shift;
+            var otherDown = KeyboardState.Ctrl || KeyboardState.Alt;
 
-            IfKey(Key.Right, () => { if (shiftDown) Camera.Strafe(move); else Camera.Pan(-tilt); }, otherDown);
-            IfKey(Key.Left, () => { if (shiftDown) Camera.Strafe(-move); else Camera.Pan(tilt); }, otherDown);
-            IfKey(Key.Up, () => { if (shiftDown) Camera.Ascend(move); else Camera.Tilt(-tilt); }, otherDown);
-            IfKey(Key.Down, () => { if (shiftDown) Camera.Ascend(-move); else Camera.Tilt(tilt); }, otherDown);
+            IfKey(EditorKeys.Right, () => { if (shiftDown) Camera.Strafe(move); else Camera.Pan(-tilt); }, otherDown);
+            IfKey(EditorKeys.Left, () => { if (shiftDown) Camera.Strafe(-move); else Camera.Pan(tilt); }, otherDown);
+            IfKey(EditorKeys.Up, () => { if (shiftDown) Camera.Ascend(move); else Camera.Tilt(-tilt); }, otherDown);
+            IfKey(EditorKeys.Down, () => { if (shiftDown) Camera.Ascend(-move); else Camera.Tilt(tilt); }, otherDown);
         }
 
-        private void IfKey(Key key, Action action, bool ignoreKeyboard)
+        private void IfKey(EditorKeys key, Action action, bool ignoreKeyboard)
         {
             if (!KeyboardState.IsKeyDown(key))
             {
@@ -157,7 +157,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
         public void KeyDown(ViewportEvent e)
         {
             if (!Focus || !Viewport.IsUnlocked(this)) return;
-            if (e.KeyCode == Key.Z && !e.Alt && !e.Control && !e.Shift)
+            if (e.KeyCode == EditorKeys.Z && !e.Alt && !e.Control && !e.Shift)
             {
                 FreeLookToggle = !FreeLookToggle;
                 SetFreeLook();
@@ -199,7 +199,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 }
                 else
                 {
-                    var space = KeyboardState.IsKeyDown(Key.Space);
+                    var space = KeyboardState.IsKeyDown(EditorKeys.Space);
                     var req = CameraNavigationViewportSettings.Camera3DPanRequiresMouseClick;
                     FreeLook = (space && (!req || left || right)) || (mid);
                 }
@@ -341,13 +341,13 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         public void MouseDown(ViewportEvent e)
         {
-            if (e.Button == MouseButton.Middle)
+            if (e.Button == EditorMouseButtons.Middle)
             {
                 FreeLook = true;
                 PositionKnown = false;
             }
 
-            if (FreeLook && KeyboardState.IsKeyDown(Key.Space)) e.Handled = true;
+            if (FreeLook && KeyboardState.IsKeyDown(EditorKeys.Space)) e.Handled = true;
             SetFreeLook();
         }
 
