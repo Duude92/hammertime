@@ -92,6 +92,7 @@
       <Name>Sledge.BspEditor</Name>
       <Private>True</Private>
     </ProjectReference>
+    <ProjectReference Include="..\Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.csproj" />
     <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj">
       <Project>{5d414ac8-8b93-489f-9960-877923400fed}</Project>
       <Name>Sledge.Common</Name>
