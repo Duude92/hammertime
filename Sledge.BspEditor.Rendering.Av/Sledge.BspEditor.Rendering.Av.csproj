@@ -113,9 +113,12 @@
       <Project>{4da7f88d-64ff-4036-8a11-6175169da851}</Project>
       <Name>Sledge.Rendering</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj" />
+    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.4" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.4" />
+    <PackageReference Include="Avalonia.Win32" Version="11.3.4" />
     <PackageReference Include="LogicAndTrick.Oy">
       <Version>1.2.0</Version>
     </PackageReference>

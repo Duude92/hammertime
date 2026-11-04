@@ -17,6 +17,10 @@ using System.Drawing;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using Avalonia;
+using Point = Avalonia.Point;
+using Sledge.Avalonia.Rendering;
+using Avalonia.Controls;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
@@ -325,7 +329,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             LastKnownX = (int)viewport.Control.Bounds.Width / 2;
             LastKnownY = (int)viewport.Control.Bounds.Height / 2;
             var point = System.Drawing.Point.Empty;
-            var pt = viewport.Control.PointToScreen(new Avalonia.Point(LastKnownX, LastKnownY));
+            var pt = viewport.Control.PointToScreen(new Point(LastKnownX, LastKnownY));
             SetCursorPos(pt.X, pt.Y);
         }
 
@@ -390,7 +394,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 LastKnownY = (int)viewport.Control.Bounds.Height / 2;
 
                 var point = System.Drawing.Point.Empty;
-                var pt = viewport.Control.PointToScreen(new Avalonia.Point(LastKnownX, LastKnownY));
+                var pt = viewport.Control.PointToScreen(new Point(LastKnownX, LastKnownY));
                 SetCursorPos(pt.X, pt.Y);
             }
             else
@@ -401,7 +405,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                     //Cursor.Clip = CursorClip;
 
                     CursorClip = Rectangle.Empty;
-                    e.Sender.Control.Cursor = new Cursor(StandardCursorType.None);
+                    e.Sender.GetControl<Control>().Cursor = new Cursor(StandardCursorType.None);
                     SetCapture(false);
                     viewport.ReleaseInputLock(this);
                 }
