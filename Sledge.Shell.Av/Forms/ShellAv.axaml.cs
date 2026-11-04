@@ -36,6 +36,7 @@ namespace Sledge.Shell.Forms
 		private readonly Lazy<Bootstrapper> _bootstrapper;
 		private readonly Lazy<DocumentRegister> _documentRegister;
 		private readonly Lazy<ITranslationStringProvider> _translation;
+		private readonly AvaloniaKeyboardState _keyboardState = new AvaloniaKeyboardState();
 
 		public string Title { get; set; } = "Sledge Shell";
 
@@ -49,6 +50,7 @@ namespace Sledge.Shell.Forms
 		{
 
 			InitializeComponent();
+			KeyboardState.Provider = _keyboardState;
 
 		}
 
@@ -67,25 +69,31 @@ namespace Sledge.Shell.Forms
 			AvaloniaXamlLoader.Load(this);
 
 			InitializeComponent();
+			KeyboardState.Provider = _keyboardState;
 			InitializeShell();
 			this.Opened += (s, e) => OnLoaded1(null);
 			this.KeyDown += (s, e) =>
 			{
-				KeyboardState.CurrentModifiers = e.KeyModifiers;
-				if (!KeyboardState.CurrentKeys.Contains(e.Key))
-					KeyboardState.CurrentKeys.Add(e.Key);
+				_keyboardState.KeyDown(e.Key, e.KeyModifiers);
 
 			};
 			this.KeyUp += (s, e) =>
 			{
-				KeyboardState.CurrentModifiers = e.KeyModifiers;
-				KeyboardState.CurrentKeys.Remove(e.Key);
+				_keyboardState.KeyUp(e.Key, e.KeyModifiers);
 			};
-			this.PointerPressed += (s, e) => KeyboardState.MouseButtons = KeyboardState.MouseButtons | (e.Properties.IsLeftButtonPressed ? MouseButton.Left : e.Properties.IsRightButtonPressed ? MouseButton.Right : e.Properties.IsMiddleButtonPressed ? MouseButton.Middle : MouseButton.None);
-			this.PointerReleased += (s, e) => KeyboardState.MouseButtons = KeyboardState.MouseButtons &
-						~(e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonReleased ? MouseButton.Left :
-							e.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonReleased ? MouseButton.Right :
-							e.Properties.PointerUpdateKind == PointerUpdateKind.MiddleButtonReleased ? MouseButton.Middle : MouseButton.None);
+			this.PointerPressed += (s, e) =>
+			{
+				if (e.Properties.IsLeftButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Left;
+				if (e.Properties.IsRightButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Right;
+				if (e.Properties.IsMiddleButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Middle;
+			};
+			this.PointerReleased += (s, e) =>
+			{
+				var released = e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonReleased ? EditorMouseButtons.Left :
+					e.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonReleased ? EditorMouseButtons.Right :
+					e.Properties.PointerUpdateKind == PointerUpdateKind.MiddleButtonReleased ? EditorMouseButtons.Middle : EditorMouseButtons.None;
+				_keyboardState.MouseButtons &= ~released;
+			};
 		}
 		/// <summary>
 		/// Setup the shell pre-startup
