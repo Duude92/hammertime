@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Sledge.BspEditor.Environment.Goldsource;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using System;
@@ -208,19 +207,19 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 			if (_value.Any(x => x.Name == ser.Name)) ser.Name += "_copy";
 			if (_value.Any(x => x.ID == ser.ID)) ser.ID = Guid.NewGuid().ToString();
 			var factory = _factories.FirstOrDefault(x => x.TypeName == ser.Type);
-			if (factory is GoldsourceEnvironmentFactory gsFactory)
-			{
-				ser.Properties.Add("BaseDirectory", folder.Path.ToString());
-				var env = gsFactory.InverseDeserialise(ser) as GoldsourceEnvironment;
-				_value.Add(gsFactory.Serialise(env));
+			//if (factory is GoldsourceEnvironmentFactory gsFactory)
+			//{
+			//	ser.Properties.Add("BaseDirectory", folder.Path.ToString());
+			//	var env = gsFactory.InverseDeserialise(ser) as GoldsourceEnvironment;
+			//	_value.Add(gsFactory.Serialise(env));
 
-				UpdateTreeNodes();
+			//	UpdateTreeNodes();
 
-				var nodeToSelect = treEnvironments.Items.OfType<TreeNode>().SelectMany(x => x.Nodes.OfType<TreeNode>()).FirstOrDefault(x => x.Tag == ser);
-				if (nodeToSelect != null) treEnvironments.SelectedItem = nodeToSelect;
+			//	var nodeToSelect = treEnvironments.Items.OfType<TreeNode>().SelectMany(x => x.Nodes.OfType<TreeNode>()).FirstOrDefault(x => x.Tag == ser);
+			//	if (nodeToSelect != null) treEnvironments.SelectedItem = nodeToSelect;
 
-				OnValueChanged?.Invoke(this, Key);
-			}
+			//	OnValueChanged?.Invoke(this, Key);
+			//}
 		}
 
 	}
@@ -232,26 +231,26 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 		{
 			(treEnvironments.SelectedItem as TreeNode).Name = _nameBox.Text;
 			var factory = _factories.FirstOrDefault(x => x.TypeName == node.Type);
-			if (factory != null && factory is GoldsourceEnvironmentFactory gsFactory)
-			{
-				var ser = gsFactory.InverseSerialise(_currentEditor.Environment);
-				ser.Name = node.Name;
-				ser.ID = node.ID;
+			//if (factory != null && factory is GoldsourceEnvironmentFactory gsFactory)
+			//{
+			//	var ser = gsFactory.InverseSerialise(_currentEditor.Environment);
+			//	ser.Name = node.Name;
+			//	ser.ID = node.ID;
 
-				var importFile = await (Application.Current.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.MainWindow.StorageProvider.
-					OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } }, AllowMultiple = false });
+			//	var importFile = await (Application.Current.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.MainWindow.StorageProvider.
+			//		OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } }, AllowMultiple = false });
 
-				if (importFile != null && importFile.Any())
-				{
-					var fileDialog = importFile.First();
-					using (var file = new StreamWriter(fileDialog.Path.ToString()))
-					{
-						JsonSettingsStore store = new JsonSettingsStore();
-						store.Set("Environment", ser);
-						file.Write(store.ToJson());
-					}
-				}
-			}
+			//	if (importFile != null && importFile.Any())
+			//	{
+			//		var fileDialog = importFile.First();
+			//		using (var file = new StreamWriter(fileDialog.Path.ToString()))
+			//		{
+			//			JsonSettingsStore store = new JsonSettingsStore();
+			//			store.Set("Environment", ser);
+			//			file.Write(store.ToJson());
+			//		}
+			//	}
+			//}
 		}
 	}
 
