@@ -112,10 +112,7 @@
       <Project>{4da7f88d-64ff-4036-8a11-6175169da851}</Project>
       <Name>Sledge.Rendering</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj">
-      <Project>{1E0BEB41-CF2E-4F48-838E-452C1DCF575F}</Project>
-      <Name>Sledge.Shell</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy">

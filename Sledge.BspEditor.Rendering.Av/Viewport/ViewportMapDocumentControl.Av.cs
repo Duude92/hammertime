@@ -31,7 +31,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		public string OrderHint => "M";
 
 		public string Type => "MapViewport";
-		public Control Control { get; }
+		public object Control { get; }
 
 		public ICamera Camera
 		{
@@ -65,7 +65,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			_viewport = _engine.CreateViewport();
 			_viewport.Camera = _camera;
 			//_viewport.Control.Dock = DockStyle.Fill;
-			control.Children.Add(_viewport.Control);
+			control.Children.Add(_viewport.GetControl<Control>());
 
 			_mapViewport = new MapViewport(_viewport);
 			_mapViewport.Listeners.AddRange(listeners.SelectMany(x => x.Create(_mapViewport)));

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Numerics;
+using Avalonia.Controls;
 using Avalonia.Input;
 using LogicAndTrick.Oy;
 using Sledge.Rendering.Cameras;
@@ -12,11 +13,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
 	public class OrthographicCameraViewportListener : IViewportEventListener
 	{
 		public string OrderHint => "W";
-		public MapViewport Viewport { get; set; }
+		public IMapViewport Viewport { get; set; }
+		private MapViewport viewport => Viewport as MapViewport;
 
 		private OrthographicCamera Camera => Viewport.Viewport.Camera as OrthographicCamera;
 
-		public OrthographicCameraViewportListener(MapViewport viewport)
+		public OrthographicCameraViewportListener(IMapViewport viewport)
 		{
 			Viewport = viewport;
 		}
@@ -28,7 +30,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public void UpdateFrame(long frame)
 		{
-			Viewport.Control.InvokeLater(() =>
+			Viewport.GetControl<Control>().InvokeLater(() =>
 			{
 				if (Viewport.Viewport.IsFocused && _mouseDown != null && KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left) && !KeyboardState.IsKeyDown(EditorKeys.Space))
 				{
@@ -40,9 +42,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 						mx = mx * mx + ScrollStart;
 						pos.X -= mx / Camera.Zoom;
 					}
-					else if (pt.X > Viewport.Control.Bounds.Width - ScrollPadding)
+					else if (pt.X > Viewport.GetControl<Control>().Bounds.Width - ScrollPadding)
 					{
-						var mx = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.X - (Viewport.Control.Bounds.Width - ScrollPadding));
+						var mx = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.X - (Viewport.GetControl<Control>().Bounds.Width - ScrollPadding));
 						mx = mx * mx + ScrollStart;
 						pos.X += (float)mx / Camera.Zoom;
 					}
@@ -52,9 +54,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
 						my = my * my + ScrollStart;
 						pos.Y += my / Camera.Zoom;
 					}
-					else if (pt.Y > Viewport.Control.Bounds.Height - ScrollPadding)
+					else if (pt.Y > Viewport.GetControl<Control>().Bounds.Height - ScrollPadding)
 					{
-						var my = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.Y - (Viewport.Control.Bounds.Height - ScrollPadding));
+						var my = ScrollStart + ScrollIncrement * Math.Min(ScrollMaximum, pt.Y - (Viewport.GetControl<Control>().Bounds.Height - ScrollPadding));
 						my = my * my + ScrollStart;
 						pos.Y -= (float)my / Camera.Zoom;
 					}
@@ -99,16 +101,16 @@ namespace Sledge.BspEditor.Rendering.Viewport
 				switch (e.KeyCode)
 				{
 					case EditorKeys.Left:
-						shift.X = -Viewport.Width / Camera.Zoom / 4;
+						shift.X = -viewport.Width / Camera.Zoom / 4;
 						break;
 					case EditorKeys.Right:
-						shift.X = Viewport.Width / Camera.Zoom / 4;
+						shift.X = viewport.Width / Camera.Zoom / 4;
 						break;
 					case EditorKeys.Up:
-						shift.Y = Viewport.Height / Camera.Zoom / 4;
+						shift.Y = viewport.Height / Camera.Zoom / 4;
 						break;
 					case EditorKeys.Down:
-						shift.Y = -Viewport.Height / Camera.Zoom / 4;
+						shift.Y = -viewport.Height / Camera.Zoom / 4;
 						break;
 				}
 
@@ -148,7 +150,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 				//Viewport.Control.Cursor = Cursors.SizeAll;
 				if (lmouse || mmouse || !CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick)
 				{
-					var point = new Vector3(e.X, Viewport.Height - e.Y, 0);
+					var point = new Vector3(e.X, viewport.Height - e.Y, 0);
 					if (_mouseDown != null)
 					{
 						var difference = _mouseDown.Value - point;
@@ -207,7 +209,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 				e.Handled = true;
 				//Viewport.Control.Cursor = Cursors.SizeAll;
 			}
-			_mouseDown = new Vector3(e.X, Viewport.Height - e.Y, 0);
+			_mouseDown = new Vector3(e.X, viewport.Height - e.Y, 0);
 		}
 
 		public void MouseClick(ViewportEvent e)
