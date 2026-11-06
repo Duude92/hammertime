@@ -22,8 +22,8 @@ using System.ComponentModel.Composition;
 using System.Threading.Tasks;
 using Sledge.Shell;
 using System.Linq;
-using CheckState = System.Windows.Forms.CheckState;
 using Avalonia.Interactivity;
+using static Sledge.BspEditor.Editing.Components.Visgroup.VisgroupItem;
 
 namespace Sledge.BspEditor.Editing;
 [AutoTranslate]
@@ -170,26 +170,26 @@ public partial class VisgroupSidebarPanel : UserControl, ISidebarComponent, IIni
 			if (v.Tag != null) continue;
 
 			var children = list.Where(x => x.Parent == v).ToList();
-			if (children.All(x => x.CheckState == CheckState.Checked)) v.CheckState = CheckState.Checked;
-			else if (children.All(x => x.CheckState == CheckState.Unchecked)) v.CheckState = CheckState.Unchecked;
-			else v.CheckState = CheckState.Indeterminate;
+			if (children.All(x => x.CheckState == ECheckState.Checked)) v.CheckState = ECheckState.Checked;
+			else if (children.All(x => x.CheckState == ECheckState.Unchecked)) v.CheckState = ECheckState.Unchecked;
+			else v.CheckState = ECheckState.Indeterminate;
 		}
 
 		return list;
 	}
 
-	private CheckState GetVisibilityCheckState(IEnumerable<IMapObject> objects)
+	private ECheckState GetVisibilityCheckState(IEnumerable<IMapObject> objects)
 	{
 		var bools = objects.Select(x => x.Data.GetOne<VisgroupHidden>()?.IsHidden ?? false);
 		return GetCheckState(bools);
 	}
 
-	private CheckState GetCheckState(IEnumerable<bool> bools)
+	private ECheckState GetCheckState(IEnumerable<bool> bools)
 	{
 		var a = bools.Distinct().ToArray();
-		if (a.Length == 0) return CheckState.Checked;
-		if (a.Length == 1) return a[0] ? CheckState.Unchecked : CheckState.Checked;
-		return CheckState.Indeterminate;
+		if (a.Length == 0) return ECheckState.Checked;
+		if (a.Length == 1) return a[0] ? ECheckState.Unchecked : ECheckState.Checked;
+		return ECheckState.Indeterminate;
 	}
 
 	private IEnumerable<IMapObject> GetVisgroupObjects(VisgroupItem item)
@@ -235,10 +235,10 @@ public partial class VisgroupSidebarPanel : UserControl, ISidebarComponent, IIni
 
 	}
 
-	private void VisgroupToggled(object sender, VisgroupItem visgroup, CheckState state)
+	private void VisgroupToggled(object sender, VisgroupItem visgroup, ECheckState state)
 	{
-		if (state == CheckState.Indeterminate) return;
-		var visible = state == CheckState.Checked;
+		if (state == ECheckState.Indeterminate) return;
+		var visible = state == ECheckState.Checked;
 		var objects = GetVisgroupObjects(visgroup).SelectMany(x => x.FindAll()).ToList();
 		if (objects.Any() && _activeDocument.TryGetTarget(out MapDocument md))
 		{

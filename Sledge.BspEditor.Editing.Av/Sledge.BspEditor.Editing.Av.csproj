@@ -96,6 +96,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HammerTime.Formats.Copy\HammerTime.Formats.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Editing\Sledge.BspEditor.Editing.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj">
       <Project>{d27bb6a7-fe81-45b5-9b68-b23e4169f16d}</Project>
       <Name>Sledge.BspEditor.Rendering</Name>

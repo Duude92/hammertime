@@ -7,18 +7,18 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CheckBoxState = System.Windows.Forms.VisualStyles.CheckBoxState;
-using CheckState = System.Windows.Forms.CheckState;
 using System.Linq;
 using Avalonia.Input;
+using static Sledge.BspEditor.Editing.Components.Visgroup.VisgroupItem;
 namespace Sledge.BspEditor.Editing;
 
 public partial class VisgroupPanel : UserControl
 {
-	public delegate void VisgroupToggledEventHandler(object sender, VisgroupItem visgroup, CheckState state);
+	public delegate void VisgroupToggledEventHandler(object sender, VisgroupItem visgroup, ECheckState state);
 	public delegate void VisgroupSelectedEventHandler(object sender, VisgroupItem visgroup);
 
 	/// <summary>
-	/// Fires when the checkstate of a visgroup has changed.
+	/// Fires when the ECheckState of a visgroup has changed.
 	/// </summary>
 	public event VisgroupToggledEventHandler VisgroupToggled;
 
@@ -27,7 +27,7 @@ public partial class VisgroupPanel : UserControl
 	/// </summary>
 	public event VisgroupSelectedEventHandler VisgroupSelected;
 
-	private void OnVisgroupToggled(VisgroupItem visgroup, CheckState state)
+	private void OnVisgroupToggled(VisgroupItem visgroup, ECheckState state)
 	{
 		VisgroupToggled?.Invoke(this, visgroup, state);
 	}
@@ -175,11 +175,11 @@ public partial class VisgroupPanel : UserControl
 	}
 
 	/// <summary>
-	/// Convert a CheckState into a string representation of the checkbox icon.
+	/// Convert a ECheckState into a string representation of the checkbox icon.
 	/// </summary>
-	private string CastCheckState(CheckState state)
+	private string CastCheckState(ECheckState state)
 	{
-		return state == CheckState.Indeterminate ? "Mixed" : state.ToString();
+		return state == ECheckState.Indeterminate ? "Mixed" : state.ToString();
 	}
 
 	private IEnumerable<TreeNode> GetAllNodes()
@@ -245,28 +245,28 @@ public partial class VisgroupPanel : UserControl
 	}
 
 	/// <summary>
-	/// Get the checkstate of a visgroup.
+	/// Get the ECheckState of a visgroup.
 	/// </summary>
-	public CheckState GetCheckState(VisgroupItem visgroup)
+	public ECheckState GetCheckState(VisgroupItem visgroup)
 	{
 		var node = GetNodeForTag(visgroup.Tag);
 		return GetCheckState(node);
 	}
 
 	/// <summary>
-	/// Get the checkstate of a tree node.
+	/// Get the ECheckState of a tree node.
 	/// </summary>
-	private CheckState GetCheckState(TreeNode node)
+	private ECheckState GetCheckState(TreeNode node)
 	{
-		if (node == null || node.StateImageKey.StartsWith("Unchecked")) return CheckState.Unchecked;
-		if (node.StateImageKey.StartsWith("Checked")) return CheckState.Checked;
-		return CheckState.Indeterminate;
+		if (node == null || node.StateImageKey.StartsWith("Unchecked")) return ECheckState.Unchecked;
+		if (node.StateImageKey.StartsWith("Checked")) return ECheckState.Checked;
+		return ECheckState.Indeterminate;
 	}
 
 	/// <summary>
 	/// Get a dictionary of visgroup ids and their current check states.
 	/// </summary>
-	public Dictionary<VisgroupItem, CheckState> GetAllCheckStates()
+	public Dictionary<VisgroupItem, ECheckState> GetAllCheckStates()
 	{
 		return GetAllNodes()
 			.Where(x => x.Tag is VisgroupItem)
@@ -282,9 +282,9 @@ public partial class VisgroupPanel : UserControl
 	}
 
 	/// <summary>
-	/// Set the checkstate of a visgroup.
+	/// Set the ECheckState of a visgroup.
 	/// </summary>
-	//public void SetCheckState(VisgroupItem visgroup, CheckState state)
+	//public void SetCheckState(VisgroupItem visgroup, ECheckState state)
 	//{
 	//	var node = GetNodeForTag(visgroup.Tag);
 	//	if (node == null) return;
@@ -315,7 +315,7 @@ public partial class VisgroupPanel : UserControl
 			// unchecked -> checked, checked -> unchecked, mixed -> unchecked
 			var visible = node.StateImageKey.StartsWith("Unchecked");
 			node.StateImageKey = (visible ? "Checked" : "Unchecked");
-			OnVisgroupToggled(vis, visible ? CheckState.Checked : CheckState.Unchecked);
+			OnVisgroupToggled(vis, visible ? ECheckState.Checked : ECheckState.Unchecked);
 		}
 	}
 
