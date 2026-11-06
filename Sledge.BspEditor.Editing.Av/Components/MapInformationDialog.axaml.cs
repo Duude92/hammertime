@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
@@ -179,7 +180,7 @@ public partial class MapInformationDialog : Window, IDialog
 		});
 	}
 
-	private void CloseButtonClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void CloseButtonClicked(object? sender, RoutedEventArgs e)
 	{
 		Close();
 	}

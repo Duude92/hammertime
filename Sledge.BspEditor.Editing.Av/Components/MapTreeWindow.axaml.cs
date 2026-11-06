@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using LogicAndTrick.Oy;
@@ -41,7 +42,7 @@ public partial class MapTreeWindow : Window, IDialog, IManualTranslate
 	public MapTreeWindow()
 	{
 		InitializeComponent();
-		MapTree.AddHandler(TreeViewItem.ExpandedEvent, MapTree_BeforeExpand, Avalonia.Interactivity.RoutingStrategies.Bubble);
+		MapTree.AddHandler(TreeViewItem.ExpandedEvent, MapTree_BeforeExpand, RoutingStrategies.Bubble);
 	}
 
 	protected override void OnClosing(WindowClosingEventArgs e)
@@ -191,7 +192,7 @@ public partial class MapTreeWindow : Window, IDialog, IManualTranslate
 		Dispatcher.UIThread.Invoke(() => node.IsExpanded = true);
 		//MapTree.Invoke((MethodInvoker)(() => node.Expand()));
 	}
-	private async void MapTree_BeforeExpand(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void MapTree_BeforeExpand(object? sender, RoutedEventArgs e)
 	{
 		if (e.Source is TreeViewItem treeItem && treeItem.Header is Node item)
 		{

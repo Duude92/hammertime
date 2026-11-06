@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -20,6 +21,7 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
 
 namespace Sledge.BspEditor.Editing;
 [Export(typeof(IDialog))]
@@ -198,7 +200,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	}
 	private IEnumerable<ListItem> _items = new List<ListItem>();
 
-	private void FiltersChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void FiltersChanged(object? sender, RoutedEventArgs e)
 	{
 		//this.InvokeLater(() =>
 		{
@@ -284,7 +286,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 		return true;
 	}
 
-	private void ResetFilters(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void ResetFilters(object? sender, RoutedEventArgs e)
 	{
 		TypeAll.IsChecked = true;
 		IncludeHidden.IsChecked = true;
@@ -329,7 +331,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	{
 		return !entities.Any() ? Box.Empty : new Box(entities.Select(x => x.BoundingBox).Where(x => x != null).DefaultIfEmpty(Box.Empty));
 	}
-	private void GoToSelectedEntity(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void GoToSelectedEntity(object? sender, RoutedEventArgs e)
 	{
 		var selected = GetSelected();
 		if (selected == null) return;
@@ -339,7 +341,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 		Oy.Publish("MapDocument:Viewport:Focus3D", bb);
 	}
 
-	private void DeleteSelectedEntity(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void DeleteSelectedEntity(object? sender, RoutedEventArgs e)
 	{
 		var doc = _context.Get<MapDocument>("ActiveDocument");
 		if (doc == null) return;
@@ -349,18 +351,18 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 		MapDocumentOperation.Perform(doc, new Detatch(selected.First().Hierarchy.Parent.ID, selected.ToArray()));
 	}
 
-	private void OpenEntityProperties(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void OpenEntityProperties(object? sender, RoutedEventArgs e)
 	{
 		var selected = GetSelected();
 		if (selected == null) return;
 		SelectEntity(selected).ContinueWith(_ => Oy.Publish("Command:Run", new CommandMessage("BspEditor:Map:Properties")));
 	}
 
-	private void CloseButtonClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void CloseButtonClicked(object? sender, RoutedEventArgs e)
 	{
 		Close();
 	}
-	private void EntityList_SelectedIndexChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
+	private void EntityList_SelectedIndexChanged(object? sender, SelectionChangedEventArgs e)
 	{
 		selectedEntityCount.Text = $"{EntityList.SelectedItems.Count}";
 	}

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
@@ -209,7 +210,7 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		btnFixAll.IsEnabled = _problems.Any(x => x.CanFix);
 	}
 
-	private void VisibleOnlyCheckboxChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void VisibleOnlyCheckboxChanged(object? sender, RoutedEventArgs e)
 	{
 		_selectedOnly = chkSelectedOnly.IsChecked.Value;
 		_visibleOnly = chkVisibleOnly.IsChecked.Value;
@@ -226,7 +227,7 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		}
 	}
 
-	private async void GoToError(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void GoToError(object sender, RoutedEventArgs e)
 	{
 		var doc = _context.Get<MapDocument>("ActiveDocument");
 		if (doc == null) return;
@@ -257,19 +258,19 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		}
 	}
 
-	private async void FixError(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void FixError(object sender, RoutedEventArgs e)
 	{
 		if (ProblemsList.SelectedItem is ProblemWrapper sel) await FixErrors(new[] { sel });
 	}
 
-	private async void FixAllOfType(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void FixAllOfType(object sender, RoutedEventArgs e)
 	{
 		var sel = ProblemsList.SelectedItem as ProblemWrapper;
 		if (sel == null) return;
 		await FixErrors(_problems.Where(x => x.Checker == sel.Checker));
 	}
 
-	private async void FixAll(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private async void FixAll(object sender, RoutedEventArgs e)
 	{
 		await FixErrors(_problems);
 	}
@@ -302,7 +303,7 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		}
 	}
 
-	private void Close(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+	private void Close(object? sender, RoutedEventArgs e)
 	{
 		this.Close();
 	}
