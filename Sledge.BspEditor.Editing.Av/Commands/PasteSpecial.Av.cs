@@ -4,12 +4,9 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Components;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Editing.Components;
-using Sledge.BspEditor.Editing.Properties;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Tree;
 using Sledge.BspEditor.Primitives;
@@ -21,6 +18,9 @@ using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
 using Avalonia.Controls.ApplicationLifetimes;
+using Sledge.BspEditor.Properties;
+using Avalonia;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Editing.Commands
 {
@@ -28,7 +28,7 @@ namespace Sledge.BspEditor.Editing.Commands
 	[Export(typeof(ICommand))]
 	[MenuItem("Edit", "", "Clipboard", "H")]
 	[CommandID("BspEditor:Edit:PasteSpecial")]
-	[MenuImage(typeof(Resources), nameof(Resources.Menu_PasteSpecial))]
+	[MenuImage(typeof(Resources), "Menu_PasteSpecial")]
 	[DefaultHotkey("Ctrl+Shift+V")]
 	public class PasteSpecial : BaseCommand
 	{
@@ -58,7 +58,7 @@ namespace Sledge.BspEditor.Editing.Commands
 				var psd = new PasteSpecialDialog(new Box(content.Select(x => x.BoundingBox)));
 				{
 					_translator.Value.Translate(psd);
-					var parent = (Avalonia.Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+					var parent = (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
 					if (await psd.ShowDialog<DialogResult>(parent) == DialogResult.OK) //FIXME: Owner couldn't be null
 					{
 						var objs = GetPastedContent(document, content, psd);
