@@ -8,16 +8,17 @@ using System.Linq;
 using DialogResult = System.Windows.Forms.DialogResult;
 using System.Xml;
 using Avalonia.Interactivity;
+using Sledge.BspEditor.Environment.Controls;
 
 namespace Sledge.BspEditor;
 
-public partial class EnvironmentSelectionForm : Window, IDisposable
+public partial class EnvironmentSelectionForm : Window, IDisposable, IEnvironmentSelection
 {
-	private readonly List<SerialisedEnvironment> _environments;
+	private readonly IEnumerable<SerialisedEnvironment> _environments;
 
 	public SerialisedEnvironment SelectedEnvironment { get; private set; }
 
-	public EnvironmentSelectionForm(List<SerialisedEnvironment> environments)
+	public EnvironmentSelectionForm(IEnumerable<SerialisedEnvironment> environments)
 	{
 		_environments = environments;
 		InitializeComponent();
@@ -62,4 +63,9 @@ public partial class EnvironmentSelectionForm : Window, IDisposable
 	{
 		return;
 	}
+
+    public Common.DialogResult ShowDialog()
+    {
+        return this.ShowDialog();
+    }
 }
