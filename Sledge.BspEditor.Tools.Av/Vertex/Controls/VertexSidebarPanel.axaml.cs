@@ -82,10 +82,10 @@ public partial class VertexSidebarPanel : UserControl, ISidebarComponent, IManua
 		}
 
 		ControlPanel.Content = t.Title;
-		if (t.Control != null)
+		if (t.GetControl<Control>() != null)
 		{
 			//ControlPanel.Controls.Add(t.Control);
-			ControlPanel.Content = t.Control;
+			ControlPanel.Content = t.GetControl<Control>();
 			//ControlPanel.Height = t.Control.PreferredSize.Height;
 			//t.Control.Dock = DockStyle.Top;
 		}

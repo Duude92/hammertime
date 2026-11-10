@@ -28,7 +28,7 @@ public partial class BrushSidebarPanel : UserControl, ISidebarComponent, IInitia
 	[Import] private BrushTool _tool;
 
 	private IBrush _selectedBrush;
-	private readonly List<BrushControl> _currentControls;
+	private readonly List<IBrushControl> _currentControls;
 
 	public string Title { get; set; } = "Brush";
 	public object Control => this;
@@ -65,7 +65,7 @@ public partial class BrushSidebarPanel : UserControl, ISidebarComponent, IInitia
 		InitializeComponent();
 		//CreateHandle();
 
-		_currentControls = new List<BrushControl>();
+		_currentControls = new List<IBrushControl>();
 
 		Oy.Subscribe<BrushTool>("BrushTool:ResetBrushType", ResetBrushType);
 	}
@@ -90,7 +90,7 @@ public partial class BrushSidebarPanel : UserControl, ISidebarComponent, IInitia
 	private void UpdateControls()
 	{
 		_currentControls.ForEach(x => x.ValuesChanged -= ControlValuesChanged);
-		_currentControls.ForEach(x => MainPanel.Children.Remove(x));
+		_currentControls.ForEach(x => MainPanel.Children.Remove(x as Control));
 		_currentControls.Clear();
 
 		if (_selectedBrush == null) return;
@@ -103,7 +103,7 @@ public partial class BrushSidebarPanel : UserControl, ISidebarComponent, IInitia
 			var ctrl = _currentControls[i];
 			//ctrl.Dock = DockStyle.Top;
 			ctrl.ValuesChanged += ControlValuesChanged;
-			MainPanel.Children.Add(ctrl);
+			MainPanel.Children.Add(ctrl as BrushControl);
 			//MainPanel.Children.SetChildIndex(ctrl, i);
 		}
 

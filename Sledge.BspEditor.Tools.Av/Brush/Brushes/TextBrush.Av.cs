@@ -50,7 +50,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
         public string Name { get; set; } = "Text";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _fontChooser;
             yield return _flattenFactor;

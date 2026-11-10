@@ -2,6 +2,7 @@
 using Sledge.BspEditor.Tools.Properties;
 using Avalonia.Input;
 using Avalonia.Media.Imaging;
+using Avalonia;
 
 namespace Sledge.BspEditor.Tools
 {
@@ -11,7 +12,7 @@ namespace Sledge.BspEditor.Tools
 
 		static ToolCursors()
 		{
-			RotateCursor = new Cursor(new Bitmap(new MemoryStream(Resources.Cursor_Rotate)), Avalonia.PixelPoint.Origin);
+			RotateCursor = new Cursor(new Bitmap(new MemoryStream(Resources.Cursor_Rotate)), PixelPoint.Origin);
 		}
 	}
 }

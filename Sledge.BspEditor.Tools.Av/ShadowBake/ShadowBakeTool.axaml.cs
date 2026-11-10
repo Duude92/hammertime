@@ -27,6 +27,7 @@ using Sledge.Shell;
 using Sledge.BspEditor.Primitives.MapObjectData;
 using System.Runtime.InteropServices;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 
 
 namespace Sledge.BspEditor.Tools;
@@ -293,7 +294,7 @@ public partial class ShadowBakeTool : UserControl, ISidebarComponent, IInitialis
 	}
 	private void UpdateProgress()
 	{
-		Avalonia.Threading.Dispatcher.UIThread.Post(()=> progressBar1.Value++ );
+		Dispatcher.UIThread.Post(()=> progressBar1.Value++ );
 		//if (progressBar1.InvokeRequired)
 		//{
 		//	progressBar1.Invoke(() => progressBar1.PerformStep());
