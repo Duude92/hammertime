@@ -104,7 +104,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <AvaloniaResource Include="..\Sledge.Shell\Resources\**" />
+    <AvaloniaResource Include="..\Sledge.Shell\Resources\**" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.4" />
