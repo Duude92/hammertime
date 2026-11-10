@@ -130,8 +130,6 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HammerTime.GoldSource\HammerTime.GoldSource.csproj" />
-    <ProjectReference Include="..\HammerTime.Source\HammerTime.Source.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj" />
