@@ -6,7 +6,7 @@ using Sledge.BspEditor.Components;
 
 namespace Sledge.BspEditor.Controls.Layout
 {
-    public class MapDocumentControlWindowConfiguration
+    public class MapDocumentControlWindowConfiguration: IMapDocumentControlWindowConfiguration
     {
         public int WindowID { get; set; }
 

@@ -28,9 +28,10 @@ namespace Sledge.BspEditor.Components
 	[Export(typeof(IUIShutdownHook))]
 	[Export(typeof(IUIStartupHook))]
 	[Export(typeof(ISettingsContainer))]
+	[Export(typeof(IMapDocumentControlHost))]
 	[Export]
-	public class MapDocumentControlHost : Panel, ISettingsContainer, IUIShutdownHook, IUIStartupHook
-	{
+	public class MapDocumentControlHost : Panel, ISettingsContainer, IUIShutdownHook, IUIStartupHook, IMapDocumentControlHost
+    {
 		private readonly IEnumerable<Lazy<IMapDocumentControlFactory>> _controlFactories;
 		private readonly Window _shell;
 		private StackPanel _contextMenu;
@@ -84,7 +85,7 @@ namespace Sledge.BspEditor.Components
 
 		// Configs
 
-		public IEnumerable<MapDocumentControlWindowConfiguration> GetConfigurations()
+		public IEnumerable<IMapDocumentControlWindowConfiguration> GetConfigurations()
 		{
 			yield return new MapDocumentControlWindowConfiguration(null, MainWindow);
 			foreach (var window in Windows)
@@ -93,13 +94,14 @@ namespace Sledge.BspEditor.Components
 			}
 		}
 
-		public void SetConfigurations(IEnumerable<MapDocumentControlWindowConfiguration> configurations)
+		public void SetConfigurations(IEnumerable<IMapDocumentControlWindowConfiguration> configurations)
 		{
 			_shell.InvokeSync(() =>
 			{
-				foreach (var config in configurations)
+				foreach (var conf in configurations)
 				{
-					if (config.WindowID == 0)
+					var config = conf as MapDocumentControlWindowConfiguration;
+                    if (config.WindowID == 0)
 					{
 						RemoveInvalidCells(MainWindow, config.Configuration);
 
