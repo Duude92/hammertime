@@ -39,7 +39,7 @@ namespace Sledge.Shell.Forms
 		private readonly Lazy<Bootstrapper> _bootstrapper;
 		private readonly Lazy<DocumentRegister> _documentRegister;
 		private readonly Lazy<ITranslationStringProvider> _translation;
-		private readonly AvaloniaKeyboardState _keyboardState;
+		private AvaloniaKeyboardState _keyboardState => KeyboardState.Provider as AvaloniaKeyboardState;
 		private event EventHandler _applicationExit;
 
 		public string Title { get; set; } = "Sledge Shell";
@@ -54,10 +54,7 @@ namespace Sledge.Shell.Forms
 		{
 
 			InitializeComponent();
-			_keyboardState = KeyboardState.Provider as AvaloniaKeyboardState;
-
-
-        }
+}
 
 		[ImportingConstructor]
 		public Shell(
