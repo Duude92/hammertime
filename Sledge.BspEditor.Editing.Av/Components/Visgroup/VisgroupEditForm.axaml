@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:visgroup="clr-namespace:Sledge.BspEditor.Editing"
+        mc:Ignorable="d"
+        d:DesignWidth="500"
+        d:DesignHeight="380"
+        Width="500"
+        Height="380"
+        MinWidth="500"
+        MinHeight="380"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        x:Class="Sledge.BspEditor.Editing.Components.Visgroup.VisgroupEditForm"
+        Title="Visgroup Editor">
+  <Grid Margin="12" ColumnDefinitions="*,156" RowDefinitions="*,Auto">
+    <visgroup:VisgroupPanel x:Name="VisgroupPanel"
+                            Grid.RowSpan="2"
+                            Margin="0,0,12,0"
+                            ShowCheckboxes="False"
+                            VisgroupSelected="SelectionChanged" />
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+      <TextBlock x:Name="NameLabel" Grid.Row="0" Text="Name" />
+      <TextBox x:Name="GroupName" Grid.Row="1" Margin="0,4,0,12"
+               IsEnabled="False" TextChanged="GroupNameChanged" />
+
+      <TextBlock x:Name="ColorLabel" Grid.Row="2" Text="Colour (click to change)" />
+      <Button x:Name="ColourButton" Grid.Row="3" Margin="0,4,0,12"
+              HorizontalAlignment="Left" MinWidth="48" Height="24"
+              IsEnabled="False" Click="ColourClicked" />
+
+      <StackPanel Grid.Row="4" Spacing="6">
+        <Button x:Name="AddButton" Content="Add Group" Click="AddGroup" />
+        <Button x:Name="RemoveButton" Content="Remove Group"
+                IsEnabled="False" Click="RemoveGroup" />
+      </StackPanel>
+    </Grid>
+
+    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,12,0,0"
+                Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="OkButton" Content="OK" MinWidth="64" Click="OkButtonClicked" />
+      <Button x:Name="CancelButton" Content="Cancel" MinWidth="64" Click="CancelButtonClicked" />
+    </StackPanel>
+  </Grid>
+</Window>

@@ -156,7 +156,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Components\Visgroup\VisgroupEditForm.cs">
-      <SubType>Form</SubType>
+      <DependentUpon>VisgroupEditForm.axaml</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>

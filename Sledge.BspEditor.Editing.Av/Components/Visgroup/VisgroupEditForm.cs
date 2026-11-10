@@ -1,150 +1,200 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
 using Sledge.BspEditor.Documents;
 using Sledge.Common;
 using Sledge.Common.Translations;
-using Sledge.Shell;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Vg = Sledge.BspEditor.Primitives.MapData.Visgroup;
+using DrawingColor = System.Drawing.Color;
 
 namespace Sledge.BspEditor.Editing.Components.Visgroup
 {
-    public partial class VisgroupEditForm : Form, IManualTranslate, IVisgroupEditForm
-    {
-        private readonly List<Vg> _visgroups;
-        private readonly List<Vg> _deleted; 
+	public partial class VisgroupEditForm : Window, IManualTranslate, IVisgroupEditForm
+	{
+		private readonly List<Vg> _visgroups;
+		private readonly List<Vg> _deleted;
 
-        public VisgroupEditForm(MapDocument doc)
-        {
-            InitializeComponent();
-            _visgroups = new List<Vg>(doc.Map.Data.Get<Vg>().Select(x => (Vg) x.Clone()));
-            _deleted = new List<Vg>();
-            UpdateVisgroups();
-        }
+		public VisgroupEditForm(MapDocument doc)
+		{
+			InitializeComponent();
+			_visgroups = new List<Vg>(doc.Map.Data.Get<Vg>().Select(x => (Vg)x.Clone()));
+			_deleted = new List<Vg>();
+			UpdateVisgroups();
+		}
 
-        public void Translate(ITranslationStringProvider strings)
-        {
-            CreateHandle();
-            var prefix = GetType().FullName;
-            this.InvokeLater(() =>
-            {
-                Text = strings.GetString(prefix, "Title");
-                NameLabel.Text = strings.GetString(prefix, nameof(NameLabel));
-                ColorLabel.Text = strings.GetString(prefix, nameof(ColorLabel));
-                AddButton.Text = strings.GetString(prefix, nameof(AddButton));
-                RemoveButton.Text = strings.GetString(prefix, nameof(RemoveButton));
-                OkButton.Text = strings.GetString(prefix, nameof(OkButton));
-                CancelButton.Text = strings.GetString(prefix, nameof(CancelButton));
-            });
-        }
+		public void Translate(ITranslationStringProvider strings)
+		{
+			var prefix = GetType().FullName;
+			Dispatcher.UIThread.Post(() =>
+			{
+				Title = strings.GetString(prefix, "Title");
+				NameLabel.Text = strings.GetString(prefix, nameof(NameLabel));
+				ColorLabel.Text = strings.GetString(prefix, nameof(ColorLabel));
+				AddButton.Content = strings.GetString(prefix, nameof(AddButton));
+				RemoveButton.Content = strings.GetString(prefix, nameof(RemoveButton));
+				OkButton.Content = strings.GetString(prefix, nameof(OkButton));
+				CancelButton.Content = strings.GetString(prefix, nameof(CancelButton));
+			});
+		}
 
-        public void PopulateChangeLists(MapDocument doc, List<Vg> newVisgroups, List<Vg> changedVisgroups, List<Vg> deletedVisgroups)
-        {
-            foreach (var g in _visgroups)
-            {
-                var dg = doc.Map.Data.Get<Vg>().FirstOrDefault(x => x.ID == g.ID);
-                if (dg == null) newVisgroups.Add(g);
-                else if (dg.Name != g.Name || dg.Colour != g.Colour) changedVisgroups.Add(g);
-            }
-            deletedVisgroups.AddRange(_deleted.Where(x => doc.Map.Data.Get<Vg>().Any(y => y.ID == x.ID)));
-        }
+		public async Task<DialogResult> ShowDialogAsync()
+		{
+			var owner = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+			if (owner == null)
+			{
+				throw new InvalidOperationException("The Avalonia application has no main window to own the visgroup dialog.");
+			}
 
-        private void UpdateVisgroups()
-        {
-            VisgroupPanel.Update(GetVisgroupItemList());
-        }
+			return await ShowDialog<DialogResult>(owner);
+		}
 
-        private IEnumerable<VisgroupItem> GetVisgroupItemList()
-        {
-            return _visgroups.Select(x => new VisgroupItem(x.Name)
-            {
-                Colour = x.Colour,
-                Tag = x
-            });
-        }
+		public void PopulateChangeLists(MapDocument doc, List<Vg> newVisgroups, List<Vg> changedVisgroups, List<Vg> deletedVisgroups)
+		{
+			foreach (var visgroup in _visgroups)
+			{
+				var original = doc.Map.Data.Get<Vg>().FirstOrDefault(x => x.ID == visgroup.ID);
+				if (original == null) newVisgroups.Add(visgroup);
+				else if (original.Name != visgroup.Name || original.Colour != visgroup.Colour) changedVisgroups.Add(visgroup);
+			}
 
-        private void SelectionChanged(object sender, VisgroupItem visgroupItem)
-        {
-            ColourPanel.Enabled = RemoveButton.Enabled = GroupName.Enabled = visgroupItem != null;
-            ColourPanel.BackColor = SystemColors.Control;
-            if (visgroupItem != null)
-            {
-                var visgroup = (Vg) visgroupItem.Tag;
-                GroupName.Text = visgroup.Name;
-                ColourPanel.BackColor = visgroup.Colour;
-                ColourPanel.ForeColor = visgroup.Colour.GetIdealForegroundColour();
-            }
-            else
-            {
-                GroupName.Text = "";
-            }
-        }
+			deletedVisgroups.AddRange(_deleted.Where(x => doc.Map.Data.Get<Vg>().Any(y => y.ID == x.ID)));
+		}
 
-        private long GetNewID()
-        {
-            var ids = _visgroups.Select(x => x.ID).Union(_deleted.Select(x => x.ID)).ToList();
-            return Math.Max(1, ids.Any() ? ids.Max() + 1 : 1);
-        }
+		private void UpdateVisgroups()
+		{
+			VisgroupPanel.Update(_visgroups.Select(visgroup => new VisgroupItem(visgroup.Name)
+			{
+				Colour = visgroup.Colour,
+				Tag = visgroup
+			}));
+		}
 
-        private void AddGroup(object sender, EventArgs e)
-        {
-            var newGroup = new Vg
-            {
-                                   ID = GetNewID(),
-                                   Colour = Color.AliceBlue,
-                                   Name = "New Group",
-                                   Visible = true
-                               };
-            _visgroups.Add(newGroup);
-            UpdateVisgroups();
-            VisgroupPanel.SelectedVisgroup = new VisgroupItem("") { Tag = newGroup };
-            GroupName.SelectAll();
-            GroupName.Focus();
-        }
+		private void SelectionChanged(object sender, VisgroupItem visgroupItem)
+		{
+			var hasSelection = visgroupItem != null;
+			ColourButton.IsEnabled = RemoveButton.IsEnabled = GroupName.IsEnabled = hasSelection;
+			if (!hasSelection)
+			{
+				GroupName.Text = string.Empty;
+				ColourButton.Background = Brushes.Transparent;
+				return;
+			}
 
-        private void RemoveGroup(object sender, EventArgs e)
-        {
-            var visgroup = VisgroupPanel.SelectedVisgroup;
-            if (visgroup == null) return;
+			var visgroup = (Vg)visgroupItem.Tag;
+			GroupName.Text = visgroup.Name;
+			SetColourButtonColour(visgroup.Colour);
+		}
 
-            var vg = (Vg) visgroup.Tag;
-            _visgroups.Remove(vg);
-            _deleted.Add(vg);
-            UpdateVisgroups();
-        }
+		private void SetColourButtonColour(DrawingColor colour)
+		{
+			ColourButton.Background = colour.ToBrush();
+			ColourButton.Foreground = colour.GetIdealForegroundColour().ToBrush();
+		}
 
-        private void GroupNameChanged(object sender, EventArgs e)
-        {
-            var visgroup = VisgroupPanel.SelectedVisgroup;
-            if (visgroup == null) return;
-            
-            var vg = (Vg) visgroup.Tag;
-            if (vg.Name == GroupName.Text) return;
-            visgroup.Text = vg.Name = GroupName.Text;
-            VisgroupPanel.UpdateVisgroupState(visgroup);
-        }
+		private long GetNewID()
+		{
+			var ids = _visgroups.Select(x => x.ID).Union(_deleted.Select(x => x.ID)).ToList();
+			return Math.Max(1, ids.Any() ? ids.Max() + 1 : 1);
+		}
 
-        private void ColourClicked(object sender, EventArgs e)
-        {
-            var visgroup = VisgroupPanel.SelectedVisgroup;
-            if (visgroup == null) return;
-            
-            var vg = (Vg) visgroup.Tag;
-            using (var cp = new ColorDialog {Color = vg.Colour})
-            {
-                if (cp.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
+		private void AddGroup(object sender, RoutedEventArgs e)
+		{
+			var newGroup = new Vg
+			{
+				ID = GetNewID(),
+				Colour = DrawingColor.AliceBlue,
+				Name = "New Group",
+				Visible = true
+			};
 
-                ColourPanel.BackColor = visgroup.Colour = vg.Colour = cp.Color;
-                ColourPanel.ForeColor = vg.Colour.GetIdealForegroundColour();
-                VisgroupPanel.UpdateVisgroupState(visgroup);
-            }
-        }
+			_visgroups.Add(newGroup);
+			UpdateVisgroups();
+			VisgroupPanel.SelectedVisgroup = new VisgroupItem(newGroup.Name) { Tag = newGroup };
+			GroupName.SelectAll();
+			GroupName.Focus();
+		}
 
-        private void CloseButtonClicked(object sender, EventArgs e)
-        {
-            Close();
-        }
-    }
+		private void RemoveGroup(object sender, RoutedEventArgs e)
+		{
+			var selected = VisgroupPanel.SelectedVisgroup;
+			if (selected == null) return;
+
+			var visgroup = (Vg)selected.Tag;
+			_visgroups.Remove(visgroup);
+			_deleted.Add(visgroup);
+			UpdateVisgroups();
+		}
+
+		private void GroupNameChanged(object sender, TextChangedEventArgs e)
+		{
+			var selected = VisgroupPanel.SelectedVisgroup;
+			if (selected == null) return;
+
+			var visgroup = (Vg)selected.Tag;
+			if (visgroup.Name == GroupName.Text) return;
+
+			selected.Text = visgroup.Name = GroupName.Text;
+			VisgroupPanel.UpdateVisgroupState(selected);
+		}
+
+		private async void ColourClicked(object sender, RoutedEventArgs e)
+		{
+			var selected = VisgroupPanel.SelectedVisgroup;
+			if (selected == null) return;
+
+			var visgroup = (Vg)selected.Tag;
+			var colorView = new ColorView { Color = visgroup.Colour.ToAvaloniaColor() };
+			var dialog = new Window
+			{
+				Title = ColorLabel.Text,
+				Width = 390,
+				Height = 440,
+				CanResize = false,
+				WindowStartupLocation = WindowStartupLocation.CenterOwner
+			};
+			var content = new StackPanel { Margin = new Thickness(12), Spacing = 8 };
+			content.Children.Add(colorView);
+			var buttons = new StackPanel
+			{
+				Orientation = Orientation.Horizontal,
+				HorizontalAlignment = HorizontalAlignment.Right,
+				Spacing = 8
+			};
+			var ok = new Button { Content = OkButton.Content, MinWidth = 75 };
+			var cancel = new Button { Content = CancelButton.Content, MinWidth = 75 };
+			ok.Click += (_, _) => dialog.Close(true);
+			cancel.Click += (_, _) => dialog.Close(false);
+			buttons.Children.Add(ok);
+			buttons.Children.Add(cancel);
+			content.Children.Add(buttons);
+			dialog.Content = content;
+
+			if (await dialog.ShowDialog<bool>(this))
+			{
+				var color = colorView.Color;
+				visgroup.Colour = DrawingColor.FromArgb(color.A, color.R, color.G, color.B);
+				selected.Colour = visgroup.Colour;
+				SetColourButtonColour(visgroup.Colour);
+				VisgroupPanel.UpdateVisgroupState(selected);
+			}
+		}
+
+		private void OkButtonClicked(object sender, RoutedEventArgs e)
+		{
+			Close(DialogResult.OK);
+		}
+
+		private void CancelButtonClicked(object sender, RoutedEventArgs e)
+		{
+			Close(DialogResult.Cancel);
+		}
+	}
 }
