@@ -2,11 +2,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Sledge.BspEditor.Tools.Brush;
+using Sledge.BspEditor.Tools.Brush.Brushes.Controls;
 using System;
 
 namespace Sledge.BspEditor.Tools;
 
-public partial class BooleanControl : BrushControl
+public partial class BooleanControl : BrushControl, IBooleanControl
 {
 	private bool _value;
 

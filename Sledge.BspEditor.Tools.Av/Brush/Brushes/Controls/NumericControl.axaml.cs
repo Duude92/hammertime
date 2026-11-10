@@ -3,11 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Sledge.BspEditor.Tools.Brush;
+using Sledge.BspEditor.Tools.Brush.Brushes.Controls;
 using System;
 
 namespace Sledge.BspEditor.Tools;
 
-public partial class NumericControl : BrushControl
+public partial class NumericControl : BrushControl, INumericControl
 {
 	private decimal _value;
 
