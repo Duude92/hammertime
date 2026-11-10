@@ -20,7 +20,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace Sledge.BspEditor.Tools.Texture
 {
-	public class TextureBrowser : Form, IManualTranslate
+	public partial class TextureBrowser : Form, IManualTranslate, ITextureBrowser
 	{
 		private readonly MapDocument _document;
 		private TextureListPanel _textureList;
@@ -436,7 +436,7 @@ namespace Sledge.BspEditor.Tools.Texture
 
 				using (var qf = new QuickForm("Rename Folder") { UseShortcutKeys = true }.TextBox("Name", "Name").OkCancel("Ok", "Cancel"))
 				{
-					if (await qf.ShowDialog() != DialogResult.OK) return;
+					if (await qf.ShowDialogAsync() != DialogResult.OK) return;
 
 					var name = qf.String("Name");
 					var uniqName = name;
@@ -462,7 +462,7 @@ namespace Sledge.BspEditor.Tools.Texture
 			var siblings = parent != null ? parent.Children : _settingsManager.Folders;
 			using (var qf = new QuickForm("Enter Folder Name") { UseShortcutKeys = true }.TextBox("Name", "Name").OkCancel("Ok", "Cancel"))
 			{
-				if (await qf.ShowDialog() != DialogResult.OK) return;
+				if (await qf.ShowDialogAsync() != DialogResult.OK) return;
 
 				var name = qf.String("Name");
 				var uniqName = name;
