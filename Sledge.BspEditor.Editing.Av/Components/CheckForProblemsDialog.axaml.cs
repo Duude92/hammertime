@@ -20,14 +20,13 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Editing;
 [Export(typeof(IDialog))]
 [AutoTranslate]
 public partial class CheckForProblemsDialog : Window, IDialog
 {
-	[Import("Shell", typeof(Form))] private Lazy<Form> _parent;
+	[Import("Shell", typeof(Window))] private Lazy<Window> _parent;
 	[Import] private IContext _context;
 	[ImportMany] private IEnumerable<Lazy<IProblemCheck>> _problemCheckers;
 
@@ -217,7 +216,7 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		DoCheck();
 	}
 
-	private void OpenUrl(object sender, LinkLabelLinkClickedEventArgs e)
+	private void OpenUrl(object sender, RoutedEventArgs e)
 	{
 		var sel = ProblemsList.SelectedItem as ProblemWrapper;
 		var uri = sel?.Url;
