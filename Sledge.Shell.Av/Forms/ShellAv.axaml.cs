@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
@@ -8,6 +9,7 @@ using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using Sledge.Common.Transport;
+using Sledge.Common;
 using Sledge.Shell.Registers;
 using System;
 using System.Collections.Generic;
@@ -27,9 +29,10 @@ namespace Sledge.Shell.Forms
 	/// </summary>
 	[Export]
 	[Export("Shell", typeof(Window))]
+	[Export("Shell", typeof(IApp))]
 	[Export(typeof(ISettingsContainer))]
 	[AutoTranslate]
-	internal partial class Shell : Window, ISettingsContainer
+	internal partial class Shell : Window, ISettingsContainer, IApp
 	{
 		private readonly object _lock = new object();
 
@@ -37,6 +40,7 @@ namespace Sledge.Shell.Forms
 		private readonly Lazy<DocumentRegister> _documentRegister;
 		private readonly Lazy<ITranslationStringProvider> _translation;
 		private readonly AvaloniaKeyboardState _keyboardState;
+		private event EventHandler _applicationExit;
 
 		public string Title { get; set; } = "Sledge Shell";
 
@@ -72,6 +76,10 @@ namespace Sledge.Shell.Forms
 			InitializeComponent();
 			KeyboardState.Provider = _keyboardState;
 			InitializeShell();
+			if (Application.Current?.ApplicationLifetime is IControlledApplicationLifetime lifetime)
+			{
+				lifetime.Exit += (sender, args) => _applicationExit?.Invoke(sender, args);
+			}
 			this.Opened += (s, e) => OnLoaded1(null);
 			this.KeyDown += (s, e) =>
 			{
@@ -95,6 +103,43 @@ namespace Sledge.Shell.Forms
 					e.Properties.PointerUpdateKind == PointerUpdateKind.MiddleButtonReleased ? EditorMouseButtons.Middle : EditorMouseButtons.None;
 				_keyboardState.MouseButtons &= ~released;
 			};
+		}
+
+		public event EventHandler ApplicationExit
+		{
+			add => _applicationExit += value;
+			remove => _applicationExit -= value;
+		}
+
+		bool IControl.InvokeRequired => !Dispatcher.UIThread.CheckAccess();
+		bool IControl.IsHandleCreated => IsLoaded;
+
+		object IControl.Invoke(Delegate method)
+		{
+			return ((IControl)this).InvokeRequired
+				? InvokeOnUiThread(method).GetAwaiter().GetResult()
+				: method.DynamicInvoke();
+		}
+
+		object IControl.EndInvoke(IAsyncResult result)
+		{
+			return ((Task<object>)result).GetAwaiter().GetResult();
+		}
+
+		IAsyncResult IControl.BeginInvoke(Delegate method)
+		{
+			return InvokeOnUiThread(method);
+		}
+
+		private static async Task<object> InvokeOnUiThread(Delegate method)
+		{
+			return await Dispatcher.UIThread.InvokeAsync(() => method.DynamicInvoke());
+		}
+
+		Sledge.Common.DialogResult IForm.ShowDialog()
+		{
+			Show();
+			return Sledge.Common.DialogResult.None;
 		}
 		/// <summary>
 		/// Setup the shell pre-startup
@@ -480,11 +525,6 @@ namespace Sledge.Shell.Forms
 		{
 			store.Set("OpenDocuments", _openDocuments?.ToArray());
 		}
-
-        internal void Close()
-        {
-            throw new NotImplementedException();
-        }
 
         private class LoadedDocument
 		{
