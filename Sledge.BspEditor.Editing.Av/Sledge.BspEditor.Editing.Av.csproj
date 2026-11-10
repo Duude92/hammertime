@@ -154,4 +154,9 @@
   <ItemGroup>
     <AvaloniaResource Include="Resources/**" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Components\Visgroup\VisgroupEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
 </Project>
