@@ -16,7 +16,7 @@ namespace Sledge.Shell.Components
     public class CommandMenuItemProvider : IMenuItemProvider
     {
         private readonly IEnumerable<Lazy<ICommand>> _commands;
-        
+
         // Store the hotkey register so we know what the hotkey for each command is
         private readonly HotkeyRegister _hotkeys;
 
@@ -45,12 +45,15 @@ namespace Sledge.Shell.Components
 
                 var @namespace = icon?.ResourceType.Namespace.Substring(0, icon.ResourceType.Namespace.LastIndexOf('.'));
 
-                var uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName + ".png");
                 Bitmap iconBitmap = null;
-                if (!AssetLoader.Exists(uri))
-                    uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName.ToLower() + ".png");
-                if (AssetLoader.Exists(uri))
-                    iconBitmap = new Bitmap(AssetLoader.Open(uri));
+                if (icon != null)
+                {
+                    var uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName + ".png");
+                    if (!AssetLoader.Exists(uri))
+                        uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName.ToLower() + ".png");
+                    if (AssetLoader.Exists(uri))
+                        iconBitmap = new Bitmap(AssetLoader.Open(uri));
+                }
 
 
                 yield return new CommandMenuItem(export.Value, mia.Section, mia.Path, mia.Group, mia.OrderHint, iconBitmap, shortcut ?? "", allow?.Allowed != false);
