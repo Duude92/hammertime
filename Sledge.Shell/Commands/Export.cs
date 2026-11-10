@@ -67,7 +67,7 @@ namespace Sledge.Shell.Commands
                 });
                 //using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter), FilterIndex = filterIndex })
                 {
-					if (sfd.ShowDialog() == Common.DialogResult.OK)
+					if (await sfd.ShowDialogAsync() == Common.DialogResult.OK)
 					{
 						var loader = loaders.FirstOrDefault(x => x.CanLoad(doc.FileName));
 						if (loader != null)

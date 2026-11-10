@@ -52,7 +52,7 @@ namespace Sledge.Shell.Commands
             });
             //using (var ofd = new OpenFileDialog { Filter = String.Join("|", filter)})
             {
-                if (ofd.ShowDialog() != Common.DialogResult.OK) return;
+                if (await ofd.ShowDialogAsync() != Common.DialogResult.OK) return;
 
                 await Oy.Publish("Command:Run", new CommandMessage("Internal:OpenDocument", new
                 {

@@ -1,6 +1,7 @@
 ﻿using Sledge.Common;
 using Sledge.Shell.Controls;
 using System.Windows.Forms;
+using System.Threading.Tasks;
 
 namespace Sledge.Shell.FileDialog
 {
@@ -26,9 +27,9 @@ namespace Sledge.Shell.FileDialog
             get => _dialog.FileName;
             set => _dialog.FileName = value;
         }
-        public Common.DialogResult ShowDialog()
+        public Task<Common.DialogResult> ShowDialogAsync()
         {
-            return (Common.DialogResult)_dialog.ShowDialog();
+            return Task.FromResult((Common.DialogResult)_dialog.ShowDialog());
         }
     }
 }

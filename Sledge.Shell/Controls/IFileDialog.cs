@@ -1,5 +1,6 @@
 ﻿using Sledge.Common;
 using System;
+using System.Threading.Tasks;
 
 namespace Sledge.Shell.Controls
 {
@@ -8,7 +9,7 @@ namespace Sledge.Shell.Controls
         string Filter { get; set; }
         int FilterIndex { get; set; }
         string FileName { get; }
-        DialogResult ShowDialog();
+        Task<DialogResult> ShowDialogAsync();
 
     }
     public interface IFileDialogFactory
