@@ -1,6 +1,6 @@
 ﻿using Sledge.BspEditor.Documents;
 using System.Collections.Generic;
-using System.Windows.Forms;
+using System.Threading.Tasks;
 using Vg = Sledge.BspEditor.Primitives.MapData.Visgroup;
 
 
@@ -8,7 +8,7 @@ namespace Sledge.BspEditor.Editing.Components.Visgroup
 {
     public interface IVisgroupEditForm
     {
-        public DialogResult ShowDialog();
+        Task<Sledge.Common.DialogResult> ShowDialogAsync();
         public void PopulateChangeLists(MapDocument doc, List<Vg> newVisgroups, List<Vg> changedVisgroups, List<Vg> deletedVisgroups);
 
     }

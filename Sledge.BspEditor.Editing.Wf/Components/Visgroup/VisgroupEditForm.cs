@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.Common;
@@ -145,6 +146,11 @@ namespace Sledge.BspEditor.Editing.Components.Visgroup
         private void CloseButtonClicked(object sender, EventArgs e)
         {
             Close();
+        }
+
+        public Task<Sledge.Common.DialogResult> ShowDialogAsync()
+        {
+            return Task.FromResult((Sledge.Common.DialogResult)ShowDialog());
         }
     }
 }
