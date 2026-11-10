@@ -22,7 +22,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
         
         public override object GetIcon() => null;
         public abstract Task SelectionChanged();
-        public abstract T GetControl<T>() where T : IVertexSubControl;
+        public abstract T GetControl<T>() where T : class;
         public string Title { get; set; }
 
         protected void Invalidate()
