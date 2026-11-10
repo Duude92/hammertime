@@ -5,12 +5,14 @@ using System;
 using Sledge.Shell;
 using System.ComponentModel.Composition;
 using Avalonia.Interactivity;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
+using Sledge.UI.Common;
 
 namespace Sledge.BspEditor.Tools;
 
 [AutoTranslate]
-[Export]
-public partial class VertexScaleControl : UserControl
+[Export(typeof(IVertexScaleControl))]
+public partial class VertexScaleControl : AvaloniaControl, IVertexScaleControl, IVertexSubControl
 {
 	#region Translations
 

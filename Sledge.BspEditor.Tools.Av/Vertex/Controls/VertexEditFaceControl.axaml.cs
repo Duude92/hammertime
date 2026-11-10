@@ -1,18 +1,22 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using LogicAndTrick.Oy;
+using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
 using Sledge.Common.Translations;
+using Sledge.Shell;
+using Sledge.UI.Common;
 using System;
 using System.ComponentModel.Composition;
-using Sledge.Shell;
-using Avalonia.Interactivity;
+using IControl = Sledge.Common.IControl;
 
 namespace Sledge.BspEditor.Tools;
 
 [AutoTranslate]
-[Export]
-public partial class VertexEditFaceControl : UserControl
+[Export("VertexEditFaceControl", typeof(IControl))]
+
+public partial class VertexEditFaceControl : AvaloniaControl, IVertexSubControl
 {
 	#region Translations
 
