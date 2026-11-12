@@ -14,6 +14,12 @@ namespace Sledge.BspEditor.Environment
         SerialisedEnvironment Serialise(IEnvironment environment);
 
         IEnvironment CreateEnvironment();
+    }
+
+    /// <summary>Creates the editor for an environment in a particular UI framework.</summary>
+    public interface IEnvironmentEditorFactory
+    {
+        string TypeName { get; }
         IEnvironmentEditor CreateEditor();
     }
     public static class EnvironmentHelper

@@ -13,14 +13,16 @@ namespace Sledge.BspEditor.Environment
     public class EnvironmentRegister : ISettingsContainer, ISettingEditorFactory
     {
         private readonly IEnumerable<Lazy<IEnvironmentFactory>> _factories;
+        private readonly IEnumerable<Lazy<IEnvironmentEditorFactory>> _editorFactories;
         private EnvironmentCollection _environments = new EnvironmentCollection();
         public bool ValuesLoaded { get; private set; } = false;
         [Import] private IEnvironmentCollectionEditorFactory _environmentCollectionEditorFactory;
 
         [ImportingConstructor]
-        public EnvironmentRegister([ImportMany] IEnumerable<Lazy<IEnvironmentFactory>> factories)
+        public EnvironmentRegister([ImportMany] IEnumerable<Lazy<IEnvironmentFactory>> factories, [ImportMany] IEnumerable<Lazy<IEnvironmentEditorFactory>> editorFactories)
         {
             _factories = factories;
+            _editorFactories = editorFactories;
         }
 
         public string OrderHint => "B";
@@ -50,7 +52,7 @@ namespace Sledge.BspEditor.Environment
         {
             if (key.Type == typeof(EnvironmentCollection))
             {
-                return _environmentCollectionEditorFactory.Create(_factories.Select(x => x.Value));
+                return _environmentCollectionEditorFactory.Create(_factories.Select(x => x.Value), _editorFactories.Select(x => x.Value));
             }
             return null;
         }
