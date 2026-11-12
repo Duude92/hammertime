@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="550"
+        Width="760" Height="550" MinWidth="420" MinHeight="360"
+        CanResize="True" x:Class="Sledge.BspEditor.Editing.Components.Compile.CompileDialog"
+        Title="Compile Map">
+  <Grid Margin="10" RowDefinitions="Auto,*,Auto">
+    <StackPanel Name="SimplePanel" Grid.Row="1" Spacing="8">
+      <TextBlock Text="Choose a compile preset or profile:" />
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Name="PresetPanel" Spacing="6" />
+      </ScrollViewer>
+      <Button Name="AdvancedModeButton" Content="Advanced Mode" HorizontalAlignment="Left" Click="SwitchToAdvanced" />
+    </StackPanel>
+    <Grid Name="AdvancedPanel" Grid.Row="1" RowDefinitions="Auto,*,Auto" IsVisible="False">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="6">
+        <TextBlock Name="ProfileLabel" Text="Profile" VerticalAlignment="Center" />
+        <ComboBox Name="ProfileCombo" Grid.Column="1" SelectionChanged="ProfileSelected" />
+        <Button Name="RenameButton" Grid.Column="2" Content="Rename" Click="RenameProfile" />
+        <Button Name="DeleteButton" Grid.Column="3" Content="Delete" Click="DeleteProfile" />
+        <Button Name="SimpleModeButton" Grid.Column="4" Content="Simple Mode" Click="SwitchToSimple" />
+      </Grid>
+      <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="0,8,0,8">
+        <TextBlock Text="Steps to run" Margin="0,0,0,4" />
+        <ScrollViewer Grid.Row="1" MaxHeight="80" VerticalScrollBarVisibility="Auto">
+          <StackPanel Name="StepsPanel" Spacing="2" />
+        </ScrollViewer>
+        <TabControl Name="ToolTabs" Grid.Row="1" Margin="0,84,0,0" />
+      </Grid>
+      <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6">
+        <TextBox Name="ProfileNameBox" Watermark="Profile name" Width="180" />
+        <Button Name="SaveProfileButton" Content="Save Profile" Click="SaveProfile" />
+        <Button Name="SaveProfileAsButton" Content="Save Profile As" Click="SaveProfileAs" />
+        <Button Name="CancelButton" Content="Cancel" HorizontalAlignment="Right" Click="Cancel" />
+        <Button Name="CompileButton" Content="Compile" Click="Compile" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

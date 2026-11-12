@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Editing.Components.Compile.Profiles;
@@ -373,6 +374,11 @@ namespace Sledge.BspEditor.Editing.Components.Compile
         Common.DialogResult IForm.ShowDialog()
         {
             return (Common.DialogResult)this.ShowDialog();
+        }
+
+        public Task<Common.DialogResult> ShowDialogAsync()
+        {
+            return Task.FromResult(((IForm)this).ShowDialog());
         }
 
         private class ProfileWrapper
