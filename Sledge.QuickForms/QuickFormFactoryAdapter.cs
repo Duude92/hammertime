@@ -10,6 +10,16 @@ namespace Sledge.QuickForms
     public sealed class QuickFormFactoryAdapter : IQuickFormFactory
     {
         public IQuickForm Create(string title) => new QuickFormAdapter(new QuickForm(title));
+        public IQuickForm Create(string title, QuickFormOptions options)
+        {
+            var form = Create(title);
+            if (options != null)
+            {
+                form.UseShortcutKeys = options.UseShortcutKeys;
+                if (options.Width.HasValue) form.Width = options.Width.Value;
+            }
+            return form;
+        }
 
         private sealed class QuickFormAdapter : IQuickForm
         {
@@ -24,20 +34,20 @@ namespace Sledge.QuickForms
             public IQuickForm ComboBox(string name, string text, IEnumerable<object> items) { _form.ComboBox(name, text, items); return this; }
             public IQuickForm CheckBox(string name, string text, bool value = false) { _form.CheckBox(name, text, value); return this; }
             public IQuickForm OkCancel(string okText, string cancelText) { _form.OkCancel(okText, cancelText); return this; }
-            public IQuickForm DialogButtons(params (string, QuickFormDialogResult)[] buttons)
+            public IQuickForm DialogButtons(params (string, Sledge.Common.DialogResult)[] buttons)
             {
                 _form.DialogButtons(buttons.Select(x => (x.Item1, ToForms(x.Item2))).ToArray());
                 return this;
             }
-            public async Task<QuickFormDialogResult> ShowDialogAsync() => FromForms(await _form.ShowDialogAsync());
+            public async Task<Sledge.Common.DialogResult> ShowDialogAsync() => FromForms(await _form.ShowDialogAsync());
             public string String(string name) => _form.String(name);
             public decimal Decimal(string name) => _form.Decimal(name);
             public bool Bool(string name) => _form.Bool(name);
             public object Object(string name) => _form.Object(name);
             public Dictionary<string, object> GetValues() => _form.GetValues();
             public void Dispose() => _form.Dispose();
-            private static System.Windows.Forms.DialogResult ToForms(QuickFormDialogResult value) => (System.Windows.Forms.DialogResult)Enum.Parse(typeof(System.Windows.Forms.DialogResult), value.ToString());
-            private static QuickFormDialogResult FromForms(System.Windows.Forms.DialogResult value) => Enum.TryParse(value.ToString(), out QuickFormDialogResult result) ? result : QuickFormDialogResult.None;
+            private static System.Windows.Forms.DialogResult ToForms(Sledge.Common.DialogResult value) => Enum.TryParse(value.ToString(), out System.Windows.Forms.DialogResult result) ? result : System.Windows.Forms.DialogResult.None;
+            private static Sledge.Common.DialogResult FromForms(System.Windows.Forms.DialogResult value) => Enum.TryParse(value.ToString(), out Sledge.Common.DialogResult result) ? result : Sledge.Common.DialogResult.None;
         }
     }
 }
