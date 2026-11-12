@@ -7,7 +7,7 @@
         Height="415"
         CanResize="False"
         x:Class="Sledge.BspEditor.Editing.CheckForProblemsDialog"
-        Icon="avares://Sledge.BspEditor.Editing/Resources/Menu_CheckForProblems.png"
+        Icon="avares://Sledge.BspEditor.Editing.Av/Resources/Menu_CheckForProblems.png"
         Title="Problems in Map">
   <Window.Styles>
 
