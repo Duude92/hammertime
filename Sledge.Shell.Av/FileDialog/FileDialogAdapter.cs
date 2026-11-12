@@ -18,6 +18,8 @@ namespace Sledge.Shell.FileDialog
 		private string _filter;
 		private int _filterIndex = 1;
 		private string _fileName;
+		private string _initialDirectory;
+		private bool _multiselect;
 
 		public FileDialogAdapter(bool saveDialog)
 		{
@@ -35,6 +37,9 @@ namespace Sledge.Shell.FileDialog
 			get => _filterIndex;
 			set => _filterIndex = value;
 		}
+
+		public string InitialDirectory { get => _initialDirectory; set => _initialDirectory = value; }
+		public bool Multiselect { get => _multiselect; set => _multiselect = value; }
 
 		public string FileName => _fileName;
 
@@ -68,7 +73,7 @@ namespace Sledge.Shell.FileDialog
 				var selectedFiles = await storageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
 				{
 					FileTypeFilter = fileTypes,
-					AllowMultiple = false
+					AllowMultiple = _multiselect
 				});
 				selectedFile = selectedFiles.FirstOrDefault();
 			}
