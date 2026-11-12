@@ -26,5 +26,4 @@ namespace Sledge.QuickForms
         Dictionary<string, object> GetValues();
     }
 
-    public enum QuickFormDialogResult { None, OK, Cancel, Yes, No }
 }
