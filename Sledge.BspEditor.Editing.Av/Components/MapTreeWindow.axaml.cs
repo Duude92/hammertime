@@ -27,7 +27,7 @@ namespace Sledge.BspEditor.Editing;
 [AutoTranslate]
 public partial class MapTreeWindow : Window, IDialog, IManualTranslate
 {
-	[Import("Shell", typeof(Form))] private Lazy<Form> _parent;
+	[Import("Shell", typeof(Window))] private Lazy<Window> _parent;
 	[Import] private IContext _context;
 
 	private List<Subscription> _subscriptions;

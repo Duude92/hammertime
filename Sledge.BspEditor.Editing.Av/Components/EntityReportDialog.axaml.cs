@@ -28,7 +28,7 @@ namespace Sledge.BspEditor.Editing;
 [AutoTranslate]
 public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 {
-	[Import("Shell", typeof(Form))] private Lazy<Form> _parent;
+	[Import("Shell", typeof(Window))] private Lazy<Window> _parent;
 	[Import] private IContext _context;
 
 	private class ColumnComparer : IComparer
