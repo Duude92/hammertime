@@ -8,6 +8,8 @@ namespace Sledge.Shell.Controls
     {
         string Filter { get; set; }
         int FilterIndex { get; set; }
+        string InitialDirectory { get; set; }
+        bool Multiselect { get; set; }
         string FileName { get; }
         Task<DialogResult> ShowDialogAsync();
 
