@@ -113,6 +113,8 @@
   <ItemGroup>
     <ProjectReference Include="..\HammerTime.GoldSource\HammerTime.GoldSource.csproj" />
     <ProjectReference Include="..\HammerTime.Source\HammerTime.Source.csproj" />
+    <ProjectReference Include="..\HammerTime.GoldSource.Wf\HammerTime.GoldSource.Wf.csproj" />
+    <ProjectReference Include="..\HammerTime.Source.Wf\HammerTime.Source.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Editing.Wf\Sledge.BspEditor.Editing.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Wf\Sledge.BspEditor.Rendering.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Tools.Wf\Sledge.BspEditor.Tools.Wf.csproj" />
