@@ -128,6 +128,11 @@
 		<PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
 	</ItemGroup>
 	<ItemGroup>
+		<Compile Remove="Texture\TextureBrowser.Designer.cs" />
+		<Compile Remove="Texture\TextureListPanel.cs" />
+		<EmbeddedResource Remove="Texture\TextureBrowser.Av.resx" />
+	</ItemGroup>
+	<ItemGroup>
 		<Compile Update="PathTool\Forms\NodeProperties.cs">
 			<SubType>Form</SubType>
 		</Compile>

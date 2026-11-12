@@ -65,7 +65,7 @@ namespace Sledge.BspEditor.Tools.Texture
                 await tb.Initialise(_translation.Value);
                 tb.SetTextureList(await GetTextureList(doc));
                 tb.SetSelectedTextures(GetSelectedTextures());
-                tb.ShowDialog();
+                await tb.ShowDialogAsync();
                 if (tb.SelectedTexture != null)
                 {
                     _textBox.Text = tb.SelectedTexture;

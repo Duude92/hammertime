@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1050" d:DesignHeight="680"
+        Width="1050" Height="680" MinWidth="760" MinHeight="480"
+        x:Class="Sledge.BspEditor.Tools.Texture.TextureBrowser"
+        Title="Texture Browser">
+  <Grid Margin="8" ColumnDefinitions="220,*,300" RowDefinitions="Auto,*,Auto">
+    <StackPanel Grid.RowSpan="2" Spacing="8" Margin="0,0,8,0">
+      <TextBlock Name="PackageLabel" Text="Package" FontWeight="Bold" />
+      <ComboBox Name="PackageCombo" SelectionChanged="PackageChanged" />
+      <TextBlock Name="FavouriteTexturesLabel" Text="Favourite Textures" FontWeight="Bold" />
+      <ComboBox Name="FavouriteCombo" SelectionChanged="FavouriteChanged" />
+      <TextBox Name="NewFolderName" Watermark="Folder name" />
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <Button Name="AddFavouriteFolderButton" Content="Add folder" Click="AddFavouriteFolder" />
+        <Button Name="DeleteFavouriteFolderButton" Content="Delete" Click="DeleteFavouriteFolder" />
+      </StackPanel>
+      <Button Name="AddFavouriteItemsButton" Content="Add selected to favourites" Click="AddFavouriteItems" />
+      <Button Name="RemoveFavouriteItemButton" Content="Remove from favourites" Click="RemoveFavouriteItems" />
+    </StackPanel>
+    <Grid Grid.Column="1" Grid.RowSpan="2" RowDefinitions="Auto,*" Margin="0,0,8,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,0,0,6">
+        <TextBlock Name="FilterLabel" Text="Filter" VerticalAlignment="Center" />
+        <TextBox Name="FilterTextbox" Grid.Column="1" TextChanged="FilterChanged" />
+        <CheckBox Name="UsedTexturesOnlyBox" Grid.Column="2" Content="Used only" IsChecked="False" IsCheckedChanged="UsedTexturesOnlyChanged" VerticalAlignment="Center" />
+      </Grid>
+      <ListBox Name="TextureList" Grid.Row="1" SelectionMode="Multiple" SelectionChanged="TextureSelectionChanged">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" Margin="4,3" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+    <Grid Grid.Column="2" Grid.RowSpan="2" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="6">
+      <Border BorderBrush="Gray" BorderThickness="1" Background="Black" Padding="6">
+        <Image Name="TexturePreview" Stretch="Uniform" />
+      </Border>
+      <TextBlock Name="TextureNameLabel" Grid.Row="1" TextWrapping="Wrap" />
+      <TextBlock Name="TextureSizeLabel" Grid.Row="2" />
+      <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+        <TextBlock Name="SizeLabel" Text="Size" VerticalAlignment="Center" />
+        <ComboBox Name="SizeCombo" Grid.Column="1" SelectionChanged="SizeChanged" SelectedIndex="1">
+          <x:String>64</x:String><x:String>128</x:String><x:String>256</x:String>
+        </ComboBox>
+        <CheckBox Name="SortDescendingCheckbox" Grid.Column="2" Content="Descending" IsChecked="False" IsCheckedChanged="SortChanged" VerticalAlignment="Center" />
+        <Button Name="SelectButton" Grid.Column="3" Content="Select in map" Click="SelectInMap" />
+      </Grid>
+    </Grid>
+    <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button Name="CancelButton" Content="Cancel" Click="Cancel" />
+      <Button Name="ChooseButton" Content="Choose texture" Click="ChooseTexture" />
+    </StackPanel>
+  </Grid>
+</Window>

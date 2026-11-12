@@ -1,13 +1,13 @@
 ﻿using System;
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations;
 using Sledge.BspEditor.Primitives.MapData;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
+using Sledge.Common;
 using Sledge.Common.Translations;
 
 namespace Sledge.BspEditor.Tools.Texture
@@ -35,7 +35,7 @@ namespace Sledge.BspEditor.Tools.Texture
             var tb = _textureBrowserFactory.Create(md);
 
                 await tb.Initialise(_translation.Value);
-                if (tb.ShowDialog() == DialogResult.OK && !String.IsNullOrWhiteSpace(tb.SelectedTexture))
+                if (await tb.ShowDialogAsync() == DialogResult.OK && !String.IsNullOrWhiteSpace(tb.SelectedTexture))
                 {
                     var tex = tb.SelectedTexture;
                     var at = new ActiveTexture {Name = tex};

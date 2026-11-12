@@ -156,6 +156,11 @@ namespace Sledge.BspEditor.Tools.Texture
 		}
 
 		public string SelectedTexture { get; set; }
+
+		public Task<Sledge.Common.DialogResult> ShowDialogAsync()
+		{
+			return Task.FromResult((Sledge.Common.DialogResult)ShowDialog());
+		}
 		private readonly List<string> _textures;
 
 		private void TextureSelected(object sender, string item)
