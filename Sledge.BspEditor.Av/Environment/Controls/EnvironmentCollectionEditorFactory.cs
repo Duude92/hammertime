@@ -7,9 +7,9 @@ namespace Sledge.BspEditor.Environment.Controls
     [Export(typeof(IEnvironmentCollectionEditorFactory))]
     internal class EnvironmentCollectionEditorFactory : IEnvironmentCollectionEditorFactory
     {
-        public ISettingEditor Create(IEnumerable<IEnvironmentFactory> environments)
+        public ISettingEditor Create(IEnumerable<IEnvironmentFactory> environments, IEnumerable<IEnvironmentEditorFactory> editorFactories)
         {
-            return new EnvironmentCollectionEditor(environments);
+            return new EnvironmentCollectionEditor(environments, editorFactories);
         }
     }
 }
