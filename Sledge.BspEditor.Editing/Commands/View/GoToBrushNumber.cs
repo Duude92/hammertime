@@ -39,7 +39,7 @@ namespace Sledge.BspEditor.Editing.Commands.View
 
 		protected override async Task Invoke(MapDocument document, CommandParameters parameters)
 		{
-			using (var qf = new QuickForm(Title) { UseShortcutKeys = true }.NumericUpDown("EntityID", "EntityID", 0, ENTITY_LIMIT, 0).NumericUpDown("BrushID", "BrushID", 0, SOLID_BRUSH_LIMIT, 0).OkCancel(OK, Cancel))
+			using (var qf = QuickFormFactory.Create(Title, new QuickFormOptions { UseShortcutKeys = true }).NumericUpDown("EntityID", "EntityID", 0, ENTITY_LIMIT, 0).NumericUpDown("BrushID", "BrushID", 0, SOLID_BRUSH_LIMIT, 0).OkCancel(OK, Cancel))
 			{
 				qf.ClientSize = new Size(230, qf.ClientSize.Height);
 

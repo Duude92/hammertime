@@ -4,7 +4,6 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Properties;
@@ -12,6 +11,7 @@ using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Tree;
 using Sledge.BspEditor.Primitives;
 using Sledge.BspEditor.Primitives.MapObjects;
+using Sledge.Common;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Hotkeys;
@@ -47,9 +47,11 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
         protected override async Task Invoke(MapDocument document, CommandParameters parameters)
         {
             var objects = document.Selection.OfType<Solid>().ToList();
-            
+
             // Prompt the user for the wall width. If more than 1 solid is selected, show a little warning notice.
-            var qf = new QuickForm(PromptTitle) {UseShortcutKeys = true};
+
+
+            var qf = QuickFormFactory.Current.Create(PromptTitle, new QuickFormOptions { UseShortcutKeys = true });
             if (objects.Count > 1) qf.Label(String.Format(WarningMessage, objects.Count));
             qf.NumericUpDown("Width", PromptWallWidth, -1024, 1024, 0, 32);
             qf.OkCancel(OK, Cancel);

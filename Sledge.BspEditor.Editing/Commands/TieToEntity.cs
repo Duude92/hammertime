@@ -22,7 +22,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Editing.Commands
 {
@@ -83,33 +82,33 @@ namespace Sledge.BspEditor.Editing.Commands
 			{
 				// One entity selected, user chooses to merge or create a new entity
 				using (
-					var qf = new QuickForm(EntitySelectedTitle) { Width = 400 }
+					var qf = QuickFormFactory.Current.Create(EntitySelectedTitle, new QuickFormOptions { Width = 400 })
 						.Label(String.Format(OneEntitySelectedMessage, existingEntities[0].EntityData?.Name))
 						.DialogButtons(
-							(KeepExisting, System.Windows.Forms.DialogResult.Yes),
-							(CreateNew, System.Windows.Forms.DialogResult.No),
-							(Cancel, System.Windows.Forms.DialogResult.Cancel)
+							(KeepExisting, DialogResult.Yes),
+							(CreateNew, DialogResult.No),
+							(Cancel, DialogResult.Cancel)
 						)
 				)
 				{
 					var result = await qf.ShowDialogAsync();
-					if (result == System.Windows.Forms.DialogResult.Yes) existing = existingEntities[0];
-					confirmed = result != System.Windows.Forms.DialogResult.Cancel;
+					if (result == DialogResult.Yes) existing = existingEntities[0];
+					confirmed = result != DialogResult.Cancel;
 				}
 			}
 			else if (existingEntities.Count > 1)
 			{
 				// Multiple entities selected, user chooses which one to keep
 				using (
-					var qf = new QuickForm(EntitySelectedTitle) { Width = 400 }
+					var qf = QuickFormFactory.Current.Create(EntitySelectedTitle, new QuickFormOptions { Width = 400 })
 						.Label(MultipleEntitiesSelectedMessage)
 						.ComboBox("Entity", "", existingEntities.Select(x => new EntityContainer { Entity = x }))
 						.OkCancel(OK, Cancel)
 				)
 				{
 					var result = await qf.ShowDialogAsync();
-					if (result == System.Windows.Forms.DialogResult.OK) existing = (qf.Object("Entity") as EntityContainer)?.Entity;
-					confirmed = result != System.Windows.Forms.DialogResult.Cancel;
+					if (result == DialogResult.OK) existing = (qf.Object("Entity") as EntityContainer)?.Entity;
+					confirmed = result != DialogResult.Cancel;
 				}
 			}
 
