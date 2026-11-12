@@ -19,7 +19,6 @@ namespace HammerTime.Source.Controls
         {
             InitializeComponent();
         }
-        public static readonly Capability InputsCapable = Capability.Create("ObjectProperty.Inputs");
         private List<IMapObject> objects;
         private IEnumerable<IEnumerable<Connections>> _connections;
 
@@ -38,7 +37,7 @@ namespace HammerTime.Source.Controls
 
         public bool IsInContext(IContext context, List<IMapObject> list)
         {
-            return context.TryGet("ActiveDocument", out MapDocument md) && md.Capabilities.Contains(InputsCapable) &&
+            return context.TryGet("ActiveDocument", out MapDocument md) && md.Capabilities.Contains(SourceCapabilities.Inputs) &&
                    objects.Any(x => x.Data.GetOne<EntityData>() != null);
         }
 

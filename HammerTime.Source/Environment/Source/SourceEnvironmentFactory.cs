@@ -14,11 +14,6 @@ namespace HammerTime.Source.BspEditor.Environment.Source
 		public string TypeName => "SourceEnvironment";
 		public string Description { get; set; } = "Source";
 
-		public IEnvironmentEditor CreateEditor()
-		{
-			return new SourceEnvironmentEditor();
-		}
-
 		public IEnvironment CreateEnvironment()
 		{
 			return new SourceEnvironment();

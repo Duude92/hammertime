@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Documents;
@@ -431,24 +430,20 @@ namespace Sledge.BspEditor.Environment.Goldsource
 
 			if (options.RunGame ?? GameRun)
 			{
-				batch.Steps.Add(new BatchCallback(BatchStepType.RunGame, (b, d) =>
+				batch.Steps.Add(new BatchCallback(BatchStepType.RunGame, async (b, d) =>
 				{
-					if (!b.Successful) return Task.CompletedTask;
+					if (!b.Successful) return;
 
 					var silent = options.AllowUserInterruption.GetValueOrDefault(false);
+					var interaction = Container.Get<IGoldsourceUserInteraction>();
 
 					if (options.AskRunGame ?? GameAsk)
 					{
 						// We can't ask to run the game if interruption isn't allowed
-						if (silent) return Task.CompletedTask;
+						if (silent) return;
 
-						var ask = MessageBox.Show(
-							$"The compile of {d.Name} completed successfully.\nWould you like to run the game now?",
-							"Compile Successful!",
-							MessageBoxButtons.YesNo,
-							MessageBoxIcon.Question
-						);
-						if (ask != System.Windows.Forms.DialogResult.Yes) return Task.CompletedTask;
+						var ask = await interaction.ConfirmRunGame($"The compile of {d.Name} completed successfully.\nWould you like to run the game now?");
+						if (!ask) return;
 					}
 
 					var exe = Path.Combine(BaseDirectory, GameExe);
@@ -456,15 +451,10 @@ namespace Sledge.BspEditor.Environment.Goldsource
 					{
 						if (!silent)
 						{
-							MessageBox.Show(
-								"The location of the game executable is incorrect. Please ensure that the game configuration has been set up correctly.",
-								"Failed to launch!",
-								MessageBoxButtons.OK,
-								MessageBoxIcon.Error
-							);
+							await interaction.ShowLaunchError("The location of the game executable is incorrect. Please ensure that the game configuration has been set up correctly.");
 						}
 
-						return Task.CompletedTask;
+						return;
 					}
 
 					var gameArg = ModDirectory == "valve" ? "" : $"-game {ModDirectory} ";
@@ -479,15 +469,11 @@ namespace Sledge.BspEditor.Environment.Goldsource
 					{
 						if (!silent)
 						{
-							MessageBox.Show(
-								"Launching game failed: " + ex.Message,
-								"Failed to launch!",
-								MessageBoxButtons.OK, MessageBoxIcon.Error
-							);
+							await Container.Get<IGoldsourceUserInteraction>().ShowLaunchError("Launching game failed: " + ex.Message);
 						}
 					}
 
-					return Task.CompletedTask;
+					return;
 				}));
 			}
 

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HammerTime.Source\HammerTime.Source.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Wf\Sledge.BspEditor.Wf.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Editing.Wf\Sledge.BspEditor.Editing.Wf.csproj" />
+    <ProjectReference Include="..\Sledge.BspEditor.Tools.Wf\Sledge.BspEditor.Tools.Wf.csproj" />
+  </ItemGroup>
+</Project>

@@ -8,14 +8,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Wf\Sledge.BspEditor.Wf.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor\Sledge.BspEditor.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="Goldsource\GoldsourceEnvironmentEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-  </ItemGroup>
 
 </Project>

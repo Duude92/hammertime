@@ -16,7 +16,6 @@ namespace HammerTime.Source.Controls
     [Export(typeof(IObjectPropertyEditorTab))]
     public partial class Outputs : UserControl, IObjectPropertyEditorTab
     {
-        public static readonly Capability OutputsFeature = Capability.Create("ObjectProperty.Outputs");
         private MapDocument _document;
         private IOrderedEnumerable<string> _entities;
         private GameData _gameData;
@@ -43,7 +42,7 @@ namespace HammerTime.Source.Controls
 
         public bool IsInContext(IContext context, List<IMapObject> list)
         {
-            return context.TryGet("ActiveDocument", out MapDocument md) && md.Capabilities.Contains(OutputsFeature) &&
+            return context.TryGet("ActiveDocument", out MapDocument md) && md.Capabilities.Contains(SourceCapabilities.Outputs) &&
                    objects.Any(x => x.Data.GetOne<EntityData>() != null);
         }
 

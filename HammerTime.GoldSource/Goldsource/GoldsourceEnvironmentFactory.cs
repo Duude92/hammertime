@@ -224,9 +224,5 @@ namespace Sledge.BspEditor.Environment.Goldsource
 			return new GoldsourceEnvironment();
 		}
 
-		public IEnvironmentEditor CreateEditor()
-		{
-			return new GoldsourceEnvironmentEditor();
-		}
 	}
 }

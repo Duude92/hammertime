@@ -11,6 +11,7 @@ namespace Sledge.BspEditor.Environment.Controls
 	public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, IManualTranslate
 	{
 		private readonly List<IEnvironmentFactory> _factories;
+		private readonly List<IEnvironmentEditorFactory> _editorFactories;
 		private EnvironmentCollection _value;
 		public event EventHandler<SettingKey> OnValueChanged;
 
@@ -33,9 +34,10 @@ namespace Sledge.BspEditor.Environment.Controls
 		private Label _nameLabel;
 		private TextBox _nameBox;
 
-		public EnvironmentCollectionEditor(IEnumerable<IEnvironmentFactory> factories)
+		public EnvironmentCollectionEditor(IEnumerable<IEnvironmentFactory> factories, IEnumerable<IEnvironmentEditorFactory> editorFactories)
 		{
 			_factories = factories.ToList();
+			_editorFactories = editorFactories.ToList();
 			InitializeComponent();
 			Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
 
@@ -149,7 +151,8 @@ namespace Sledge.BspEditor.Environment.Controls
 					_nameBox.Text = node.Name;
 
 					var des = factory.Deserialise(node);
-					_currentEditor = factory.CreateEditor();
+					_currentEditor = _editorFactories.FirstOrDefault(x => x.TypeName == factory.TypeName)?.CreateEditor();
+					if (_currentEditor == null) return;
 					translate.Translate(_currentEditor);
 					pnlSettings.Controls.Add(_currentEditor.Control as Control);
 					_currentEditor.Environment = des;
