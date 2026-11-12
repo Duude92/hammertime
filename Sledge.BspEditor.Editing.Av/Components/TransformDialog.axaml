@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="310" d:DesignHeight="180"
+        Width="310" SizeToContent="Height" CanResize="False"
+        x:Class="Sledge.BspEditor.Editing.Components.TransformDialog"
+        Title="Transform">
+  <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="6">
+    <RadioButton Name="RotateRadio" Content="Rotate" GroupName="TransformType" IsChecked="True" Checked="TypeChanged" />
+    <RadioButton Name="TranslateRadio" Grid.Row="1" Content="Translate" GroupName="TransformType" Checked="TypeChanged" />
+    <RadioButton Name="ScaleRadio" Grid.Row="2" Content="Scale" GroupName="TransformType" Checked="TypeChanged" />
+
+    <TextBlock Grid.Column="1" Text="X:" VerticalAlignment="Center" />
+    <TextBlock Grid.Column="1" Grid.Row="1" Text="Y:" VerticalAlignment="Center" />
+    <TextBlock Grid.Column="1" Grid.Row="2" Text="Z:" VerticalAlignment="Center" />
+    <NumericUpDown Name="ValueX" Grid.Column="2" Minimum="-16384" Maximum="16384" FormatString="F2" Width="78" />
+    <NumericUpDown Name="ValueY" Grid.Column="2" Grid.Row="1" Minimum="-16384" Maximum="16384" FormatString="F2" Width="78" />
+    <NumericUpDown Name="ValueZ" Grid.Column="2" Grid.Row="2" Minimum="-16384" Maximum="16384" FormatString="F2" Width="78" />
+    <Button Name="ZeroXButton" Grid.Column="3" Content="0" Click="ZeroX" />
+    <Button Name="ZeroYButton" Grid.Column="3" Grid.Row="1" Content="0" Click="ZeroY" />
+    <Button Name="ZeroZButton" Grid.Column="3" Grid.Row="2" Content="0" Click="ZeroZ" />
+    <Button Name="SourceXButton" Grid.Column="4" Content="Source" Click="SourceX" />
+    <Button Name="SourceYButton" Grid.Column="4" Grid.Row="1" Content="Source" Click="SourceY" />
+    <Button Name="SourceZButton" Grid.Column="4" Grid.Row="2" Content="Source" Click="SourceZ" />
+
+    <StackPanel Grid.Row="3" Grid.ColumnSpan="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button Name="CancelButton" Content="Cancel" Click="Cancel" />
+      <Button Name="OkButton" Content="OK" Click="Accept" />
+    </StackPanel>
+  </Grid>
+</Window>

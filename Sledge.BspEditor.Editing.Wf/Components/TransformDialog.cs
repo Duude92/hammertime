@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Numerics;
 using System.Windows.Forms;
+using System.Threading.Tasks;
 using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
@@ -110,6 +111,17 @@ namespace Sledge.BspEditor.Editing.Components
 				default:
 					throw new ArgumentOutOfRangeException();
 			}
+		}
+
+		public Task<Sledge.Common.DialogResult> ShowDialogAsync()
+		{
+			return Task.FromResult((Sledge.Common.DialogResult)ShowDialog());
+		}
+
+		public Task ShowCannotScaleByZeroAsync(string message, string title)
+		{
+			MessageBox.Show(message, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			return Task.CompletedTask;
 		}
 
 		private void TypeChanged(object sender, EventArgs e)

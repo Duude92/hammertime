@@ -3,9 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Editing.DialogApi
 {
@@ -19,7 +18,8 @@ namespace Sledge.BspEditor.Editing.DialogApi
         }
         public class CannotScaleByZeroException : Exception { }
 
-        public DialogResult ShowDialog();
+        Task<DialogResult> ShowDialogAsync();
+        Task ShowCannotScaleByZeroAsync(string message, string title);
         public Matrix4x4 GetTransformation(Box selectionBox);
         public TransformType Type { get; set; }
 

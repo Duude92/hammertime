@@ -2,7 +2,6 @@
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Components;
@@ -13,6 +12,7 @@ using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Primitives.MapData;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.Common.Shell.Commands;
+using Sledge.Common;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
@@ -50,7 +50,7 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
             var dialog = _dialogFactory.Value.Create(box);
             {
                 _translator.Value.Translate(dialog);
-                if (dialog.ShowDialog() == DialogResult.OK)
+                if (await dialog.ShowDialogAsync() == DialogResult.OK)
                 {
                     try
                     {
@@ -76,7 +76,7 @@ namespace Sledge.BspEditor.Editing.Commands.Modification
                     }
                     catch (ITransformDialog.CannotScaleByZeroException)
                     {
-                        MessageBox.Show(ErrorCannotScaleByZeroMessage, ErrorCannotScaleByZeroTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        await dialog.ShowCannotScaleByZeroAsync(ErrorCannotScaleByZeroMessage, ErrorCannotScaleByZeroTitle);
                     }
                 }
             }
