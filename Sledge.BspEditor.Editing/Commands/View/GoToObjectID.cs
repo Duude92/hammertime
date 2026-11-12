@@ -1,7 +1,5 @@
 using System.ComponentModel.Composition;
-using System.Drawing;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
@@ -10,6 +8,7 @@ using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Selection;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.Common.Shell.Commands;
+using Sledge.Common;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
 using Sledge.QuickForms;
@@ -33,10 +32,8 @@ namespace Sledge.BspEditor.Editing.Commands.View
 
         protected override async Task Invoke(MapDocument document, CommandParameters parameters)
         {
-            using (var qf = new QuickForm(Title) { UseShortcutKeys = true }.TextBox("ObjectID", ObjectID).OkCancel(OK, Cancel))
+            using (var qf = QuickFormFactory.Create(Title, new QuickFormOptions { UseShortcutKeys = true, Width = 230 }).TextBox("ObjectID", ObjectID).OkCancel(OK, Cancel))
             {
-                qf.ClientSize = new Size(230, qf.ClientSize.Height);
-
                 if (await qf.ShowDialogAsync() != DialogResult.OK) return;
 
                 if (!long.TryParse(qf.String("ObjectID"), out var id)) return;

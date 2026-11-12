@@ -7,6 +7,7 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Properties;
+using Sledge.BspEditor.IMessageBox;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations;
 using Sledge.Common;
@@ -49,7 +50,7 @@ namespace Sledge.BspEditor.Editing.Commands.Pointfile
                 }
                 catch
                 {
-                    MessageBox.Show(String.Format(InvalidPointfile, Path.GetFileName(file)));
+                    IMessageBoxFactory.Show(String.Format(InvalidPointfile, Path.GetFileName(file)));
                     return;
                 }
 

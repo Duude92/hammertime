@@ -7,8 +7,10 @@ using LogicAndTrick.Oy;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Properties;
+using Sledge.BspEditor.IMessageBox;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations;
+using Sledge.Common;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
@@ -51,7 +53,7 @@ namespace Sledge.BspEditor.Editing.Commands.Pointfile
                 }
             }
 
-            if (MessageBox.Show(NoPointfileFoundMessage, NoPointfileFoundTitle, MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (IMessageBoxFactory.Show(NoPointfileFoundMessage, NoPointfileFoundTitle, MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
                 await Oy.Publish("Command:Run", new CommandMessage("BspEditor:Map:LoadPointfile"));
             }
@@ -69,7 +71,7 @@ namespace Sledge.BspEditor.Editing.Commands.Pointfile
                 }
                 catch
                 {
-                    MessageBox.Show(String.Format(InvalidPointfile, Path.GetFileName(file)));
+                    IMessageBoxFactory.Show(String.Format(InvalidPointfile, Path.GetFileName(file)));
                     return;
                 }
 
