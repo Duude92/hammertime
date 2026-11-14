@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Tools.Draggable;
 
 namespace Sledge.BspEditor.Tools.PathTool.Forms

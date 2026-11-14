@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Primitives.MapObjectData;
 using static Sledge.BspEditor.Tools.Draggable.PathState;
