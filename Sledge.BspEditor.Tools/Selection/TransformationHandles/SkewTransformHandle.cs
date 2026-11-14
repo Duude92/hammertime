@@ -1,5 +1,4 @@
-﻿using System.Numerics;
-using System.Windows.Forms;
+using System.Numerics;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Grid;
 using Sledge.BspEditor.Primitives.MapData;

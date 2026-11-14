@@ -1,4 +1,4 @@
-﻿using LogicAndTrick.Oy;
+using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.DataStructures.Geometric;
@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using System;
 using System.Drawing;
 using System.Numerics;
-using System.Windows.Forms;
 using System.Linq;
 using Sledge.Rendering.Primitives;
 using Sledge.BspEditor.Modification;

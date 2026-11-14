@@ -224,7 +224,9 @@
     <Compile Update="PathTool\Forms\NodeProperties.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="PathTool\Forms\PathProperties.cs" />
+    <Compile Update="PathTool\Forms\PathProperties.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ImageRender\ImageRenderSideBarPanel.cs">
       <SubType>UserControl</SubType>
     </Compile>

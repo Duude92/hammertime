@@ -1,4 +1,4 @@
-﻿using LogicAndTrick.Oy;
+using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Modification.Operations.Selection;
@@ -29,7 +29,6 @@ using System.Threading.Tasks;
 using static Sledge.BspEditor.Primitives.MapObjects.MapObjectExtensions;
 using Sledge.Common.Shell.Context;
 using Sledge.Formats.Map.Formats;
-using System.Windows.Forms;
 using System.IO;
 using Sledge.Common.Shell.Documents;
 using Sledge.Shell.Input;

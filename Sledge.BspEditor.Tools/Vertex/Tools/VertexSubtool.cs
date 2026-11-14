@@ -1,7 +1,6 @@
-﻿using System.ComponentModel.Composition;
+using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Vertex.Selection;
 using Sledge.BspEditor.Tools.Vertex.Tools.Controls;

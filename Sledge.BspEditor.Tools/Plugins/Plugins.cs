@@ -1,9 +1,8 @@
-﻿using Sledge.Common.Shell.Settings;
+using Sledge.Common.Shell.Settings;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.IO;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.Plugins
 {

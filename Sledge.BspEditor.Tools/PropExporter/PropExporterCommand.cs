@@ -1,4 +1,4 @@
-﻿using Sledge.BspEditor.Commands;
+using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Menu;
@@ -16,7 +16,6 @@ using Version = Sledge.Providers.Model.Mdl10.Format.Version;
 using Sledge.DataStructures.Geometric;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Mutation;
-using System.Windows.Forms;
 using Sledge.Common.Shell.Settings;
 using System.IO;
 using Sledge.Common.Translations;

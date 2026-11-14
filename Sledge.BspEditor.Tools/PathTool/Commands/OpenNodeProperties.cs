@@ -1,4 +1,4 @@
-﻿using Sledge.BspEditor.Documents;
+using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.PathTool.Forms;
 using Sledge.Common.Shell.Commands;
@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.PathTool.Commands
 {

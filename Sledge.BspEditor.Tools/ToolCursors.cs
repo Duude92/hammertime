@@ -1,5 +1,4 @@
-﻿using System.IO;
-using System.Windows.Forms;
+using System.IO;
 using Sledge.BspEditor.Tools.Properties;
 
 namespace Sledge.BspEditor.Tools

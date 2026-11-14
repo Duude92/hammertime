@@ -31,7 +31,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using static Sledge.BspEditor.Primitives.MapObjects.MapObjectExtensions;
 
 namespace Sledge.BspEditor.Tools.Selection
