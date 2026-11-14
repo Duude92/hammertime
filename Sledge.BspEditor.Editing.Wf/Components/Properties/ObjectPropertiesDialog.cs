@@ -34,11 +34,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties
 	public sealed partial class ObjectPropertiesDialog : Form, IInitialiseHook, IDialog
 	{
 		private readonly Lazy<Form> _parent;
-		private readonly IEnumerable<Lazy<IObjectPropertyEditorTab>> _tabs;
+		private readonly IEnumerable<Lazy<IWinformObjectPropertyEditorTab>> _tabs;
 		private readonly IContext _context;
 
 		private List<Subscription> _subscriptions;
-		private Dictionary<IObjectPropertyEditorTab, TabPage> _pages;
+		private Dictionary<IWinformObjectPropertyEditorTab, TabPage> _pages;
 		private MapDocument _currentDocument;
 
 		private bool _selectionForced;
@@ -46,7 +46,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
 
 		public Task OnInitialise()
 		{
-			_pages = new Dictionary<IObjectPropertyEditorTab, TabPage>();
+			_pages = new Dictionary<IWinformObjectPropertyEditorTab, TabPage>();
 			this.InvokeLater(() =>
 			{
 				foreach (var tab in _tabs.Select(x => x.Value).OrderBy(x => x.OrderHint))
@@ -96,7 +96,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
 		[ImportingConstructor]
 		public ObjectPropertiesDialog(
 			[Import("Shell")] Lazy<Form> parent,
-			[ImportMany] IEnumerable<Lazy<IObjectPropertyEditorTab>> tabs,
+			[ImportMany] IEnumerable<Lazy<IWinformObjectPropertyEditorTab>> tabs,
 			[Import] Lazy<IContext> context
 		)
 		{

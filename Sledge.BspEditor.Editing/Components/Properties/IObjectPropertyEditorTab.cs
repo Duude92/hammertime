@@ -23,10 +23,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         /// </summary>
         string Name { get; }
 
-        /// <summary>
-        /// The actual control of the editor tab
-        /// </summary>
-        object Control { get; }
+
 
         /// <summary>
         /// True if the tab properties have been modified by the user since the last object set

@@ -10,7 +10,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         event EventHandler<string> NameChanged;
 
         string PriorityHint { get; }
-        object Control { get; }
+        //object Control { get; }
 
         bool SupportsType(VariableType type);
         void SetProperty(MapDocument document, string originalName, string newName, string currentValue, Property property);

@@ -34,16 +34,16 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 	/// exist when applied, it will be added.
 	/// </summary>
 	[AutoTranslate]
-	[Export(typeof(IObjectPropertyEditorTab))]
-	public partial class ClassInfoTab : UserControl, IObjectPropertyEditorTab, IClassInfoTab
+	[Export(typeof(IWinformObjectPropertyEditorTab))]
+	public partial class ClassInfoTab : UserControl, IWinformObjectPropertyEditorTab, IClassInfoTab
 	{
-		private readonly IEnumerable<Lazy<IObjectPropertyEditor>> _smartEditControls;
-		private readonly IObjectPropertyEditor _defaultControl;
+		private readonly IEnumerable<Lazy<IWinformObjectPropertyEditor>> _smartEditControls;
+		private readonly IWinformObjectPropertyEditor _defaultControl;
 
 		private ClassValues _tableValues;
 		private WeakReference<MapDocument> _document;
 		private GameData _gameData;
-		private IObjectPropertyEditor _currentEditor;
+		private IWinformObjectPropertyEditor _currentEditor;
 		private readonly Lazy<ClipboardManager> _clipboard;
 		private string _newTarget = null;
 		private bool _targetChanged = false;
@@ -142,8 +142,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
 		[ImportingConstructor]
 		public ClassInfoTab(
-			[ImportMany] IEnumerable<Lazy<IObjectPropertyEditor>> smartEditControls,
-			[Import("Default")] Lazy<IObjectPropertyEditor> defaultControl,
+			[ImportMany] IEnumerable<Lazy<IWinformObjectPropertyEditor>> smartEditControls,
+			[Import("Default")] Lazy<IWinformObjectPropertyEditor> defaultControl,
 			[Import] Lazy<ClipboardManager> clipboard
 		)
 		{
