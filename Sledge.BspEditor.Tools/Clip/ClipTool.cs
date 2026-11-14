@@ -191,11 +191,11 @@ namespace Sledge.BspEditor.Tools.Clip
 
             if (st != ClipState.None || _state != ClipState.None && _state != ClipState.Drawn)
             {
-                viewport.GetControl<Control>().Cursor = Cursors.Cross;
+                viewport.Cursor = Sledge.Common.EditorCursor.Cross;
             }
             else
             {
-                viewport.GetControl<Control>().Cursor = Cursors.Default;
+                viewport.Cursor = Sledge.Common.EditorCursor.Default;
             }
         }
 

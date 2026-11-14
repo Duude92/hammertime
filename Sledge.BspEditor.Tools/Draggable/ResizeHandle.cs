@@ -11,28 +11,28 @@ namespace Sledge.BspEditor.Tools.Draggable
 
     public static class ResizeHandleExtensions
     {
-        public static Cursor GetCursorType(this ResizeHandle handle)
+        public static Sledge.Common.EditorCursor GetCursorType(this ResizeHandle handle)
         {
             switch (handle)
             {
                 case ResizeHandle.TopLeft:
-                    return Cursors.SizeNWSE;
+                    return Sledge.Common.EditorCursor.ResizeNorthWestSouthEast;
                 case ResizeHandle.Top:
-                    return Cursors.SizeNS;
+                    return Sledge.Common.EditorCursor.ResizeNorthSouth;
                 case ResizeHandle.TopRight:
-                    return Cursors.SizeNESW;
+                    return Sledge.Common.EditorCursor.ResizeNorthEastSouthWest;
                 case ResizeHandle.Left:
-                    return Cursors.SizeWE;
+                    return Sledge.Common.EditorCursor.ResizeWestEast;
                 case ResizeHandle.Center:
-                    return Cursors.SizeAll;
+                    return Sledge.Common.EditorCursor.Move;
                 case ResizeHandle.Right:
-                    return Cursors.SizeWE;
+                    return Sledge.Common.EditorCursor.ResizeWestEast;
                 case ResizeHandle.BottomLeft:
-                    return Cursors.SizeNESW;
+                    return Sledge.Common.EditorCursor.ResizeNorthEastSouthWest;
                 case ResizeHandle.Bottom:
-                    return Cursors.SizeNS;
+                    return Sledge.Common.EditorCursor.ResizeNorthSouth;
                 case ResizeHandle.BottomRight:
-                    return Cursors.SizeNWSE;
+                    return Sledge.Common.EditorCursor.ResizeNorthWestSouthEast;
                 default:
                     throw new ArgumentOutOfRangeException("handle");
             }

@@ -111,7 +111,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 		protected override void MouseLeave(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			ActiveViewport = null;
-			viewport.GetControl<Control>().Cursor = Cursors.Default;
+			viewport.Cursor = Sledge.Common.EditorCursor.Default;
 
 			base.MouseLeave(document, viewport, camera, e);
 		}

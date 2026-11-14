@@ -1,28 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Globalization;
-using System.Linq;
 using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using LogicAndTrick.Oy;
-using Newtonsoft.Json.Linq;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Modification;
-using Sledge.BspEditor.Modification.Operations.Data;
-using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Primitives.MapData;
-using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
-using Sledge.Common;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports;
-using static System.Windows.Forms.AxHost;
 using KeyboardState = Sledge.Shell.Input.KeyboardState;
 
 namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
@@ -42,8 +28,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 
 		protected override void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
 		{
-			var ct = ToolCursors.RotateCursor;
-			viewport.GetControl<Control>().Cursor = ct;
+			viewport.Cursor = Sledge.Common.EditorCursor.Rotate;
 		}
 
 		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)

@@ -39,7 +39,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 
         protected virtual void SetMoveCursor(IMapViewport viewport)
         {
-            viewport.GetControl<Control>().Cursor = Cursors.SizeAll;
+            viewport.Cursor = Sledge.Common.EditorCursor.Move;
         }
 
         public override void Highlight(MapDocument document, IMapViewport viewport)
@@ -51,7 +51,7 @@ namespace Sledge.BspEditor.Tools.Draggable
         public override void Unhighlight(MapDocument document, IMapViewport viewport)
         {
             Highlighted = false;
-            viewport.GetControl<Control>()  .Cursor = Cursors.Default;
+            viewport.Cursor = Sledge.Common.EditorCursor.Default;
         }
 
         public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)

@@ -229,13 +229,13 @@ namespace Sledge.BspEditor.Tools
 			if (vp == null) return;
 
 			var p = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
-			var cursor = Cursors.Default;
+			var cursor = Sledge.Common.EditorCursor.Default;
 
 			switch (_state)
 			{
 				case State.None:
 					var st = GetStateAtPoint(document, e.X, e.Y, camera, out _stateCamera);
-					if (st != State.None) cursor = Cursors.SizeAll;
+					if (st != State.None) cursor = Sledge.Common.EditorCursor.Move;
 					break;
 				case State.MovingPosition:
 					if (_stateCamera == null) break;
@@ -252,7 +252,7 @@ namespace Sledge.BspEditor.Tools
 					SetViewportCamera(_stateCamera.EyePosition, _stateCamera.LookPosition);
 					break;
 			}
-			vp.GetControl<Control>().Cursor = cursor;
+			vp.Cursor = cursor;
 		}
 
 		protected override void Render(MapDocument document, IViewport viewport, OrthographicCamera camera, Vector3 worldMin, Vector3 worldMax, I2DRenderer im)

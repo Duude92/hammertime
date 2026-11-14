@@ -187,12 +187,12 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void MouseEnter(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.GetControl<Control>().Cursor = Cursors.Cross;
+			viewport.Cursor = Sledge.Common.EditorCursor.Cross;
 		}
 
 		protected override void MouseLeave(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.GetControl<Control>().Cursor = Cursors.Cross;
+			viewport.Cursor = Sledge.Common.EditorCursor.Cross;
 		}
 
 		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)

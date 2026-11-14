@@ -24,19 +24,19 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 
         protected override void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
         {
-            var ct = handle.GetCursorType();
+            var cursor = handle.GetCursorType();
             switch (handle)
             {
                 case ResizeHandle.Top:
                 case ResizeHandle.Bottom:
-                    ct = Cursors.SizeWE;
+                    cursor = Sledge.Common.EditorCursor.ResizeWestEast;
                     break;
                 case ResizeHandle.Left:
                 case ResizeHandle.Right:
-                    ct = Cursors.SizeNS;
+                    cursor = Sledge.Common.EditorCursor.ResizeNorthSouth;
                     break;
             }
-            viewport.GetControl<Control>().Cursor = ct;
+            viewport.Cursor = cursor;
         }
 
         public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,

@@ -960,7 +960,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 			protected virtual void SetMoveCursor(IMapViewport viewport)
 			{
-				viewport.GetControl<Control>().Cursor = Cursors.SizeAll;
+				viewport.Cursor = Sledge.Common.EditorCursor.Move;
 			}
 
 			public override void Highlight(MapDocument document, IMapViewport viewport)
@@ -972,7 +972,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 			public override void Unhighlight(MapDocument document, IMapViewport viewport)
 			{
 				IsHighlighted = false;
-				viewport.GetControl<Control>().Cursor = Cursors.Default;
+				viewport.Cursor = Sledge.Common.EditorCursor.Default;
 			}
 
 			public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)

@@ -22,7 +22,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 
         protected override void SetMoveCursor(IMapViewport viewport)
         {
-            viewport.GetControl<Control>().Cursor = Cursors.Cross;
+            viewport.Cursor = Sledge.Common.EditorCursor.Cross;
         }
 
         public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera,

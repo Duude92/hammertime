@@ -82,7 +82,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 
         protected virtual void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
         {
-            viewport.GetControl<Control>().Cursor = handle.GetCursorType();
+            viewport.Cursor = handle.GetCursorType();
         }
 
         public override void Highlight(MapDocument document, IMapViewport viewport)
@@ -94,7 +94,7 @@ namespace Sledge.BspEditor.Tools.Draggable
         public override void Unhighlight(MapDocument document, IMapViewport viewport)
         {
             HighlightedViewport = null;
-            viewport.GetControl<Control>().Cursor = Cursors.Default;
+            viewport.Cursor = Sledge.Common.EditorCursor.Default;
         }
 
         protected virtual Vector3 GetResizeOrigin(IMapViewport viewport, OrthographicCamera camera, Vector3 position)

@@ -80,13 +80,13 @@ namespace Sledge.BspEditor.Tools.Draggable
 		{
 			Subscribe();
 			IsHighlighted = true;
-			viewport.GetControl<Control>().Cursor = Cursors.SizeAll;
+			viewport.Cursor = Sledge.Common.EditorCursor.Move;
 		}
 		public override void Unhighlight(MapDocument document, IMapViewport viewport)
 		{
 			_subscription.Dispose();
 			IsHighlighted = false;
-			viewport.GetControl<Control>().Cursor = Cursors.Default;
+			viewport.Cursor = Sledge.Common.EditorCursor.Default;
 		}
 
 		public override void Render(MapDocument document, BufferBuilder builder)
