@@ -12,6 +12,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
         bool Is2D { get; }
         bool Is3D { get; }
         public IViewport Viewport { get; }
+        Sledge.Common.EditorCursor Cursor { get; set; }
         public List<IViewportEventListener> Listeners { get; }
 
 

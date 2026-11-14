@@ -21,6 +21,26 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		public IViewport Viewport { get; private set; }
 
 		public Control Control => Viewport.GetControl<Control>();
+		private EditorCursor _cursor;
+		public EditorCursor Cursor
+		{
+			get => _cursor;
+			set
+			{
+				_cursor = value;
+				Control.Cursor = value switch
+				{
+					EditorCursor.Cross => Cursors.Cross,
+					EditorCursor.Move => Cursors.SizeAll,
+					EditorCursor.ResizeNorthSouth => Cursors.SizeNS,
+					EditorCursor.ResizeWestEast => Cursors.SizeWE,
+					EditorCursor.ResizeNorthWestSouthEast => Cursors.SizeNWSE,
+					EditorCursor.ResizeNorthEastSouthWest => Cursors.SizeNESW,
+					EditorCursor.Rotate => Cursors.Hand,
+					_ => Cursors.Default
+				};
+			}
+		}
 		public int Height => Control.Height;
 		public int Width => Control.Width;
 
