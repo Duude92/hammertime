@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Primitives.MapData;
@@ -380,7 +379,7 @@ namespace Sledge.BspEditor.Tools
             if (viewport.Is3D) UpdateFrame(document, viewport, viewport.Viewport.Camera as PerspectiveCamera, frame);
         }
 
-        public bool FilterHotkey(IMapViewport viewport, string hotkey, Keys keys)
+        public bool FilterHotkey(IMapViewport viewport, string hotkey, EditorKeys keys)
         {
             var document = _document.TryGetTarget(out var doc) ? doc : null;
             if (document == null) return false;
@@ -426,8 +425,8 @@ namespace Sledge.BspEditor.Tools
         protected virtual void KeyUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e) { }
         protected virtual void UpdateFrame(MapDocument document, IMapViewport viewport, OrthographicCamera camera, long frame) { }
         protected virtual void UpdateFrame(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, long frame) { }
-        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, OrthographicCamera camera, string hotkey, Keys keys) => false;
-        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, string hotkey, Keys keys) => false;
+        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, OrthographicCamera camera, string hotkey, EditorKeys keys) => false;
+        protected virtual bool FilterHotkey(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, string hotkey, EditorKeys keys) => false;
 
         #endregion
 
