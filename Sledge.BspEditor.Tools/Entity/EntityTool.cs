@@ -50,6 +50,7 @@ namespace Sledge.BspEditor.Tools.Entity
 		private Vector3 _location;
 		private EntityState _state;
 		private string _activeEntity;
+		[Import] private IEntityToolMenuFactory _menuFactory { get; set; }
 
 		public string CreateObject { get; set; } = "Create {0}";
 
@@ -97,13 +98,13 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void DocumentChanged()
 		{
-			Task.Factory.StartNew(BuildMenu);
+			_ = BuildMenu();
 			base.DocumentChanged();
 		}
 
-		private ToolStripItem[] _menu;
+		private object[] _menu;
 
-		private async void BuildMenu()
+		private async Task BuildMenu()
 		{
 			_menu = null;
 			var document = GetDocument();
@@ -112,33 +113,8 @@ namespace Sledge.BspEditor.Tools.Entity
 			var gd = await document.Environment.GetGameData();
 			if (gd == null) return;
 
-			var items = new List<ToolStripItem>();
-			var classes = gd.Classes.Where(x => x.ClassType != ClassType.Base && x.ClassType != ClassType.Solid).ToList();
-			var groups = classes.GroupBy(x => x.Name.Split('_')[0]);
-			foreach (var g in groups)
-			{
-				var mi = new ToolStripMenuItem(g.Key);
-				var l = g.ToList();
-				if (l.Count == 1)
-				{
-					var cls = l[0];
-					mi.Text = cls.Name;
-					mi.Tag = cls;
-					mi.Click += (s, e) => CreateEntity(_location, cls.Name);
-				}
-				else
-				{
-					var subs = l.Select(x =>
-					{
-						var item = new ToolStripMenuItem(x.Name) { Tag = x };
-						item.Click += (s, e) => CreateEntity(_location, x.Name);
-						return item;
-					}).OfType<ToolStripItem>().ToArray();
-					mi.DropDownItems.AddRange(subs);
-				}
-				items.Add(mi);
-			}
-			_menu = items.ToArray();
+			var classes = gd.Classes.Where(x => x.ClassType != ClassType.Base && x.ClassType != ClassType.Solid);
+			_menu = _menuFactory?.CreateMenuItems(classes, name => CreateEntity(_location, name)) ?? Array.Empty<object>();
 		}
 
 		public override System.Drawing.Image GetIcon()
@@ -214,7 +190,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (!Control.MouseButtons.HasFlag(MouseButtons.Left)) return;
+			if (!KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left)) return;
 			if (_state != EntityState.Moving) return;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 			_location = camera.GetUnusedCoordinate(_location) + loc;
