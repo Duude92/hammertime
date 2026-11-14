@@ -1,0 +1,16 @@
+﻿using Sledge.BspEditor.Tools.Draggable;
+using Sledge.BspEditor.Tools.PathTool.Forms;
+using Sledge.Common;
+using System.ComponentModel.Composition;
+
+namespace Sledge.BspEditor.Tools.PathTool
+{
+    [Export(typeof(INodePropertiesDialogFactory))]
+    internal class NodePropertiesDialogFactory : INodePropertiesDialogFactory
+    {
+        public IForm Create(PathNodeHandle handle)
+        {
+            return new NodeProperties(handle);
+        }
+    }
+}
