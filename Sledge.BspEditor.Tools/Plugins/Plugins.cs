@@ -1,5 +1,6 @@
 using Sledge.Common;
 using Sledge.Common.Shell.Settings;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Diagnostics;
@@ -10,16 +11,18 @@ namespace Sledge.BspEditor.Tools.Plugins
 	[Export(typeof(ISettingsContainer))]
 	public class Plugins : ISettingsContainer
 	{
-		private IApp _app;
 		public string Name => "Sledge.BspEditor.Tools.Plugins";
 
 		public bool ValuesLoaded => true;
 		[Setting("IncludeDecompilerTool")]
 		private bool _includeDecompiler = false;
 		private bool _shouldUpdatePlugin = false;
-		public Plugins()
+		[ImportingConstructor]
+		public Plugins(
+		[Import("Shell")]Lazy<IApp> _app
+			)
 		{
-			_app.ApplicationExit += (handle, args) =>
+			_app.Value.ApplicationExit += (handle, args) =>
 			{
 				if (!_shouldUpdatePlugin) return;
 				string arguments = "";

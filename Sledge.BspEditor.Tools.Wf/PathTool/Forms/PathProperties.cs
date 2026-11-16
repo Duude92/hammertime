@@ -9,6 +9,7 @@ using System.ComponentModel.Composition;
 using LogicAndTrick.Oy;
 using System.ComponentModel;
 using Sledge.Common;
+using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Tools.PathTool.Forms
 {
