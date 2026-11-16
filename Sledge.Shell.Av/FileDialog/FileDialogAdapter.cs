@@ -20,8 +20,9 @@ namespace Sledge.Shell.FileDialog
 		private string _fileName;
 		private string _initialDirectory;
 		private bool _multiselect;
+        private string _title;
 
-		public FileDialogAdapter(bool saveDialog)
+        public FileDialogAdapter(bool saveDialog)
 		{
 			_saveDialog = saveDialog;
 		}
@@ -41,9 +42,10 @@ namespace Sledge.Shell.FileDialog
 		public string InitialDirectory { get => _initialDirectory; set => _initialDirectory = value; }
 		public bool Multiselect { get => _multiselect; set => _multiselect = value; }
 
-		public string FileName => _fileName;
+		public string FileName { get => _fileName; set => _fileName = value; }
+        public string Title { get => _title; set => _title = value; }
 
-		public async Task<DialogResult> ShowDialogAsync()
+        public async Task<DialogResult> ShowDialogAsync()
 		{
 			var storageProvider = GetStorageProvider();
 			if (_saveDialog ? !storageProvider.CanSave : !storageProvider.CanOpen)
@@ -64,8 +66,10 @@ namespace Sledge.Shell.FileDialog
 				{
 					FileTypeChoices = fileTypes,
 					DefaultExtension = GetDefaultExtension(selectedType),
-					ShowOverwritePrompt = true
-				};
+					ShowOverwritePrompt = true,
+                    Title = _title,
+                    SuggestedFileName = _fileName
+                };
 				selectedFile = await storageProvider.SaveFilePickerAsync(saveOptions);
 			}
 			else
@@ -73,8 +77,10 @@ namespace Sledge.Shell.FileDialog
 				var selectedFiles = await storageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
 				{
 					FileTypeFilter = fileTypes,
-					AllowMultiple = _multiselect
-				});
+					AllowMultiple = _multiselect,
+                    Title = _title,
+                    SuggestedFileName = _fileName
+                });
 				selectedFile = selectedFiles.FirstOrDefault();
 			}
 

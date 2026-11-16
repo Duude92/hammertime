@@ -29,6 +29,7 @@ namespace Sledge.Shell.FileDialog
         }
         public string InitialDirectory { get => _dialog.InitialDirectory; set => _dialog.InitialDirectory = value; }
         public bool Multiselect { get => (_dialog as OpenFileDialog)?.Multiselect ?? false; set => (_dialog as OpenFileDialog).Multiselect = value; }
+        public string Title { get => _dialog.Title; set => _dialog.Title = value; }
 
         public Task<Common.DialogResult> ShowDialogAsync()
         {

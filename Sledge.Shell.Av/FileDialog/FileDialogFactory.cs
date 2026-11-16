@@ -5,7 +5,8 @@ using System.ComponentModel.Composition;
 namespace Sledge.Shell.FileDialog
 {
     [Export("OpenFileDialogFactory", typeof(IFileDialogFactory))]
-    internal class OpenFileDialogFactory : IFileDialogFactory
+    [Export(typeof(IOpenFileDialogFactory))]
+    internal class OpenFileDialogFactory : IOpenFileDialogFactory
     {
         public IFileDialog CreateFileDialog(Action<IFileDialog> initializer = null)
         {
@@ -15,7 +16,8 @@ namespace Sledge.Shell.FileDialog
         }
     }
     [Export("SaveFileDialogFactory", typeof(IFileDialogFactory))]
-    internal class SaveFileDialogFactory : IFileDialogFactory
+    [Export(typeof(ISaveFileDialogFactory))]
+    internal class SaveFileDialogFactory : ISaveFileDialogFactory
     {
         public IFileDialog CreateFileDialog(Action<IFileDialog> initializer = null)
         {
