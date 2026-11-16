@@ -1,3 +1,4 @@
+using Sledge.Common;
 using Sledge.Common.Shell.Settings;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
@@ -9,6 +10,7 @@ namespace Sledge.BspEditor.Tools.Plugins
 	[Export(typeof(ISettingsContainer))]
 	public class Plugins : ISettingsContainer
 	{
+		private IApp _app;
 		public string Name => "Sledge.BspEditor.Tools.Plugins";
 
 		public bool ValuesLoaded => true;
@@ -17,7 +19,7 @@ namespace Sledge.BspEditor.Tools.Plugins
 		private bool _shouldUpdatePlugin = false;
 		public Plugins()
 		{
-			Application.ApplicationExit += (handle, args) =>
+			_app.ApplicationExit += (handle, args) =>
 			{
 				if (!_shouldUpdatePlugin) return;
 				string arguments = "";
