@@ -37,13 +37,13 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 	[Export(typeof(IWinformObjectPropertyEditorTab))]
 	public partial class ClassInfoTab : UserControl, IWinformObjectPropertyEditorTab, IClassInfoTab
 	{
-		private readonly IEnumerable<Lazy<IWinformObjectPropertyEditor>> _smartEditControls;
-		private readonly IWinformObjectPropertyEditor _defaultControl;
+		private readonly IEnumerable<Lazy<IObjectPropertyEditor>> _smartEditControls;
+		private readonly IObjectPropertyEditor _defaultControl;
 
 		private ClassValues _tableValues;
 		private WeakReference<MapDocument> _document;
 		private GameData _gameData;
-		private IWinformObjectPropertyEditor _currentEditor;
+		private IObjectPropertyEditor _currentEditor;
 		private readonly Lazy<ClipboardManager> _clipboard;
 		private string _newTarget = null;
 		private bool _targetChanged = false;
@@ -142,8 +142,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
 		[ImportingConstructor]
 		public ClassInfoTab(
-			[ImportMany] IEnumerable<Lazy<IWinformObjectPropertyEditor>> smartEditControls,
-			[Import("Default")] Lazy<IWinformObjectPropertyEditor> defaultControl,
+			[ImportMany] IEnumerable<Lazy<IObjectPropertyEditor>> smartEditControls,
+			[Import("Default")] Lazy<IObjectPropertyEditor> defaultControl,
 			[Import] Lazy<ClipboardManager> clipboard
 		)
 		{
@@ -494,7 +494,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
 				_document.TryGetTarget(out MapDocument doc);
 				_currentEditor.SetProperty(doc, tv.OriginalKey, tv.NewKey, tv.Value, prop);
-				pnlSmartEdit.Controls.Add(_currentEditor.Control);
+				pnlSmartEdit.Controls.Add((_currentEditor as IWinformObjectPropertyEditor).Control);
 
 				_currentEditor.NameChanged += NameChanged;
 				_currentEditor.ValueChanged += ValueChanged;

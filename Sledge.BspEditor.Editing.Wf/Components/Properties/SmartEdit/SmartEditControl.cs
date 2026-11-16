@@ -5,7 +5,7 @@ using Sledge.DataStructures.GameData;
 
 namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
 {
-    public abstract class SmartEditControl : FlowLayoutPanel, IObjectPropertyEditor
+    public abstract class SmartEditControl : FlowLayoutPanel, IObjectPropertyEditor, IWinformObjectPropertyEditor
     {
         public Control Control => this;
 
