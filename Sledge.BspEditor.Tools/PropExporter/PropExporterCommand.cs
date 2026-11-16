@@ -20,6 +20,9 @@ using Sledge.Common.Shell.Settings;
 using System.IO;
 using Sledge.Common.Translations;
 using Box = Sledge.DataStructures.Geometric.Box;
+using Sledge.BspEditor.IMessageBox;
+using Sledge.Common;
+using Sledge.Shell.Controls;
 
 namespace Sledge.BspEditor.Tools.PropExporter
 {
@@ -35,19 +38,20 @@ namespace Sledge.BspEditor.Tools.PropExporter
 
 		public bool ValuesLoaded => true;
 		public string lastPath = null;
+		[Import("SaveFileDialogFactory")] private IFileDialogFactory _saveFileDialogFactory;
 
 		protected async override Task Invoke(MapDocument document, CommandParameters parameters)
 		{
 			if (document.Selection.IsEmpty || !document.Selection.OfType<Solid>().Any())
 			{
-				MessageBox.Show("Nothing to build.\nTry to select objects to build prop.", "Build error.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				IMessageBoxFactory.Show("Nothing to build.\nTry to select objects to build prop.", "Build error.", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
 			var defaultPath = string.IsNullOrEmpty(lastPath) ? document.Environment.BaseDirectory : lastPath;
-			SaveFileDialog dialog = new SaveFileDialog();
-			dialog.InitialDirectory = defaultPath;
+			var dialog = _saveFileDialogFactory.CreateFileDialog();
+            dialog.InitialDirectory = defaultPath;
 			dialog.Filter = "Models (*.mdl)|*.mdl";
-			if (dialog.ShowDialog() != DialogResult.OK) return;
+			if (await dialog.ShowDialogAsync() != DialogResult.OK) return;
 			var path = dialog.FileName;
 			lastPath = Path.GetDirectoryName(path);
 			var selection = document.Selection;
