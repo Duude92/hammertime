@@ -17,8 +17,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
     /// The tab that appears when nothing is selected.
     /// </summary>
     [AutoTranslate]
-    [Export(typeof(IObjectPropertyEditorTab))]
-    public partial class EmptyTab : UserControl, IObjectPropertyEditorTab
+    [Export(typeof(IWinformObjectPropertyEditorTab))]
+    public partial class EmptyTab : UserControl, IWinformObjectPropertyEditorTab
     {
         public string OrderHint => "_";
         public Control Control => this;

@@ -30,8 +30,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 	/// Automatic visgroups are handled by the editor and are not available to be modified.
 	/// </summary>
 	[AutoTranslate]
-	[Export(typeof(IObjectPropertyEditorTab))]
-	public sealed partial class VisgroupTab : UserControl, IObjectPropertyEditorTab
+	[Export(typeof(IWinformObjectPropertyEditorTab))]
+	public sealed partial class VisgroupTab : UserControl, IWinformObjectPropertyEditorTab
 	{
 		private Dictionary<VisgroupItem, CheckState> _state;
 		private bool _objectColorChanged;

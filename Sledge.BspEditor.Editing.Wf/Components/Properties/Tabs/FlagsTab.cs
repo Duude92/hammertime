@@ -29,8 +29,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
     /// selected parents all of the same entity class.
     /// </summary>
     [AutoTranslate]
-    [Export(typeof(IObjectPropertyEditorTab))]
-    public sealed partial class FlagsTab : UserControl, IObjectPropertyEditorTab
+    [Export(typeof(IWinformObjectPropertyEditorTab))]
+    public sealed partial class FlagsTab : UserControl, IWinformObjectPropertyEditorTab
     {
         [ImportMany] private IEnumerable<Lazy<SmartEditControl>> _smartEditControls;
 
