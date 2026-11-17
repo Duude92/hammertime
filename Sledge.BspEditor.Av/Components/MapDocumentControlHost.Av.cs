@@ -4,18 +4,15 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Controls;
 using Sledge.BspEditor.Controls.Layout;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Primitives.MapData;
-using Sledge.BspEditor.Primitives.MapObjectData;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Settings;
 using Sledge.Shell;
-using Message = System.Windows.Forms.Message;
 
 namespace Sledge.BspEditor.Components
 {

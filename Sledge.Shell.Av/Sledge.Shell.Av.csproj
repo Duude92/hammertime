@@ -124,9 +124,7 @@
     <ProjectReference Include="..\Sledge.Shell\Sledge.Shell.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Forms\BaseFormAv.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Update="Forms\BaseFormAv.cs" />
     <Compile Update="Forms\ExceptionWindowAv.axaml.cs">
       <DependentUpon>ExceptionWindowAv.axaml</DependentUpon>
     </Compile>

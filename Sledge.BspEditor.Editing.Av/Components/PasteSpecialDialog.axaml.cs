@@ -1,10 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Sledge.Common;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
-using System;
 using System.Numerics;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Editing;
 

@@ -1,6 +1,7 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Threading;
+using Sledge.Common;
 using System;
 using System.Threading.Tasks;
 
@@ -59,12 +60,6 @@ namespace Sledge.Shell
 			control.InvokeSync(action);
 		}
 
-        public static void InvokeLater(this System.Windows.Forms.Control control, Action action)
-        {
-            if (!control.IsHandleCreated) return;
-            control.BeginInvoke(action);
-        }
-
         public static Task InvokeLaterAsync(this Control control, Func<Task> action)
 		{
 			var tcs = new TaskCompletionSource<int>();
@@ -88,17 +83,11 @@ namespace Sledge.Shell
 		/// </summary>
 		/// <param name="form">The dialog to open</param>
 		/// <returns>The task that will resolve once the dialog is closed</returns>
-		public static async Task<System.Windows.Forms.DialogResult> ShowDialogAsync(this Window form, Window parent)
+		public static async Task<DialogResult> ShowDialogAsync(this Window form, Window parent)
 		{
-			var dialog = form.ShowDialog<System.Windows.Forms.DialogResult>(parent);
+			var dialog = form.ShowDialog<DialogResult>(parent);
 			return await dialog;
 		}
-
-        public static async Task<System.Windows.Forms.DialogResult> ShowDialogAsync(this System.Windows.Forms.Form form)
-        {
-            await Task.Yield();
-            return form.ShowDialog();
-        }
 
         public static void Add(this Avalonia.Controls.Controls controls, Control newControl, int row, int column)
 		{

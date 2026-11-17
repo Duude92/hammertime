@@ -1,12 +1,9 @@
 using System;
-using System.ComponentModel;
 using System.ComponentModel.Composition.Hosting;
 using System.IO;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.Common;
 using Sledge.Shell.Input;
-using Application = System.Windows.Forms.Application;
 using static Avalonia.ClassicDesktopStyleApplicationLifetimeExtensions;
 using Avalonia;
 
@@ -69,11 +66,11 @@ namespace Sledge.Shell
 			KeyboardState.Provider = new AvaloniaKeyboardState();
 			Common.Container.Initialise(container);
 
-			Application.EnableVisualStyles();
-			Application.SetCompatibleTextRenderingDefault(false);
+			//Application.EnableVisualStyles();
+			//Application.SetCompatibleTextRenderingDefault(false);
 
-			Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-			Application.ThreadException += (s, e) => UnhandledException(e.Exception);
+			//Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+			//Application.ThreadException += (s, e) => UnhandledException(e.Exception);
 			AppDomain.CurrentDomain.UnhandledException += (s, e) => UnhandledException(e.ExceptionObject as Exception);
 
 			Oy.UnhandledException += (s, e) => UnhandledException(e.Exception);

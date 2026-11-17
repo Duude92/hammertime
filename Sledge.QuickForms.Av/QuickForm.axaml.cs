@@ -4,12 +4,12 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Sledge.Common;
 using Sledge.QuickForms.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using DialogResult = System.Windows.Forms.DialogResult;
 
 namespace Sledge.QuickForms;
 

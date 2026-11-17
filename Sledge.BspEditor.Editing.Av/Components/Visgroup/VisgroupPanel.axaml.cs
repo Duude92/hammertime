@@ -1,12 +1,8 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Sledge.BspEditor.Editing.Components.Visgroup;
 using Sledge.Common;
-using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
-using CheckBoxState = System.Windows.Forms.VisualStyles.CheckBoxState;
 using System.Linq;
 using Avalonia.Input;
 using static Sledge.BspEditor.Editing.Components.Visgroup.VisgroupItem;

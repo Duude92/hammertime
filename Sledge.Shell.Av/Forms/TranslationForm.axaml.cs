@@ -5,6 +5,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using MsBox.Avalonia;
 using Newtonsoft.Json.Linq;
+using Sledge.Common;
 using Sledge.Common.Shell;
 using Sledge.Common.Translations;
 using Sledge.Shell.Forms;
@@ -12,7 +13,6 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using DialogResult = System.Windows.Forms.DialogResult;
 
 namespace Sledge.Shell.Forms;
 

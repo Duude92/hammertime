@@ -105,7 +105,7 @@ public partial class VertexPointControl : AvaloniaControl, IVertexPointControl, 
         ShowMidpointsCheckbox.IsChecked = visiblePoints != VertexPointTool.VisiblePoints.Vertices;
     }
 }
-
+/*
 public class FadeLabel : Label, IDisposable
 {
     private long _lastTick;
@@ -165,3 +165,4 @@ public class FadeLabel : Label, IDisposable
     //	}
     //}
 }
+*/

@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Drawing;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using System.Windows.Forms;
+using Avalonia.Controls;
 using LogicAndTrick.Oy;
 using Sledge.Common.Logging;
 using Sledge.Common.Shell.Components;
@@ -62,7 +60,7 @@ namespace Sledge.Shell.Registers
 			_components = new List<IDialog>();
 		}
 		public static bool IsAnyDialogOpened() => _instance._components.Where(x => x.Visible).Any();
-		public static bool IsAnyDialogFocused() => _instance._components.Where(x => x.Visible).OfType<Form>().Where(f => f.ContainsFocus).Any();
+		public static bool IsAnyDialogFocused() => _instance._components.Where(x => x.Visible).OfType<Window>().Where(f => f.IsFocused).Any();
 
 		private Task ContextChanged(IContext context)
 		{

@@ -1,14 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using Sledge.BspEditor.Environment;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DialogResult = System.Windows.Forms.DialogResult;
-using System.Xml;
-using Avalonia.Interactivity;
 using Sledge.BspEditor.Environment.Controls;
+using Sledge.Common;
 
 namespace Sledge.BspEditor;
 

@@ -2,11 +2,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
 using System;
 using System.Collections.Generic;
-using DialogResult = System.Windows.Forms.DialogResult;
 
 namespace Sledge.Shell.Forms;
 

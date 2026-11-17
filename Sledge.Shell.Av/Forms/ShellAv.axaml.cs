@@ -18,7 +18,6 @@ using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using DialogResult = System.Windows.Forms.DialogResult;
 using Sledge.Shell.Input;
 using Avalonia.Input;
 

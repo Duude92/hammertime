@@ -1,18 +1,18 @@
-﻿using System.Windows.Forms;
+﻿using Avalonia.Controls;
 using Avalonia.Input;
+using Sledge.Shell.Input;
 using Sledge.Shell.Registers;
-using Message = System.Windows.Forms.Message;
 
 namespace Sledge.Shell.Forms
 {
 	/// <summary>
 	/// A base form that any hotkey-aware form should inherit from.
 	/// </summary>
-	public class BaseForm : Form
+	public class BaseForm : Window
     {
         public BaseForm()
         {
-            KeyPreview = true;
+            //KeyPreview = true;
         }
 
         /// <summary>
@@ -37,9 +37,9 @@ namespace Sledge.Shell.Forms
         //    return (HotkeyRegister != null && HotkeyRegister.Fire(keyData)) | base.ProcessCmdKey(ref msg, keyData);
         //}
 
-        protected virtual bool CheckIgnoreHotkey(Control source, Keys keyData)
+        protected virtual bool CheckIgnoreHotkey(Control source, EditorKeys keyData)
         {
-            if (source is TextBox || source is RichTextBox)
+            if (source is TextBox /*|| source is RichTextBox*/)
             {
                 return IsTextBoxKey(keyData);
             }
@@ -51,11 +51,12 @@ namespace Sledge.Shell.Forms
         /// </summary>
         /// <param name="keyData">The shortcut</param>
         /// <returns>True if this is a common textbox shortcut</returns>
-        private bool IsTextBoxKey(Keys keyData)
+        private bool IsTextBoxKey(EditorKeys keyData)
         {
-            var ctrl = keyData.HasFlag(Keys.Control);
-            var shift = keyData.HasFlag(Keys.Shift);
-            var alt = keyData.HasFlag(Keys.Alt);
+            var ctrl = keyData.HasFlag(EditorKeys.ControlKey);
+            var shift = keyData.HasFlag(EditorKeys.ShiftKey);
+            //var alt = keyData.HasFlag(EditorKeys.Alt);
+            var alt = keyData.HasFlag(EditorKeys.Menu);
 
             // All no-mod and shift combinations should be passed through
             if (!ctrl && !alt)
@@ -66,12 +67,12 @@ namespace Sledge.Shell.Forms
             // Common commands in text boxes
             if (ctrl && !shift && !alt)
             {
-                return keyData.HasFlag(Keys.A) // Select all
-                       || keyData.HasFlag(Keys.X) // Cut
-                       || keyData.HasFlag(Keys.C) // Copy
-                       || keyData.HasFlag(Keys.V) // Paste
-                       || keyData.HasFlag(Keys.Z) // Undo
-                       || keyData.HasFlag(Keys.Y); // Redo
+                return keyData.HasFlag(EditorKeys.A) // Select all
+                       || keyData.HasFlag(EditorKeys.X) // Cut
+                       || keyData.HasFlag(EditorKeys.C) // Copy
+                       || keyData.HasFlag(EditorKeys.V) // Paste
+                       || keyData.HasFlag(EditorKeys.Z) // Undo
+                       || keyData.HasFlag(EditorKeys.Y); // Redo
             }
 
             return false;

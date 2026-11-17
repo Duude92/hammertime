@@ -3,10 +3,10 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Sledge.Common;
 using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using DialogResult = System.Windows.Forms.DialogResult;
 
 namespace Sledge.Shell;
 

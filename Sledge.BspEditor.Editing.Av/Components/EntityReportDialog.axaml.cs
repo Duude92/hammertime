@@ -16,11 +16,9 @@ using Sledge.DataStructures.Geometric;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 
 namespace Sledge.BspEditor.Editing;
@@ -31,27 +29,27 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	[Import("Shell", typeof(Window))] private Lazy<Window> _parent;
 	[Import] private IContext _context;
 
-	private class ColumnComparer : IComparer
-	{
-		public int Column { get; set; }
-		public SortOrder SortOrder { get; set; }
+	//private class ColumnComparer : IComparer
+	//{
+	//	public int Column { get; set; }
+	//	public SortOrder SortOrder { get; set; }
 
-		public ColumnComparer(int column)
-		{
-			Column = column;
-			SortOrder = SortOrder.Ascending;
-		}
+	//	public ColumnComparer(int column)
+	//	{
+	//		Column = column;
+	//		SortOrder = SortOrder.Ascending;
+	//	}
 
-		public int Compare(object x, object y)
-		{
-			var i1 = (ListViewItem)x;
-			var i2 = (ListViewItem)y;
-			var compare = String.CompareOrdinal(i1.SubItems[Column].Text, i2.SubItems[Column].Text);
-			return SortOrder == SortOrder.Descending ? -compare : compare;
-		}
-	}
+	//	public int Compare(object x, object y)
+	//	{
+	//		var i1 = (ListItem)x;
+	//		var i2 = (ListItem)y;
+	//		var compare = String.CompareOrdinal(i1.SubItems[Column].Text, i2.SubItems[Column].Text);
+	//		return SortOrder == SortOrder.Descending ? -compare : compare;
+	//	}
+	//}
 
-	private readonly ColumnComparer _sorter;
+	//private readonly ColumnComparer _sorter;
 
 	private List<Subscription> _subscriptions;
 	public bool Visible { get; private set; }
@@ -59,7 +57,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	{
 		InitializeComponent();
 
-		_sorter = new ColumnComparer(0);
+		//_sorter = new ColumnComparer(0);
 		//EntityList.ListViewItemSorter = _sorter;
 	}
 
@@ -178,7 +176,9 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 
 	private IEnumerable<Entity> GetSelected()
 	{
-		return EntityList.SelectedItems.Count == 0 ? Array.Empty<Entity>() : (EntityList.SelectedItems.Cast<ListViewItem>().Select(x => x.Tag as Entity));
+		return EntityList.SelectedItems.Count == 0 ? Array.Empty<Entity>() : (EntityList.SelectedItems.Cast<ListItem>().Select(x => 
+		x.Entity));
+		//x.Tag as Entity));
 	}
 
 	private void SetSelected(IEnumerable<IMapObject> selection)
