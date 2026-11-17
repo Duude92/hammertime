@@ -13,7 +13,6 @@ using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Properties;
 using Sledge.BspEditor.Tools.Selection.TransformationHandles;
-using Sledge.BspEditor.Tools.SelectTool;
 using Sledge.BspEditor.Tools.Widgets;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;

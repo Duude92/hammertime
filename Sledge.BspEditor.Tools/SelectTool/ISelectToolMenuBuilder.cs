@@ -1,12 +1,7 @@
 ﻿using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.Rendering.Cameras;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Sledge.BspEditor.Tools.SelectTool
+namespace Sledge.BspEditor.Tools.Selection
 {
     public interface ISelectToolMenuBuilder
     {
