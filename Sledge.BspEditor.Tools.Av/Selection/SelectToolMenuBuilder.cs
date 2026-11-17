@@ -5,7 +5,7 @@ using System.ComponentModel.Composition;
 using System.Numerics;
 using ToolStripMenuItem = Avalonia.Controls.MenuItem;
 
-namespace Sledge.BspEditor.Tools.SelectTool
+namespace Sledge.BspEditor.Tools.Selection
 {
     [Export(typeof(ISelectToolMenuBuilder))]
     internal class SelectToolMenuBuilder : ISelectToolMenuBuilder
