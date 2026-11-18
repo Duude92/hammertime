@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Sledge.BspEditor.Tools.PathTool.Forms.NodeProperties"
+        Title="Node properties"
+        Width="260" Height="260"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="*,*">
+    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Name override:" Margin="0,0,0,4" />
+    <TextBox x:Name="nameBox" Grid.Row="1" Grid.ColumnSpan="2" />
+
+    <TextBlock Grid.Row="2" Grid.Column="0" Text="Speed" Margin="0,12,8,4" />
+    <TextBlock Grid.Row="2" Grid.Column="1" Text="Yaw speed" Margin="0,12,0,4" />
+    <TextBox x:Name="speedBox" Grid.Row="3" Grid.Column="0" Margin="0,0,8,0" />
+    <TextBox x:Name="yawBox" Grid.Row="3" Grid.Column="1" />
+
+    <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,12,0,8">
+      <StackPanel Width="90">
+        <TextBlock Text="Wait" Margin="0,0,0,4" />
+        <TextBox x:Name="waitBox" />
+      </StackPanel>
+      <CheckBox x:Name="retriggerCheck" Content="Wait for retrigger" VerticalAlignment="Bottom" Margin="8,0,0,4" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Cancel" MinWidth="80" Click="CancelClicked" />
+      <Button Content="OK" MinWidth="80" IsDefault="True" Click="OkClicked" />
+    </StackPanel>
+  </Grid>
+</Window>

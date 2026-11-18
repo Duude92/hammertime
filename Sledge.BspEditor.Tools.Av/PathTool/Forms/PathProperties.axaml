@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Sledge.BspEditor.Tools.PathTool.Forms.PathProperties"
+        Title="New Path"
+        Width="390" Height="205"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,*">
+    <TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" Margin="0,0,8,4" />
+    <TextBlock Grid.Row="0" Grid.Column="1" Text="Class:" Margin="0,0,0,4" />
+    <TextBox x:Name="nameBox" Grid.Row="1" Grid.Column="0" Margin="0,0,8,0" />
+    <ComboBox x:Name="classBox" Grid.Row="1" Grid.Column="1"  SelectedIndex="0">
+      <ComboBoxItem Content="path_corner" />
+      <ComboBoxItem Content="path_track" />
+    </ComboBox>
+
+    <HeaderedContentControl x:Name="grpBox" Grid.Row="2" Grid.ColumnSpan="2" Header="Direction" Margin="0,12,0,8">
+      <StackPanel Orientation="Horizontal" Spacing="14" Margin="8">
+        <RadioButton x:Name="OneWay" GroupName="PathDirection" Content="One way" IsChecked="True" />
+        <RadioButton x:Name="Circular" GroupName="PathDirection" Content="Circular" />
+        <RadioButton x:Name="PP" GroupName="PathDirection" Content="Ping-pong" />
+      </StackPanel>
+    </HeaderedContentControl>
+
+    <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Cancel" MinWidth="80" Click="CancelClicked" />
+      <Button Content="OK" MinWidth="80" IsDefault="True" Click="OkClicked" />
+    </StackPanel>
+  </Grid>
+</Window>

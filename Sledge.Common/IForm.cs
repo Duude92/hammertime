@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 
 namespace Sledge.Common
 {
@@ -6,5 +7,10 @@ namespace Sledge.Common
     {
         void Close();
         public DialogResult ShowDialog();
+
+        public Task<DialogResult> ShowDialogAsync()
+        {
+            return Task.FromResult(ShowDialog());
+        }
     }
 }

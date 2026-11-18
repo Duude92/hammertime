@@ -78,6 +78,20 @@
 		<GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
 	</PropertyGroup>
 	<ItemGroup>
+	  <AvaloniaXaml Remove="Clip\**" />
+	  <AvaloniaXaml Remove="Draggable\**" />
+	  <AvaloniaXaml Remove="WrapTexture\**" />
+	  <Compile Remove="Clip\**" />
+	  <Compile Remove="Draggable\**" />
+	  <Compile Remove="WrapTexture\**" />
+	  <EmbeddedResource Remove="Clip\**" />
+	  <EmbeddedResource Remove="Draggable\**" />
+	  <EmbeddedResource Remove="WrapTexture\**" />
+	  <None Remove="Clip\**" />
+	  <None Remove="Draggable\**" />
+	  <None Remove="WrapTexture\**" />
+	</ItemGroup>
+	<ItemGroup>
 		<Reference Include="Sledge.Formats.Map">
 			<HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
 		</Reference>
@@ -126,15 +140,18 @@
 		<PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
 	</ItemGroup>
 	<ItemGroup>
+		<!-- These WinForms designer/code-behind files are superseded by the Avalonia windows. -->
+		<Compile Remove="PathTool\Forms\NodeProperties.cs" />
+		<Compile Remove="PathTool\Forms\NodeProperties.Designer.cs" />
+		<Compile Remove="PathTool\Forms\PathProperties.cs" />
+		<Compile Remove="PathTool\Forms\PathProperties.Designer.cs" />
+		<EmbeddedResource Remove="PathTool\Forms\NodeProperties.resx" />
+		<EmbeddedResource Remove="PathTool\Forms\PathProperties.resx" />
 		<Compile Remove="Texture\TextureBrowser.Designer.cs" />
 		<Compile Remove="Texture\TextureListPanel.cs" />
 		<EmbeddedResource Remove="Texture\TextureBrowser.Av.resx" />
 	</ItemGroup>
 	<ItemGroup>
-		<Compile Update="PathTool\Forms\NodeProperties.cs">
-			<SubType>Form</SubType>
-		</Compile>
-		<Compile Update="PathTool\Forms\PathProperties.cs" />
 		<Compile Update="ImageRender\ImageRenderSideBarPanel.cs">
 			<SubType>UserControl</SubType>
 		</Compile>
@@ -160,10 +177,5 @@
 			<Generator>ResXFileCodeGenerator</Generator>
 			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
 		</EmbeddedResource>
-	</ItemGroup>
-	<ItemGroup>
-	  <Folder Include="Clip\" />
-	  <Folder Include="Draggable\" />
-	  <Folder Include="WrapTexture\" />
 	</ItemGroup>
 </Project>

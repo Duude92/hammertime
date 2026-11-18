@@ -21,16 +21,13 @@ namespace Sledge.BspEditor.Tools.PathTool.Commands
         public string Details => "Open chosen Node properties";
         [Import] private INodePropertiesDialogFactory _dialogFactory;
 
-        public Task Invoke(IContext context, CommandParameters parameters)
+        public async Task Invoke(IContext context, CommandParameters parameters)
         {
             var nodeHandle = parameters.Get<IEnumerable<PathNodeHandle>>("SyncRoot").FirstOrDefault();
-            if (nodeHandle == null) return Task.CompletedTask;
+            if (nodeHandle == null) return;
 
-            //NodeProperties dialog = new NodeProperties(nodeHandle);
             var dialog = _dialogFactory.Create(nodeHandle);
-            var result = dialog.ShowDialog();
-            if (result == DialogResult.Cancel) return Task.CompletedTask;
-            return Task.CompletedTask;
+            await dialog.ShowDialogAsync();
         }
 
         public bool IsInContext(IContext context)

@@ -78,6 +78,11 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Resources\**" />
+    <EmbeddedResource Remove="Resources\**" />
+    <None Remove="Resources\**" />
+  </ItemGroup>
+  <ItemGroup>
     <AvaloniaXaml Remove="Brush\Brushes\Controls\BooleanControl.axaml" />
     <AvaloniaXaml Remove="Brush\Brushes\Controls\BrushControl.axaml" />
     <AvaloniaXaml Remove="Brush\Brushes\Controls\FontChooserControl.axaml" />
@@ -168,39 +173,6 @@
       <Project>{1e0beb41-cf2e-4f48-838e-452c1dcf575f}</Project>
       <Name>Sledge.Shell</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Cursor_Rotate.cur" />
-    <Content Include="Resources\Menu_Cordon.png" />
-    <Content Include="Resources\Menu_IgnoreGrouping.png" />
-    <Content Include="Resources\Menu_ReplaceTextures.png" />
-    <Content Include="Resources\Tool_Path.png" />
-    <Content Include="Resources\Tool_Prefab.png" />
-
-    <None Include="Resources\Tool_Wrap.png" />
-    <Content Include="Resources\Tool_VM.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Tool_Test.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Tool_Brush.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Tool_Select.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Tool_Camera.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Resources\Menu_LargerGrid.png" />
-    <Content Include="Resources\Menu_SmallerGrid.png" />
-    <Content Include="Resources\Menu_SnapToGrid.png" />
-    <Content Include="Resources\Tool_Clip.png" />
-    <Content Include="Resources\Tool_Cordon.png" />
-    <Content Include="Resources\Tool_Decal.png" />
-    <Content Include="Resources\Tool_Entity.png" />
-    <None Include="Resources\Tool_Texture.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy">
