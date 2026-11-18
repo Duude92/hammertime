@@ -16,7 +16,7 @@ using Sledge.Rendering.Viewports;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
-	public class ViewportMapDocumentControl : IMapDocumentControl, IHotkeyFilter
+	public class ViewportMapDocumentControl : IMapDocumentControl, IHotkeyFilter, IViewportMapDocumentControl
 	{
 		private readonly EngineInterface _engine;
 		private readonly IViewport _viewport;
