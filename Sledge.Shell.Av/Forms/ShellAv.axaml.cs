@@ -20,6 +20,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Sledge.Shell.Input;
 using Avalonia.Input;
+using Avalonia.Diagnostics;
 
 namespace Sledge.Shell.Forms
 {
@@ -62,7 +63,9 @@ namespace Sledge.Shell.Forms
 			[Import] Lazy<ITranslationStringProvider> translation
 		)
 		{
-			//this.AttachDevTools();
+#if DEBUG
+			this.AttachDevTools();
+#endif
 			_bootstrapper = bootstrapper;
 			_documentRegister = documentRegister;
 			_translation = translation;
