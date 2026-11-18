@@ -117,14 +117,14 @@ namespace Sledge.BspEditor.Documents
 			else if (envs.Count > 1)
 			{
 				DialogResult result = DialogResult.Cancel;
-				await _shell.Value.InvokeAsync(() =>
-				{
+				//await _shell.Value.InvokeAsync(async () =>
+				//{
 					var esf = _environmentSelectionFormFactory.Create(envs);
 					{
-						result = esf.ShowDialog();
+						result = await esf.ShowDialogAsync();
 						if (result == DialogResult.OK) chosenEnvironment = esf.SelectedEnvironment;
 					}
-				});
+				//});
 				if (result != DialogResult.OK) return null;
 			}
 

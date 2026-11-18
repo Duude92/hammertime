@@ -11,6 +11,6 @@ namespace Sledge.BspEditor.Environment.Controls
     {
         SerialisedEnvironment SelectedEnvironment { get; }
 
-        DialogResult ShowDialog();
+        Task<DialogResult> ShowDialogAsync();
     }
 }

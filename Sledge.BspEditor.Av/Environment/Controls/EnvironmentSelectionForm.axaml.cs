@@ -1,11 +1,13 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Sledge.BspEditor.Environment;
+using Sledge.BspEditor.Environment.Controls;
+using Sledge.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Sledge.BspEditor.Environment.Controls;
-using Sledge.Common;
+using System.Threading.Tasks;
 
 namespace Sledge.BspEditor;
 
@@ -61,8 +63,10 @@ public partial class EnvironmentSelectionForm : Window, IDisposable, IEnvironmen
 		return;
 	}
 
-    public Common.DialogResult ShowDialog()
+    public Task<DialogResult> ShowDialogAsync()
     {
-        return this.ShowDialog();
+        var owner = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+        if (owner == null) throw new InvalidOperationException("The Avalonia application has no main window to own the compile dialog.");
+        return ShowDialog<DialogResult>(owner);
     }
 }

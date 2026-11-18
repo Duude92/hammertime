@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Environment.Controls
@@ -51,9 +52,9 @@ namespace Sledge.BspEditor.Environment.Controls
             Close();
         }
 
-        Common.DialogResult IEnvironmentSelection.ShowDialog()
+        public async Task<Common.DialogResult> ShowDialogAsync()
         {
-            return (Common.DialogResult)ShowDialog();
+            return await Task.FromResult((Common.DialogResult)ShowDialog());
         }
     }
 }
