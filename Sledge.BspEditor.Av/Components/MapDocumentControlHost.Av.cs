@@ -49,9 +49,11 @@ namespace Sledge.BspEditor.Components
 		{
 			_controlFactories = controlFactories;
 			_shell = shell;
-		}
+            IMapDocumentControlHost.Instance = this;
 
-		public void OnUIStartup()
+        }
+
+        public void OnUIStartup()
 		{
 			Instance = this;
 			MainWindow = new MapDocumentContainer(0)
