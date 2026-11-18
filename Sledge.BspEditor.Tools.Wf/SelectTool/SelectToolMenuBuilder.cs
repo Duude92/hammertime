@@ -1,16 +1,9 @@
 ﻿using Sledge.BspEditor.Rendering.Viewport;
-using Sledge.Formats.Bsp.Lumps;
+using Sledge.BspEditor.Tools.Selection;
 using Sledge.Rendering.Cameras;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Linq;
 using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Media.Media3D;
-using static System.Windows.Forms.AxHost;
 
 namespace Sledge.BspEditor.Tools.SelectTool
 {
