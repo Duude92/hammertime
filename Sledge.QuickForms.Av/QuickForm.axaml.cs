@@ -32,7 +32,7 @@ public partial class QuickForm : Window, IDisposable
 	public QuickForm(string title)
 	{
 #if DEBUG
-		this.AttachDevTools();
+		//this.AttachDevTools();
 #endif
 		_items = new List<QuickFormItem>();
 		Title = title;

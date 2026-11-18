@@ -62,7 +62,7 @@ namespace Sledge.Shell.Forms
 			[Import] Lazy<ITranslationStringProvider> translation
 		)
 		{
-			this.AttachDevTools();
+			//this.AttachDevTools();
 			_bootstrapper = bootstrapper;
 			_documentRegister = documentRegister;
 			_translation = translation;
