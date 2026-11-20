@@ -22,7 +22,7 @@ namespace Sledge.Rendering.Overlay
 
         private readonly ImGuiController _controller;
 
-        internal ViewportOverlay(IViewport viewport)
+        public ViewportOverlay(IViewport viewport)
         {
             _viewport = viewport;
             _width = -1;

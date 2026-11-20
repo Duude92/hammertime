@@ -13,59 +13,6 @@ using System;
 using System.Diagnostics;
 using Veldrid;
 namespace Sledge.Avalonia.Rendering;
-public partial class ViewportAv : UserControl, IViewport
-{
-	public ViewportAv()
-	{
-		InitializeComponent();
-		this.Background = Brushes.Yellow;
-	}
-
-    public int ID => ViewportHost.ID;
-
-    public ICamera Camera { get => ViewportHost.Camera; set => ViewportHost.Camera = value; }
-
-	public IViewportOverlay Overlay => ViewportHost.Overlay;
-
-    public Framebuffer ViewportFramebuffer => ViewportHost.ViewportFramebuffer;
-
-    public Sledge.Rendering.Resources.Texture ViewportRenderTexture => ViewportHost.ViewportRenderTexture;
-
-    public Swapchain Swapchain => ViewportHost.Swapchain;
-
-    int IViewport.Width => (int)ViewportHost.Width;
-
-    int IViewport.Height => (int)ViewportHost.Height;
-
-    public event EventHandler<long> OnUpdate
-	{
-		add => ViewportHost.OnUpdate += value;
-		remove => ViewportHost.OnUpdate -= value;
-	}
-    public event EventHandler Disposed;
-
-    public void CreateViewportHost(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
-	{
-		ViewportHost.InitViewport(graphics, options, sampleCount);
-		CreateOverlay();
-	}
-    public void CreateOverlay() => ViewportHost.Overlay = new ViewportOverlay(this);
-
-    public void Dispose()
-    {
-		ViewportHost.Dispose();
-        this.Dispose();
-    }
-
-    public T GetControl<T>() where T : class => ViewportHost.Control is T? ViewportHost.Control as T : null;
-    public void InitFramebuffer(TextureSampleCount sampleCount) => ViewportHost.InitFramebuffer(sampleCount);
-
-    public void ResolveRenderTexture(CommandList commandList) => ViewportHost.ResolveRenderTexture(commandList);
-
-    public bool ShouldRender(long frame) => ViewportHost.ShouldRender(frame);
-
-    public void Update(long frame) => ViewportHost.Update(frame);
-}
 
 public class ViewportAvHost : NativeControlHost
 {
@@ -110,43 +57,6 @@ public class ViewportAvHost : NativeControlHost
 	public new float Width { get; set; }
 	public new float Height { get; set; }
 
-	protected override IPlatformHandle CreateNativeControlCore(IPlatformHandle parent)
-	{
-		var parentHwnd = parent.Handle;
-
-		//SetWindowLongPtr(parentHwnd, GWL_EXSTYLE,
-		//	(IntPtr)(GetWindowLongPtr(parentHwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TRANSPARENT));
-
-		Hwnd = parentHwnd;
-		InitViewport(_device, _options, TextureSampleCount.Count4);
-
-		return new PlatformHandle(parentHwnd, "HWND");
-
-	}
-	public ViewportAvHost()
-	{
-		this.SizeChanged += OnResize;
-		Camera = new PerspectiveCamera { Width = (int)800, Height = (int)600 };
-		this.AttachedToLogicalTree += (s, e) =>
-		{
-			var top = e.Root as TopLevel;
-			if (top != null)
-			{
-				top.PointerMoved += Top_PointerMoved;
-			}
-		};
-	}
-	private void Top_PointerMoved(object sender, PointerEventArgs e)
-	{
-		if (this.Bounds.Contains(e.GetPosition(this)) && !this.IsFocused)
-		{
-			this.OnPointerEntered(e);
-		}
-		else if (!this.Bounds.Contains(e.GetPosition(this)) && this.IsFocused)
-		{
-			this.OnPointerExited(e);
-		}
-	}
 
 
 	public void InitViewport(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
@@ -306,4 +216,95 @@ public class ViewportAvHost : NativeControlHost
 		Dispose(true);
 		GC.SuppressFinalize(this);
 	}
+    protected override IPlatformHandle CreateNativeControlCore(IPlatformHandle parent)
+    {
+        var parentHwnd = parent.Handle;
+
+        //SetWindowLongPtr(parentHwnd, GWL_EXSTYLE,
+        //	(IntPtr)(GetWindowLongPtr(parentHwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TRANSPARENT));
+
+        Hwnd = parentHwnd;
+        InitViewport(_device, _options, TextureSampleCount.Count1);
+
+        return new PlatformHandle(parentHwnd, "HWND");
+
+    }
+    public ViewportAvHost()
+    {
+        this.SizeChanged += OnResize;
+        Camera = new PerspectiveCamera { Width = (int)800, Height = (int)600 };
+        this.AttachedToLogicalTree += (s, e) =>
+        {
+            var top = e.Root as TopLevel;
+            if (top != null)
+            {
+                top.PointerMoved += Top_PointerMoved;
+            }
+        };
+    }
+    private void Top_PointerMoved(object sender, PointerEventArgs e)
+    {
+        if (this.Bounds.Contains(e.GetPosition(this)) && !this.IsFocused)
+        {
+            this.OnPointerEntered(e);
+        }
+        else if (!this.Bounds.Contains(e.GetPosition(this)) && this.IsFocused)
+        {
+            this.OnPointerExited(e);
+        }
+    }
+
+}
+public partial class ViewportAv : UserControl, IViewport
+{
+    public ViewportAv()
+    {
+        InitializeComponent();
+        this.Background = Brushes.Yellow;
+    }
+
+    public int ID => ViewportHost.ID;
+
+    public ICamera Camera { get => ViewportHost.Camera; set => ViewportHost.Camera = value; }
+
+    public IViewportOverlay Overlay => ViewportHost.Overlay;
+
+    public Framebuffer ViewportFramebuffer => ViewportHost.ViewportFramebuffer;
+
+    public Sledge.Rendering.Resources.Texture ViewportRenderTexture => ViewportHost.ViewportRenderTexture;
+
+    public Swapchain Swapchain => ViewportHost.Swapchain;
+
+    int IViewport.Width => (int)ViewportHost.Width;
+
+    int IViewport.Height => (int)ViewportHost.Height;
+
+    public event EventHandler<long> OnUpdate
+    {
+        add => ViewportHost.OnUpdate += value;
+        remove => ViewportHost.OnUpdate -= value;
+    }
+    public event EventHandler Disposed;
+
+    public void CreateViewportHost(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
+    {
+        ViewportHost.InitViewport(graphics, options, sampleCount);
+        CreateOverlay();
+    }
+    public void CreateOverlay() => ViewportHost.Overlay = new ViewportOverlay(this);
+
+    public void Dispose()
+    {
+        ViewportHost.Dispose();
+        this.Dispose();
+    }
+
+    public T GetControl<T>() where T : class => ViewportHost.Control is T ? ViewportHost.Control as T : null;
+    public void InitFramebuffer(TextureSampleCount sampleCount) => ViewportHost.InitFramebuffer(sampleCount);
+
+    public void ResolveRenderTexture(CommandList commandList) => ViewportHost.ResolveRenderTexture(commandList);
+
+    public bool ShouldRender(long frame) => ViewportHost.ShouldRender(frame);
+
+    public void Update(long frame) => ViewportHost.Update(frame);
 }

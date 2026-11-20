@@ -177,4 +177,7 @@
 
     <ProjectReference Include="..\Sledge.Rendering\Sledge.Rendering.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Overlay\" />
+  </ItemGroup>
 </Project>
