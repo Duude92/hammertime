@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using LogicAndTrick.Oy;
+using Sledge.BspEditor.Rendering.Input;
 using Sledge.Common;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Viewports;
@@ -171,7 +172,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void OnMouseWheel(object sender, PointerWheelEventArgs e)
         {
-            ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.MouseWheel(v));
+            ListenerDoEvent(new ViewportEvent(this, new AvaloniaMouseEvent(this, e)), (l, v) => l.MouseWheel(v));
         }
 
         private void OnMouseEnter(object sender, EventArgs e)
@@ -202,7 +203,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             {
                 _lastMouseLocation = new Point(e.X, e.Y);
             }
-            var ve = new ViewportEvent(this, ev)
+            var ve = new ViewportEvent(this, new AvaloniaMouseEvent(this, ev))
             {
                 Dragging = _dragging,
                 StartX = (int)_mouseDownLocation.X,
@@ -236,7 +237,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             {
                 _lastMouseLocation = new Point(e.X, e.Y);
             }
-            var ve = new ViewportEvent(this, ev)
+            var ve = new ViewportEvent(this, new AvaloniaMouseEvent(this, ev))
             {
                 Dragging = _dragging,
                 StartX = (int)_mouseDownLocation.X,
@@ -283,7 +284,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 _dragging = false;
                 _dragButton = ev.Properties.IsLeftButtonPressed ? EditorMouseButtons.Left : ev.Properties.IsRightButtonPressed ? EditorMouseButtons.Right : ev.Properties.IsMiddleButtonPressed ? EditorMouseButtons.Middle : EditorMouseButtons.None;
             }
-            ListenerDoEvent(new ViewportEvent(this, ev), (l, v) => l.MouseDown(v));
+            ListenerDoEvent(new ViewportEvent(this, new AvaloniaMouseEvent(this, ev)), (l, v) => l.MouseDown(v));
             _lastMouseLocationKnown = true;
             _lastMouseLocation = new Point(e.X, e.Y);
         }
@@ -295,12 +296,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
-            ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.KeyDown(v));
+            ListenerDoEvent(new ViewportEvent(this, new AvaloniaKeyboardEvent(e)), (l, v) => l.KeyDown(v));
         }
 
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
-            ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.KeyUp(v));
+            ListenerDoEvent(new ViewportEvent(this, new AvaloniaKeyboardEvent(e)), (l, v) => l.KeyUp(v));
             e.Handled = false;
         }
 
