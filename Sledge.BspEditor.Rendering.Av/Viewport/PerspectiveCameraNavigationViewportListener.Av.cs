@@ -217,8 +217,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 //Cursor.Clip = Viewport.Control.RectangleToScreen(new Rectangle(0, 0, Viewport.Width, Viewport.Height));
 
                 var point = System.Drawing.Point.Empty;
-                ClientToScreen((viewport.Viewport as ViewportAvHost).Hwnd, ref point);
-                GetClientRect((viewport.Viewport as ViewportAvHost).Hwnd, out var rect);
+                var hwnd = ((Viewport.Viewport as ViewportAv).Content as ViewportAvHost).Hwnd;
+                ClientToScreen(hwnd, ref point);
+                GetClientRect(hwnd, out var rect);
                 rect = MoveAndExpandRect(point, rect);
                 ClipCursor(ref rect);
                 SetCapture(true);
