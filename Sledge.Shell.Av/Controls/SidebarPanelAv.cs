@@ -22,9 +22,10 @@ namespace Sledge.Shell.Controls
 				}
 				else
 				{
-					Children.Add(_panel);
-					//Controls.SetChildIndex(_panel, 0);
-				}
+					if (Children.Contains(_panel)) return;
+                    Children.Add(_panel);
+                    //Controls.SetChildIndex(_panel, 0);
+                }
 			}
 		}
 
