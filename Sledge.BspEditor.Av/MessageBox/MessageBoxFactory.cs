@@ -10,13 +10,13 @@ namespace Sledge.BspEditor.IMessageBox
     [Export(typeof(IInitialiseHook))]
     internal class MessageBoxFactory : IMessageBoxFactory, IInitialiseHook
     {
-        public DialogResult Create(string text, string caption, MessageBoxButtons? buttons = null, MessageBoxIcon? icon = null)
+        public async Task<DialogResult> Create(string text, string caption, MessageBoxButtons? buttons = null, MessageBoxIcon? icon = null)
         {
             //FIXME: This needs proper mapping between the two enums, but for now this is a quick and dirty solution.
             MsBox.Avalonia.Enums.ButtonEnum mbuttons = buttons.HasValue ? (MsBox.Avalonia.Enums.ButtonEnum)buttons.Value : MsBox.Avalonia.Enums.ButtonEnum.Ok;
             var mIcon = icon.HasValue ? (MsBox.Avalonia.Enums.Icon)icon.Value : MsBox.Avalonia.Enums.Icon.None;
             var msg = MessageBoxManager.GetMessageBoxStandard(caption, text, mbuttons, mIcon);
-            return (DialogResult)msg.ShowWindowAsync().GetAwaiter().GetResult();
+            return (DialogResult)await msg.ShowWindowAsync();
         }
         public Task OnInitialise()
         {

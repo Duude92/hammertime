@@ -53,7 +53,7 @@ namespace Sledge.BspEditor.Editing.Commands.Pointfile
                 }
             }
 
-            if (IMessageBoxFactory.Show(NoPointfileFoundMessage, NoPointfileFoundTitle, MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (await IMessageBoxFactory.Show(NoPointfileFoundMessage, NoPointfileFoundTitle, MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
                 await Oy.Publish("Command:Run", new CommandMessage("BspEditor:Map:LoadPointfile"));
             }

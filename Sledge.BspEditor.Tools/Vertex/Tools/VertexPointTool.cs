@@ -227,7 +227,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 		}
 
-		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override async void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			HandleKeyDown(e);
 			base.KeyDown(document, viewport, camera, e);
@@ -252,7 +252,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 				// Merge points if required
 				if (AutomaticallyMerge()) CheckMergedVertices();
-				else if (CanMerge() && ConfirmMerge()) CheckMergedVertices();
+				else if (CanMerge() && await ConfirmMerge()) CheckMergedVertices();
 
 				UpdateSolids(selected.Select(x => x.Solid).Distinct().ToList());
 			}
@@ -442,9 +442,9 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 			return false;
 		}
 
-		private bool ConfirmMerge()
+		private async Task<bool> ConfirmMerge()
 		{
-			return IMessageBoxFactory.Show("Merge vertices?", "Overlapping vertices detected", IMessageBox.MessageBoxButtons.YesNo) == Common.DialogResult.Yes;
+			return await IMessageBoxFactory.Show("Merge vertices?", "Overlapping vertices detected", IMessageBox.MessageBoxButtons.YesNo) == Common.DialogResult.Yes;
 		}
 
 		private IEnumerable<VertexSolid> CheckMergedVertices()
@@ -758,7 +758,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 			Invalidate();
 		}
 
-		private void EndPointDrag(OrthographicCamera camera, ViewportEvent viewportEvent, Vector3 endLocation)
+		private async Task EndPointDrag(OrthographicCamera camera, ViewportEvent viewportEvent, Vector3 endLocation)
 		{
 			var delta = camera.ZeroUnusedCoordinate(endLocation) - _pointDragStart;
 			if (KeyboardState.Shift && !KeyboardState.Alt) delta -= _pointDragGridOffset;
@@ -772,7 +772,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
 			// Merge points if required
 			if (AutomaticallyMerge()) CheckMergedVertices();
-			else if (CanMerge() && ConfirmMerge()) CheckMergedVertices();
+			else if (CanMerge() && await ConfirmMerge()) CheckMergedVertices();
 
 			UpdateSolids(pts.Select(x => x.Solid).Distinct().ToList());
 		}
