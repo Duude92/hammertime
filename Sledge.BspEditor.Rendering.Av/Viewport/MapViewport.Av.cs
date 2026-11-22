@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using LogicAndTrick.Oy;
+using Sledge.Common;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Viewports;
 using Sledge.Shell.Input;
@@ -19,33 +20,32 @@ namespace Sledge.BspEditor.Rendering.Viewport
         public IViewport Viewport { get; private set; }
 
         public Control Control => Viewport.GetControl<Control>();
-        private Sledge.Common.EditorCursor _cursor;
-        public Sledge.Common.EditorCursor Cursor
+        private EditorCursor _cursor;
+        public EditorCursor Cursor
         {
             get => _cursor;
             set
             {
                 _cursor = value;
-                var type = value switch
+                Control.Cursor = new Cursor(value switch
                 {
-                    Sledge.Common.EditorCursor.Cross => StandardCursorType.Cross,
-                    Sledge.Common.EditorCursor.Move => StandardCursorType.SizeAll,
-                    Sledge.Common.EditorCursor.ResizeNorthSouth => StandardCursorType.SizeNorthSouth,
-                    Sledge.Common.EditorCursor.ResizeWestEast => StandardCursorType.SizeWestEast,
-                    Sledge.Common.EditorCursor.ResizeNorthWestSouthEast => StandardCursorType.SizeAll,
-                    Sledge.Common.EditorCursor.ResizeNorthEastSouthWest => StandardCursorType.SizeAll,
-                    Sledge.Common.EditorCursor.Rotate => StandardCursorType.Hand,
+                    EditorCursor.Cross => StandardCursorType.Cross,
+                    EditorCursor.Move => StandardCursorType.SizeAll,
+                    EditorCursor.ResizeNorthSouth => StandardCursorType.SizeNorthSouth,
+                    EditorCursor.ResizeWestEast => StandardCursorType.SizeWestEast,
+                    EditorCursor.ResizeNorthWestSouthEast => StandardCursorType.SizeAll,
+                    EditorCursor.ResizeNorthEastSouthWest => StandardCursorType.SizeAll,
+                    EditorCursor.Rotate => StandardCursorType.Hand,
                     _ => StandardCursorType.Arrow
-                };
-                Control.Cursor = new Cursor(type);
+                });
             }
         }
-        public T GetControl<T>() where T : class => Viewport.GetControl<T>();
         public int Height => (int)Control.Height;
         public int Width => (int)Control.Width;
 
         public bool Is2D => Viewport.Camera.Type == CameraType.Orthographic;
         public bool Is3D => Viewport.Camera.Type == CameraType.Perspective;
+        public T GetControl<T>() where T : class => Viewport.GetControl<T>();
 
         #region Input Locking
 
@@ -75,10 +75,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
             Viewport = viewport;
             Listeners = new List<IViewportEventListener>();
 
-            viewport.GetControl<Control>().PointerWheelChanged += OnMouseWheel;
-            viewport.GetControl<Control>().PointerEntered += OnMouseEnter;
-            viewport.GetControl<Control>().PointerExited += OnMouseLeave;
-            viewport.GetControl<Control>().AttachedToLogicalTree += (s, e) =>
+            var control = viewport.GetControl<Control>();
+
+            control.PointerWheelChanged += OnMouseWheel;
+            control.PointerEntered += OnMouseEnter;
+            control.PointerExited += OnMouseLeave;
+            control.AttachedToLogicalTree += (s, e) =>
             {
                 var top = e.Root as TopLevel;
                 if (top != null)
