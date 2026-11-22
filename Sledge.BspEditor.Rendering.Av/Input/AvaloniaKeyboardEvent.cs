@@ -22,8 +22,8 @@ namespace Sledge.BspEditor.Rendering.Input
             Control = e.KeyModifiers.HasFlag(KeyModifiers.Control);
             Shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             Alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
-            KeyCode = (EditorKeys)e.KeySymbol?.First();
-            KeyValue = (int)e.KeySymbol?.First();
+            KeyCode = AvaloniaKeyboardState.ToEditorKey(e.Key);
+            KeyValue = (int)KeyCode;
 
 
             Modifiers = (Control ? EditorKeyModifiers.Control : EditorKeyModifiers.None)
