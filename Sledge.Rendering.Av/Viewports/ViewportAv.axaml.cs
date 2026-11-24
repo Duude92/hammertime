@@ -11,6 +11,7 @@ using Sledge.Rendering.Viewports;
 using Sledge.Rendering.Viewports.ViewportResolver;
 using System;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using Veldrid;
 namespace Sledge.Avalonia.Rendering;
 
@@ -220,8 +221,11 @@ public class ViewportAvHost : NativeControlHost
     {
         var parentHwnd = parent.Handle;
 
-        //SetWindowLongPtr(parentHwnd, GWL_EXSTYLE,
-        //	(IntPtr)(GetWindowLongPtr(parentHwnd, GWL_EXSTYLE).ToInt64() | WS_EX_TRANSPARENT));
+        // Keep hit testing routed through Avalonia. Without this style the native host
+        // sits over the Avalonia control and pointer events never reach its visual tree.
+        var extendedStyle = GetWindowLongPtr(parentHwnd, GwlExStyle);
+        SetWindowLongPtr(parentHwnd, GwlExStyle,
+            new IntPtr(extendedStyle.ToInt64() | WsExTransparent));
 
         Hwnd = parentHwnd;
         InitViewport(_device, _options, TextureSampleCount.Count1);
@@ -253,7 +257,28 @@ public class ViewportAvHost : NativeControlHost
             this.OnPointerExited(e);
         }
     }
+    private const int GwlExStyle = -20;
+    private const int WsExTransparent = 0x00000020;
 
+    private static IntPtr GetWindowLongPtr(IntPtr hwnd, int index) => IntPtr.Size == 8
+        ? GetWindowLongPtr64(hwnd, index)
+        : new IntPtr(GetWindowLong32(hwnd, index));
+
+    private static IntPtr SetWindowLongPtr(IntPtr hwnd, int index, IntPtr value) => IntPtr.Size == 8
+        ? SetWindowLongPtr64(hwnd, index, value)
+        : new IntPtr(SetWindowLong32(hwnd, index, unchecked((int)value.ToInt64())));
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
+    private static extern IntPtr GetWindowLongPtr64(IntPtr hwnd, int index);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW", SetLastError = true)]
+    private static extern IntPtr SetWindowLongPtr64(IntPtr hwnd, int index, IntPtr value);
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW", SetLastError = true)]
+    private static extern int GetWindowLong32(IntPtr hwnd, int index);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
+    private static extern int SetWindowLong32(IntPtr hwnd, int index, int value);
 }
 public partial class ViewportAv : UserControl, IViewport
 {

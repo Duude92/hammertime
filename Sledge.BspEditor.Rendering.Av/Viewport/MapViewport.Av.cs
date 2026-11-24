@@ -5,6 +5,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.LogicalTree;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Rendering.Input;
 using Sledge.Common;
@@ -21,6 +22,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
         public IViewport Viewport { get; private set; }
 
         public Control Control => Viewport.GetControl<Control>();
+        private TopLevel _topLevel;
         private EditorCursor _cursor;
         public EditorCursor Cursor
         {
@@ -81,21 +83,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
             control.PointerWheelChanged += OnMouseWheel;
             control.PointerEntered += OnMouseEnter;
             control.PointerExited += OnMouseLeave;
-            control.AttachedToLogicalTree += (s, e) =>
-            {
-                var top = e.Root as TopLevel;
-                if (top != null)
-                {
-                    //top.PointerPressed += OnTopPointerPressed;
-                    top.PointerMoved += (s1, e1) => OnMouseMove(s, e1);
-                    top.PointerReleased += (s1, e1) => OnMouseUp(s, e1);
-                    top.PointerPressed += (s1, e1) => OnMouseDown(s, e1);
-                    top.KeyDown += OnKeyDown;
-                    //top.MouseDoubleClick += OnMouseDoubleClick;
-                    top.KeyUp += OnKeyUp;
-                    //top.OnUpdate += OnUpdate;
-                }
-            };
+            control.AttachedToLogicalTree += ControlAttachedToLogicalTree;
+            control.DetachedFromLogicalTree += ControlDetachedFromLogicalTree;
+            AttachToTopLevel(TopLevel.GetTopLevel(control));
 
             //viewport.Control.PointerMoved += OnMouseMove;
             //viewport.Control.MouseUp += OnMouseUp;
@@ -112,6 +102,64 @@ namespace Sledge.BspEditor.Rendering.Viewport
                     camera.ViewType == OrthographicCamera.OrthographicType.Top ? "Z" :
                     camera.ViewType == OrthographicCamera.OrthographicType.Front ? "X" : "Y" : "3D");
             });
+        }
+
+        private void ControlAttachedToLogicalTree(object sender, LogicalTreeAttachmentEventArgs e)
+        {
+            AttachToTopLevel(e.Root as TopLevel);
+        }
+
+        private void ControlDetachedFromLogicalTree(object sender, LogicalTreeAttachmentEventArgs e)
+        {
+            DetachFromTopLevel();
+        }
+
+        private void AttachToTopLevel(TopLevel topLevel)
+        {
+            if (ReferenceEquals(_topLevel, topLevel)) return;
+            DetachFromTopLevel();
+            if (topLevel == null) return;
+
+            _topLevel = topLevel;
+            _topLevel.PointerMoved += OnTopLevelPointerMoved;
+            _topLevel.PointerPressed += OnTopLevelPointerPressed;
+            _topLevel.PointerReleased += OnTopLevelPointerReleased;
+            _topLevel.KeyDown += OnKeyDown;
+            _topLevel.KeyUp += OnKeyUp;
+        }
+
+        private void DetachFromTopLevel()
+        {
+            if (_topLevel == null) return;
+
+            _topLevel.PointerMoved -= OnTopLevelPointerMoved;
+            _topLevel.PointerPressed -= OnTopLevelPointerPressed;
+            _topLevel.PointerReleased -= OnTopLevelPointerReleased;
+            _topLevel.KeyDown -= OnKeyDown;
+            _topLevel.KeyUp -= OnKeyUp;
+            _topLevel = null;
+        }
+
+        private bool IsPointerWithinViewport(PointerEventArgs e)
+        {
+            var position = e.GetPosition(Control);
+            return position.X >= 0 && position.Y >= 0
+                && position.X < Control.Bounds.Width && position.Y < Control.Bounds.Height;
+        }
+
+        private void OnTopLevelPointerMoved(object sender, PointerEventArgs e)
+        {
+            if (_dragging || IsPointerWithinViewport(e)) OnMouseMove(Control, e);
+        }
+
+        private void OnTopLevelPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+            if (IsPointerWithinViewport(e)) OnMouseDown(Control, e);
+        }
+
+        private void OnTopLevelPointerReleased(object sender, PointerReleasedEventArgs e)
+        {
+            if (_dragging || IsPointerWithinViewport(e)) OnMouseUp(Control, e);
         }
 
         #region Listeners
@@ -178,7 +226,10 @@ namespace Sledge.BspEditor.Rendering.Viewport
         private void OnMouseEnter(object sender, EventArgs e)
         {
             if (!DialogRegister.IsAnyDialogFocused())
-                Viewport.GetControl<Control>().Focus();
+            {
+                var ctl = Viewport.GetControl<Control>();
+                ctl.Focus();
+            }
 
             ListenerDoEvent(new ViewportEvent(this, e), (l, v) => l.MouseEnter(v));
         }
@@ -296,11 +347,13 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
+            if (!Viewport.IsFocused) return;
             ListenerDoEvent(new ViewportEvent(this, new AvaloniaKeyboardEvent(e)), (l, v) => l.KeyDown(v));
         }
 
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
+            if (!Viewport.IsFocused) return;
             ListenerDoEvent(new ViewportEvent(this, new AvaloniaKeyboardEvent(e)), (l, v) => l.KeyUp(v));
             e.Handled = false;
         }
