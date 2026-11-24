@@ -121,6 +121,8 @@
 		<PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="Documents\" />
+		<AvaloniaResource Include="..\Sledge.BspEditor\Resources\**" 
+						  Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
+
 </Project>

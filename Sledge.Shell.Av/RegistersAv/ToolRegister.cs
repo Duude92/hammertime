@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using LogicAndTrick.Oy;
@@ -47,6 +49,7 @@ namespace Sledge.Shell.Registers
         }
 
         private readonly List<ITool> _components;
+        private readonly Dictionary<System.Drawing.Image, Bitmap> _iconBitmaps = new();
 
         public ToolRegister()
         {
@@ -84,7 +87,7 @@ namespace Sledge.Shell.Registers
 
                     var toolButton = new Button()
                     {
-                        Content = tl.Icon,
+                        Content = CreateIconContent(tl.Icon),
                         Name = tl.Name,
                         //IsChecked = tl == activeTool,
 
@@ -112,6 +115,24 @@ namespace Sledge.Shell.Registers
                 }
                 //_shell.ToolsContainer.ResumeLayout();
             });
+        }
+
+        private Control CreateIconContent(object icon)
+        {
+            if (icon is Control control) return control;
+            if (icon is IImage avaloniaImage) return new Image { Source = avaloniaImage };
+            if (icon is not System.Drawing.Image drawingImage) return null;
+
+            if (!_iconBitmaps.TryGetValue(drawingImage, out var bitmap))
+            {
+                using var stream = new MemoryStream();
+                drawingImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                stream.Position = 0;
+                bitmap = new Bitmap(stream);
+                _iconBitmaps.Add(drawingImage, bitmap);
+            }
+
+            return new Image { Source = bitmap };
         }
 
         private async Task ActivateTool(ITool tool)

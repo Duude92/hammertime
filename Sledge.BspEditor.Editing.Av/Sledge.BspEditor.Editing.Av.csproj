@@ -151,8 +151,9 @@
     <PackageReference Include="System.Text.Json" Version="9.0.8" />
   </ItemGroup>
   <ItemGroup>
-    <AvaloniaResource Include="Resources/**" />
-    <AvaloniaResource Include="..\Sledge.BspEditor.Editing\Resources\Menu_CheckForProblems.png" Link="Resources\Menu_CheckForProblems.png" />
+	  <AvaloniaResource Include="..\Sledge.BspEditor.Editing\Resources\**"
+					Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+
   </ItemGroup>
   <ItemGroup>
     <Compile Update="Components\Visgroup\VisgroupEditForm.cs">

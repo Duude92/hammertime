@@ -131,7 +131,12 @@
       <Link>cimgui.dll</Link>
     </Content>
   </ItemGroup>
-  <ItemGroup>
+	<ItemGroup>
+		<AvaloniaResource Include="..\Sledge.Editor\Resources\**"
+						  Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
     <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj" />

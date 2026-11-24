@@ -48,9 +48,10 @@ namespace Sledge.Shell.Components
                 Bitmap iconBitmap = null;
                 if (icon != null)
                 {
-                    var uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName + ".png");
+                    //FIXME: Dirty hack to import resources from ui version of package
+                    var uri = new Uri($"avares://{@namespace}.Av/Resources/" + icon.ResourceName + ".png");
                     if (!AssetLoader.Exists(uri))
-                        uri = new Uri($"avares://{@namespace}/Resources/" + icon.ResourceName.ToLower() + ".png");
+                        uri = new Uri($"avares://{@namespace}.Av/Resources/" + icon.ResourceName.ToLower() + ".png");
                     if (AssetLoader.Exists(uri))
                         iconBitmap = new Bitmap(AssetLoader.Open(uri));
                 }
