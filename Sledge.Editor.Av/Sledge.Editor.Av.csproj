@@ -132,10 +132,12 @@
     </Content>
   </ItemGroup>
 	<ItemGroup>
-		<AvaloniaResource Include="..\Sledge.Editor\Resources\**"
-						  Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+		<AvaloniaResource Include="..\Sledge.Editor\Resources\**" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
-
+	<PropertyGroup>
+		<StartupObject>Sledge.Editor.Program</StartupObject>
+		<ApplicationIcon>..\Sledge.Editor\Resources\Sledge.ico</ApplicationIcon>
+	</PropertyGroup>
 	<ItemGroup>
     <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
     <ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />

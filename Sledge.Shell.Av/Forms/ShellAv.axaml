@@ -10,6 +10,7 @@
         Width="824"
         Height="562"
         x:Class="Sledge.Shell.Forms.Shell"
+        Icon="avares://Sledge.Shell.Av/Resources/Sledge.ico"
         Title="Shell">
   <Window.Styles>
     <Style Selector="TabControl>TabItem">
