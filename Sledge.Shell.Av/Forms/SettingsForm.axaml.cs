@@ -87,7 +87,7 @@ public partial class SettingsForm : Window, IDialog
 	{
 		e.Cancel = true;
 		Oy.Publish("Context:Remove", new ContextInfo("SettingsForm"));
-		this.Owner.Focus();
+		_parent.Value.Focus();
 	}
 
 	private void LoadGroupList()
