@@ -82,8 +82,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
             //FIXME: Check whther the viewport is focused or not, if not, we should not move the camera.
             if (!Focus ||
                 !viewport.IsUnlocked(this) || 
-                false)
-                //!viewport.Viewport.IsFocused)
+                !viewport.Viewport.IsFocused)
             {
                 if (FreeLook || FreeLookToggle)
                 {

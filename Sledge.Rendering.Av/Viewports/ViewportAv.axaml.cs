@@ -286,6 +286,7 @@ public partial class ViewportAv : UserControl, IViewport
     {
         InitializeComponent();
         this.Background = Brushes.Yellow;
+		this.Focusable = true;
     }
 
     public int ID => ViewportHost.ID;
