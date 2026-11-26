@@ -22,8 +22,8 @@ public partial class EnumEditor : UserControl, ISettingEditor
 
 	public object Value
 	{
-		get => (Combobox.SelectedItem as EnumValue)?.Value;
-		set => Combobox.SelectedItem = Combobox.Items.OfType<EnumValue>().FirstOrDefault(x => x.Value == Convert.ToString(value));
+		get => (Combobox.SelectedItem as string);
+		set => Combobox.SelectedItem = Combobox.Items.OfType<string>().FirstOrDefault(x => x == Convert.ToString(value));
 	}
 
 	public object Control => this;
@@ -39,9 +39,9 @@ public partial class EnumEditor : UserControl, ISettingEditor
 
 		var values = enumType.GetFields(BindingFlags.Static | BindingFlags.Public);
 
-		foreach (var item in values.Select(x => new EnumValue(x)).OfType<object>())
+		foreach (var item in values.Select(x => new EnumValue(x)))
 		{
-			Combobox.Items.Add(item);
+			Combobox.Items.Add(item.Label);
 		}
 
 		Combobox.SelectionChanged += (o, e) => OnValueChanged?.Invoke(this, Key);
