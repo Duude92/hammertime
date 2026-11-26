@@ -38,7 +38,7 @@
       </Style>
     </Style>
   </Window.Styles>
-  <DockPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Name="MainDockPanel" Margin="5,10,5,0" >
+  <DockPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Name="MainDockPanel" Margin="10" >
 
     <Menu Name="MenuStrip" DockPanel.Dock="Top" >
       <MenuItem Header="File">
