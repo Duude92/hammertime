@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using LogicAndTrick.Oy;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
@@ -12,7 +13,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace Sledge.Shell.Forms;
 
@@ -63,7 +66,21 @@ public partial class SettingsForm : Window, IDialog
         _parent = parent;
 
         InitializeComponent();
-        //Icon = Icon.FromHandle(Resources.Menu_Options.GetHicon());
+
+        var icon = Properties.Resources.Menu_Options;
+
+
+
+        if (icon is System.Drawing.Image drawingImage)
+        {
+            using var stream = new MemoryStream();
+            drawingImage.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+            stream.Position = 0;
+            var bitmap = new Bitmap(stream);
+            Icon = new WindowIcon(bitmap);
+        }
+
+
     }
     protected void OnVisibleChanged(EventArgs e)
     {
