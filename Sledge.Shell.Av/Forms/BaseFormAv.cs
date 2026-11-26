@@ -23,19 +23,23 @@ namespace Sledge.Shell.Forms
         /// <summary>
         /// Checks if the key shortcut is a hotkey, and consume it if required.
         /// </summary>
-        //protected override bool ProcessCmdKey(ref Message msg, Key keyData)
-        //{
-        //    var source = FromHandle(msg.HWnd);
+        protected override void OnKeyDown(KeyEventArgs args)
+        {
+            var key = AvaloniaKeyboardState.ToEditorKey(args.Key);
+            // Check if we shouldn't treat this as a hotkey
+            if(CheckIgnoreHotkey(this, key))
+            {
+                base.OnKeyDown(args);
+                return;
+            }
+            //if (source != null && CheckIgnoreHotkey(this, key))
+            //{
+            //    return base.ProcessCmdKey(ref msg, keyData);
+            //}
 
-        //    // Check if we shouldn't treat this as a hotkey
-        //    if (source != null && CheckIgnoreHotkey(source, keyData))
-        //    {
-        //        return base.ProcessCmdKey(ref msg, keyData);
-        //    }
-            
-        //    // Intentional non-short-circuiting | rather than ||
-        //    return (HotkeyRegister != null && HotkeyRegister.Fire(keyData)) | base.ProcessCmdKey(ref msg, keyData);
-        //}
+            // Intentional non-short-circuiting | rather than ||
+            if (HotkeyRegister != null ) HotkeyRegister.Fire(key);
+        }
 
         protected virtual bool CheckIgnoreHotkey(Control source, EditorKeys keyData)
         {

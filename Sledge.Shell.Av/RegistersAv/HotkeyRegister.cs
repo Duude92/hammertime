@@ -129,9 +129,9 @@ namespace Sledge.Shell.Registers
 		/// </summary>
 		/// <param name="keyData">The key event data</param>
 		/// <returns>True if the key was registered and was in context</returns>
-		internal bool Fire(Key keyData)
+		internal bool Fire(EditorKeys keyData)
 		{
-			var cmd = KeyboardState.KeysToString(AvaloniaKeyboardState.ToEditorKey(keyData), KeyboardState.CurrentModifiers);
+			var cmd = KeyboardState.KeysToString(keyData, KeyboardState.CurrentModifiers);
 			var keys = (int)keyData;
 			if (_registeredFilters.OrderBy(x => x.OrderHint).Any(f => f.Filter(cmd, keys))) return false;
 

@@ -52,6 +52,12 @@ public partial class SettingsForm : Window, IDialog
 
     public bool Visible => IsVisible;
 
+    //Used for designer
+    public SettingsForm()
+    {
+        InitializeComponent();
+    }
+
     [ImportingConstructor]
     public SettingsForm(
         [ImportMany] IEnumerable<Lazy<ISettingEditorFactory>> editorFactories,
