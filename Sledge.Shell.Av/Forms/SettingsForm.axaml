@@ -25,9 +25,15 @@
 						Grid.Column="1"
 						Name="SettingsPanel"/>
 		</Grid>
-		<WrapPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10,5" Grid.Row="1">
-			<Button Content="Ok" Name="OKButton"/>
-			<Button Content="Cancel" Name="CancelButton"/>
+		<WrapPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10,10" Grid.Row="1">
+			<WrapPanel.Styles>
+				<Style Selector="Button">
+					<Setter Property="Width" Value="75"/>
+					<Setter Property="Margin" Value="5,0"/>
+				</Style>
+			</WrapPanel.Styles>
+			<Button Content="Ok" Name="OKButton" Click="OkClicked"/>
+			<Button Content="Cancel" Name="CancelButton" Click="CancelClicked"/>
 		</WrapPanel>
 	</Grid>
 </Window>

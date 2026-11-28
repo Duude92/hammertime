@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using LogicAndTrick.Oy;
@@ -262,7 +263,7 @@ public partial class SettingsForm : Window, IDialog
         LoadEditorList();
     }
 
-    private void OkClicked(object sender, EventArgs e)
+    private void OkClicked(object? sender, RoutedEventArgs e)
     {
         foreach (var kv in _values)
         {
@@ -274,7 +275,7 @@ public partial class SettingsForm : Window, IDialog
         Close();
     }
 
-    private void CancelClicked(object sender, EventArgs e)
+    private void CancelClicked(object? sender, RoutedEventArgs e)
     {
         Close();
     }
