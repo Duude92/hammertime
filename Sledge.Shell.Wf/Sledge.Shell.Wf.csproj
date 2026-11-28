@@ -81,6 +81,11 @@
     <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Resources\**" />
+    <EmbeddedResource Remove="Resources\**" />
+    <None Remove="Resources\**" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Composition" />
@@ -92,21 +97,6 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\menu_close.png" />
-    <None Include="Resources\menu_new.png" />
-    <None Include="Resources\menu_open.png" />
-    <None Include="Resources\menu_save.png" />
-    <None Include="Resources\menu_saveas.png" />
-    <Content Include="Resources\Menu_Export.png" />
-    <Content Include="Resources\Menu_Options.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\arrow_down.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\arrow_up.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy" Version="1.2.0" />
