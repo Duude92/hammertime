@@ -17,6 +17,7 @@ using Sledge.Common.Translations;
 using Sledge.Shell;
 using Sledge.Shell.Forms;
 using Sledge.Shell.Registers;
+using Sledge.Shell.Settings;
 
 namespace Sledge.BspEditor.Editing.Components.Properties
 {
@@ -65,7 +66,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
 		{
 			foreach (var tab in _pages)
 			{
-				DialogRegister.ColorControlsRecursively(tab.Value, dark);
+				DarkModeHandler.ColorControlsRecursively(tab.Value, dark);
 			}
 		}
 

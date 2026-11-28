@@ -213,7 +213,7 @@ namespace Sledge.Shell.Settings.Editors
 
 			HotkeyList.ForeColor = Color.Black;
 
-			DialogRegister.ColorControlsRecursively(this, dark);
+			DarkModeHandler.ColorControlsRecursively(this, dark);
 		}
 
 		private void HotkeyList_DrawColumnHeader(object sender, DrawListViewColumnHeaderEventArgs e)
