@@ -28,8 +28,12 @@ public partial class EnumEditor : UserControl, ISettingEditor
 
 	public object Control => this;
 	public SettingKey Key { get; set; }
-
-	public EnumEditor(Type enumType)
+	// Used for designer
+    public EnumEditor()
+    {
+        InitializeComponent();
+    }
+    public EnumEditor(Type enumType)
 	{
 		_enumType = enumType;
 		InitializeComponent();

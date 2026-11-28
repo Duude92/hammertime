@@ -193,11 +193,14 @@ public partial class SettingsForm : Window, IDialog
                             Background = Brushes.Black,
                             Margin = new Thickness(0, 5),
                         };
+                        DockPanel.SetDock(line, Dock.Top);
                         SettingsPanel.Children.Add(line);
                     }
 
                     var ctrl = (Control)editor.Control;
+                    DockPanel.SetDock(ctrl, Dock.Top);
                     SettingsPanel.Children.Add(ctrl);
+                    SettingsPanel.LastChildFill = false;
 
                     //if (ctrl.Anchor.HasFlag(AnchorStyles.Bottom))
                     //{
@@ -209,7 +212,8 @@ public partial class SettingsForm : Window, IDialog
             }
         }
 
-
+        if (SettingsPanel.Children.Count == 1)
+            SettingsPanel.LastChildFill = true;
         _editors.ForEach(x => x.OnValueChanged += OnValueChanged);
     }
 

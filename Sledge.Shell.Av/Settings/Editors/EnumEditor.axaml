@@ -7,6 +7,8 @@
 <DockPanel>
 	<Label Margin="0,0,0,5" Name="Label"/>
     <ComboBox Name="Combobox"
+              HorizontalAlignment="Right"
+              Width="304"
               SelectedItem="{Binding SelectedValue, Mode=TwoWay}"/>
 </DockPanel>
 </UserControl>

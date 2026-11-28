@@ -16,8 +16,13 @@ public partial class EnvironmentSelectionForm : Window, IDisposable, IEnvironmen
 	private readonly IEnumerable<SerialisedEnvironment> _environments;
 
 	public SerialisedEnvironment SelectedEnvironment { get; private set; }
+    //Used for designer support
+    public EnvironmentSelectionForm()
+    {
+        InitializeComponent();
+    }
 
-	public EnvironmentSelectionForm(IEnumerable<SerialisedEnvironment> environments)
+    public EnvironmentSelectionForm(IEnumerable<SerialisedEnvironment> environments)
 	{
 		_environments = environments;
 		InitializeComponent();

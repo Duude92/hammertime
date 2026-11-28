@@ -3,32 +3,34 @@
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 MaxHeight="{Binding $parent[1].Bounds.Height}"
+
 			 x:Class="Sledge.BspEditor.Environment.Controls.EnvironmentCollectionEditor">
-	<WrapPanel
-	Name="EnvironmentCollectionEditorPanel"
-	Orientation="Horizontal">
-		<DockPanel
-		>
-			<TreeView
+	<Grid
+		Name="EnvironmentCollectionEditorPanel"
+		ColumnDefinitions="auto,*"
+		RowDefinitions="*,auto">
+		<TreeView
 			Name="treEnvironments"
-			DockPanel.Dock="Top"
-			MinHeight="100"
+			d:DesignHeight="200"
 			SelectionChanged="EnvironmentSelected"
 			/>
+		<WrapPanel
+			Grid.Row="1">
 			<DropDownButton
-			Name="btnAdd"
-			Content="Add"
-			Margin="2"/>
+				Name="btnAdd"
+				Content="Add"
+				Margin="2"/>
 			<Button
-			Name="btnRemove"
-			Content="Remove"
-			Margin="2"/>
+				Name="btnRemove"
+				Content="Remove"
+				Margin="2"/>
 			<DropDownButton
-			Name="importBtn"
-			Content="Import"
-			Margin="2"/>
-		</DockPanel>
-		<DockPanel
-		Name="pnlSettings"/>
-	</WrapPanel>
+				Name="importBtn"
+				Content="Import"
+				Margin="2"/>
+		</WrapPanel>
+		<DockPanel Grid.Column="1"
+				   Name="pnlSettings"/>
+	</Grid>
 </UserControl>

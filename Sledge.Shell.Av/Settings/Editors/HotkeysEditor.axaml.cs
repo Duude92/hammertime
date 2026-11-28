@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Sledge.Common.Shell.Hotkeys;
@@ -9,6 +10,7 @@ using Sledge.Shell.Registers;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 
 namespace Sledge.Shell.Settings.Editors;
@@ -224,4 +226,28 @@ public partial class HotkeysEditor : UserControl, ISettingEditor
 		public string Action { get; set; }
 		public IHotkey Tag { get; set; }
 	}
+}
+public class SubtractConverter : IValueConverter
+{
+    public object Convert(
+        object? value,
+        Type targetType,
+        object? parameter,
+        CultureInfo culture)
+    {
+        if (value is double height &&
+            double.TryParse(parameter?.ToString(), out var offset))
+        {
+            return Math.Max(0, height - offset);
+        }
+
+        return 0;
+    }
+
+    public object ConvertBack(
+        object? value,
+        Type targetType,
+        object? parameter,
+        CultureInfo culture)
+        => throw new NotImplementedException();
 }

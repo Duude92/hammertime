@@ -2,21 +2,21 @@
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 mc:Ignorable="d" d:DesignWidth="751" d:DesignHeight="292"
-			 Width="751" Height="292"
-			 VerticalAlignment="Top"
-			 HorizontalAlignment="Left"
+			 mc:Ignorable="d" d:DesignWidth="751" d:DesignHeight="392"
+			 MaxHeight="{Binding $parent[1].Bounds.Height}"
+
 			 x:Class="Sledge.Shell.Settings.Editors.HotkeysEditor">
 	<UserControl.Styles>
 		<Style Selector="" >
-			<Setter Property="Margin" Value="4,3,4,3"/>
+			<!--<Setter Property="Margin" Value="4,3,4,3"/>-->
 		</Style>
 	</UserControl.Styles>
 
-	<StackPanel>
+	<Grid RowDefinitions="auto,*,auto"
+		  >
 		<DockPanel
-		Width="300"
-		HorizontalAlignment="Left">
+			d:DesignWidth="300"
+			HorizontalAlignment="Left">
 			<Label Margin="0,0,0,5" Content="Filter"/>
 			<TextBox Name="FilterBox"
 					 Width="174"
@@ -27,24 +27,23 @@
 					 TextChanged="UpdateFilter"/>
 		</DockPanel>
 		<DataGrid Name="HotkeyList"
-				  Width="744"
-				  Height="191"
-				  ItemsSource="{Binding Items}" 
-				  IsReadOnly="True" 
+				  ItemsSource="{Binding Items}"
+				  IsReadOnly="True"
 				  SelectionMode="Single"
 				  HorizontalAlignment="Left"
 				  VerticalAlignment="Top"
 				  Margin="0,5,0,0"
+				  Grid.Row="1"
 				  SelectionChanged="HotkeyListSelectionChanged"
 				  KeyDown="HotkeyListKeyDown">
-				  <!-- Define columns with headers -->
-				  <DataGrid.Columns>
-					  <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="*" MinWidth="70" />
-					  <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" MinWidth="70" />
-					  <DataGridTextColumn Header="Hotkey" Binding="{Binding Hotkey}" Width="*" MinWidth="70" />
-				  </DataGrid.Columns>
+			<!-- Define columns with headers -->
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="*" MinWidth="70" />
+				<DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" MinWidth="70" />
+				<DataGridTextColumn Header="Hotkey" Binding="{Binding Hotkey}" Width="*" MinWidth="70" />
+			</DataGrid.Columns>
 		</DataGrid>
-		<DockPanel>
+		<DockPanel Grid.Row="2">
 			<HeaderedContentControl Header="Assign Hotkey"
 									Width="590"
 									Height="58"
@@ -69,21 +68,21 @@
 							 HorizontalContentAlignment="Left"
 							 KeyDown="HotkeyCombinationKeyDown"/>
 					<Button
-					Width="80" Height="27"
-					Content="Set"
-					Click="HotkeySetButtonClicked"/>
+						Width="80" Height="27"
+						Content="Set"
+						Click="HotkeySetButtonClicked"/>
 					<Button
-					Width="80" Height="27"
-					Content="Unset"
-					Click="HotkeyUnsetButtonClicked"/>
+						Width="80" Height="27"
+						Content="Unset"
+						Click="HotkeyUnsetButtonClicked"/>
 
 				</DockPanel>
 			</HeaderedContentControl>
 			<Button
-			Content="Reset to Defaults"
-			VerticalAlignment="Center"
-			Width="138" Height="27"
-			Click="HotkeyResetButtonClicked"/>
+				Content="Reset to Defaults"
+				VerticalAlignment="Center"
+				Width="138" Height="27"
+				Click="HotkeyResetButtonClicked"/>
 		</DockPanel>
-	</StackPanel>
+	</Grid>
 </UserControl>

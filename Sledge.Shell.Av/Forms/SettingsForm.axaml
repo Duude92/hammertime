@@ -5,10 +5,10 @@
 		mc:Ignorable="d" d:DesignWidth="1067" d:DesignHeight="574"
 		Width="1067" Height="574"
 		x:Class="Sledge.Shell.Forms.SettingsForm">
-	<StackPanel Margin="4,3,4,3">
-		<StackPanel Orientation="Horizontal">
-			<TreeView Margin="8,3,4,3" Width="317" Height="490" Name="GroupList"
-					  SelectionChanged="GroupList_SelectionChanged">
+	<Grid Margin="5,15,5,3" RowDefinitions="*,auto">
+		<Grid ColumnDefinitions="auto,*" HorizontalAlignment="Stretch">
+			<TreeView Margin="8,3,4,3" Width="170" d:DesignHeight="490" d:DesignWidth="317" Name="GroupList"
+					  SelectionChanged="GroupList_SelectionChanged" HorizontalAlignment="Left">
 				<TreeView.Styles>
 					<Style Selector="TreeViewItem">
 						<Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
@@ -20,13 +20,14 @@
 					</TreeDataTemplate>
 				</TreeView.ItemTemplate>
 			</TreeView>
-			<StackPanel Margin="4,3,4,3" Width="725" Height="490"
-						HorizontalAlignment="Left"
+			<DockPanel Margin="4,3,4,3"
+						HorizontalAlignment="Stretch"
+						Grid.Column="1"
 						Name="SettingsPanel"/>
-		</StackPanel>
-		<WrapPanel HorizontalAlignment="Right">
+		</Grid>
+		<WrapPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10,5" Grid.Row="1">
 			<Button Content="Ok" Name="OKButton"/>
 			<Button Content="Cancel" Name="CancelButton"/>
 		</WrapPanel>
-	</StackPanel>
+	</Grid>
 </Window>

@@ -40,8 +40,13 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 	private TextBox _nameBox;
 	private ContextMenu ctxEnvironmentMenu =>btnAdd.ContextMenu;
 
+    // Used for designer support
+    public EnvironmentCollectionEditor()
+    {
+        InitializeComponent();
+    }
 
-	public EnvironmentCollectionEditor(IEnumerable<IEnvironmentFactory> factories, IEnumerable<IEnvironmentEditorFactory> editorFactories)
+    public EnvironmentCollectionEditor(IEnumerable<IEnvironmentFactory> factories, IEnumerable<IEnvironmentEditorFactory> editorFactories)
 	{
 		_factories = factories.ToList();
 		_editorFactories = editorFactories.ToList();
