@@ -18,13 +18,11 @@ namespace Sledge.Shell.Registers
 	/// The dialog register controls dialogs
 	/// </summary>
 	[Export(typeof(IStartupHook))]
-	[Export(typeof(ISettingsContainer))]
-	public class DialogRegister : IStartupHook, ISettingsContainer
+	public class DialogRegister : IStartupHook
 	{
 		[Import] private Forms.Shell _shell;
 		[ImportMany] private IEnumerable<Lazy<IDialog>> _dialogs;
 		private static DialogRegister _instance;
-		private bool _useDarkMode = false;
 		public async Task OnStartup()
 		{
 			// Register the exported dialogs
@@ -32,13 +30,7 @@ namespace Sledge.Shell.Registers
 			{
 				Log.Debug(nameof(DialogRegister), "Loaded: " + export.Value.GetType().FullName);
 				_components.Add(export.Value);
-
-				//ColorControlsRecursively((ContainerControl)export.Value);
-
 			}
-
-
-			//ColorControlsRecursively(_shell);
 
 			// Subscribe to context changes
 			Oy.Subscribe<IContext>("Context:Changed", ContextChanged);
@@ -73,21 +65,6 @@ namespace Sledge.Shell.Registers
 				}
 			});
 			return Task.CompletedTask;
-		}
-
-		public IEnumerable<SettingKey> GetKeys()
-		{
-			yield return new SettingKey("Interface", "UseDarkMode", typeof(Boolean));
-		}
-
-		public void LoadValues(ISettingsStore store)
-		{
-			ValuesLoaded = true;
-		}
-
-		public void StoreValues(ISettingsStore store)
-		{
-			store.Set("UseDarkMode", _useDarkMode);
 		}
 	}
 }
