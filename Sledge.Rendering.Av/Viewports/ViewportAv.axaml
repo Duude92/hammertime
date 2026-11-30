@@ -4,6 +4,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:Sledge.Avalonia.Rendering"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Sledge.Avalonia.Rendering.ViewportAv">
+             x:Class="Sledge.Rendering.ViewportAv">
   <local:ViewportAvHost x:Name="ViewportHost"/>
 </UserControl>

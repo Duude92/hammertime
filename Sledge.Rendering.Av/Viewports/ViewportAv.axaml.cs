@@ -13,7 +13,7 @@ using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Veldrid;
-namespace Sledge.Avalonia.Rendering;
+namespace Sledge.Rendering;
 
 public class ViewportAvHost : NativeControlHost
 {

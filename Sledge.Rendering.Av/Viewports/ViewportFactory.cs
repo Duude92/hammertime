@@ -1,8 +1,7 @@
-﻿using Sledge.Rendering.Viewports;
-using System.ComponentModel.Composition;
+﻿using System.ComponentModel.Composition;
 using Veldrid;
 
-namespace Sledge.Avalonia.Rendering.Viewports
+namespace Sledge.Rendering.Viewports
 {
     [Export(typeof(IViewportFactory))]
     internal class ViewportFactory : IViewportFactory
