@@ -151,8 +151,7 @@
     <PackageReference Include="System.Text.Json" Version="9.0.8" />
   </ItemGroup>
   <ItemGroup>
-	  <AvaloniaResource Include="..\Sledge.BspEditor.Editing\Resources\**"
-					Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+	  <AvaloniaResource Include="..\Sledge.BspEditor.Editing\Resources\**" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
 
   </ItemGroup>
   <ItemGroup>

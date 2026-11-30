@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="840" Height="569"
+        CanResize="False"
+        x:Class="Sledge.BspEditor.Editing.Components.Properties.ObjectPropertiesDialog"
+        Title="ObjectPropertiesDialog">
+    <Grid RowDefinitions="*,auto">
+        <Grid.Styles>
+            <Style Selector="Button">
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="Height" Value="27"/>
+                <Setter Property="Width" Value="88"/>
+            </Style>
+        </Grid.Styles>
+        <TabControl DockPanel.Dock="Top" BorderThickness="1" BorderBrush="LightGray" Name="tabPanel"/>
+        <DockPanel DockPanel.Dock="Bottom" Grid.Row="1">
+            <Button Content="Reset unsaved changes" DockPanel.Dock="Left" Width="184" Name="btnReset" Click="ResetClicked"/>
+            <Button Content="Close" Name="btnClose" DockPanel.Dock="Right" Click="CancelClicked"/>
+            <Button Content="Apply" Name="btnApply" DockPanel.Dock="Right" Click="ApplyClicked"/>
+        </DockPanel>
+
+    </Grid>
+</Window>
