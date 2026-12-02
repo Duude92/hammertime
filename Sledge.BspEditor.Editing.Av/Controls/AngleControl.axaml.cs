@@ -126,7 +126,7 @@ namespace Sledge.BspEditor.Editing.Controls
             AngleChangedEvent?.Invoke(this, EventArgs.Empty);
         }
 
-        public override void Render(Avalonia.Media.DrawingContext context)
+        public override void Render(DrawingContext context)
         {
             base.Render(context);
 
@@ -247,7 +247,7 @@ namespace Sledge.BspEditor.Editing.Controls
 
         void AngleControlMouseUp(object? sender, PointerReleasedEventArgs e)
         {
-            if (!e.Properties.IsLeftButtonPressed) return;
+            if (e.Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonReleased) return;
             _draggedinside = false;
 
             FireAngleChangedEvent();
