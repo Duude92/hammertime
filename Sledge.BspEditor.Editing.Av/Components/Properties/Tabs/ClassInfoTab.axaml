@@ -6,10 +6,10 @@
              x:Class="Sledge.BspEditor.Editing.Components.Properties.Tabs.ClassInfoTab">
     <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto">
         <DockPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
+            <Grid ColumnDefinitions="auto,*" DockPanel.Dock="Top">
                 <TextBlock Text="Class:" Name="lblClass"/>
-                <AutoCompleteBox Name="cmbClass"/>
-            </StackPanel>
+                <AutoCompleteBox Name="cmbClass" Grid.Column="1"/>
+            </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
                 <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
                 <Button Content="Copy" Name="btnCopy"/>

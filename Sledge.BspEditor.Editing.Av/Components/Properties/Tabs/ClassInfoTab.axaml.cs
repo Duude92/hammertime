@@ -140,6 +140,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
         /// <inheritdoc />
         public bool HasChanges => _tableValues.ClassChanged || _tableValues.Any(x => x.IsAdded || x.IsModified || x.IsRemoved);
+        
+        // Used for designer
+        public ClassInfoTab()
+        {
+            InitializeComponent();    
+        }
 
         [ImportingConstructor]
         public ClassInfoTab(
@@ -384,7 +390,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
             angAngles.IsEnabled = false;
             //angAngles.Angle = 0;
-            var dlist = new List<DataGridRow>();
+            var dlist = new List<KeyValuePair<string, string>>();
             foreach (var tv in _tableValues.OrderBy(x => x.IsAdded ? 1 : x.IsRemoved ? 2 : 0))
             {
                 var keyText = tv.Key;
@@ -400,12 +406,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                 else if (tv.IsRemoved) keyText += " [-]";
                 else if (tv.IsModified) keyText += " [*]";
 
-                dlist.Add(new DataGridRow()
-                {
-                    Header = keyText,
-                    Tag = tv,
-                    Background = tv.Colour == Color.Transparent ? lstKeyValues.Background : tv.Colour.ToBrush()
-                });
+                dlist.Add(new KeyValuePair<string, string>(keyText, valText));
+                //{
+                //    Header = keyText,
+                //    Tag = tv,
+                //    Background = tv.Colour == Color.Transparent ? lstKeyValues.Background : tv.Colour.ToBrush()
+                //});
                 //.SubItems.Add(valText);
 
                 if (tv.Key == "angles")
