@@ -50,7 +50,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
             {
                 foreach (var tab in _tabs.Select(x => x.Value).OrderBy(x => x.OrderHint))
                 {
-                    var page = new TabItem() { Header = tab, Name = tab.Name };
+                    var page = new TabItem() { Header = tab.Name, Name = tab.Name };
                     page.Content = tab.Control;
                     _pages[tab] = page;
                 }
