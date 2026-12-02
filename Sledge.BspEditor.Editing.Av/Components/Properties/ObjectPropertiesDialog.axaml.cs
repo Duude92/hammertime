@@ -32,11 +32,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         }
 
         private readonly Lazy<Window> _parent;
-        //private readonly IEnumerable<Lazy<IWinformObjectPropertyEditorTab>> _tabs;
+        private readonly IEnumerable<Lazy<IAvaloniaObjectPropertyEditorTab>> _tabs;
         private readonly IContext _context;
 
         private List<Subscription> _subscriptions;
-        //private Dictionary<IWinformObjectPropertyEditorTab, TabPage> _pages;
+        private Dictionary<IAvaloniaObjectPropertyEditorTab, TabItem> _pages;
         private MapDocument _currentDocument;
 
         private bool _selectionForced;
@@ -45,19 +45,16 @@ namespace Sledge.BspEditor.Editing.Components.Properties
 
         public Task OnInitialise()
         {
-            /*
-            _pages = new Dictionary<IWinformObjectPropertyEditorTab, TabPage>();
+            _pages = new Dictionary<IAvaloniaObjectPropertyEditorTab, TabItem>();
             this.InvokeLater(() =>
             {
                 foreach (var tab in _tabs.Select(x => x.Value).OrderBy(x => x.OrderHint))
                 {
-                    var page = new TabPage(tab.Name) { Tag = tab };
-                    tab.Control.Dock = DockStyle.Fill;
-                    page.Controls.Add(tab.Control);
+                    var page = new TabItem() { Header = tab, Name = tab.Name };
+                    page.Content = tab.Control;
                     _pages[tab] = page;
                 }
             });
-            */
             Oy.Subscribe<List<IMapObject>>("BspEditor:ObjectProperties:OpenWithSelection", OpenWithSelection);
             return Task.CompletedTask;
         }
@@ -89,12 +86,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         [ImportingConstructor]
         public ObjectPropertiesDialog(
             [Import("Shell")] Lazy<Window> parent,
-            //[ImportMany] IEnumerable<Lazy<IWinformObjectPropertyEditorTab>> tabs,
+            [ImportMany] IEnumerable<Lazy<IAvaloniaObjectPropertyEditorTab>> tabs,
             [Import] Lazy<IContext> context
         )
         {
             _parent = parent;
-            //_tabs = tabs;
+            _tabs = tabs;
             _context = context.Value;
 
             InitializeComponent();
@@ -117,8 +114,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         {
             var changed = false;
             tabPanel.IsEnabled = false;
-            /*
-            var currentlyVisibleTabs = tabPanel.TabPages.OfType<TabPage>().Select(x => _pages.FirstOrDefault(p => p.Value == x).Key).ToList();
+            
+            var currentlyVisibleTabs = tabPanel.Items.OfType<TabItem>().Select(x => _pages.FirstOrDefault(p => p.Value == x).Key).ToList();
             var newVisibleTabs = _tabs.Where(x => x.Value.IsInContext(context, objects)).OrderBy(x => x.Value.OrderHint).Select(x => x.Value).ToList();
 
             // Add tabs which aren't visible and should be
@@ -127,12 +124,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties
                 // Locate the next or previous tab in the visible tab set so we can insert the new tab before/after it
                 var prevCv = currentlyVisibleTabs.Where(x => String.Compare(x.OrderHint, add.OrderHint, StringComparison.Ordinal) < 0).OrderByDescending(x => x.OrderHint).FirstOrDefault();
                 var nextCv = currentlyVisibleTabs.Where(x => String.Compare(x.OrderHint, add.OrderHint, StringComparison.Ordinal) > 0).OrderBy(x => x.OrderHint).FirstOrDefault();
-                var idx = prevCv != null ? tabPanel.TabPages.IndexOf(_pages[prevCv]) + 1
-                        : nextCv != null ? tabPanel.TabPages.IndexOf(_pages[nextCv])
+                var idx = prevCv != null ? tabPanel.Items.IndexOf(_pages[prevCv]) + 1
+                        : nextCv != null ? tabPanel.Items.IndexOf(_pages[nextCv])
                         : 0;
 
                 // Add the tab the the currently visible set for later index testing
-                tabPanel.TabPages.Insert(idx, _pages[add]);
+                tabPanel.Items.Insert(idx, _pages[add]);
                 currentlyVisibleTabs.Add(add);
                 changed = true;
             }
@@ -140,11 +137,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties
             // Remove tables which are visible and shouldn't be
             foreach (var rem in currentlyVisibleTabs.Except(newVisibleTabs))
             {
-                tabPanel.TabPages.Remove(_pages[rem]);
+                tabPanel.Items.Remove(_pages[rem]);
                 changed = true;
             }
 
-            if (changed) tabPanel.SelectedIndex = tabPanel.TabCount > 0 ? 0 : -1;*/
+            if (changed) tabPanel.SelectedIndex = tabPanel.Items.Count > 0 ? 0 : -1;
             tabPanel.IsEnabled = true;
 
         }
@@ -228,7 +225,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         private async Task<bool> Save()
         {
             if (_currentDocument == null) return true;
-           /* var changed = _tabs.Select(x => x.Value).Where(x => x.HasChanges).ToList();
+            var changed = _tabs.Select(x => x.Value).Where(x => x.HasChanges).ToList();
             if (!changed.Any()) return true;
 
             var list = _selectedObjects;
@@ -239,7 +236,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
             foreach (var t in _tabs) await t.Value.SetObjects(_currentDocument, _selectedObjects);
 
             await MapDocumentOperation.Perform(_currentDocument, tsn);
-           */
+           
             return true;
         }
 
@@ -303,10 +300,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties
                 _selectedObjects = entityParent.ToList();
             }
 
-            //foreach (var tab in _tabs)
-            //{
-            //    await tab.Value.SetObjects(_currentDocument, _selectedObjects);
-            //}
+            foreach (var tab in _tabs)
+            {
+                await tab.Value.SetObjects(_currentDocument, _selectedObjects);
+            }
 
             this.InvokeLater(() => UpdateTabVisibility(_context, _selectedObjects));
         }
