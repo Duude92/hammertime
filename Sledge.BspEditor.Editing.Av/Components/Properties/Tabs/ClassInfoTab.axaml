@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:controls="using:Sledge.BspEditor.Editing.Controls"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -29,11 +30,13 @@
             </DataGrid>
         </DockPanel>
         <StackPanel Grid.Column="1">
-            <DockPanel>
-                <Label Content="Angles:" Name="angAngles" DockPanel.Dock="Left"/>
-                <ToggleButton Content="Smart Edit" DockPanel.Dock="Top" Name="btnSmartEdit"/>
-                <Button Content="Help" DockPanel.Dock="Bottom" Name="btnHelp"/>
-            </DockPanel>
+            <Grid ColumnDefinitions="*,auto,auto">
+                <controls:AngleControl Name="angAngles" Grid.Column="1"/>
+                <StackPanel Grid.Column="2">
+                    <ToggleButton Content="Smart Edit"  Name="btnSmartEdit"/>
+                    <Button Content="Help" Name="btnHelp"/>
+                </StackPanel>
+            </Grid>
             <StackPanel Name="pnlSmartEdit"/>
             <Label Content="Help:" Name="lblHelp"/>
             <Border BorderThickness="2" BorderBrush="DarkGray">
