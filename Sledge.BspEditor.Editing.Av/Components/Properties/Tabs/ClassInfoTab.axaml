@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Sledge.BspEditor.Editing.Components.Properties.Tabs.ClassInfoTab">
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto">
+        <DockPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
+                <TextBlock Text="Class:" Name="lblClass"/>
+                <AutoCompleteBox Name="cmbClass"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
+                <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
+                <Button Content="Copy" Name="btnCopy"/>
+                <Button Content="Paste" Name="btnPaste"/>
+            </StackPanel>
+
+            <DataGrid Margin="4,3,4,3"
+                      AutoGenerateColumns="False"
+                      CanUserSortColumns="False"
+                      CanUserResizeColumns="True"
+                      IsReadOnly="True"
+                      Name="lstKeyValues">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Property Name" Binding="{Binding Key}" Width="1*" />
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="2*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+        <StackPanel Grid.Column="1">
+            <DockPanel>
+                <Label Content="Angles:" Name="angAngles" DockPanel.Dock="Left"/>
+                <ToggleButton Content="Smart Edit" DockPanel.Dock="Top" Name="btnSmartEdit"/>
+                <Button Content="Help" DockPanel.Dock="Bottom" Name="btnHelp"/>
+            </DockPanel>
+            <StackPanel Name="pnlSmartEdit"/>
+            <Label Content="Help:" Name="lblHelp"/>
+            <Border BorderThickness="2" BorderBrush="DarkGray">
+                <TextBlock TextWrapping="Wrap" IsEnabled="False" Name="txtHelp"/>
+            </Border>
+            <Label Content="Comments:" Name="lblComments"/>
+            <Border BorderThickness="2" BorderBrush="DarkGray" IsEnabled="False">
+                <TextBlock TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+        <DockPanel Grid.Row="1">
+            <Button Content="Add" Name="btnAdd"/>
+            <Button Content="Delete" Name="btnDelete"/>
+        </DockPanel>
+    </Grid>
+</UserControl>
