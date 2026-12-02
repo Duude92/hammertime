@@ -31,7 +31,7 @@
         </DockPanel>
         <StackPanel Grid.Column="1">
             <Grid ColumnDefinitions="*,auto,auto">
-                <controls:AngleControl Name="angAngles" Grid.Column="1"/>
+                <controls:AngleControl Name="angAngles" Grid.Column="1" AngleChangedEvent="SetAngleValue"/>
                 <StackPanel Grid.Column="2">
                     <ToggleButton Content="Smart Edit"  Name="btnSmartEdit"/>
                     <Button Content="Help" Name="btnHelp"/>
