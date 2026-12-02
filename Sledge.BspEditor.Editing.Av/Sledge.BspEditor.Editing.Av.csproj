@@ -155,6 +155,45 @@
 
   </ItemGroup>
   <ItemGroup>
+    <Compile Update="Components\Properties\SmartEdit\DumbEditControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditBoolean.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditChoices.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditColor1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditColor255.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditFileBrowser.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditInteger.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditString.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditStringChoices.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditTargetDestination.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditTargetSource.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Properties\SmartEdit\SmartEditVector3.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Components\Visgroup\VisgroupEditForm.cs">
       <DependentUpon>VisgroupEditForm.axaml</DependentUpon>
     </Compile>
