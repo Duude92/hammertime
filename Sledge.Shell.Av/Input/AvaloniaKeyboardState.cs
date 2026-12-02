@@ -44,6 +44,7 @@ namespace Sledge.Shell.Input
                 case Key.RightCtrl: return EditorKeys.ControlKey;
                 case Key.LeftAlt:
                 case Key.RightAlt: return EditorKeys.Menu;
+                case Key.Return: return EditorKeys.Enter;
             }
 
             return Enum.TryParse(key.ToString(), true, out EditorKeys editorKey)
