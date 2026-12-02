@@ -17,9 +17,7 @@ using System.Drawing;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Avalonia;
 using Point = Avalonia.Point;
-using Sledge.Avalonia.Rendering;
 using Avalonia.Controls;
 
 namespace Sledge.BspEditor.Rendering.Viewport

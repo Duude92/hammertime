@@ -2,7 +2,7 @@
 
 namespace Sledge.Rendering.Viewports
 {
-    public interface IAvaloniaViewport : Sledge.Rendering.Viewports.IViewport
+    public interface IAvaloniaViewport : IViewport
     {
         Control Control { get; }
 
