@@ -235,7 +235,7 @@ namespace Sledge.BspEditor.Editing.Controls
 
         private void AngleControlMouseDown(object? sender, PointerPressedEventArgs e)
         {
-            if (e.Properties.IsLeftButtonPressed) return;
+            if (!e.Properties.IsLeftButtonPressed) return;
             var x = DesiredSize.Width - 40;
             var xcoord = (e.GetPosition(this).X - 20) - x;
             var ycoord = -(e.GetPosition(this).Y - 20);
