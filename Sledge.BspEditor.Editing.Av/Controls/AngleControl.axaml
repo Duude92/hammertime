@@ -8,9 +8,9 @@
              PointerReleased="AngleControlMouseUp"
              KeyDown="CmbAnglesKeyDown"
              x:Class="Sledge.BspEditor.Editing.Controls.AngleControl">
-<Grid ColumnDefinitions="auto,auto" RowDefinitions="auto,*,auto">
-    <Label Content="Angles:" Name="lblAngles" Grid.Row="0" Grid.Column="0"/>
-    <AutoCompleteBox Name="cmbAngles" Grid.Row="2" Grid.Column="0"/>
-    <Label Content="Angle" Name="lblAngle" Grid.Row="2" Grid.Column="1"/>
-</Grid>
+    <Grid ColumnDefinitions="*,auto" RowDefinitions="auto,*,auto">
+        <Label Content="Angles:" Name="lblAngles" Grid.Row="0" Grid.Column="0"/>
+        <AutoCompleteBox Name="cmbAngles" Grid.Row="2" Grid.Column="0"/>
+        <Label Content="Angle" Name="lblAngle" Grid.Row="2" Grid.Column="1" MinWidth="50"/>
+    </Grid>
 </UserControl>
