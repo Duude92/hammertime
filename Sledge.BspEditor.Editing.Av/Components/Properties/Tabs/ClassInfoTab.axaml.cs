@@ -389,7 +389,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             var smartEdit = btnSmartEdit.IsChecked.HasValue && btnSmartEdit.IsChecked.Value;
 
             angAngles.IsEnabled = false;
-            //angAngles.Angle = 0;
+            angAngles.Angle = 0;
             var dlist = new List<KeyValuePair<string, string>>();
             foreach (var tv in _tableValues.OrderBy(x => x.IsAdded ? 1 : x.IsRemoved ? 2 : 0))
             {
@@ -417,7 +417,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                 if (tv.Key == "angles")
                 {
                     angAngles.IsEnabled = true;
-                    //angAngles.AnglePropertyString = tv.Value;
+                    angAngles.AnglePropertyString = tv.Value;
                 }
 
             }
@@ -456,7 +456,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
                 if (tv.Key == "angles")
                 {
-                    //angAngles.AnglePropertyString = tv.Value;
+                    angAngles.AnglePropertyString = tv.Value;
                 }
             }
         }
@@ -550,10 +550,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             var angles = _tableValues.FirstOrDefault(x => x.Key == "angles");
             if (angles == null) return;
 
-            //var ps = angAngles.AnglePropertyString;
-            //if (ps == angles.NewValue) return;
+            var ps = angAngles.AnglePropertyString;
+            if (ps == angles.NewValue) return;
 
-            //angles.NewValue = ps;
+            angles.NewValue = ps;
 
             RefreshTable();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
