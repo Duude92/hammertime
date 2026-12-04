@@ -1,4 +1,6 @@
 using Avalonia.Controls;
+using Avalonia.Data;
+using IBrush = Avalonia.Media.IBrush;
 using Sledge.BspEditor.Components;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -160,6 +162,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             _defaultControl = defaultControl.Value;
 
             InitializeComponent();
+
+            lstKeyValues.SelectionChanged += SelectedPropertyChanged;
+            lstKeyValues.LoadingRow += (_, e) =>
+                e.Row.Bind(Avalonia.Controls.Primitives.TemplatedControl.BackgroundProperty, new Binding(nameof(TableRow.Background)));
 
             _tableValues = new ClassValues();
             _document = new WeakReference<MapDocument>(null);
@@ -391,29 +397,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
             angAngles.IsEnabled = false;
             angAngles.Angle = 0;
-            var dlist = new List<KeyValuePair<string, string>>();
+            var rows = new List<TableRow>();
             foreach (var tv in _tableValues.OrderBy(x => x.IsAdded ? 1 : x.IsRemoved ? 2 : 0))
             {
-                var keyText = tv.Key;
-                var valText = tv.Value;
-
-                if (smartEdit)
-                {
-                    keyText = tv.DisplayText;
-                    valText = tv.DisplayValue;
-                }
-
-                if (tv.IsAdded) keyText += " [+]";
-                else if (tv.IsRemoved) keyText += " [-]";
-                else if (tv.IsModified) keyText += " [*]";
-
-                dlist.Add(new KeyValuePair<string, string>(keyText, valText));
-                //{
-                //    Header = keyText,
-                //    Tag = tv,
-                //    Background = tv.Colour == Color.Transparent ? lstKeyValues.Background : tv.Colour.ToBrush()
-                //});
-                //.SubItems.Add(valText);
+                var row = new TableRow(tv);
+                row.Refresh(smartEdit, lstKeyValues.Background);
+                rows.Add(row);
 
                 if (tv.Key == "angles")
                 {
@@ -422,7 +411,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                 }
 
             }
-            lstKeyValues.ItemsSource = dlist;
+            lstKeyValues.ItemsSource = rows;
         }
 
         /// <summary>
@@ -432,28 +421,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         {
             var smartEdit = btnSmartEdit.IsChecked.HasValue && btnSmartEdit.IsChecked.Value;
 
-            foreach (var lv in lstKeyValues.ItemsSource.OfType<DataGridRow>())
+            foreach (var row in lstKeyValues.ItemsSource.OfType<TableRow>())
             {
-                var tv = (TableValue)lv.Tag;
-
-                var keyText = tv.Key;
-                var valText = tv.Value;
-
-                if (smartEdit)
-                {
-                    keyText = tv.DisplayText;
-                    valText = tv.DisplayValue;
-                }
-
-                if (tv.IsAdded) keyText += " [+]";
-                else if (tv.IsRemoved) keyText += " [-]";
-                else if (tv.IsModified) keyText += " [*]";
-
-                lv.Background = tv.Colour == Color.Transparent ? lstKeyValues.Background : tv.Colour.ToBrush();
-
-                //lv.BackColor = tv.Colour;
-                //lv.SubItems[0].Text = keyText;
-                //lv.SubItems[1].Text = valText;
+                var tv = row.Data;
+                row.Refresh(smartEdit, lstKeyValues.Background);
 
                 if (tv.Key == "angles")
                 {
@@ -467,8 +438,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// </summary>
         private void SelectedPropertyChanged(object sender, EventArgs e)
         {
-            var sel = lstKeyValues.SelectedItems.OfType<DataGridRow>().FirstOrDefault();
-            var tv = sel?.Tag as TableValue;
+            var sel = lstKeyValues.SelectedItems.OfType<TableRow>().FirstOrDefault();
+            var tv = sel?.Data;
 
             if (_currentEditor != null)
             {
@@ -509,8 +480,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// </summary>
         private void NameChanged(object sender, string key)
         {
-            var sel = lstKeyValues.SelectedItems.OfType<DataGridRow>().FirstOrDefault();
-            var tv = sel?.Tag as TableValue;
+            var sel = lstKeyValues.SelectedItems.OfType<TableRow>().FirstOrDefault();
+            var tv = sel?.Data;
             if (tv == null) return;
 
             tv.NewKey = key;
@@ -528,15 +499,14 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// </summary>
         private void ValueChanged(object sender, string value)
         {
-            var sel = lstKeyValues.SelectedItems.OfType<DataGridRow>().FirstOrDefault();
-            var tv = sel?.Tag as TableValue;
+            var sel = lstKeyValues.SelectedItems.OfType<TableRow>().FirstOrDefault();
+            var tv = sel?.Data;
+            if (tv == null) return;
             if (tv.Key == "target")
             {
                 _newTarget = value;
                 _targetChanged = true;
             }
-            if (tv == null) return;
-
             tv.NewValue = value;
             RefreshTable();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
@@ -663,8 +633,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// </summary>
         private void DeleteKeyClicked(object sender, EventArgs e)
         {
-            var sel = lstKeyValues.SelectedItems.OfType<DataGridRow>().FirstOrDefault();
-            var tv = sel?.Tag as TableValue;
+            var sel = lstKeyValues.SelectedItems.OfType<TableRow>().FirstOrDefault();
+            var tv = sel?.Data;
             if (tv == null) return;
 
             if (tv.IsAdded) _tableValues.Remove(tv);
@@ -727,6 +697,68 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                     var val = new TableValue(prop, key, datas.Select(x => x.Get<string>(key, prop.DefaultValue)));
                     Add(val);
                 }
+            }
+        }
+
+        private class TableRow : INotifyPropertyChanged
+        {
+            private string _key;
+            private string _value;
+            private IBrush _background;
+
+            public TableValue Data { get; }
+            public string Key
+            {
+                get => _key;
+                private set
+                {
+                    if (_key == value) return;
+                    _key = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Key)));
+                }
+            }
+
+            public string Value
+            {
+                get => _value;
+                private set
+                {
+                    if (_value == value) return;
+                    _value = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Value)));
+                }
+            }
+
+            public IBrush Background
+            {
+                get => _background;
+                private set
+                {
+                    if (Equals(_background, value)) return;
+                    _background = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Background)));
+                }
+            }
+
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            public TableRow(TableValue data)
+            {
+                Data = data;
+            }
+
+            public void Refresh(bool smartEdit, IBrush defaultBackground)
+            {
+                var key = smartEdit ? Data.DisplayText : Data.Key;
+                var value = smartEdit ? Data.DisplayValue : Data.Value;
+
+                if (Data.IsAdded) key += " [+]";
+                else if (Data.IsRemoved) key += " [-]";
+                else if (Data.IsModified) key += " [*]";
+
+                Key = key;
+                Value = value;
+                Background = Data.Colour == Color.Transparent ? defaultBackground : Data.Colour.ToBrush();
             }
         }
 
