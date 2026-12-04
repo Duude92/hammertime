@@ -21,6 +21,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
+using Avalonia.Interactivity;
 
 namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 {
@@ -562,7 +563,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// <summary>
         /// User has modified the class name, recalculate the keyvalues table.
         /// </summary>
-        private void ClassChanged(object sender, EventArgs e)
+        private void ClassChanged(object? sender, RoutedEventArgs e)
         {
             var txt = (cmbClass.Text ?? "").ToLower();
             ChangeClass(txt);

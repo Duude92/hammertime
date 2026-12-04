@@ -9,7 +9,7 @@
         <DockPanel>
             <Grid ColumnDefinitions="auto,*" DockPanel.Dock="Top">
                 <TextBlock Text="Class:" Name="lblClass"/>
-                <AutoCompleteBox Name="cmbClass" Grid.Column="1"/>
+                <AutoCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/>
             </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
                 <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
