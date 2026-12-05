@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
+using Avalonia;
 using Avalonia.Controls;
 using Sledge.BspEditor.Documents;
 using Sledge.DataStructures.GameData;
@@ -11,10 +12,39 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
     [Export(typeof(IObjectPropertyEditor))]
     public class SmartEditChoices : SmartEditControl
     {
-        private readonly ComboBox _comboBox;
+        private readonly AutoCompleteBox _comboBox;
         public SmartEditChoices()
         {
-            _comboBox = new ComboBox { Width = 250 };
+            _comboBox = new AutoCompleteBox { Width = 250 };
+            var btn = new Button
+            {
+                Content = "▿",
+                Margin = new Thickness(0),
+                Padding = new Thickness(0),
+                BorderThickness = new Thickness(0),
+                Focusable = false,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
+                MinWidth = 0,
+                MinHeight = 0,
+                Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Arrow)
+            };
+            btn.SizeChanged += (_, e) =>
+            {
+                var size = e.NewSize.Height;
+                if (size > 0 && Math.Abs(btn.Bounds.Width - size) > 0.5)
+                {
+                    btn.Width = size;
+                }
+            };
+            _comboBox.InnerRightContent = btn;
+            btn.Click += (sender, e) =>
+            {
+                _comboBox.ItemFilter = (search, item) => true;
+                _comboBox.IsDropDownOpen = !_comboBox.IsDropDownOpen;
+                _comboBox.Focus();
+            };
+
             _comboBox.SelectionChanged += (sender, e) => OnValueChanged();
             Children.Add(_comboBox);
         }
@@ -33,15 +63,14 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
 
         protected override string GetValue()
         {
-            throw new NotImplementedException("GetValue is not implemented for SmartEditChoices. Use GetValueFromControl instead.");
-            //if (Property != null)
-            //{
-            //    var opt = Property.Options.FirstOrDefault(x => x.Description == _comboBox.Text);
-            //    if (opt != null) return opt.Key;
-            //    opt = Property.Options.FirstOrDefault(x => x.Key == _comboBox.Text);
-            //    if (opt != null) return opt.Key;
-            //}
-            //return _comboBox.Text;
+            if (Property != null)
+            {
+                var opt = Property.Options.FirstOrDefault(x => x.Description == _comboBox.Text);
+                if (opt != null) return opt.Key;
+                opt = Property.Options.FirstOrDefault(x => x.Key == _comboBox.Text);
+                if (opt != null) return opt.Key;
+            }
+            return _comboBox.Text;
         }
 
         private IEnumerable<Option> GetSortedOptions()
@@ -57,24 +86,23 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
 
         protected override void OnSetProperty(MapDocument document)
         {
-            _comboBox.Items.Clear();
+            var items = new List<object>();
             if (Property != null)
             {
                 var options = GetSortedOptions().ToList();
-                //_comboBox.Items.AddRange(options.Select(x => x.DisplayText()).OfType<object>().ToArray());
                 foreach (var item in options.Select(x => x.DisplayText()).OfType<object>())
                 {
-                    _comboBox.Items.Add(item);
+                    items.Add(item);
                 }
+                _comboBox.ItemsSource = items;
                 var index = options.FindIndex(x => String.Equals(x.Key, PropertyValue, StringComparison.InvariantCultureIgnoreCase));
                 if (index >= 0)
                 {
-                    _comboBox.SelectedIndex = index;
+                    _comboBox.SelectedItem = items[index];
                     return;
                 }
             }
-            throw new NotImplementedException("OnSetProperty is not implemented for SmartEditChoices. Use OnSetPropertyFromControl instead.");
-            //_comboBox.Text = PropertyValue;
+            _comboBox.Text = PropertyValue;
         }
     }
 }
