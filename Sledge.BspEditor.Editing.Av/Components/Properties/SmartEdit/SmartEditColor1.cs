@@ -13,15 +13,30 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
     public class SmartEditColor1 : SmartEditControl
     {
         private readonly TextBox _textBox;
+        private readonly ColorPicker _colorPicker;
+        private int? intensity;
+
         public SmartEditColor1()
         {
             _textBox = new TextBox { Width = 200 };
             _textBox.TextChanged += (sender, e) => OnValueChanged();
             Children.Add(_textBox);
 
-            var btn = new Button { /*Content = Resources.Button_ColourPicker, */Margin = new Thickness(1), Width = 24, Height = 24 };
-            btn.Click += OpenColorPicker;
-            Children.Add(btn);
+            _colorPicker = new ColorPicker { Width = 48, Height = 24, Margin = new Thickness(1) };
+            _colorPicker.ColorChanged += (sender, e) =>
+            {
+                var color = _colorPicker.Color;
+                float r = color.R / 255f;
+                float g = color.G / 255f;
+                float b = color.B / 255f;
+                _textBox.Text = $"{r.ToString(CultureInfo.InvariantCulture)} {g.ToString(CultureInfo.InvariantCulture)} {b.ToString(CultureInfo.InvariantCulture)}";
+                if (intensity.HasValue)
+                {
+                    _textBox.Text += $" {intensity.Value.ToString(CultureInfo.InvariantCulture)}";
+                }
+            };
+
+            Children.Add(_colorPicker);
         }
 
         public override string PriorityHint => "H";
@@ -29,36 +44,6 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
         public override bool SupportsType(VariableType type)
         {
             return type == VariableType.Color1;
-        }
-
-        private void OpenColorPicker(object sender, EventArgs e)
-        {
-            var spl = _textBox.Text.Split(' ');
-            float r = 0, g = 0, b = 0;
-            if (spl.Length >= 3)
-            {
-                float.TryParse(spl[0], NumberStyles.Float, CultureInfo.InvariantCulture, out r);
-                float.TryParse(spl[1], NumberStyles.Float, CultureInfo.InvariantCulture, out g);
-                float.TryParse(spl[2], NumberStyles.Float, CultureInfo.InvariantCulture, out b);
-            }
-            r *= 255;
-            g *= 255;
-            b *= 255;
-            throw new NotImplementedException("ColorDialog is not implemented in Avalonia. You will need to implement a custom color picker dialog for Avalonia.");
-            //using (var cd = new ColorDialog { Color = Color.FromArgb((int)r, (int)g, (int)b) })
-            //{
-            //    if (cd.ShowDialog() == DialogResult.OK)
-            //    {
-            //        r = cd.Color.R / 255f;
-            //        g = cd.Color.G / 255f;
-            //        b = cd.Color.B / 255f;
-            //        if (spl.Length < 3) spl = new string[3];
-            //        spl[0] = r.ToString(CultureInfo.InvariantCulture);
-            //        spl[1] = g.ToString(CultureInfo.InvariantCulture);
-            //        spl[2] = b.ToString(CultureInfo.InvariantCulture);
-            //        _textBox.Text = String.Join(" ", spl);
-            //    }
-            //}
         }
 
         protected override string GetName()
@@ -74,6 +59,23 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
         protected override void OnSetProperty(MapDocument document)
         {
             _textBox.Text = PropertyValue;
+
+            var values = PropertyValue.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (values.Length < 3) return;
+
+            try
+            {
+                byte r = Convert.ToByte(float.Parse(values[0]) * 255f);
+                byte g = Convert.ToByte(float.Parse(values[1]) * 255f);
+                byte b = Convert.ToByte(float.Parse(values[2]) * 255f);
+                intensity = values.Length > 3 ? int.Parse(values[3]) : null;
+                Avalonia.Media.Color color = new Avalonia.Media.Color(255, r, g, b);
+                _colorPicker.Color = color;
+            }
+            catch
+            {
+                return;
+            }
         }
     }
 }
