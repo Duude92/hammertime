@@ -5,6 +5,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Sledge.BspEditor.Documents;
+using Sledge.Common.Controls;
 using Sledge.DataStructures.GameData;
 
 namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
@@ -12,39 +13,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
     [Export(typeof(IObjectPropertyEditor))]
     public class SmartEditChoices : SmartEditControl
     {
-        private readonly AutoCompleteBox _comboBox;
+        private readonly SmartCompleteBox _comboBox;
         public SmartEditChoices()
         {
-            _comboBox = new AutoCompleteBox { Width = 250 };
-            var btn = new Button
-            {
-                Content = "▿",
-                Margin = new Thickness(0),
-                Padding = new Thickness(0),
-                BorderThickness = new Thickness(0),
-                Focusable = false,
-                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
-                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
-                MinWidth = 0,
-                MinHeight = 0,
-                Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Arrow)
-            };
-            btn.SizeChanged += (_, e) =>
-            {
-                var size = e.NewSize.Height;
-                if (size > 0 && Math.Abs(btn.Bounds.Width - size) > 0.5)
-                {
-                    btn.Width = size;
-                }
-            };
-            _comboBox.InnerRightContent = btn;
-            btn.Click += (sender, e) =>
-            {
-                _comboBox.ItemFilter = (search, item) => true;
-                _comboBox.IsDropDownOpen = !_comboBox.IsDropDownOpen;
-                _comboBox.Focus();
-            };
-
+            _comboBox = new SmartCompleteBox();
             _comboBox.SelectionChanged += (sender, e) => OnValueChanged();
             Children.Add(_comboBox);
         }
@@ -81,8 +53,8 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
                 return Property.Options.OrderBy(x => int.Parse(x.Key));
             }
             var emptyExist = Property.Options.FirstOrDefault(x => String.IsNullOrEmpty(x.Key)) != null;
-			return Property.Options.DistinctBy(x => x.Key).Where(x => x.Key != "0" || (x.Key == "0" && !emptyExist)).OrderBy(x => x.Key.ToLowerInvariant());
-		}
+            return Property.Options.DistinctBy(x => x.Key).Where(x => x.Key != "0" || (x.Key == "0" && !emptyExist)).OrderBy(x => x.Key.ToLowerInvariant());
+        }
 
         protected override void OnSetProperty(MapDocument document)
         {

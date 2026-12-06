@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:controls="using:Sledge.BspEditor.Editing.Controls"
+             xmlns:controls="using:Sledge.Common.Controls"
+             xmlns:angle="using:Sledge.BspEditor.Editing.Controls"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,7 +10,8 @@
         <DockPanel>
             <Grid ColumnDefinitions="auto,*" DockPanel.Dock="Top">
                 <TextBlock Text="Class:" Name="lblClass"/>
-                <AutoCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/>
+               <!-- <AutoCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/> -->
+               <controls:SmartCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/>
             </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
                 <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
@@ -31,7 +33,7 @@
         </DockPanel>
         <StackPanel Grid.Column="1">
             <Grid ColumnDefinitions="*,auto,auto">
-                <controls:AngleControl Name="angAngles" Grid.Column="1" AngleChangedEvent="SetAngleValue"/>
+                <angle:AngleControl Name="angAngles" Grid.Column="1" AngleChangedEvent="SetAngleValue"/>
                 <StackPanel Grid.Column="2">
                     <ToggleButton Content="Smart Edit"  Name="btnSmartEdit"/>
                     <Button Content="Help" Name="btnHelp"/>
