@@ -15,7 +15,17 @@
                 <Setter Property="Width" Value="88"/>
             </Style>
         </Grid.Styles>
-        <TabControl DockPanel.Dock="Top" BorderThickness="1" BorderBrush="LightGray" Name="tabPanel"/>
+        <TabControl DockPanel.Dock="Top"  Name="tabPanel">
+            <TabControl.ContentTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="DarkGray"
+                            BorderThickness="2"
+                            Padding="10">
+                        <ContentPresenter Content="{Binding}"/>
+                    </Border>
+                </DataTemplate>
+            </TabControl.ContentTemplate>
+        </TabControl>
         <DockPanel DockPanel.Dock="Bottom" Grid.Row="1">
             <Button Content="Reset unsaved changes" DockPanel.Dock="Left" Width="184" Name="btnReset" Click="ResetClicked"/>
             <Button Content="Close" Name="btnClose" DockPanel.Dock="Right" Click="CancelClicked"/>
