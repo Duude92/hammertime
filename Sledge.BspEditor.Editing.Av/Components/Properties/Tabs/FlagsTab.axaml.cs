@@ -116,21 +116,14 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         {
             var d = new Dictionary<int, bool>();
 
-            for (var i = 0; i < FlagsTable.Children.Count; i++)
+            foreach (var fh in FlagsTable.Children.OfType<FlagHolder>())
             {
-                var fh = (FlagHolder)FlagsTable.Children[i];
-                var cs = GetItemCheckState(i);
+                var cs = fh.IsChecked;
                 if (cs == null || cs == fh.OriginalValue) continue;
                 d.Add(fh.BitValue, cs == true);
             }
 
             return d;
-        }
-
-        private bool? GetItemCheckState(int i)
-        {
-            var fh = (FlagHolder)FlagsTable.Children[i];
-            return fh.IsChecked;   
         }
 
         /// <summary>
@@ -174,7 +167,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             {
                 var key = int.Parse(option.Key);
                 var numChecked = flags.Count(x => (x & key) > 0);
-                var cs = numChecked == flags.Count ? true : (numChecked == 0 ? false : (bool?) null);
+                var cs = numChecked == flags.Count ? true : (numChecked == 0 ? false : (bool?)null);
                 var fh = new FlagHolder(option, cs);
                 FlagsTable.Children.Add(fh);
                 fh.IsCheckedChanged += FlagsTableChanged;
@@ -187,6 +180,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// </summary>
         private class FlagHolder : CheckBox
         {
+            protected override Type StyleKeyOverride => typeof(CheckBox);
             public bool? OriginalValue { get; }
             private Option Option { get; }
             public int BitValue => int.TryParse(Option.Key, out int v) ? v : 0;
@@ -195,6 +189,9 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             {
                 OriginalValue = originalValue;
                 Option = option;
+                Content = option.Description;
+                IsThreeState = originalValue == null;
+                IsChecked = originalValue;
             }
 
             public override string ToString()

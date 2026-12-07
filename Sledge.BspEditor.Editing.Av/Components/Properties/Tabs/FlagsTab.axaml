@@ -4,7 +4,5 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Sledge.BspEditor.Editing.Components.Properties.Tabs.FlagsTab">
-    <StackPanel Name="FlagsTable">
-        <CheckBox Content="FlagsTable"/>
-    </StackPanel>
+    <StackPanel Name="FlagsTable"/>
 </UserControl>
