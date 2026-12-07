@@ -2,6 +2,7 @@ using System.ComponentModel.Composition;
 using Avalonia.Controls;
 using Sledge.BspEditor.Documents;
 using Sledge.DataStructures.GameData;
+using LayoutGrid = Avalonia.Controls.Grid;
 
 namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
 {
@@ -13,15 +14,29 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
 		private readonly NumericUpDown _zField;
 		public SmartEditVector3()
 		{
-			_xField = new NumericUpDown() { Width = 80, Minimum = -131072, Maximum = 131072, Increment = 0.25M,/* DecimalPlaces = 2, Left = 0 */};
-			_yField = new NumericUpDown() { Width = 80, Minimum = -131072, Maximum = 131072, Increment = 0.25M,/* DecimalPlaces = 2, Left = 82 */};
-			_zField = new NumericUpDown() { Width = 80, Minimum = -131072, Maximum = 131072, Increment = 0.25M,/* DecimalPlaces = 2, Left = 164 */};
+			var grid = new LayoutGrid
+            {
+				ColumnDefinitions = new ColumnDefinitions("*,*,*"),
+				ColumnSpacing = 4
+			};
+
+			_xField = new NumericUpDown { Minimum = -131072, Maximum = 131072, Increment = 0.25M, FormatString = "0.##" };
+			_yField = new NumericUpDown { Minimum = -131072, Maximum = 131072, Increment = 0.25M, FormatString = "0.##" };
+			_zField = new NumericUpDown { Minimum = -131072, Maximum = 131072, Increment = 0.25M, FormatString = "0.##" };
+
 			_xField.ValueChanged += (sender, e) => OnValueChanged();
 			_yField.ValueChanged += (sender, e) => OnValueChanged();
 			_zField.ValueChanged += (sender, e) => OnValueChanged();
-			Children.Add(_xField);
-			Children.Add(_yField);
-			Children.Add(_zField);
+
+			LayoutGrid.SetColumn(_xField, 0);
+			LayoutGrid.SetColumn(_yField, 1);
+			LayoutGrid.SetColumn(_zField, 2);
+
+			grid.Children.Add(_xField);
+			grid.Children.Add(_yField);
+			grid.Children.Add(_zField);
+
+			Children.Add(grid);
 		}
 
 		public override string PriorityHint => "H";
