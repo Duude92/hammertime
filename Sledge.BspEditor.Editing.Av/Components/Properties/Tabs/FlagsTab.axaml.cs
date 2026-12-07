@@ -44,7 +44,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// <inheritdoc />
         public bool HasChanges => GetChangedValues().Count > 0;
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        private event PropertyChangedEventHandler _propertyChanged;
+        event PropertyChangedEventHandler INotifyPropertyChanged.PropertyChanged
+        {
+            add => _propertyChanged += value;
+            remove => _propertyChanged -= value;
+        }
 
         public FlagsTab()
         {
@@ -200,7 +205,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
         private void FlagsTableChanged(object? sender, RoutedEventArgs e)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         }
     }
 }

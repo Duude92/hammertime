@@ -54,7 +54,12 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         public string OrderHint => "D";
         public Control Control => this;
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        private event PropertyChangedEventHandler _propertyChanged;
+        event PropertyChangedEventHandler INotifyPropertyChanged.PropertyChanged
+        {
+            add => _propertyChanged += value;
+            remove => _propertyChanged -= value;
+        }
 
         #region Translations
 
@@ -211,7 +216,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                     _tableValues.Add(new TableValue(newKey, splitvalue[0], new[] { splitvalue[1] ?? "" }) { IsAdded = value != null ? true : false });
                 }
                 UpdateTable();
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+                _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
             }
         }
         public bool IsInContext(IContext context, List<IMapObject> objects)
@@ -492,7 +497,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                                   ?? new Property(key, VariableType.String);
 
             RefreshTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         }
         /// <summary>
         /// User has changed the value of the selected property
@@ -509,7 +514,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             }
             tv.NewValue = value;
             RefreshTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
             if (tv.GameDataProperty.VariableType == VariableType.Studio || tv.GameDataProperty.VariableType == VariableType.Sprite) tv.IsAdded = false;
         }
 
@@ -527,7 +532,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             angles.NewValue = ps;
 
             RefreshTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         }
 
         /// <summary>
@@ -592,7 +597,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             }
 
             UpdateTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         }
 
         /// <summary>
@@ -619,7 +624,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             _tableValues.Add(tv);
 
             UpdateTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
 
             // Select the new key
             //lstKeyValues.SelectedIndices.Clear();
@@ -641,7 +646,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             else tv.IsRemoved = true;
 
             UpdateTable();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
+            _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
         }
 
         /// <summary>
