@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Input;
 using static Sledge.BspEditor.Editing.Components.Visgroup.VisgroupItem;
+using Sledge.Common.UI;
 namespace Sledge.BspEditor.Editing;
 
 public partial class VisgroupPanel : UserControl

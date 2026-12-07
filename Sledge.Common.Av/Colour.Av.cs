@@ -1,7 +1,4 @@
-﻿using System;
-using System.Drawing;
-
-namespace Sledge.Common
+﻿namespace Sledge.Common.UI
 {
     /// <summary>
     /// Common extension methods for colours

@@ -3,7 +3,7 @@ using Avalonia.Media;
 using Sledge.Common.Shell.Settings;
 using System;
 using System.Text.RegularExpressions;
-using Sledge.Common;
+using Sledge.Common.UI;
 using Avalonia.Controls.Converters;
 
 namespace Sledge.Shell.Settings.Editors;

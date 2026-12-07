@@ -14,6 +14,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Vg = Sledge.BspEditor.Primitives.MapData.Visgroup;
 using DrawingColor = System.Drawing.Color;
+using Sledge.Common.UI;
 
 namespace Sledge.BspEditor.Editing.Components.Visgroup
 {

@@ -12,7 +12,6 @@ using Sledge.Common;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.GameData;
-using Sledge.Providers.Model.Mdl10;
 using Sledge.Shell;
 using System;
 using System.Collections.Generic;
@@ -20,10 +19,10 @@ using System.ComponentModel;
 using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Linq;
-using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using Avalonia.Interactivity;
+using Sledge.Common.UI;
 
 namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 {
