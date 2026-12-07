@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:editing="clr-namespace:Sledge.BspEditor.Editing"
+             mc:Ignorable="d" d:DesignWidth="587" d:DesignHeight="468"
+             x:Class="Sledge.BspEditor.Editing.Components.Properties.Tabs.VisgroupTab">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="4" RowSpacing="4">
+        <TextBlock Name="lblMemberOfGroup" Grid.Row="0" Text="Member of group:" VerticalAlignment="Center" />
+
+        <editing:VisgroupPanel Name="visgroupPanel"
+                               Grid.Row="1"
+                               ShowCheckboxes="True"
+                               VisgroupToggled="VisgroupToggled" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+            <TextBlock Name="objectColor" Grid.Column="0" Text="Object color:" VerticalAlignment="Center" />
+            <ColorPicker Name="objectColorPicker" Grid.Column="1" Width="73" Height="28" ColorChanged="ObjectColorPicker_ColorChanged" />
+            <Button Name="btnEditVisgroups" Grid.Column="3" Content="Edit Visgroups" Click="EditVisgroupsClicked" />
+        </Grid>
+    </Grid>
+</UserControl>

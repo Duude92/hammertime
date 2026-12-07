@@ -3,11 +3,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="285" d:DesignHeight="263"
-             Width="285" Height="263"
              x:Class="Sledge.BspEditor.Editing.VisgroupPanel">
   <Panel>
     <ListBox Name="CheckboxImages" />
-    <TreeView Name="VisgroupTree" Width="285" Height="263" SelectionChanged="NodeSelected" PointerPressed="NodeMouseClick">
+    <TreeView Name="VisgroupTree" SelectionChanged="NodeSelected" PointerPressed="NodeMouseClick">
       <TreeView.Styles>
         <Style Selector="TreeViewItem">
           <!--<Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>-->
