@@ -284,11 +284,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
         private void MouseMoved(ViewportEvent e, int dx, int dy)
         {
             if (!FreeLook) return;
-            var left = false;
-            var right = false;
 
-            //var left = Control.MouseButton.HasFlag(MouseButton.Left);
-            //         var right = Control.MouseButton.HasFlag(MouseButton.Right);
+            var left = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left);
+            var right = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Right);
             var updown = !left && right;
             var forwardback = left && right;
 
@@ -393,9 +391,6 @@ namespace Sledge.BspEditor.Rendering.Viewport
             {
                 if (!CursorVisible)
                 {
-                    //FIXME
-                    //Cursor.Clip = CursorClip;
-
                     CursorClip = Rectangle.Empty;
                     e.Sender.GetControl<Control>().Cursor = new Cursor(StandardCursorType.None);
                     SetCapture(false);
