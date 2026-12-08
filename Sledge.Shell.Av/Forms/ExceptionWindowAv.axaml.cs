@@ -103,7 +103,10 @@ public partial class ExceptionWindowAv : Window
 			RuntimeVersion = System.Environment.Version.ToString();
 			Date = DateTime.Now;
 			InformationMessage = info;
-			ApplicationVersion = FileVersionInfo.GetVersionInfo(typeof(ExceptionWindowAv).Assembly.Location).FileVersion;
+			var location = typeof(ExceptionWindowAv).Assembly.Location;
+			ApplicationVersion = !string.IsNullOrEmpty(location) && File.Exists(location)
+				? FileVersionInfo.GetVersionInfo(location).FileVersion
+				: typeof(ExceptionWindowAv).Assembly.GetName().Version?.ToString() ?? "Unknown";
 			// ApplicationVersion = FileVersionInfo.GetVersionInfo(exception.TargetSite?.DeclaringType?.Assembly.Location ?? typeof(ExceptionWindow).Assembly.Location).FileVersion;
 			var buildInfo = GetBuildInfo();
 			ApplicationBranch = $"{buildInfo.Tag} -- {buildInfo.BuildTime}";

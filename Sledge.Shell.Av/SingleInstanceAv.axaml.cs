@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
+using Avalonia.Threading;
 using Sledge.Shell.Forms;
 using System;
 using System.ComponentModel.Composition.Hosting;
@@ -29,6 +30,12 @@ public partial class SingleInstanceAv : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Dispatcher.UIThread.UnhandledException += (s, e) =>
+        {
+            e.Handled = true;
+            Startup.UnhandledException(e.Exception);
+        };
+
         // Line below is needed to remove Avalonia data validation.
         // Without this line you will get duplicate validations from both Avalonia and CT
         BindingPlugins.DataValidators.RemoveAt(0);

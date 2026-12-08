@@ -171,14 +171,58 @@ namespace Sledge.Shell.Forms
             return MainDockPanel.Children.ToArray();
         }
 
+        private readonly object _exceptionQueueLock = new object();
+        private readonly Queue<Exception> _exceptionQueue = new Queue<Exception>();
+        private bool _isShowingExceptionDialog;
+
         private Task ShowExceptionDialog(Exception obj)
         {
-            //this.InvokeLater(() => {
-            Dispatcher.UIThread.InvokeAsync(() =>
+            if (obj == null) return Task.CompletedTask;
+
+            lock (_exceptionQueueLock)
             {
-                var ed = new ExceptionWindowAv(obj);
-                ed.ShowDialog(this);
-            });
+                _exceptionQueue.Enqueue(obj);
+                if (_isShowingExceptionDialog) return Task.CompletedTask;
+                _isShowingExceptionDialog = true;
+            }
+
+            Dispatcher.UIThread.Post(async () =>
+            {
+                while (true)
+                {
+                    Exception next;
+                    lock (_exceptionQueueLock)
+                    {
+                        if (_exceptionQueue.Count == 0)
+                        {
+                            _isShowingExceptionDialog = false;
+                            return;
+                        }
+                        next = _exceptionQueue.Dequeue();
+                    }
+
+                    try
+                    {
+                        var ed = new ExceptionWindowAv(next);
+                        if (IsVisible)
+                        {
+                            await ed.ShowDialog(this);
+                        }
+                        else
+                        {
+                            var tcs = new TaskCompletionSource<bool>();
+                            ed.Closed += (s, e) => tcs.TrySetResult(true);
+                            ed.Show();
+                            await tcs.Task;
+                        }
+                    }
+                    catch
+                    {
+                        // Avoid crashing the UI thread if showing the exception window itself fails
+                    }
+                }
+            }, DispatcherPriority.Send);
+
             return Task.CompletedTask;
         }
 
@@ -197,10 +241,13 @@ namespace Sledge.Shell.Forms
         private bool ShowException(Exception exception)
         {
             var exData = GetExceptionData(exception);
-            if (_shownExceptions.Contains(exData)) return false;
+            lock (_shownExceptions)
+            {
+                if (_shownExceptions.Contains(exData)) return false;
 
-            _shownExceptions.Add(exData);
-            return true;
+                _shownExceptions.Add(exData);
+                return true;
+            }
         }
 
         // Lifecycle

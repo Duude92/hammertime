@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel.Composition.Hosting;
 using System.IO;
+using System.Threading.Tasks;
 using LogicAndTrick.Oy;
 using Sledge.Common;
 using Sledge.Shell.Input;
@@ -72,6 +73,11 @@ namespace Sledge.Shell
 			//Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
 			//Application.ThreadException += (s, e) => UnhandledException(e.Exception);
 			AppDomain.CurrentDomain.UnhandledException += (s, e) => UnhandledException(e.ExceptionObject as Exception);
+			TaskScheduler.UnobservedTaskException += (s, e) =>
+			{
+				e.SetObserved();
+				UnhandledException(e.Exception);
+			};
 
 			Oy.UnhandledException += (s, e) => UnhandledException(e.Exception);
 
@@ -83,7 +89,7 @@ namespace Sledge.Shell
 
 		}
 
-		private static void UnhandledException(Exception ex)
+		internal static void UnhandledException(Exception ex)
 		{
 			if (ex == null) return;
 			try
