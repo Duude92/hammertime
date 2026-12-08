@@ -203,15 +203,12 @@ namespace Sledge.BspEditor.Controls
         {
             ColumnDefinitions.Clear();
             RowDefinitions.Clear();
-            ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
-            ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
-            RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
-            RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
-            return;
             var c = (int)Math.Floor(100m / _configuration.Columns);
             var r = (int)Math.Floor(100m / _configuration.Rows);
-            for (var i = 0; i < ColumnCount; i++) ColumnDefinitions[i].Width = new GridLength(i == 0 ? 100 - (c * (ColumnCount - 1)) : c, GridUnitType.Pixel);
-            for (var i = 0; i < RowCount; i++) RowDefinitions[i].Height = new GridLength(i == 0 ? 100 - (r * (RowCount - 1)) : r, GridUnitType.Pixel);
+            for (var i = 0; i < ColumnCount; i++)
+                ColumnDefinitions.Add(new ColumnDefinition(i == 0 ? 100 - (c * (ColumnCount - 1)) : c, GridUnitType.Star));
+            for (var i = 0; i < RowCount; i++)
+                RowDefinitions.Add(new RowDefinition(i == 0 ? 100 - (r * (RowCount - 1)) : r, GridUnitType.Star));
         }
 
         public void FocusOn(Control ctrl)
@@ -226,10 +223,10 @@ namespace Sledge.BspEditor.Controls
         {
             if (rowIndex < 0 || rowIndex > 1 || columnIndex < 0 || columnIndex > 1) return;
             RememberFocus();
-            ColumnDefinitions[columnIndex].Width = new GridLength(MaximumViewSize);
-            ColumnDefinitions[(columnIndex + 1) % 2].Width = new GridLength(MinimumViewSize);
-            RowDefinitions[rowIndex].Height = new GridLength(MaximumViewSize);
-            RowDefinitions[(rowIndex + 1) % 2].Height = new GridLength(MinimumViewSize);
+            ColumnDefinitions[columnIndex].Width = new GridLength(MaximumViewSize, GridUnitType.Star);
+            ColumnDefinitions[(columnIndex + 1) % 2].Width = new GridLength(MinimumViewSize, GridUnitType.Star);
+            RowDefinitions[rowIndex].Height = new GridLength(MaximumViewSize, GridUnitType.Star);
+            RowDefinitions[(rowIndex + 1) % 2].Height = new GridLength(MinimumViewSize, GridUnitType.Star);
         }
 
         private void RememberFocus()
@@ -255,11 +252,11 @@ namespace Sledge.BspEditor.Controls
         {
             for (var i = 0; i < ColumnDefinitions.Count; i++)
             {
-                ColumnDefinitions[i].Width = new GridLength(_memoryWidth[i]);
+                ColumnDefinitions[i].Width = new GridLength(_memoryWidth[i], GridUnitType.Star);
             }
             for (var i = 0; i < RowDefinitions.Count; i++)
             {
-                RowDefinitions[i].Height = new GridLength(_memoryHeight[i]);
+                RowDefinitions[i].Height = new GridLength(_memoryHeight[i], GridUnitType.Star);
             }
             ForgetFocus();
         }
@@ -271,24 +268,32 @@ namespace Sledge.BspEditor.Controls
 
         private float[] _memoryWidth;
         private float[] _memoryHeight;
-        private int[] GetColumnWidths() => ColumnDefinitions.Select(x => (int)x.ActualWidth).ToArray();
-        private int[] GetRowHeights() => RowDefinitions.Select(x => (int)x.ActualHeight).ToArray();
+        private double[] GetColumnWidths() => ColumnDefinitions.Select(x => x.ActualWidth).ToArray();
+        private double[] GetRowHeights() => RowDefinitions.Select(x => x.ActualHeight).ToArray();
         protected override void OnPointerMoved(PointerEventArgs ev)
         {
             var e = ev.GetCurrentPoint(this).Position;
             if (_resizing)
             {
-                if (_inH >= 0 && Width > 0)
+                if (_inH >= 0)
                 {
-                    ForgetFocus();
-                    var mp = e.Y / (float)Bounds.Height * 100;
-                    SetHorizontalSplitPosition(_inH, (float)mp);
+                    var availHeight = Bounds.Height - RowSpacing * (RowCount - 1);
+                    if (availHeight > 0)
+                    {
+                        ForgetFocus();
+                        var mp = (e.Y - RowSpacing * (_inH + 0.5)) / availHeight * 100;
+                        SetHorizontalSplitPosition(_inH, (float)mp);
+                    }
                 }
-                if (_inV >= 0 && Height > 0)
+                if (_inV >= 0)
                 {
-                    ForgetFocus();
-                    var mp = e.X / (float)Bounds.Width * 100;
-                    SetVerticalSplitPosition(_inV, (float)mp);
+                    var availWidth = Bounds.Width - ColumnSpacing * (ColumnCount - 1);
+                    if (availWidth > 0)
+                    {
+                        ForgetFocus();
+                        var mp = (e.X - ColumnSpacing * (_inV + 0.5)) / availWidth * 100;
+                        SetVerticalSplitPosition(_inV, (float)mp);
+                    }
                 }
             }
             else
@@ -296,16 +301,17 @@ namespace Sledge.BspEditor.Controls
                 var cw = GetColumnWidths();
                 var rh = GetRowHeights();
                 _inH = _inV = -1;
-                int hval = 0, vval = 0;
+                double hval = 0, vval = 0;
 
                 //todo: rowspan checks
 
                 for (var i = 0; i < rh.Length - 1; i++)
                 {
                     hval += rh[i];
-                    var top = hval - Margin.Bottom - Margin.Top;
-                    var bottom = hval + Margin.Top;
-                    if (e.X <= Margin.Left || e.X >= Bounds.Width - Margin.Right || e.Y <= top || e.Y >= bottom) continue;
+                    var top = hval;
+                    var bottom = hval + RowSpacing;
+                    hval += RowSpacing;
+                    if (e.X < 0 || e.X > Bounds.Width || e.Y < top || e.Y > bottom) continue;
                     _inH = i;
                     break;
                 }
@@ -313,9 +319,10 @@ namespace Sledge.BspEditor.Controls
                 for (var i = 0; i < cw.Length - 1; i++)
                 {
                     vval += cw[i];
-                    var left = vval - Margin.Right - Margin.Left;
-                    var right = vval + Margin.Left;
-                    if (e.Y <= Margin.Top || e.Y >= Bounds.Height - Margin.Bottom || e.X <= left || e.X >= right) continue;
+                    var left = vval;
+                    var right = vval + ColumnSpacing;
+                    vval += ColumnSpacing;
+                    if (e.Y < 0 || e.Y > Bounds.Height || e.X < left || e.X > right) continue;
                     _inV = i;
                     break;
                 }
@@ -336,13 +343,28 @@ namespace Sledge.BspEditor.Controls
         }
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
-            if (_inV >= 0 || _inH >= 0) _resizing = true;
+            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && (_inV >= 0 || _inH >= 0))
+            {
+                _resizing = true;
+                e.Pointer.Capture(this);
+                e.Handled = true;
+            }
             base.OnPointerPressed(e);
         }
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
         {
-            _resizing = false;
+            if (_resizing)
+            {
+                _resizing = false;
+                e.Pointer.Capture(null);
+                e.Handled = true;
+            }
             base.OnPointerReleased(e);
+        }
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            _resizing = false;
+            base.OnPointerCaptureLost(e);
         }
         protected void OnMouseDoubleClick(PointerEventArgs e) // TODO: ??
         {
@@ -361,10 +383,14 @@ namespace Sledge.BspEditor.Controls
         private void SetVerticalSplitPosition(int index, float percentage)
         {
             percentage = Math.Min(100, Math.Max(0, percentage));
-            if (ColumnCount == 0 || index < 0 || index >= ColumnCount - 1 || Width <= 0) return;
+            if (ColumnCount == 0 || index < 0 || index >= ColumnCount - 1 || Bounds.Width <= 0) return;
 
-            var widths = ColumnDefinitions.OfType<ColumnDefinition>().Select(x => x.Width).ToList();
-            var currentPercent = widths.GetRange(0, index + 1).Sum(x => x.Value);
+            var widths = ColumnDefinitions.Select(x => x.Width.Value).ToList();
+            var total = widths.Sum();
+            if (total <= 0) return;
+            for (var i = 0; i < widths.Count; i++) widths[i] = widths[i] / total * 100.0;
+
+            var currentPercent = widths.GetRange(0, index + 1).Sum();
             if (percentage < currentPercent)
             {
                 // <--
@@ -372,10 +398,10 @@ namespace Sledge.BspEditor.Controls
                 for (var i = index; i >= 0 && diff > 0; i--)
                 {
                     var w = widths[i];
-                    var nw = Math.Max(MinimumViewSize, w.Value - diff);
-                    widths[i] = new GridLength(nw);
-                    widths[index + 1] = new GridLength(widths[index + 1].Value + (w.Value - nw));
-                    diff -= (w.Value - nw);
+                    var nw = Math.Max(MinimumViewSize, w - diff);
+                    widths[i] = nw;
+                    widths[index + 1] += (w - nw);
+                    diff -= (w - nw);
                 }
             }
             else if (percentage > currentPercent)
@@ -385,26 +411,29 @@ namespace Sledge.BspEditor.Controls
                 for (var i = index + 1; i < widths.Count && diff > 0; i++)
                 {
                     var w = widths[i];
-                    var nw = Math.Max(MinimumViewSize, w.Value - diff);
-                    widths[i] = new GridLength(nw);
-                    widths[index + 1] = new GridLength(widths[index + 1].Value + (w.Value - nw));
-                    diff -= (w.Value - nw);
+                    var nw = Math.Max(MinimumViewSize, w - diff);
+                    widths[i] = nw;
+                    widths[index] += (w - nw);
+                    diff -= (w - nw);
                 }
             }
             for (var i = 0; i < ColumnCount; i++)
             {
-                widths[i] = new GridLength((float)Math.Round(widths[i].Value * 10) / 10);
-                ColumnDefinitions[i].Width = widths[i];
+                ColumnDefinitions[i].Width = new GridLength(Math.Round(widths[i] * 10) / 10, GridUnitType.Star);
             }
         }
 
         private void SetHorizontalSplitPosition(int index, float percentage)
         {
             percentage = Math.Min(100, Math.Max(0, percentage));
-            if (RowCount == 0 || index < 0 || index >= RowCount - 1 || Height <= 0) return;
+            if (RowCount == 0 || index < 0 || index >= RowCount - 1 || Bounds.Height <= 0) return;
 
-            var heights = RowDefinitions.OfType<RowDefinition>().Select(x => x.Height).ToList();
-            var currentPercent = heights.GetRange(0, index + 1).Sum(x => x.Value);
+            var heights = RowDefinitions.Select(x => x.Height.Value).ToList();
+            var total = heights.Sum();
+            if (total <= 0) return;
+            for (var i = 0; i < heights.Count; i++) heights[i] = heights[i] / total * 100.0;
+
+            var currentPercent = heights.GetRange(0, index + 1).Sum();
             if (percentage < currentPercent)
             {
                 // <--
@@ -412,11 +441,10 @@ namespace Sledge.BspEditor.Controls
                 for (var i = index; i >= 0 && diff > 0; i--)
                 {
                     var h = heights[i];
-                    var nh = Math.Max(MinimumViewSize, h.Value - diff);
-
-                    heights[i] = new GridLength(nh);
-                    heights[index + 1] = new GridLength(heights[index + 1].Value + (h.Value - nh));
-                    diff -= (h.Value - nh);
+                    var nh = Math.Max(MinimumViewSize, h - diff);
+                    heights[i] = nh;
+                    heights[index + 1] += (h - nh);
+                    diff -= (h - nh);
                 }
             }
             else if (percentage > currentPercent)
@@ -426,16 +454,15 @@ namespace Sledge.BspEditor.Controls
                 for (var i = index + 1; i < heights.Count && diff > 0; i++)
                 {
                     var h = heights[i];
-                    var nh = Math.Max(MinimumViewSize, h.Value - diff);
-                    heights[i] = new GridLength(nh);
-                    heights[index + 1] = new GridLength(heights[index + 1].Value + (h.Value - nh));
-                    diff -= (h.Value - nh);
+                    var nh = Math.Max(MinimumViewSize, h - diff);
+                    heights[i] = nh;
+                    heights[index] += (h - nh);
+                    diff -= (h - nh);
                 }
             }
             for (var i = 0; i < RowCount; i++)
             {
-                heights[i] = new GridLength((float)Math.Round(heights[i].Value * 10) / 10);
-                RowDefinitions[i].Height = heights[i];
+                RowDefinitions[i].Height = new GridLength(Math.Round(heights[i] * 10) / 10, GridUnitType.Star);
             }
         }
     }
