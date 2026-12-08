@@ -2,14 +2,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="233" d:DesignHeight="215"
-             Width="233" Height="215"
-             MaxWidth="233" MaxHeight="280"
-             MinWidth="233" MinHeight="190"
+             mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="215"
+             MinHeight="190" MaxHeight="280"
              x:Class="Sledge.BspEditor.Tools.TextureSidebarPanel">
   <StackPanel Margin="4,3,4,3">
     <Border BorderBrush="DarkGray" BorderThickness="1">
-      <Image Name="SelectionPictureBox" Width="226" Height="132"/>
+      <Image Name="SelectionPictureBox" Height="132"/>
     </Border>
     <Label Name="NameLabel" Content="Name"/>
     <Grid ColumnDefinitions="1*,1*" RowDefinitions="auto,auto">

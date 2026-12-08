@@ -66,7 +66,7 @@
       <TabControl Name="BottomTabs"/>
     </DockPanel>
 
-    <StackPanel Name="RightSidebarContainer" MinWidth="233"  Orientation="Vertical"  DockPanel.Dock="Right"/>
+    <StackPanel Name="RightSidebarContainer" Width="260" Orientation="Vertical" DockPanel.Dock="Right"/>
 
     <DockPanel HorizontalAlignment="Stretch" DockPanel.Dock="Top">
       <TabControl Name="DocumentTabs" Height="28" Margin="5,0,0,0" DockPanel.Dock="Top">
