@@ -428,7 +428,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                     k.HasFlag(Key.Q) || k.HasFlag(Key.E)
                 )
                 {
-                    return !k.HasFlag(KeyModifiers.Alt);
+                    return KeyboardState.Alt;
                 }
             }
             return false;
