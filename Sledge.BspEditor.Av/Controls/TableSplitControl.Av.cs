@@ -308,9 +308,8 @@ namespace Sledge.BspEditor.Controls
                 for (var i = 0; i < rh.Length - 1; i++)
                 {
                     hval += rh[i];
-                    var top = hval;
-                    var bottom = hval + RowSpacing;
-                    hval += RowSpacing;
+                    var top = hval - RowSpacing;
+                    var bottom = hval;
                     if (e.X < 0 || e.X > Bounds.Width || e.Y < top || e.Y > bottom) continue;
                     _inH = i;
                     break;
@@ -319,9 +318,8 @@ namespace Sledge.BspEditor.Controls
                 for (var i = 0; i < cw.Length - 1; i++)
                 {
                     vval += cw[i];
-                    var left = vval;
-                    var right = vval + ColumnSpacing;
-                    vval += ColumnSpacing;
+                    var left = vval - ColumnSpacing;
+                    var right = vval;
                     if (e.Y < 0 || e.Y > Bounds.Height || e.X < left || e.X > right) continue;
                     _inV = i;
                     break;
