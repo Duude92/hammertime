@@ -10,6 +10,7 @@ namespace Sledge.Common
         ResizeWestEast,
         ResizeNorthWestSouthEast,
         ResizeNorthEastSouthWest,
-        Rotate
+        Rotate,
+        Empty
     }
 }

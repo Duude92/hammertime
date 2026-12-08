@@ -39,6 +39,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
                     EditorCursor.ResizeNorthWestSouthEast => StandardCursorType.SizeAll,
                     EditorCursor.ResizeNorthEastSouthWest => StandardCursorType.SizeAll,
                     EditorCursor.Rotate => StandardCursorType.Hand,
+                    EditorCursor.Empty => StandardCursorType.None,
                     _ => StandardCursorType.Arrow
                 });
             }

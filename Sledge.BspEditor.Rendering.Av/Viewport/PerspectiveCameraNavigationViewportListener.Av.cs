@@ -190,13 +190,9 @@ namespace Sledge.BspEditor.Rendering.Viewport
             }
             else
             {
-                var left = false;
-                var right = false;
-                var mid = false;
-                //FIXME
-                //var left = Control.MouseButton.HasFlag(MouseButton.Left);
-                //var right = Control.MouseButton.HasFlag(MouseButton.Right);
-                //var mid = Control.MouseButton.HasFlag(MouseButton.Middle);
+                var left = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left);
+                var right = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Right);
+                var mid = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Middle);
 
                 var activeTool = _context.Get<ITool>("ActiveTool");
                 if (activeTool != null && activeTool.GetType().Name == "CameraTool")
@@ -213,10 +209,6 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
             if (FreeLook && CursorVisible)
             {
-                //FIXME
-                //CursorClip = Cursor.Clip;
-                //Cursor.Clip = Viewport.Control.RectangleToScreen(new Rectangle(0, 0, Viewport.Width, Viewport.Height));
-
                 var point = System.Drawing.Point.Empty;
                 var hwnd = ((Viewport.Viewport as ViewportAv).Content as ViewportAvHost).Hwnd;
                 ClientToScreen(hwnd, ref point);
@@ -228,8 +220,6 @@ namespace Sledge.BspEditor.Rendering.Viewport
             }
             else if (!FreeLook && !CursorVisible)
             {
-                //FIXME
-                //Cursor.Clip = CursorClip;
                 CursorClip = Rectangle.Empty;
                 ClipCursor(IntPtr.Zero);
                 SetCapture(false);
@@ -250,17 +240,17 @@ namespace Sledge.BspEditor.Rendering.Viewport
         {
             viewport.Control.InvokeSync(() =>
             {
-                //FIXME
                 //Viewport.Control.Capture = capture;
                 if (capture && CursorVisible)
                 {
                     CursorVisible = false;
-                    //Cursor.Hide();
+                    Viewport.Cursor = EditorCursor.Empty;
                 }
                 else if (!capture && !CursorVisible)
                 {
                     CursorVisible = true;
-                    //Cursor.Show();
+                    Viewport.Cursor = EditorCursor.Default;
+
                 }
             });
         }
