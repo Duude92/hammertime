@@ -271,7 +271,7 @@ namespace Sledge.Rendering.Engine
 				{
 					rt.Update(frame);
 					rt.Overlay.Build(overlays);
-					if (rt.IsFocused || (!rt.IsFocused && shouldRender))
+					if (rt.IsFocused || shouldRender || rt.ShouldRender(frame))
 					{
 						_cameraBuffer = new ViewProjectionBuffer { Projection = rt.Camera.Projection, View = rt.Camera.View };
 						Render(rt);

@@ -21,6 +21,7 @@ public class ViewportAvHost : NativeControlHost
     private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;
 
     private bool _resizeRequired;
+    private bool _forceRender;
 
     public int ID { get; private set; }
     public Swapchain Swapchain { get; private set; }
@@ -50,6 +51,7 @@ public class ViewportAvHost : NativeControlHost
     private GraphicsDeviceOptions _options;
     private TextureSampleCount _sampleCount;
     private IViewportResolver _viewportResolver;
+    private Texture _mainSceneDepthTexture;
     private Texture _mainSceneColorTexture;
     private Texture _viewportResolvedTexture;
 
@@ -87,6 +89,7 @@ public class ViewportAvHost : NativeControlHost
         //if (h <= 0) h = 1;
 
         ID = _nextId++;
+        Swapchain?.Dispose();
         var source = SwapchainSource.CreateWin32(hWnd, hInstance);
         var desc = new SwapchainDescription(source, (uint)w, (uint)h, options.SwapchainDepthFormat, options.SyncToVerticalBlank);
         Swapchain = graphics.ResourceFactory.CreateSwapchain(desc);
@@ -104,10 +107,17 @@ public class ViewportAvHost : NativeControlHost
         _sampleCount = sampleCount;
 
         //FIXME: viewport/camera sizes
-        var a = int.MaxValue;
         if (width > 10000 && height > 10000) { width = 800; height = 600; }
-        if (width < 1 && height < 1) { width = 1; height = 1; }
-        var mainSceneDepthTexture = _device.ResourceFactory.CreateTexture(TextureDescription.Texture2D(
+        if (width < 1) width = 1;
+        if (height < 1) height = 1;
+
+        ViewportRenderTexture?.Dispose();
+        ViewportFramebuffer?.Dispose();
+        _mainSceneColorTexture?.Dispose();
+        _viewportResolvedTexture?.Dispose();
+        _mainSceneDepthTexture?.Dispose();
+
+        _mainSceneDepthTexture = _device.ResourceFactory.CreateTexture(TextureDescription.Texture2D(
             width,
             height,
             1,
@@ -126,7 +136,7 @@ public class ViewportAvHost : NativeControlHost
             TextureUsage.RenderTarget | TextureUsage.Sampled,
             sampleCount);
         _mainSceneColorTexture = _device.ResourceFactory.CreateTexture(ref mainColorDesc);
-        ViewportFramebuffer = _device.ResourceFactory.CreateFramebuffer(new FramebufferDescription(mainSceneDepthTexture, _mainSceneColorTexture));
+        ViewportFramebuffer = _device.ResourceFactory.CreateFramebuffer(new FramebufferDescription(_mainSceneDepthTexture, _mainSceneColorTexture));
         ViewportRenderTexture = new Sledge.Rendering.Resources.Texture(Sledge.Rendering.Engine.Engine.Instance.Context, _viewportResolvedTexture, Sledge.Rendering.Resources.TextureSampleType.Standard);
         if (sampleCount == TextureSampleCount.Count1)
         {
@@ -147,11 +157,12 @@ public class ViewportAvHost : NativeControlHost
     {
         if (_resizeRequired)
         {
-            var w = Bounds.Width;
-            var h = Bounds.Height;
-            Swapchain.Resize((uint)w, (uint)h);
-            InitFramebuffer((uint)w, (uint)h, _sampleCount);
+            var w = (uint)Math.Max(1, Bounds.Width);
+            var h = (uint)Math.Max(1, Bounds.Height);
+            Swapchain.Resize(w, h);
+            InitFramebuffer(w, h, _sampleCount);
             _resizeRequired = false;
+            _forceRender = true;
         }
 
         OnUpdate?.Invoke(this, frame);
@@ -181,6 +192,13 @@ public class ViewportAvHost : NativeControlHost
 
     public bool ShouldRender(long frame)
     {
+        if (_forceRender)
+        {
+            _forceRender = false;
+            _unfocusedCounter = 0;
+            return true;
+        }
+
         if (!IsFocused)
         {
             _unfocusedCounter++;
@@ -219,19 +237,19 @@ public class ViewportAvHost : NativeControlHost
     }
     protected override IPlatformHandle CreateNativeControlCore(IPlatformHandle parent)
     {
-        var parentHwnd = parent.Handle;
+        var handle = base.CreateNativeControlCore(parent);
+        var childHwnd = handle.Handle;
 
         // Keep hit testing routed through Avalonia. Without this style the native host
         // sits over the Avalonia control and pointer events never reach its visual tree.
-        var extendedStyle = GetWindowLongPtr(parentHwnd, GwlExStyle);
-        SetWindowLongPtr(parentHwnd, GwlExStyle,
+        var extendedStyle = GetWindowLongPtr(childHwnd, GwlExStyle);
+        SetWindowLongPtr(childHwnd, GwlExStyle,
             new IntPtr(extendedStyle.ToInt64() | WsExTransparent));
 
-        Hwnd = parentHwnd;
+        Hwnd = childHwnd;
         InitViewport(_device, _options, TextureSampleCount.Count1);
 
-        return new PlatformHandle(parentHwnd, "HWND");
-
+        return handle;
     }
     public ViewportAvHost()
     {
@@ -285,7 +303,6 @@ public partial class ViewportAv : UserControl, IAvaloniaViewport
     public ViewportAv()
     {
         InitializeComponent();
-        this.Background = Brushes.Yellow;
         this.Focusable = true;
     }
 
