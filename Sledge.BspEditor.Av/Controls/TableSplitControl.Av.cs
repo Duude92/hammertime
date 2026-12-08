@@ -271,8 +271,8 @@ namespace Sledge.BspEditor.Controls
 
 		private float[] _memoryWidth;
 		private float[] _memoryHeight;
-		private int[] GetColumnWidths() => ColumnDefinitions.Select(x => (int)x.Width.Value).ToArray();
-		private int[] GetRowHeights() => RowDefinitions.Select(x => (int)x.Height.Value).ToArray();
+		private int[] GetColumnWidths() => ColumnDefinitions.Select(x => (int)x.ActualWidth).ToArray();
+		private int[] GetRowHeights() => RowDefinitions.Select(x => (int)x.ActualHeight).ToArray();
 		protected override void OnPointerMoved(PointerEventArgs ev)
 		{
 			var e = ev.GetCurrentPoint(this).Position;
@@ -305,7 +305,7 @@ namespace Sledge.BspEditor.Controls
 					hval += rh[i];
 					var top = hval - Margin.Bottom;
 					var bottom = hval + Margin.Top;
-					if (e.X <= Margin.Left || e.X >= Width - Margin.Right || e.Y <= top || e.Y >= bottom) continue;
+					if (e.X <= Margin.Left || e.X >= Bounds.Width - Margin.Right || e.Y <= top || e.Y >= bottom) continue;
 					_inH = i;
 					break;
 				}
@@ -315,7 +315,7 @@ namespace Sledge.BspEditor.Controls
 					vval += cw[i];
 					var left = vval - Margin.Right;
 					var right = vval + Margin.Left;
-					if (e.Y <= Margin.Top || e.Y >= Height - Margin.Bottom || e.X <= left || e.X >= right) continue;
+					if (e.Y <= Margin.Top || e.Y >= Bounds.Height - Margin.Bottom || e.X <= left || e.X >= right) continue;
 					_inV = i;
 					break;
 				}
