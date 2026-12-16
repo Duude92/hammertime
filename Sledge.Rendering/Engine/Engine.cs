@@ -171,7 +171,7 @@ namespace Sledge.Rendering.Engine
 			_pipelines.SelectMany(x => x.Value).ToList().ForEach(x => x.Dispose());
 			_pipelines.Clear();
 
-			_renderTargets.ForEach(x => x.Dispose());
+			_renderTargets.ToList().ForEach(x => x.Dispose());
 			_renderTargets.Clear();
 
 			Device.Dispose();
@@ -269,6 +269,7 @@ namespace Sledge.Rendering.Engine
 
 				foreach (var rt in _renderTargets)
 				{
+					if (rt.Swapchain == null || rt.ViewportFramebuffer == null) continue;
 					rt.Update(frame);
 					rt.Overlay.Build(overlays);
 					if (rt.IsFocused || shouldRender || rt.ShouldRender(frame))

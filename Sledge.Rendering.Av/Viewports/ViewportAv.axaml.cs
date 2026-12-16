@@ -1,6 +1,5 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -22,6 +21,8 @@ public class ViewportAvHost : NativeControlHost
 
     private bool _resizeRequired;
     private bool _forceRender;
+    private bool _disposed;
+    private TopLevel _attachedTopLevel;
 
     public int ID { get; private set; }
     public Swapchain Swapchain { get; private set; }
@@ -32,8 +33,11 @@ public class ViewportAvHost : NativeControlHost
         set
         {
             _camera = value;
-            _camera.Width = (int)800;
-            _camera.Height = (int)600;
+            if (_camera != null)
+            {
+                _camera.Width = Width > 0 ? (int)Width : 800;
+                _camera.Height = Height > 0 ? (int)Height : 600;
+            }
         }
     }
 
@@ -64,42 +68,43 @@ public class ViewportAvHost : NativeControlHost
 
     public void InitViewport(GraphicsDevice graphics, GraphicsDeviceOptions options, TextureSampleCount sampleCount)
     {
-        if (Hwnd == IntPtr.Zero)
-        {
-            //TODO: Refactor this, as it doesn't creates hwnd before
-            Hwnd = ((IClassicDesktopStyleApplicationLifetime)Application.Current.ApplicationLifetime).MainWindow.TryGetPlatformHandle().Handle;
-        }
-
         _device = graphics;
         _options = options;
-        //_sampleCount = sampleCount;
-        //SetStyle(ControlStyles.Opaque, true);
-        //SetStyle(ControlStyles.UserPaint, true);
-        //SetStyle(ControlStyles.AllPaintingInWmPaint, true);
-        //DoubleBuffered = false;
-
-        var hWnd = Hwnd; // Will call CreateHandle internally
-        var hInstance = HInstance;
-
-        int w = 800;
-        int h = 600;
-
-        //int w = (int)Width, h = (int)Height;
-        //if (w <= 0) w = 1;
-        //if (h <= 0) h = 1;
-
+        _sampleCount = sampleCount;
         ID = _nextId++;
-        Swapchain?.Dispose();
-        var source = SwapchainSource.CreateWin32(hWnd, hInstance);
-        var desc = new SwapchainDescription(source, (uint)w, (uint)h, options.SwapchainDepthFormat, options.SyncToVerticalBlank);
-        Swapchain = graphics.ResourceFactory.CreateSwapchain(desc);
 
-        InitFramebuffer((uint)w, (uint)h, sampleCount);
+        // Initialize the offscreen framebuffer immediately so ViewportOverlay can inspect its OutputDescription.
+        InitFramebuffer(800, 600, sampleCount);
+
+        if (Hwnd != IntPtr.Zero)
+        {
+            CreateSwapchain();
+        }
     }
+
+    private void CreateSwapchain()
+    {
+        using (Sledge.Rendering.Engine.Engine.Instance?.Pause())
+        {
+            var w = (uint)Math.Max(1, Bounds.Width > 0 ? Bounds.Width : Width);
+            var h = (uint)Math.Max(1, Bounds.Height > 0 ? Bounds.Height : Height);
+            if (w > 10000 || h > 10000) { w = 800; h = 600; }
+
+            Swapchain?.Dispose();
+            var source = SwapchainSource.CreateWin32(Hwnd, HInstance);
+            var desc = new SwapchainDescription(source, w, h, _options.SwapchainDepthFormat, _options.SyncToVerticalBlank);
+            Swapchain = _device.ResourceFactory.CreateSwapchain(desc);
+
+            InitFramebuffer(w, h, _sampleCount);
+            _forceRender = true;
+        }
+    }
+
     public void InitFramebuffer(TextureSampleCount sampleCount)
     {
-
-        InitFramebuffer((uint)Width, (uint)Height, sampleCount);
+        var w = (uint)Math.Max(1, Width > 0 ? Width : Bounds.Width);
+        var h = (uint)Math.Max(1, Height > 0 ? Height : Bounds.Height);
+        InitFramebuffer(w, h, sampleCount);
     }
 
     private void InitFramebuffer(uint width, uint height, TextureSampleCount sampleCount)
@@ -155,7 +160,7 @@ public class ViewportAvHost : NativeControlHost
 
     public void Update(long frame)
     {
-        if (_resizeRequired)
+        if (_resizeRequired && Swapchain != null)
         {
             var w = (uint)Math.Max(1, Bounds.Width);
             var h = (uint)Math.Max(1, Bounds.Height);
@@ -186,8 +191,11 @@ public class ViewportAvHost : NativeControlHost
         Width = (float)base.Bounds.Width;
         Height = (float)base.Bounds.Height;
         _resizeRequired = true;
-        Camera.Width = (int)Bounds.Width;
-        Camera.Height = (int)Bounds.Height;
+        if (Camera != null)
+        {
+            Camera.Width = (int)Bounds.Width;
+            Camera.Height = (int)Bounds.Height;
+        }
     }
 
     public bool ShouldRender(long frame)
@@ -216,13 +224,32 @@ public class ViewportAvHost : NativeControlHost
 
     protected void Dispose(bool disposing)
     {
+        if (_disposed) return;
+        _disposed = true;
+
         if (disposing)
         {
-            //Overlay.Dispose();
-            Swapchain.Dispose();
-            _viewportResolvedTexture.Dispose();
-            ViewportFramebuffer.Dispose();
-            ViewportRenderTexture.Dispose();
+            this.SizeChanged -= OnResize;
+            if (_attachedTopLevel != null)
+            {
+                _attachedTopLevel.PointerMoved -= Top_PointerMoved;
+                _attachedTopLevel = null;
+            }
+
+            Overlay?.Dispose();
+            Swapchain?.Dispose();
+            ViewportRenderTexture?.Dispose();
+            ViewportFramebuffer?.Dispose();
+            _mainSceneColorTexture?.Dispose();
+            _mainSceneDepthTexture?.Dispose();
+            _viewportResolvedTexture?.Dispose();
+
+            Swapchain = null;
+            ViewportRenderTexture = null;
+            ViewportFramebuffer = null;
+            _mainSceneColorTexture = null;
+            _mainSceneDepthTexture = null;
+            _viewportResolvedTexture = null;
         }
     }
 
@@ -253,10 +280,25 @@ public class ViewportAvHost : NativeControlHost
             new IntPtr(childExStyle.ToInt64() | WsExTransparent));
 
         Hwnd = childHwnd;
-        InitViewport(_device, _options, TextureSampleCount.Count1);
+        if (_device != null)
+        {
+            CreateSwapchain();
+        }
 
         return handle;
     }
+
+    protected override void DestroyNativeControlCore(IPlatformHandle control)
+    {
+        using (Sledge.Rendering.Engine.Engine.Instance?.Pause())
+        {
+            Swapchain?.Dispose();
+            Swapchain = null;
+            Hwnd = IntPtr.Zero;
+        }
+        base.DestroyNativeControlCore(control);
+    }
+
     public ViewportAvHost()
     {
         this.SizeChanged += OnResize;
@@ -266,7 +308,16 @@ public class ViewportAvHost : NativeControlHost
             var top = e.Root as TopLevel;
             if (top != null)
             {
+                _attachedTopLevel = top;
                 top.PointerMoved += Top_PointerMoved;
+            }
+        };
+        this.DetachedFromLogicalTree += (s, e) =>
+        {
+            if (_attachedTopLevel != null)
+            {
+                _attachedTopLevel.PointerMoved -= Top_PointerMoved;
+                _attachedTopLevel = null;
             }
         };
     }
@@ -345,10 +396,14 @@ public partial class ViewportAv : UserControl, IAvaloniaViewport
     }
     public void CreateOverlay() => ViewportHost.Overlay = new ViewportOverlay(this);
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        if (_disposed) return;
+        _disposed = true;
+        Disposed?.Invoke(this, EventArgs.Empty);
         ViewportHost.Dispose();
-        this.Dispose();
     }
 
     public T GetControl<T>() where T : class => ViewportHost.Control is T ? ViewportHost.Control as T : null;
