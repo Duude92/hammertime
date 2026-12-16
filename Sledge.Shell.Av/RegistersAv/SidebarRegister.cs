@@ -88,7 +88,26 @@ namespace Sledge.Shell.Registers
 				sc.ContextChanged(context);
 			}
 
+			Shell.RightSidebarContainer.InvokeLater(UpdateSeparators);
+
 			return Task.CompletedTask;
+		}
+
+		private void UpdateSeparators()
+		{
+			var seenVisible = false;
+			foreach (var panel in Shell.RightSidebarContainer.Children.OfType<SidebarPanel>())
+			{
+				if (panel.IsVisible)
+				{
+					panel.ShowSeparator = seenVisible;
+					seenVisible = true;
+				}
+				else
+				{
+					panel.ShowSeparator = false;
+				}
+			}
 		}
 
 		// Settings provider

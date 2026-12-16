@@ -37,6 +37,12 @@
         <Setter Property="Background" Value="{DynamicResource ThemeForegroundBrush}"/>
       </Style>
     </Style>
+    <Style Selector="Separator.sidebar-separator">
+      <Setter Property="Background" Value="{DynamicResource ThemeBorderMidBrush}"/>
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Margin" Value="4,6,4,4"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
   </Window.Styles>
   <DockPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Name="MainDockPanel" Margin="10" >
 

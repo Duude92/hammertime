@@ -35,6 +35,13 @@ namespace Sledge.Shell.Controls
 			set { _header.Content = value; }
 		}
 
+		public bool ShowSeparator
+		{
+			get { return _separator.IsVisible; }
+			set { _separator.IsVisible = value; }
+		}
+
+		private readonly Separator _separator;
 		private readonly SidebarHeader _header;
 		private readonly Panel _panel;
 
@@ -44,12 +51,19 @@ namespace Sledge.Shell.Controls
 			//AutoSizeMode = AutoSizeMode.GrowAndShrink;
 
 			_hidden = false;
+			_separator = new Separator
+			{
+				IsVisible = false
+			};
+			_separator.Classes.Add("sidebar-separator");
+
 			_header = new SidebarHeader { Content = "This is a test", Expanded = !_hidden };//, Dock = DockStyle.Top};
 																							//_header.Click += HeaderClicked;
 			_header.PointerPressed += HeaderClicked;
 
 			_panel = new Panel();// {Dock = DockStyle.Top, AutoSize = true};
 			//Children.Add(_panel);
+			Children.Add(_separator);
 			Children.Add(_header);
 
 			//CreateHandle();
