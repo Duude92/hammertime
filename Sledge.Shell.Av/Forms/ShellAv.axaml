@@ -18,6 +18,31 @@
       <Setter Property="Padding" Value="5"/>
       <Setter Property="CornerRadius" Value="5,5,0,0"/>
     </Style>
+    <Style Selector="TabControl#DocumentTabs>TabItem">
+      <Setter Property="Padding" Value="6,3"/>
+    </Style>
+    <Style Selector="TabControl#DocumentTabs TabItem Button.tab-close-button">
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="MinWidth" Value="16"/>
+      <Setter Property="MinHeight" Value="16"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="TabControl#DocumentTabs TabItem Button.tab-close-button:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}"/>
+    </Style>
+    <Style Selector="TabControl#DocumentTabs TabItem Button.tab-close-button:pressed">
+      <Setter Property="Background" Value="{DynamicResource ThemeBorderMidBrush}"/>
+    </Style>
+    <Style Selector="TabControl#DocumentTabs TabItem Button.tab-close-button > Path">
+      <Setter Property="Stroke" Value="{DynamicResource ThemeForegroundBrush}"/>
+    </Style>
     <Style Selector="Menu>MenuItem">
       <!--<Setter Property="FontSize" Value="15"/>-->
     </Style>

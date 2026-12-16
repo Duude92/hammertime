@@ -1,15 +1,21 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Threading;
 using LogicAndTrick.Oy;
+using MsBox.Avalonia;
+using MsBox.Avalonia.Enums;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using Sledge.Common.Transport;
 using Sledge.Common;
+using Sledge.Shell.FileDialog;
 using Sledge.Shell.Registers;
 using System;
 using System.Collections.Generic;
@@ -21,6 +27,7 @@ using System.Threading.Tasks;
 using Sledge.Shell.Input;
 using Avalonia.Input;
 using Avalonia.Diagnostics;
+using Path = System.IO.Path;
 
 namespace Sledge.Shell.Forms
 {
@@ -42,7 +49,9 @@ namespace Sledge.Shell.Forms
         private AvaloniaKeyboardState _keyboardState => KeyboardState.Provider as AvaloniaKeyboardState;
         private event EventHandler _applicationExit;
 
-        public string Title { get; set; } = "Sledge Shell";
+        public new string Title { get; set; } = "Sledge Shell";
+
+        private bool _suppressTabChanged;
 
         public string UnsavedChanges { get; set; } = "Unsaved changes in file";
         public string SaveChangesToFile { get; set; } = "Save changes to {0}?";
@@ -146,13 +155,11 @@ namespace Sledge.Shell.Forms
         private void InitializeShell()
         {
             DocumentTabs.Items.Clear();
-
-
+            DocumentTabs.SelectionChanged += TabChanged;
 
             Oy.Subscribe<List<string>>("Shell:InstanceOpened", async a => await Dispatcher.UIThread.InvokeAsync(() => InstanceOpened(a)));
 
             Oy.Subscribe<IDocument>("Document:Opened", async d => await Dispatcher.UIThread.InvokeAsync(() => OpenDocument(d)));
-            Oy.Subscribe<IDocument>("Document:Closed", async d => await this.InvokeLaterAsync(() => CloseDocument(d)));
             Oy.Subscribe<IDocument>("Document:Closed", async d => await Dispatcher.UIThread.InvokeAsync(() => CloseDocument(d)));
             Oy.Subscribe<IDocument>("Document:Changed", async d => await Dispatcher.UIThread.InvokeAsync(() => DocumentChanged(d)));
             Oy.Subscribe<IDocument>("Document:Activated", async d => await Dispatcher.UIThread.InvokeAsync(() => DocumentActivated(d)));
@@ -275,8 +282,7 @@ namespace Sledge.Shell.Forms
             // Set up bootstrapping for shutdown
             Closing += DoClosing;
 
-
-            //Text = Title;
+            base.Title = Title;
         }
 
         private async Task PostLoad()
@@ -404,13 +410,35 @@ namespace Sledge.Shell.Forms
         {
             lock (_lock)
             {
-                var page = new TabItem
+                TabItem page = null;
+                var header = new DocumentTabHeader(document, () =>
                 {
-                    Header = new TextBlock { Text = document.Name },
+                    if (page != null) RequestClose(DocumentTabs, DocumentTabs.Items.IndexOf(page));
+                });
+
+                page = new TabItem
+                {
+                    Header = header,
                     Tag = document
                 };
-                DocumentTabs.Items.Add(page);
-                //page.ImageKey = document.HasUnsavedChanges ? "Dirty" : "Clean";
+                page.PointerPressed += (s, e) =>
+                {
+                    if (e.GetCurrentPoint(page).Properties.IsMiddleButtonPressed)
+                    {
+                        e.Handled = true;
+                        RequestClose(DocumentTabs, DocumentTabs.Items.IndexOf(page));
+                    }
+                };
+
+                _suppressTabChanged = true;
+                try
+                {
+                    DocumentTabs.Items.Add(page);
+                }
+                finally
+                {
+                    _suppressTabChanged = false;
+                }
             }
 
             return Task.CompletedTask;
@@ -425,14 +453,25 @@ namespace Sledge.Shell.Forms
             if (tab != null)
             {
                 var idx = DocumentTabs.Items.IndexOf(tab);
-                if (idx >= 0) DocumentTabs.SelectedIndex = idx;
+                if (idx >= 0 && DocumentTabs.SelectedIndex != idx)
+                {
+                    _suppressTabChanged = true;
+                    try
+                    {
+                        DocumentTabs.SelectedIndex = idx;
+                    }
+                    finally
+                    {
+                        _suppressTabChanged = false;
+                    }
+                }
             }
 
             // Update the window title & other things
             if (document == null || document is NoDocument)
             {
                 DocumentContainer.Children.Clear();
-                //Text = Title;
+                base.Title = Title;
             }
             else
             {
@@ -444,7 +483,7 @@ namespace Sledge.Shell.Forms
                     //DocumentContainer.Children[0].Dock = DockStyle.Fill;
                 }
 
-                Title = Title + @" - " + document.Name;
+                base.Title = Title + @" - " + document.Name;
             }
         }
 
@@ -454,7 +493,17 @@ namespace Sledge.Shell.Forms
         private Task CloseDocument(IDocument document)
         {
             var page = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(x => x.Tag == document);
-            if (page != null) DocumentTabs.Items.Remove(page);
+            if (page != null)
+            {
+                var wasSelected = ReferenceEquals(DocumentTabs.SelectedItem, page);
+                var index = DocumentTabs.Items.IndexOf(page);
+                DocumentTabs.Items.Remove(page);
+
+                if (wasSelected && DocumentTabs.Items.Count > 0 && DocumentTabs.SelectedIndex < 0)
+                {
+                    DocumentTabs.SelectedIndex = Math.Min(index, DocumentTabs.Items.Count - 1);
+                }
+            }
             return Task.CompletedTask;
         }
 
@@ -466,13 +515,19 @@ namespace Sledge.Shell.Forms
             var page = DocumentTabs.Items.OfType<TabItem>().FirstOrDefault(x => x.Tag == document);
             if (page != null && document != null)
             {
-                page.Header = document.Name;
-                //page.ImageKey = document.HasUnsavedChanges ? "Dirty" : "Clean";
+                if (page.Header is DocumentTabHeader header)
+                {
+                    header.Update(document);
+                }
+                else
+                {
+                    page.Header = document.Name;
+                }
             }
 
-            if (((TabItem)DocumentTabs.SelectedItem)?.Tag is IDocument sd)
+            if ((DocumentTabs.SelectedItem as TabItem)?.Tag is IDocument sd)
             {
-                Title = Title + @" - " + sd.Name;
+                base.Title = Title + @" - " + sd.Name;
             }
 
             return Task.CompletedTask;
@@ -484,24 +539,29 @@ namespace Sledge.Shell.Forms
         /// </summary>
         private async Task DocumentRequestClose(DocumentCloseMessage msg)
         {
-            //var doc = msg.Document;
-            //if (doc.HasUnsavedChanges)
-            //{
-            //	var r = MessageBox.Show(this, String.Format(SaveChangesToFile, doc.Name), UnsavedChanges, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-            //	if (r == DialogResult.Cancel)
-            //	{
-            //		msg.Cancel();
-            //		return;
-            //	}
+            var doc = msg.Document;
+            if (doc.HasUnsavedChanges)
+            {
+                var box = MessageBoxManager.GetMessageBoxStandard(
+                    UnsavedChanges,
+                    String.Format(SaveChangesToFile, doc.Name),
+                    ButtonEnum.YesNoCancel,
+                    MsBox.Avalonia.Enums.Icon.Question);
+                var r = await box.ShowWindowDialogAsync(this);
+                if (r == ButtonResult.Cancel || r == ButtonResult.None)
+                {
+                    msg.Cancel();
+                    return;
+                }
 
-            //	if (r == DialogResult.Yes)
-            //	{
-            //		if (!await SaveDocument(doc))
-            //		{
-            //			msg.Cancel();
-            //		}
-            //	}
-            //}
+                if (r == ButtonResult.Yes)
+                {
+                    if (!await SaveDocument(doc))
+                    {
+                        msg.Cancel();
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -517,11 +577,9 @@ namespace Sledge.Shell.Forms
                     .Select(x => x.Description + "|" + String.Join(";", x.Extensions.Select(ex => "*" + ex)))
                     .ToList();
 
-                //using (var sfd = new SaveFileDialog { Filter = String.Join("|", filter) })
-                //{
-                //	if (sfd.ShowDialog() != DialogResult.OK) return false;
-                //	filename = sfd.FileName;
-                //}
+                var sfd = new FileDialogAdapter(true) { Filter = String.Join("|", filter) };
+                if (await sfd.ShowDialogAsync() != DialogResult.OK) return false;
+                filename = sfd.FileName;
             }
 
             return await _documentRegister.Value.SaveDocument(doc, filename);
@@ -538,17 +596,75 @@ namespace Sledge.Shell.Forms
 
         // Form events
 
-        private void TabChanged(object sender, EventArgs e)
+        private void TabChanged(object sender, SelectionChangedEventArgs e)
         {
-            //_documentRegister.Value.ActivateDocument(DocumentTabs.SelectedTab?.Tag as IDocument);
+            if (_suppressTabChanged) return;
+            _documentRegister.Value.ActivateDocument((DocumentTabs.SelectedItem as TabItem)?.Tag as IDocument);
         }
 
         private void RequestClose(object sender, int index)
         {
-            //if (DocumentTabs.TabPages[index].Tag is IDocument doc)
-            //{
-            //	_documentRegister.Value.RequestCloseDocument(doc);
-            //}
+            if (index >= 0 && index < DocumentTabs.Items.Count && DocumentTabs.Items[index] is TabItem tab && tab.Tag is IDocument doc)
+            {
+                _documentRegister.Value.RequestCloseDocument(doc);
+            }
+        }
+
+        private sealed class DocumentTabHeader : StackPanel
+        {
+            private readonly Ellipse _dirtyIndicator;
+            private readonly TextBlock _titleText;
+
+            public DocumentTabHeader(IDocument document, Action onClose)
+            {
+                Orientation = Orientation.Horizontal;
+                Spacing = 6;
+                VerticalAlignment = VerticalAlignment.Center;
+
+                _dirtyIndicator = new Ellipse
+                {
+                    Width = 6,
+                    Height = 6,
+                    Fill = Brushes.OrangeRed,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    IsVisible = document.HasUnsavedChanges
+                };
+
+                _titleText = new TextBlock
+                {
+                    Text = document.Name,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+
+                var closeIcon = new Avalonia.Controls.Shapes.Path
+                {
+                    Data = Geometry.Parse("M 0,0 L 7,7 M 7,0 L 0,7"),
+                    StrokeThickness = 1.2,
+                    Width = 7,
+                    Height = 7
+                };
+
+                var closeButton = new Button
+                {
+                    Content = closeIcon
+                };
+                closeButton.Classes.Add("tab-close-button");
+                closeButton.Click += (s, e) =>
+                {
+                    e.Handled = true;
+                    onClose();
+                };
+
+                Children.Add(_dirtyIndicator);
+                Children.Add(_titleText);
+                Children.Add(closeButton);
+            }
+
+            public void Update(IDocument document)
+            {
+                _titleText.Text = document.Name;
+                _dirtyIndicator.IsVisible = document.HasUnsavedChanges;
+            }
         }
 
         // Settings
