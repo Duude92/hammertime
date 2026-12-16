@@ -57,7 +57,17 @@ namespace Sledge.BspEditor.Components
             }
 
             MapDocumentControls.Add(new CellReference(control, column, row));
-            Table.Children.Add(control.Control as Control, column, row);
+            var avControl = control.Control as Control;
+            Table.Children.Add(avControl, column, row);
+            if (avControl != null && Table.Configuration != null)
+            {
+                var rec = Table.Configuration.Rectangles.FirstOrDefault(r => r.X == column && r.Y == row);
+                if (!rec.IsEmpty)
+                {
+                    Grid.SetRowSpan(avControl, rec.Height);
+                    Grid.SetColumnSpan(avControl, rec.Width);
+                }
+            }
         }
         public void Dispose() => Dispose(true);
         protected void Dispose(bool disposing)

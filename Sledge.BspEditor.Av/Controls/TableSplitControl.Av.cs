@@ -42,6 +42,7 @@ namespace Sledge.BspEditor.Controls
                 //var total = vals.Aggregate(0f, (a, b) => a + b);
                 var vals = value.ToList();
                 var total = vals.Sum();
+                if (total <= 0) return;
                 for (var i = 0; i < vals.Count; i++)
                 {
                     if (i < RowDefinitions.Count)
@@ -75,6 +76,7 @@ namespace Sledge.BspEditor.Controls
                 //}
                 var vals = value.ToList();
                 var total = vals.Sum();
+                if (total <= 0) return;
                 for (var i = 0; i < vals.Count; i++)
                 {
                     if (i < ColumnDefinitions.Count)
