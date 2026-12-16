@@ -29,10 +29,10 @@ public partial class ViewportWindow : Window
 		MapDocumentContainer.Table.RowSizes = config.RowSizes;
 		MapDocumentContainer.Table.ColumnSizes = config.ColumnSizes;
 
+		WindowStartupLocation = WindowStartupLocation.Manual;
 		Position = new PixelPoint(config.Size.Location.X, config.Size.Location.Y);
-		Width = config.Size.Width;
-		Height = config.Size.Height;
-		//Size = config.Size.Size;
+		Width = config.Size.Width >= 400 ? config.Size.Width : 800;
+		Height = config.Size.Height >= 400 ? config.Size.Height : 600;
 		WindowState = config.Maximised ? WindowState.Maximized : WindowState.Normal;
 	}
 }

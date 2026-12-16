@@ -1,7 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Sledge.BspEditor.Components;
 
 namespace Sledge.BspEditor.Controls.Layout
@@ -25,8 +28,23 @@ namespace Sledge.BspEditor.Controls.Layout
         {
             if (_size.IsEmpty || _size.Width < 400 || _size.Height < 400)
             {
-                //_size = Screen.FromPoint(Point.Empty).Bounds;
+                _size = GetDefaultBounds();
             }
+        }
+
+        private static Rectangle GetDefaultBounds()
+        {
+            var screen = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+                ?.MainWindow?.Screens?.Primary;
+            if (screen != null)
+            {
+                var area = screen.WorkingArea;
+                var scale = screen.Scaling > 0 ? screen.Scaling : 1.0;
+                var w = Math.Max(400, (int)(area.Width / scale));
+                var h = Math.Max(400, (int)(area.Height / scale));
+                return new Rectangle(area.X, area.Y, w, h);
+            }
+            return new Rectangle(100, 100, 800, 600);
         }
 
         public bool Maximised { get; set; }
@@ -74,7 +92,7 @@ namespace Sledge.BspEditor.Controls.Layout
                 RowSizes = new List<float> {50, 50},
                 ColumnSizes = new List<float> {50, 50},
                 Maximised = false,
-                //Size = Screen.PrimaryScreen.Bounds
+                Size = GetDefaultBounds()
             };
         }
     }

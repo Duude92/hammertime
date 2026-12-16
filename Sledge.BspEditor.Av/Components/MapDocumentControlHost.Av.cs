@@ -138,7 +138,7 @@ namespace Sledge.BspEditor.Components
 				if (mdc == null) continue;
 
 				container.MapDocumentControls.Remove(mdc);
-				//mdc.Control.Control.Dispose();
+				mdc.Dispose();
 			}
 		}
 
@@ -190,7 +190,8 @@ namespace Sledge.BspEditor.Components
 			var window = (ViewportWindow)sender;
 			Windows.Remove(window);
 			window.Closed -= DestroyWindow;
-			//window.Dispose();
+			window.MapDocumentContainer.Dispose();
+			if (window.IsVisible) window.Close();
 		}
 
 		public void CreateNewWindow()

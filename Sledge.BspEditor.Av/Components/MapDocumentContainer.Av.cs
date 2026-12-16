@@ -62,7 +62,13 @@ namespace Sledge.BspEditor.Components
         public void Dispose() => Dispose(true);
         protected void Dispose(bool disposing)
         {
-            if (disposing) _subscriptions.ForEach(x => x.Dispose());
+            if (disposing)
+            {
+                _subscriptions.ForEach(x => x.Dispose());
+                _subscriptions.Clear();
+                MapDocumentControls.ForEach(x => x.Dispose());
+                MapDocumentControls.Clear();
+            }
         }
 
         public class CellReference : IDisposable
