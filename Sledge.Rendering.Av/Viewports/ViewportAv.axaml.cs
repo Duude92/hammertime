@@ -237,14 +237,20 @@ public class ViewportAvHost : NativeControlHost
     }
     protected override IPlatformHandle CreateNativeControlCore(IPlatformHandle parent)
     {
+        var parentHwnd = parent.Handle;
         var handle = base.CreateNativeControlCore(parent);
         var childHwnd = handle.Handle;
 
-        // Keep hit testing routed through Avalonia. Without this style the native host
-        // sits over the Avalonia control and pointer events never reach its visual tree.
-        var extendedStyle = GetWindowLongPtr(childHwnd, GwlExStyle);
+        // Keep hit testing routed through Avalonia. Avalonia's NativeControlHost parent
+        // HWND is WS_EX_LAYERED; setting WS_EX_TRANSPARENT on it (and on the child HWND)
+        // makes Win32 route all pointer and wheel events through to the Avalonia TopLevel.
+        var parentExStyle = GetWindowLongPtr(parentHwnd, GwlExStyle);
+        SetWindowLongPtr(parentHwnd, GwlExStyle,
+            new IntPtr(parentExStyle.ToInt64() | WsExTransparent));
+
+        var childExStyle = GetWindowLongPtr(childHwnd, GwlExStyle);
         SetWindowLongPtr(childHwnd, GwlExStyle,
-            new IntPtr(extendedStyle.ToInt64() | WsExTransparent));
+            new IntPtr(childExStyle.ToInt64() | WsExTransparent));
 
         Hwnd = childHwnd;
         InitViewport(_device, _options, TextureSampleCount.Count1);
@@ -303,6 +309,7 @@ public partial class ViewportAv : UserControl, IAvaloniaViewport
     public ViewportAv()
     {
         InitializeComponent();
+        this.Background = Brushes.Transparent;
         this.Focusable = true;
     }
 
