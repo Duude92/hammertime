@@ -13,6 +13,7 @@ using Sledge.Shell;
 using DrawingPoint = System.Drawing.Point;
 using DrawingRectangle = System.Drawing.Rectangle;
 using ShapeRectangle = Avalonia.Controls.Shapes.Rectangle;
+using AvGrid = Avalonia.Controls.Grid;
 
 namespace Sledge.BspEditor.Controls.Layout
 {
@@ -291,7 +292,7 @@ namespace Sledge.BspEditor.Controls.Layout
         private void PanelPointerPressed(object sender, PointerPressedEventArgs e)
         {
             if (!(sender is Border cell)) return;
-            _dragStart = new DrawingPoint(Grid.GetColumn(cell), Grid.GetRow(cell));
+            _dragStart = new DrawingPoint(AvGrid.GetColumn(cell), AvGrid.GetRow(cell));
             _isDragging = true;
             e.Pointer.Capture(cell);
             ColourPanels(_dragStart);
@@ -304,7 +305,7 @@ namespace Sledge.BspEditor.Controls.Layout
             var hit = FindCellAt(e.GetPosition(TableLayout));
             if (hit != null)
             {
-                ColourPanels(new DrawingPoint(Grid.GetColumn(hit), Grid.GetRow(hit)));
+                ColourPanels(new DrawingPoint(AvGrid.GetColumn(hit), AvGrid.GetRow(hit)));
             }
             else
             {
@@ -320,7 +321,7 @@ namespace Sledge.BspEditor.Controls.Layout
 
             var hit = FindCellAt(e.GetPosition(TableLayout));
             var endPoint = hit != null
-                ? new DrawingPoint(Grid.GetColumn(hit), Grid.GetRow(hit))
+                ? new DrawingPoint(AvGrid.GetColumn(hit), AvGrid.GetRow(hit))
                 : _dragStart;
 
             var minx = Math.Min(_dragStart.X, endPoint.X);
@@ -365,7 +366,7 @@ namespace Sledge.BspEditor.Controls.Layout
         private Border GetCellAt(int col, int row)
         {
             return TableLayout.Children.OfType<Border>()
-                .FirstOrDefault(c => Grid.GetColumn(c) == col && Grid.GetRow(c) == row);
+                .FirstOrDefault(c => AvGrid.GetColumn(c) == col && AvGrid.GetRow(c) == row);
         }
 
         private void UpdateTableLayout()
@@ -390,10 +391,10 @@ namespace Sledge.BspEditor.Controls.Layout
             foreach (var rec in SelectedConfiguration.Configuration.Rectangles)
             {
                 var panel = new Border { Background = Brushes.Black };
-                Grid.SetColumn(panel, rec.X);
-                Grid.SetRow(panel, rec.Y);
-                Grid.SetColumnSpan(panel, rec.Width);
-                Grid.SetRowSpan(panel, rec.Height);
+                AvGrid.SetColumn(panel, rec.X);
+                AvGrid.SetRow(panel, rec.Y);
+                AvGrid.SetColumnSpan(panel, rec.Width);
+                AvGrid.SetRowSpan(panel, rec.Height);
                 TableLayout.Children.Add(panel);
                 RegisterPanel(panel);
             }

@@ -64,8 +64,8 @@ namespace Sledge.BspEditor.Components
                 var rec = Table.Configuration.Rectangles.FirstOrDefault(r => r.X == column && r.Y == row);
                 if (!rec.IsEmpty)
                 {
-                    Grid.SetRowSpan(avControl, rec.Height);
-                    Grid.SetColumnSpan(avControl, rec.Width);
+                    Avalonia.Controls.Grid.SetRowSpan(avControl, rec.Height);
+                    Avalonia.Controls.Grid.SetColumnSpan(avControl, rec.Width);
                 }
             }
         }
