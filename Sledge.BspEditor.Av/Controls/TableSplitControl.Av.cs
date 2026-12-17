@@ -197,8 +197,11 @@ namespace Sledge.BspEditor.Controls
                 rsp = GetRowSpan(oldControl);
 
             Children.Remove(oldControl);
+            SetColumn(newControl, col);
+            SetRow(newControl, row);
             SetColumnSpan(newControl, csp);
             SetRowSpan(newControl, rsp);
+            Children.Add(newControl);
         }
 
         public void ResetViews()
@@ -345,6 +348,12 @@ namespace Sledge.BspEditor.Controls
         {
             if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && (_inV >= 0 || _inH >= 0))
             {
+                if (e.ClickCount == 2)
+                {
+                    ResetSplitterAtCursor();
+                    e.Handled = true;
+                    return;
+                }
                 _resizing = true;
                 e.Pointer.Capture(this);
                 e.Handled = true;
@@ -366,14 +375,14 @@ namespace Sledge.BspEditor.Controls
             _resizing = false;
             base.OnPointerCaptureLost(e);
         }
-        protected void OnMouseDoubleClick(PointerEventArgs e) // TODO: ??
+        private void ResetSplitterAtCursor()
         {
             if (_inH >= 0 && _inH < RowCount - 1)
             {
                 ForgetFocus();
                 SetHorizontalSplitPosition(_inH, (_inH + 1f) / RowCount * 100);
             }
-            if (_inV >= 0)
+            if (_inV >= 0 && _inV < ColumnCount - 1)
             {
                 ForgetFocus();
                 SetVerticalSplitPosition(_inV, (_inV + 1f) / ColumnCount * 100);
