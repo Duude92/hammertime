@@ -29,20 +29,20 @@
           <RadioButton Content="Show All" IsChecked="True" Name="TypeAll" Click="FiltersChanged"/>
           <RadioButton Content="Point Entities Only" Name="TypePoint" Click="FiltersChanged"/>
           <RadioButton Content="Brush Entities Only" Name="TypeBrush" Click="FiltersChanged"/>
-          <CheckBox Content="Include hidden objects" IsChecked="True" Name="IncludeHidden"/>
+          <CheckBox Content="Include hidden objects" IsChecked="True" Name="IncludeHidden" Click="FiltersChanged"/>
           <TextBlock Text="Filter by key/value:" Name="FilterByKeyValueLabel">
-            <CheckBox Content="Exact" Name="FilterKeyValueExact" Margin="10,0" HorizontalAlignment="Right"/>
+            <CheckBox Content="Exact" Name="FilterKeyValueExact" Margin="10,0" HorizontalAlignment="Right" Click="FiltersChanged"/>
           </TextBlock>
           <StackPanel Orientation="Horizontal">
-            <TextBox Name="FilterKey" Width="76" />
+            <TextBox Name="FilterKey" Width="76" TextChanged="FiltersChangedText"/>
             <TextBlock Text="=" Margin="10,0"/>
-            <TextBox Name="FilterValue" Width="76"/>
+            <TextBox Name="FilterValue" Width="76" TextChanged="FiltersChangedText"/>
           </StackPanel>
           <TextBlock Text="Filter by class:" Name="FilterByClassLabel">
             <!-- TODO: Fix alignment-->
-            <CheckBox Content="Exact" Name="FilterClassExact" Margin="35,0" HorizontalAlignment="Right"/>
+            <CheckBox Content="Exact" Name="FilterClassExact" Margin="35,0" HorizontalAlignment="Right" Click="FiltersChanged"/>
           </TextBlock>
-          <TextBox Name="FilterClass"/>
+          <TextBox Name="FilterClass" TextChanged="FiltersChangedText"/>
           <Button Content="Reset Filters" Name="ResetFiltersButton" Click="ResetFilters"/>
         </StackPanel>
       </HeaderedContentControl>

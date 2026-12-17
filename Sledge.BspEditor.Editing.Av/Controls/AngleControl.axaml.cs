@@ -89,6 +89,12 @@ namespace Sledge.BspEditor.Editing.Controls
             }
         }
 
+        public string LabelText
+        {
+            get => lblAngles.Content?.ToString();
+            set => lblAngles.Content = value;
+        }
+
         private bool _showTextBox;
         public bool ShowTextBox
         {
@@ -107,11 +113,11 @@ namespace Sledge.BspEditor.Editing.Controls
             set => lblAngle.IsVisible = value;
         }
 
-        public string LabelText
-        {
-            get => lblAngles.Content as string;
-            set => lblAngles.Content = value;
-        }
+        //public string LabelText
+        //{
+        //    get => lblAngles.Content as string;
+        //    set => lblAngles.Content = value;
+        //}
 
         public AngleControl()
         {

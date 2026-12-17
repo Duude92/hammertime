@@ -68,11 +68,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             set => this.InvokeLater(() => lblClass.Text = value);
         }
 
-        //public string AnglesLabel
-        //{
-        //    get => angAngles.LabelText;
-        //    set => this.InvokeLater(() => angAngles.LabelText = value);
-        //}
+        public string AnglesLabel
+        {
+            get => angAngles.LabelText;
+            set => this.InvokeLater(() => angAngles.LabelText = value);
+        }
 
         public string KeyValuesLabel
         {
@@ -80,17 +80,17 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             set => this.InvokeLater(() => lblKeyValues.Text = value);
         }
 
-        //public string PropertyNameLabel
-        //{
-        //    get => colPropertyName.Text;
-        //    set => this.InvokeLater(() => colPropertyName.Text = value);
-        //}
+        public string PropertyNameLabel
+        {
+            get => lstKeyValues.Columns[0].Header?.ToString();
+            set => this.InvokeLater(() => lstKeyValues.Columns[0].Header = value);
+        }
 
-        //public string PropertyValueLabel
-        //{
-        //    get => colPropertyValue.Text;
-        //    set => this.InvokeLater(() => colPropertyValue.Text = value);
-        //}
+        public string PropertyValueLabel
+        {
+            get => lstKeyValues.Columns[1].Header?.ToString();
+            set => this.InvokeLater(() => lstKeyValues.Columns[1].Header = value);
+        }
 
         public string HelpLabel
         {
@@ -147,11 +147,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
 
         /// <inheritdoc />
         public bool HasChanges => _tableValues.ClassChanged || _tableValues.Any(x => x.IsAdded || x.IsModified || x.IsRemoved);
-        
+
         // Used for designer
         public ClassInfoTab()
         {
-            InitializeComponent();    
+            InitializeComponent();
         }
 
         [ImportingConstructor]
@@ -174,7 +174,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             _tableValues = new ClassValues();
             _document = new WeakReference<MapDocument>(null);
         }
-        private void BtnCopy_Click(object sender, EventArgs e)
+        private void BtnCopy_Click(object? sender, RoutedEventArgs e)
         {
             StringBuilder sb = new StringBuilder();
             sb.Append($"classname:{_tableValues.NewClass?.Name ?? _tableValues.OriginalClass}|");
@@ -185,7 +185,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             }
             _clipboard.Value.Push(sb.ToString());
         }
-        private void BtnPaste_Click(object sender, EventArgs e)
+        private void BtnPaste_Click(object? sender, RoutedEventArgs e)
         {
             _document.TryGetTarget(out var mapDocument);
             var strings = _clipboard.Value.GetPastedText(mapDocument);
@@ -602,7 +602,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// <summary>
         /// User has toggled smart edit, update the table and the current value editor
         /// </summary>
-        private void SmartEditToggled(object sender, EventArgs e)
+        private void SmartEditToggled(object sender, RoutedEventArgs e)
         {
             RefreshTable();
             SelectedPropertyChanged(this, e);
@@ -611,7 +611,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
         /// <summary>
         /// User clicks the button to add a new key
         /// </summary>
-        private void AddKeyClicked(object sender, EventArgs e)
+        private void AddKeyClicked(object sender, RoutedEventArgs e)
         {
             // Add a new key with an automatically created name
             var key = "new";
@@ -626,16 +626,18 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
             _propertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HasChanges)));
 
             // Select the new key
-            //lstKeyValues.SelectedIndices.Clear();
-            //var sel = lstKeyValues.Items.OfType<ListViewItem>().FirstOrDefault(x => x.Tag == tv);
-            //var idx = lstKeyValues.Items.IndexOf(sel);
-            //if (idx >= 0) lstKeyValues.SelectedIndices.Add(idx);
+            var sel = (lstKeyValues.ItemsSource as IEnumerable<TableRow>)?.FirstOrDefault(x => x.Data == tv);
+            if (sel != null)
+            {
+                lstKeyValues.SelectedItem = sel;
+                lstKeyValues.ScrollIntoView(sel, null);
+            }
         }
 
         /// <summary>
         /// User clicks the button to remove the current key
         /// </summary>
-        private void DeleteKeyClicked(object sender, EventArgs e)
+        private void DeleteKeyClicked(object sender, RoutedEventArgs e)
         {
             var sel = lstKeyValues.SelectedItems.OfType<TableRow>().FirstOrDefault();
             var tv = sel?.Data;
@@ -824,6 +826,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.Tabs
                 OriginalValues = values.ToList();
                 IsAdded = IsRemoved = false;
             }
+        }
+
+        private void btnCopy_Click(object? sender, RoutedEventArgs e)
+        {
         }
     }
 }

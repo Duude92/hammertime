@@ -13,6 +13,7 @@ using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
+using Sledge.Shell;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -63,31 +64,28 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 
 	public void Translate(ITranslationStringProvider strings)
 	{
-		//TODO: This
-		return;
-		//if (Handle == null) CreateHandle();
-		var prefix = GetType().FullName;
-		//this.InvokeLater(() =>
-		//{
-		Title = strings.GetString(prefix, "Title");
-		//ClassNameHeader.Text = strings.GetString(prefix, "ClassHeader");
-		//EntityNameHeader.Text = strings.GetString(prefix, "NameHeader");
-		GoToButton.Content = strings.GetString(prefix, "GoTo");
-		DeleteButton.Content = strings.GetString(prefix, "Delete");
-		PropertiesButton.Content = strings.GetString(prefix, "Properties");
-		FollowSelection.Content = strings.GetString(prefix, "FollowSelection");
-		FilterGroup.Content = strings.GetString(prefix, "Filter");
-		TypeAll.Content = strings.GetString(prefix, "ShowAll");
-		TypePoint.Content = strings.GetString(prefix, "ShowPoint");
-		TypeBrush.Content = strings.GetString(prefix, "ShowBrush");
-		IncludeHidden.Content = strings.GetString(prefix, "IncludeHidden");
-		FilterByKeyValueLabel.Text = strings.GetString(prefix, "FilterByKeyValue");
-		FilterByClassLabel.Text = strings.GetString(prefix, "FilterByClass");
-		FilterClassExact.Content = strings.GetString(prefix, "Exact");
-		FilterKeyValueExact.Content = strings.GetString(prefix, "Exact");
-		ResetFiltersButton.Content = strings.GetString(prefix, "ResetFilters");
-		CloseButton.Content = strings.GetString(prefix, "Close");
-		//});
+		const string prefix = "Sledge.BspEditor.Editing.Components.EntityReportDialog";
+		this.InvokeLater(() =>
+		{
+			Title = strings.GetString(prefix, "Title");
+			EntityList.Columns[0].Header = strings.GetString(prefix, "ClassHeader");
+			EntityList.Columns[1].Header = strings.GetString(prefix, "NameHeader");
+			GoToButton.Content = strings.GetString(prefix, "GoTo");
+			DeleteButton.Content = strings.GetString(prefix, "Delete");
+			PropertiesButton.Content = strings.GetString(prefix, "Properties");
+			FollowSelection.Content = strings.GetString(prefix, "FollowSelection");
+			FilterGroup.Header = strings.GetString(prefix, "Filter");
+			TypeAll.Content = strings.GetString(prefix, "ShowAll");
+			TypePoint.Content = strings.GetString(prefix, "ShowPoint");
+			TypeBrush.Content = strings.GetString(prefix, "ShowBrush");
+			IncludeHidden.Content = strings.GetString(prefix, "IncludeHidden");
+			FilterByKeyValueLabel.Text = strings.GetString(prefix, "FilterByKeyValue");
+			FilterByClassLabel.Text = strings.GetString(prefix, "FilterByClass");
+			FilterClassExact.Content = strings.GetString(prefix, "Exact");
+			FilterKeyValueExact.Content = strings.GetString(prefix, "Exact");
+			ResetFiltersButton.Content = strings.GetString(prefix, "ResetFilters");
+			CloseButton.Content = strings.GetString(prefix, "Close");
+		});
 	}
 
 	protected override void OnClosing(WindowClosingEventArgs e)
@@ -109,14 +107,16 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 
 	public void SetVisible(IContext context, bool visible)
 	{
-		//this.InvokeLater(() =>
+		this.InvokeLater(() =>
 		{
 			if (visible)
 			{
-				Visible = true;
-				//FIXME: Parent is not Avalonia form
-				//if (!Visible) Show(_parent.Value);
-				Show();
+				if (!Visible)
+				{
+					Visible = true;
+					if (_parent?.Value != null) Show(_parent.Value);
+					else Show();
+				}
 				Subscribe();
 				ResetFilters(null, null);
 			}
@@ -126,8 +126,7 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 				Hide();
 				Unsubscribe();
 			}
-		}
-		//);
+		});
 	}
 
 	private void Subscribe()
@@ -155,13 +154,16 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 
 	public async Task SelectionChanged(MapDocument document)
 	{
-		if (!FollowSelection.IsChecked.Value) return;
+		this.InvokeLater(() =>
+		{
+			if (FollowSelection.IsChecked != true) return;
 
-		var doc = _context.Get<MapDocument>("ActiveDocument");
-		if (doc == null) return;
+			var doc = _context.Get<MapDocument>("ActiveDocument");
+			if (doc == null) return;
 
-		var selection = doc.Selection.OfType<Entity>();
-		SetSelected(selection);
+			var selection = doc.Selection.OfType<Entity>().ToList();
+			SetSelected(selection);
+		});
 	}
 
 	private async Task DocumentChanged(Change change)
@@ -183,53 +185,49 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 
 	private void SetSelected(IEnumerable<IMapObject> selection)
 	{
-		//this.InvokeLater(() =>
+		this.InvokeLater(() =>
 		{
 			if (selection == null) return;
-			var items = EntityList.ItemsSource.OfType<ListItem>().Where(x => selection.Contains(x.Entity));//.FirstOrDefault(x => x.Tag == selection);
-			if (!items.Any()) return;
+			var selectedSet = selection.ToHashSet();
+			var items = (EntityList.ItemsSource as IEnumerable<ListItem>)?.Where(x => selectedSet.Contains(x.Entity)).ToList();
+			if (items == null || items.Count == 0) return;
 
-			//EntityList.SelectedItems.Clear();
-			//foreach (var item in items)
-			//{
-			//		item.Selected = true;
-			//}
-			//EntityList.EnsureVisible(EntityList.Items.IndexOf(items.First()));
-		}
-		//);
+			EntityList.SelectedItems.Clear();
+			foreach (var item in items)
+			{
+				EntityList.SelectedItems.Add(item);
+			}
+			EntityList.ScrollIntoView(items[0], null);
+		});
 	}
-	private IEnumerable<ListItem> _items = new List<ListItem>();
+	private List<ListItem> _items = new List<ListItem>();
+
+	private void FiltersChangedText(object? sender, TextChangedEventArgs e)
+	{
+		FiltersChanged(sender, null);
+	}
 
 	private void FiltersChanged(object? sender, RoutedEventArgs e)
 	{
-		//this.InvokeLater(() =>
+		this.InvokeLater(() =>
 		{
-			//EntityList.BeginUpdate();
 			var selected = GetSelected().ToArray();
-			//EntityList.ListViewItemSorter = null;
-			//EntityList.Items.Clear();
 
 			var doc = _context.Get<MapDocument>("ActiveDocument");
 			if (doc != null)
 			{
-				_items = (doc.Map.Root
+				_items = doc.Map.Root
 					.Find(x => x is Entity)
 					.OfType<Entity>()
 					.Where(DoFilters)
-					.Select(GetListItem));
-					//.ToArray();
+					.Select(GetListItem)
+					.ToList();
 				EntityList.ItemsSource = _items;
-				//EntityList.Items.AddRange(items);
 
-				//EntityList.ListViewItemSorter = _sorter;
-				//EntityList.Sort();
 				SetSelected(selected);
-				totalEntityCount.Text = $"{_items.Count()}";
+				totalEntityCount.Text = $"{_items.Count}";
 			}
-
-			//EntityList.EndUpdate();
-		}
-		//);
+		});
 	}
 	private class ListItem
 	{
@@ -254,18 +252,18 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	{
 		var hasChildren = ent.Hierarchy.HasChildren;
 
-		if (hasChildren && TypePoint.IsChecked.Value) return false;
-		if (!hasChildren && TypeBrush.IsChecked.Value) return false;
-		if (!IncludeHidden.IsChecked.Value)
+		if (hasChildren && TypePoint.IsChecked == true) return false;
+		if (!hasChildren && TypeBrush.IsChecked == true) return false;
+		if (IncludeHidden.IsChecked != true)
 		{
 			if (ent.Data.OfType<IObjectVisibility>().Any(x => x.IsHidden)) return false;
 		}
 
-		var classFilter = FilterClass.Text.ToUpperInvariant();
-		var exactClass = FilterClassExact.IsChecked.Value;
-		var keyFilter = FilterKey.Text.ToUpperInvariant();
-		var valueFilter = FilterValue.Text.ToUpperInvariant();
-		var exactKeyValue = FilterKeyValueExact.IsChecked.Value;
+		var classFilter = (FilterClass.Text ?? "").ToUpperInvariant();
+		var exactClass = FilterClassExact.IsChecked == true;
+		var keyFilter = (FilterKey.Text ?? "").ToUpperInvariant();
+		var valueFilter = (FilterValue.Text ?? "").ToUpperInvariant();
+		var exactKeyValue = FilterKeyValueExact.IsChecked == true;
 
 		if (!String.IsNullOrWhiteSpace(classFilter))
 		{
@@ -333,8 +331,8 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 	}
 	private void GoToSelectedEntity(object? sender, RoutedEventArgs e)
 	{
-		var selected = GetSelected();
-		if (selected == null) return;
+		var selected = GetSelected().ToList();
+		if (selected.Count == 0) return;
 		SelectEntity(selected);
 		var bb = GetSelectionBoundingBox(selected);
 		Oy.Publish("MapDocument:Viewport:Focus2D", bb);
@@ -346,15 +344,15 @@ public partial class EntityReportDialog : Window, IDialog, IManualTranslate
 		var doc = _context.Get<MapDocument>("ActiveDocument");
 		if (doc == null) return;
 
-		var selected = GetSelected();
-		if (selected == null) return;
+		var selected = GetSelected().ToList();
+		if (selected.Count == 0) return;
 		MapDocumentOperation.Perform(doc, new Detatch(selected.First().Hierarchy.Parent.ID, selected.ToArray()));
 	}
 
 	private void OpenEntityProperties(object? sender, RoutedEventArgs e)
 	{
-		var selected = GetSelected();
-		if (selected == null) return;
+		var selected = GetSelected().ToList();
+		if (selected.Count == 0) return;
 		SelectEntity(selected).ContinueWith(_ => Oy.Publish("Command:Run", new CommandMessage("BspEditor:Map:Properties")));
 	}
 

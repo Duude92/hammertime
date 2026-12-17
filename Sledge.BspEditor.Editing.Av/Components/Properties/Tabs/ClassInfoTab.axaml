@@ -15,8 +15,8 @@
             </Grid>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
                 <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
-                <Button Content="Copy" Name="btnCopy"/>
-                <Button Content="Paste" Name="btnPaste"/>
+                <Button Content="Copy" Name="btnCopy" Click="BtnCopy_Click"/>
+                <Button Content="Paste" Name="btnPaste" Click="BtnPaste_Click"/>
             </StackPanel>
 
             <DataGrid Margin="4,3,4,3"
@@ -35,7 +35,7 @@
             <Grid ColumnDefinitions="*,auto,auto">
                 <angle:AngleControl Name="angAngles" Grid.Column="1" AngleChangedEvent="SetAngleValue"/>
                 <StackPanel Grid.Column="2">
-                    <ToggleButton Content="Smart Edit"  Name="btnSmartEdit"/>
+                    <ToggleButton Content="Smart Edit" IsChecked="True" IsCheckedChanged="SmartEditToggled" Name="btnSmartEdit"/>
                     <Button Content="Help" Name="btnHelp"/>
                 </StackPanel>
             </Grid>
@@ -50,8 +50,8 @@
             </Border>
         </StackPanel>
         <DockPanel Grid.Row="1">
-            <Button Content="Add" Name="btnAdd"/>
-            <Button Content="Delete" Name="btnDelete"/>
+            <Button Content="Add" Name="btnAdd" Click="AddKeyClicked"/>
+            <Button Content="Delete" Name="btnDelete" Click="DeleteKeyClicked"/>
         </DockPanel>
     </Grid>
 </UserControl>
