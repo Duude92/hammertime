@@ -7,17 +7,19 @@
         x:Class="Sledge.BspEditor.Tools.Texture.TextureBrowser"
         Title="Texture Browser">
     <Grid Margin="8" ColumnDefinitions="226,*" RowDefinitions="*,Auto,Auto">
-        <ListBox Name="TextureList"
-                 Grid.Column="0" Grid.Row="0"
-                 Margin="0,0,8,0"
-                 SelectionMode="Multiple"
-                 SelectionChanged="TextureSelectionChanged">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding}" Margin="4,2" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <TreeView Name="PackageTree"
+                  Grid.Column="0" Grid.Row="0"
+                  Margin="0,0,8,0"
+                  BorderBrush="Gray" BorderThickness="1"
+                  Background="White"
+                  SelectionMode="Single"
+                  SelectionChanged="SelectedPackageChanged">
+            <TreeView.ItemTemplate>
+                <TreeDataTemplate ItemsSource="{Binding Children}">
+                    <TextBlock Text="{Binding DisplayText}" />
+                </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
 
         <StackPanel Grid.Column="0" Grid.Row="1" Spacing="4" Margin="0,6,8,0">
             <TextBlock Name="FavouriteTexturesLabel" Text="Favourite Textures (drag and drop)" />
@@ -26,14 +28,55 @@
             <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="4" ColumnSpacing="4">
                 <Button Name="AddFavouriteFolderButton" Content="Add Folder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="AddFavouriteFolder" Grid.Column="0" Grid.Row="0" />
                 <Button Name="DeleteFavouriteFolderButton" Content="Delete Folder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="DeleteFavouriteFolder" Grid.Column="1" Grid.Row="0" />
-                <Button Name="RemoveSelection" Content="Remove Selection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RemoveSelection" Grid.Column="0" Grid.Row="1" />
-                <Button Name="RenameFolder" Content="Rename Folder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RenameFolder" Grid.Column="1" Grid.Row="1" />
+                <Button Name="RemoveSelectionButton" Content="Remove Selection" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RemoveSelection" Grid.Column="0" Grid.Row="1" />
+                <Button Name="RenameFolderButton" Content="Rename Folder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="RenameFolder" Grid.Column="1" Grid.Row="1" />
             </Grid>
         </StackPanel>
 
         <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="2"
-                BorderBrush="Gray" BorderThickness="1" Background="Black" Padding="6">
-            <Image Name="TexturePreview" Stretch="Uniform" />
+                BorderBrush="Gray" BorderThickness="1" Background="Black">
+            <ListBox Name="TextureGrid"
+                     Background="Black"
+                     SelectionMode="Multiple"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     SelectionChanged="TextureSelectionChanged"
+                     DoubleTapped="TextureGridDoubleTapped"
+                     KeyDown="TextureGridKeyDown">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="Padding" Value="3" />
+                        <Setter Property="Margin" Value="2" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="2" />
+                        <Setter Property="BorderBrush" Value="Transparent" />
+                    </Style>
+                    <Style Selector="ListBoxItem:selected">
+                        <Setter Property="Background" Value="#334477" />
+                        <Setter Property="BorderBrush" Value="#FF4444" />
+                    </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Width="{Binding TileWidth}" Spacing="2">
+                            <Border Width="{Binding ImageSize}" Height="{Binding ImageSize}" Background="#111111">
+                                <Image Source="{Binding Thumbnail}" Stretch="Uniform" />
+                            </Border>
+                            <TextBlock Text="{Binding Name}"
+                                       Foreground="White"
+                                       FontSize="11"
+                                       TextTrimming="CharacterEllipsis"
+                                       HorizontalAlignment="Center"
+                                       MaxWidth="{Binding ImageSize}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </Border>
 
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
@@ -48,7 +91,7 @@
             <CheckBox Name="UsedTexturesOnlyBox" Grid.Row="0" Grid.Column="2" Content="Used textures only" IsChecked="False" IsCheckedChanged="UsedTexturesOnlyChanged" VerticalAlignment="Center" />
             <TextBlock Name="TextureNameLabel" Grid.Row="0" Grid.Column="3" Text="Name" Margin="24,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <TextBlock Name="SortByLabel" Grid.Row="0" Grid.Column="4" Text="Sort By" HorizontalAlignment="Right" VerticalAlignment="Center" />
-            <ComboBox Name="SortOrderCombo" Grid.Row="0" Grid.Column="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+            <ComboBox Name="SortOrderCombo" Grid.Row="0" Grid.Column="5" HorizontalAlignment="Stretch" VerticalAlignment="Center" SelectionChanged="SortOrderComboIndexChanged" />
 
             <!-- Row 1 -->
             <TextBlock Name="SizeLabel" Grid.Row="1" Grid.Column="0" Text="Size" HorizontalAlignment="Right" VerticalAlignment="Center" />
