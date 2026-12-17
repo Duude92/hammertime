@@ -18,7 +18,7 @@ namespace Sledge.BspEditor.Rendering.Input
         public AvaloniaKeyboardEvent(KeyEventArgs e)
         {
 
-            KeyChar = e.KeySymbol?.First() ?? '\0';
+            KeyChar = e.KeySymbol?.FirstOrDefault() ?? '\0';
             Control = e.KeyModifiers.HasFlag(KeyModifiers.Control);
             Shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             Alt = e.KeyModifiers.HasFlag(KeyModifiers.Alt);
