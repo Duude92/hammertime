@@ -27,12 +27,17 @@ namespace Sledge.QuickForms.Items
 					MinHeight = 0,
 					MinWidth = 80,
 					FlowDirection = Avalonia.Media.FlowDirection.RightToLeft,
-
-					//FIXME: Avalonia does not have DialogResult property
-					//DialogResult = b.Item2
+					Tag = b.Item2,
 				};
 
-		        btn.Click += (s, e) => b.Item3();
+		        btn.Click += (s, e) =>
+		        {
+		            b.Item3?.Invoke();
+		            if (b.Item2 != DialogResult.None && TopLevel.GetTopLevel(this) is QuickForm form)
+		            {
+		                form.CloseWithResult(b.Item2);
+		            }
+		        };
 		        Controls.Add(btn);
 		    }
 		}

@@ -91,6 +91,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Sledge.Common\Sledge.Common.csproj" />
+    <ProjectReference Include="..\Sledge.QuickForms.Api\Sledge.QuickForms.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />

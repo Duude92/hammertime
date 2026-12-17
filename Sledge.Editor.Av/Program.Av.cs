@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading;
+using Sledge.QuickForms;
 using Sledge.Shell;
 using Avalonia;
 
@@ -25,6 +26,8 @@ namespace Sledge.Editor
 			forceDecimalCulture.NumberFormat.NumberNegativePattern = 1;
 
 			Thread.CurrentThread.CurrentCulture = forceDecimalCulture;
+
+			QuickFormFactory.Current = new QuickFormFactoryAdapter();
 
 			// We're finished ruining the culture, let's run the app now.
 			Startup.Run();

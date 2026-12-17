@@ -1,7 +1,8 @@
 using System;
-using System.Drawing;
-using Avalonia;
+using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 
 namespace Sledge.QuickForms.Items
 {
@@ -19,6 +20,7 @@ namespace Sledge.QuickForms.Items
 
         public QuickFormBrowse(string text, string browseText, string fileFilter)
         {
+            _filter = fileFilter;
             _label = new Label
             {
                 Content = text,
@@ -55,23 +57,46 @@ namespace Sledge.QuickForms.Items
         //    base.OnResize(eventargs);
         //}
 
-        private void ShowBrowseDialog()
+        private async void ShowBrowseDialog()
         {
-            (this.Parent as Window).StorageProvider.OpenFolderPickerAsync(new Avalonia.Platform.Storage.FolderPickerOpenOptions { SuggestedFileName = _textBox.Text}).ContinueWith(t =>
-            {
-                if (t.Result != null && t.Result.Count > 0)
-                {
-                    _textBox.Text = t.Result[0].Path.LocalPath;
-                }
-            }, System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel?.StorageProvider == null) return;
 
-			//using (var ofd = new OpenFileDialog {Filter = _filter, FileName = _textBox.Text})
-   //         {
-   //             if (ofd.ShowDialog() == DialogResult.OK)
-   //             {
-   //                 _textBox.Text = ofd.FileName;
-   //             }
-   //         }
+            var options = new FilePickerOpenOptions
+            {
+                AllowMultiple = false,
+                SuggestedFileName = _textBox.Text,
+                FileTypeFilter = ParseFileFilter(_filter),
+            };
+
+            var files = await topLevel.StorageProvider.OpenFilePickerAsync(options);
+            if (files != null && files.Count > 0)
+            {
+                _textBox.Text = files[0].Path.LocalPath;
+            }
+        }
+
+        private static IReadOnlyList<FilePickerFileType> ParseFileFilter(string filter)
+        {
+            if (string.IsNullOrWhiteSpace(filter)) return null;
+
+            var parts = filter.Split('|');
+            var result = new List<FilePickerFileType>();
+            for (var i = 0; i + 1 < parts.Length; i += 2)
+            {
+                var name = parts[i].Trim();
+                var patterns = parts[i + 1]
+                    .Split(';', StringSplitOptions.RemoveEmptyEntries)
+                    .Select(p => p.Trim())
+                    .Where(p => !string.IsNullOrEmpty(p))
+                    .ToList();
+                if (patterns.Count > 0)
+                {
+                    result.Add(new FilePickerFileType(name) { Patterns = patterns });
+                }
+            }
+
+            return result.Count > 0 ? result : null;
         }
     }
 }

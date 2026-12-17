@@ -18,6 +18,7 @@ public partial class QuickForm : Window, IDisposable
 	private readonly WrapPanel _flpLayout;
 	private readonly Panel _layoutSizerPanel;
 	private readonly List<QuickFormItem> _items;
+	private bool _closing;
 
 	public DialogResult DialogResult { get; private set; }
 	/// <summary>
@@ -81,29 +82,41 @@ public partial class QuickForm : Window, IDisposable
 		_layoutSizerPanel.Width = ClientSize.Width - 12;
 		base.OnResized(e);
 	}
+	internal void CloseWithResult(DialogResult result)
+	{
+		if (_closing) return;
+		_closing = true;
+		DialogResult = result;
+		Close(result);
+	}
+
 	protected override void OnKeyDown(KeyEventArgs e)
 	{
-		//if (UseShortcutKeys)
-		//{
-		//	Func<Button, bool> searchFunc = null;
-		//	if (e.KeyCode == Keys.Enter)
-		//	{
-		//		searchFunc = value => value.DialogResult == DialogResult.OK || value.DialogResult == DialogResult.Yes;
-		//	}
-		//	else if (e.KeyCode == Keys.Escape)
-		//	{
-		//		searchFunc = value => value.DialogResult == DialogResult.Cancel || value.DialogResult == DialogResult.No;
-		//	}
-		//	if (searchFunc != null)
-		//	{
-		//		var btn = ContentPanel.Children.OfType<Button>().FirstOrDefault(searchFunc);
-		//		if (btn == null)
-		//		{
-		//			btn = _flpLayout.Controls.OfType<QuickFormButtonSet>().FirstOrDefault()?.Controls.OfType<Button>().FirstOrDefault(searchFunc);
-		//		}
-		//		btn?.PerformClick();
-		//	}
-		//}
+		if (UseShortcutKeys)
+		{
+			Func<Button, bool> searchFunc = null;
+			if (e.Key == Key.Enter)
+			{
+				searchFunc = value => value.Tag is DialogResult dr && (dr == DialogResult.OK || dr == DialogResult.Yes);
+			}
+			else if (e.Key == Key.Escape)
+			{
+				searchFunc = value => value.Tag is DialogResult dr && (dr == DialogResult.Cancel || dr == DialogResult.No);
+			}
+			if (searchFunc != null)
+			{
+				var btn = _flpLayout.Children
+					.OfType<QuickFormButtonSet>()
+					.SelectMany(bs => bs.Controls.OfType<Button>())
+					.FirstOrDefault(searchFunc);
+				if (btn != null)
+				{
+					btn.RaiseEvent(new RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+					e.Handled = true;
+					return;
+				}
+			}
+		}
 		base.OnKeyDown(e);
 	}
 	public void SetClientSize(Size size)
@@ -117,7 +130,10 @@ public partial class QuickForm : Window, IDisposable
 		ClientSize = new Size(ClientSize.Width, ps.Height + 10);
 		Width = ClientSize.Width;
 		Height = ClientSize.Height;
-		var nonlabel = ContentPanel.Children.OfType<Control>().FirstOrDefault(x => !(x is Label));
+		var nonlabel = _items
+			.Where(x => !(x is QuickFormLabel))
+			.SelectMany(x => x.Controls.OfType<Control>())
+			.FirstOrDefault(x => !(x is Label) && x.Focusable);
 		nonlabel?.Focus();
 
 		_items.ForEach(item => item.OnResize(e));
@@ -253,15 +269,13 @@ public partial class QuickForm : Window, IDisposable
 		void OKAction()
 		{
 			ok?.Invoke(this);
-			DialogResult = DialogResult.OK;
-			Close(DialogResult);
+			CloseWithResult(DialogResult.OK);
 		}
 
 		void CancelAction()
 		{
 			cancel?.Invoke(this);
-			DialogResult = DialogResult.Cancel;
-			Close(DialogResult);
+			CloseWithResult(DialogResult.Cancel);
 		}
 	}
 

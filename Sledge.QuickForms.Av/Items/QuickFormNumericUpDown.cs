@@ -7,7 +7,7 @@ namespace Sledge.QuickForms.Items
     /// </summary>
     public class QuickFormNumericUpDown : QuickFormItem
     {
-        public override object Value => _numericUpDown.Value;
+        public override object Value => _numericUpDown.Value ?? 0m;
 
         private readonly Label _label;
         private readonly NumericUpDown _numericUpDown;
@@ -27,7 +27,7 @@ namespace Sledge.QuickForms.Items
             {
                 Maximum = max,
                 Minimum = min,
-                //DecimalPlaces = numDecimals,
+                FormatString = $"F{numDecimals}",
                 Name = Name,
                 //Anchor = AnchorStyles.Right,
                 Increment = (numDecimals > 0) ? (1m / (numDecimals * 10m)) : (1),

@@ -146,6 +146,7 @@
     <ProjectReference Include="..\HammerTime.GoldSource.Av\HammerTime.GoldSource.Av.csproj" />
     <ProjectReference Include="..\HammerTime.Source.Av\HammerTime.Source.Av.csproj" />
     <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+    <ProjectReference Include="..\Sledge.QuickForms.Av\Sledge.QuickForms.Av.csproj" />
     <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj" />
   </ItemGroup>
 </Project>
