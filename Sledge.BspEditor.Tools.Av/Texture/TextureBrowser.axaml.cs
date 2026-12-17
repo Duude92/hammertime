@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Sledge.BspEditor.Documents;
@@ -37,13 +38,21 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
     private readonly MapDocument _document;
     private readonly List<string> _textures = new();
     private readonly ConcurrentDictionary<string, Bitmap> _thumbnailCache = new(StringComparer.InvariantCultureIgnoreCase);
+    private readonly ConcurrentDictionary<string, byte> _loadingThumbnails = new(StringComparer.InvariantCultureIgnoreCase);
+    private readonly SemaphoreSlim _loadSemaphore = new(4, 4);
+    private readonly HashSet<string> _selectedNames = new(StringComparer.InvariantCultureIgnoreCase);
+    private List<TextureTile> _currentTiles = new();
+    private HashSet<string> _usedTextureNames;
     private TextureCollection _collection;
     private ITextureStreamSource _streamSource;
     private FavouriteTextureEnvironmentCollection _settingsManager;
     private CancellationTokenSource _loadCts;
+    private CancellationTokenSource _filterDebounceCts;
     private string _selectedTexture;
+    private string _lastSelectedTileName;
     private bool _updatingLists;
     private int _imageSize = 128;
+    private int _columnsPerRow = 5;
 
     public string SelectedTexture
     {
@@ -99,8 +108,10 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         _collection = await _document.Environment.GetTextureCollection();
         _textures.Clear();
         _textures.AddRange(_collection.GetBrowsableTextures());
+        _usedTextureNames = null;
         _streamSource?.Dispose();
         _streamSource = _collection.GetStreamSource();
+        _loadCts = new CancellationTokenSource();
 
         _updatingLists = true;
         try
@@ -154,24 +165,22 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     public void SetSelectedTextures(IEnumerable<string> items)
     {
-        var names = new HashSet<string>(items ?? Enumerable.Empty<string>(), StringComparer.InvariantCultureIgnoreCase);
-        TextureGrid.SelectedItems.Clear();
+        _selectedNames.Clear();
+        if (items != null)
+        {
+            foreach (var item in items) _selectedNames.Add(item);
+        }
+
         TextureTile firstMatch = null;
-        if (TextureGrid.ItemsSource is IEnumerable<TextureTile> tiles)
+        foreach (var tile in _currentTiles)
         {
-            foreach (var tile in tiles)
-            {
-                if (names.Contains(tile.Name))
-                {
-                    TextureGrid.SelectedItems.Add(tile);
-                    firstMatch ??= tile;
-                }
-            }
+            var isSelected = _selectedNames.Contains(tile.Name);
+            tile.IsSelected = isSelected;
+            if (isSelected && firstMatch == null) firstMatch = tile;
         }
-        if (firstMatch != null)
-        {
-            TextureGrid.ScrollIntoView(firstMatch);
-        }
+
+        if (firstMatch != null) ScrollToTile(firstMatch);
+        _ = UpdateHighlightedTextureDetails();
     }
 
     public void SetFilterText(string text)
@@ -184,8 +193,9 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         if (_collection == null) return;
 
         var selectedKey = (PackageTree.SelectedItem as PackageNode)?.Key ?? GetMemory<string>("SelectedPackage");
+        var textureSet = new HashSet<string>(_textures, StringComparer.InvariantCultureIgnoreCase);
         var packages = _collection.Packages
-            .Where(p => _textures.Any(p.HasTexture))
+            .Where(p => p.Textures.Any(textureSet.Contains))
             .OrderBy(x => x.ToString(), StringComparer.InvariantCultureIgnoreCase)
             .ToList();
 
@@ -220,10 +230,12 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
         if (UsedTexturesOnlyBox.IsChecked == true && _document != null)
         {
-            var used = new HashSet<string>(_document.Map.Root.FindAll()
-                .SelectMany(x => x.Data.OfType<ITextured>())
-                .Select(x => x.Texture.Name), StringComparer.InvariantCultureIgnoreCase);
-            source = source.Where(used.Contains);
+            _usedTextureNames ??= new HashSet<string>(
+                _document.Map.Root.FindAll()
+                    .SelectMany(x => x.Data.OfType<ITextured>())
+                    .Select(x => x.Texture.Name),
+                StringComparer.InvariantCultureIgnoreCase);
+            source = source.Where(_usedTextureNames.Contains);
         }
 
         var descending = SortDescendingCheckbox.IsChecked == true;
@@ -231,57 +243,107 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
             ? source.OrderByDescending(x => x, StringComparer.InvariantCultureIgnoreCase).ToList()
             : source.OrderBy(x => x, StringComparer.InvariantCultureIgnoreCase).ToList();
 
-        var tiles = results.Select(name =>
-        {
-            _thumbnailCache.TryGetValue(name, out var cached);
-            return new TextureTile(name, _imageSize, cached);
-        }).ToList();
-
-        TextureGrid.ItemsSource = tiles;
+        _selectedNames.Clear();
+        _lastSelectedTileName = null;
 
         var active = _document?.Map.Data.GetOne<ActiveTexture>()?.Name;
         if (!string.IsNullOrEmpty(active))
         {
-            var match = tiles.FirstOrDefault(x => x.Name.Equals(active, StringComparison.InvariantCultureIgnoreCase));
-            if (match != null)
-            {
-                TextureGrid.SelectedItems.Clear();
-                TextureGrid.SelectedItems.Add(match);
-                TextureGrid.ScrollIntoView(match);
-            }
+            _selectedNames.Add(active);
+        }
+
+        _currentTiles = results.Select(name =>
+        {
+            _thumbnailCache.TryGetValue(name, out var cached);
+            return new TextureTile(name, _imageSize, cached, _selectedNames.Contains(name));
+        }).ToList();
+
+        _columnsPerRow = CalculateColumnsPerRow();
+        RebuildRows();
+
+        if (!string.IsNullOrEmpty(active))
+        {
+            var match = _currentTiles.FirstOrDefault(x => x.Name.Equals(active, StringComparison.InvariantCultureIgnoreCase));
+            if (match != null) ScrollToTile(match);
         }
 
         await UpdateHighlightedTextureDetails();
-        StartLoadingThumbnails(tiles);
     }
 
-    private void StartLoadingThumbnails(List<TextureTile> tiles)
+    private int CalculateColumnsPerRow()
     {
-        _loadCts?.Cancel();
-        _loadCts?.Dispose();
-        var cts = new CancellationTokenSource();
-        _loadCts = cts;
-        var token = cts.Token;
+        var width = TextureGrid?.Bounds.Width ?? 0;
+        if (width <= 0) width = Math.Max(400, Width - 260);
+        var tileOuterWidth = _imageSize + 14; // image + padding + margin
+        return Math.Max(1, (int)((width - 20) / tileOuterWidth));
+    }
+
+    private void RebuildRows()
+    {
+        var cols = Math.Max(1, _columnsPerRow);
+        var rows = new List<TextureRow>((_currentTiles.Count + cols - 1) / cols);
+        for (var i = 0; i < _currentTiles.Count; i += cols)
+        {
+            var count = Math.Min(cols, _currentTiles.Count - i);
+            rows.Add(new TextureRow(_currentTiles.GetRange(i, count)));
+        }
+        TextureGrid.ItemsSource = rows;
+    }
+
+    private void ScrollToTile(TextureTile tile)
+    {
+        if (TextureGrid.ItemsSource is not List<TextureRow> rows) return;
+        var row = rows.FirstOrDefault(r => r.Tiles.Contains(tile));
+        if (row != null) TextureGrid.ScrollIntoView(row);
+    }
+
+    private void TextureGridSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_currentTiles.Count == 0) return;
+        var newCols = CalculateColumnsPerRow();
+        if (newCols == _columnsPerRow) return;
+        _columnsPerRow = newCols;
+        RebuildRows();
+    }
+
+    private void TextureTileAttachedToVisualTree(object sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (sender is Control { DataContext: TextureTile tile })
+        {
+            RequestThumbnail(tile);
+        }
+    }
+
+    private void RequestThumbnail(TextureTile tile)
+    {
+        if (tile == null || tile.Thumbnail != null || _streamSource == null) return;
+
+        if (_thumbnailCache.TryGetValue(tile.Name, out var cached))
+        {
+            tile.Thumbnail = cached;
+            return;
+        }
+
+        if (!_loadingThumbnails.TryAdd(tile.Name, 0)) return;
+
+        var token = _loadCts?.Token ?? CancellationToken.None;
         var streamSource = _streamSource;
         var size = _imageSize;
 
-        if (streamSource == null || tiles.Count == 0) return;
-
         _ = Task.Run(async () =>
         {
-            foreach (var tile in tiles)
+            try
             {
-                if (token.IsCancellationRequested) return;
-                if (tile.Thumbnail != null) continue;
-
-                if (_thumbnailCache.TryGetValue(tile.Name, out var cached))
-                {
-                    Dispatcher.UIThread.Post(() => tile.Thumbnail = cached);
-                    continue;
-                }
-
+                await _loadSemaphore.WaitAsync(token);
                 try
                 {
+                    if (token.IsCancellationRequested) return;
+                    if (_thumbnailCache.TryGetValue(tile.Name, out var existing))
+                    {
+                        Dispatcher.UIThread.Post(() => tile.Thumbnail = existing);
+                        return;
+                    }
+
                     var images = await streamSource.GetImage(tile.Name, size, size);
                     if (token.IsCancellationRequested)
                     {
@@ -290,47 +352,55 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
                     }
 
                     var first = images?.FirstOrDefault();
-                    if (first != null)
+                    Bitmap avBitmap = null;
+                    try
                     {
-                        Bitmap avBitmap = null;
-                        try
+                        if (first != null)
                         {
                             using var ms = new MemoryStream();
                             first.Save(ms, ImageFormat.Png);
                             ms.Position = 0;
                             avBitmap = new Bitmap(ms);
                         }
-                        finally
-                        {
-                            DisposeDrawingImages(images);
-                        }
-
-                        if (avBitmap != null)
-                        {
-                            if (_thumbnailCache.TryAdd(tile.Name, avBitmap))
-                            {
-                                var bmp = avBitmap;
-                                Dispatcher.UIThread.Post(() => tile.Thumbnail = bmp);
-                            }
-                            else
-                            {
-                                avBitmap.Dispose();
-                                if (_thumbnailCache.TryGetValue(tile.Name, out var existing))
-                                {
-                                    Dispatcher.UIThread.Post(() => tile.Thumbnail = existing);
-                                }
-                            }
-                        }
                     }
-                    else
+                    finally
                     {
                         DisposeDrawingImages(images);
                     }
+
+                    if (avBitmap != null)
+                    {
+                        if (_thumbnailCache.TryAdd(tile.Name, avBitmap))
+                        {
+                            var bmp = avBitmap;
+                            Dispatcher.UIThread.Post(() => tile.Thumbnail = bmp);
+                        }
+                        else
+                        {
+                            avBitmap.Dispose();
+                            if (_thumbnailCache.TryGetValue(tile.Name, out var prev))
+                            {
+                                Dispatcher.UIThread.Post(() => tile.Thumbnail = prev);
+                            }
+                        }
+                    }
                 }
-                catch
+                finally
                 {
-                    // Ignore individual texture decode failures
+                    _loadSemaphore.Release();
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                // Cancelled on close or size change
+            }
+            catch
+            {
+                // Ignore individual texture decode failures
+            }
+            finally
+            {
+                _loadingThumbnails.TryRemove(tile.Name, out _);
             }
         }, token);
     }
@@ -365,7 +435,7 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private async Task UpdateHighlightedTextureDetails()
     {
-        var selected = GetHighlightedTextures().ToList();
+        var selected = _selectedNames.ToList();
         TextureNameLabel.Text = string.Empty;
         TextureSizeLabel.Text = string.Empty;
 
@@ -375,7 +445,7 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
             _selectedTexture = name;
             TextureNameLabel.Text = name;
             var item = await _collection.GetTextureItem(name);
-            if (item != null)
+            if (item != null && _selectedNames.Count == 1 && _selectedNames.Contains(name))
             {
                 TextureNameLabel.Text = string.IsNullOrWhiteSpace(item.WadName) ? item.Name : $"{item.WadName}/{item.Name}";
                 TextureSizeLabel.Text = $"{item.Width} x {item.Height}";
@@ -387,13 +457,6 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
             TextureNameLabel.Text = $"{selected.Count} textures selected";
             TextureSizeLabel.Text = string.Empty;
         }
-    }
-
-    private IEnumerable<string> GetHighlightedTextures()
-    {
-        return TextureGrid.SelectedItems
-            .OfType<TextureTile>()
-            .Select(x => x.Name);
     }
 
     private int ParseSelectedImageSize()
@@ -466,7 +529,27 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
     {
         if (_updatingLists) return;
         SetMemory("Filter", FilterTextbox.Text);
-        _ = UpdateTextureList();
+
+        _filterDebounceCts?.Cancel();
+        _filterDebounceCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _filterDebounceCts = cts;
+        var token = cts.Token;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(80, token);
+                if (!token.IsCancellationRequested)
+                {
+                    await Dispatcher.UIThread.InvokeAsync(UpdateTextureList);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }, token);
     }
 
     private void UsedTexturesOnlyChanged(object sender, RoutedEventArgs e)
@@ -496,17 +579,68 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         if (newSize == _imageSize) return;
         _imageSize = newSize;
         ClearThumbnailCache();
+        _loadCts = new CancellationTokenSource();
         _ = UpdateTextureList();
     }
 
-    private void TextureSelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void TextureTilePointerPressed(object sender, PointerPressedEventArgs e)
     {
+        if (sender is not Control { DataContext: TextureTile tile }) return;
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+
+        TextureGrid.Focus();
+        var modifiers = e.KeyModifiers;
+        var ctrl = modifiers.HasFlag(KeyModifiers.Control);
+        var shift = modifiers.HasFlag(KeyModifiers.Shift);
+
+        if (ctrl)
+        {
+            if (_selectedNames.Contains(tile.Name))
+            {
+                _selectedNames.Remove(tile.Name);
+                tile.IsSelected = false;
+                _lastSelectedTileName = null;
+            }
+            else
+            {
+                _selectedNames.Add(tile.Name);
+                tile.IsSelected = true;
+                _lastSelectedTileName = tile.Name;
+            }
+        }
+        else if (shift && _lastSelectedTileName != null)
+        {
+            var prevIndex = _currentTiles.FindIndex(x => x.Name.Equals(_lastSelectedTileName, StringComparison.InvariantCultureIgnoreCase));
+            var currIndex = _currentTiles.IndexOf(tile);
+            if (prevIndex >= 0 && currIndex >= 0)
+            {
+                var start = Math.Min(prevIndex, currIndex);
+                var end = Math.Max(prevIndex, currIndex);
+                for (var i = start; i <= end; i++)
+                {
+                    _selectedNames.Add(_currentTiles[i].Name);
+                    _currentTiles[i].IsSelected = true;
+                }
+            }
+        }
+        else
+        {
+            foreach (var t in _currentTiles)
+            {
+                if (t.IsSelected && !ReferenceEquals(t, tile)) t.IsSelected = false;
+            }
+            _selectedNames.Clear();
+            _selectedNames.Add(tile.Name);
+            tile.IsSelected = true;
+            _lastSelectedTileName = tile.Name;
+        }
+
         _ = UpdateHighlightedTextureDetails();
     }
 
-    private void TextureGridDoubleTapped(object sender, TappedEventArgs e)
+    private void TextureTileDoubleTapped(object sender, TappedEventArgs e)
     {
-        if (TextureGrid.SelectedItem is TextureTile tile)
+        if (sender is Control { DataContext: TextureTile tile })
         {
             _selectedTexture = tile.Name;
             Close(DialogResult.OK);
@@ -515,9 +649,9 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private void TextureGridKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Enter && TextureGrid.SelectedItem is TextureTile tile)
+        if (e.Key == Key.Enter && _selectedNames.Count > 0)
         {
-            _selectedTexture = tile.Name;
+            _selectedTexture = _selectedNames.First();
             e.Handled = true;
             Close(DialogResult.OK);
         }
@@ -530,10 +664,9 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private void SelectInMap(object sender, RoutedEventArgs e)
     {
-        var textures = new HashSet<string>(GetHighlightedTextures(), StringComparer.InvariantCultureIgnoreCase);
-        if (textures.Count == 0) return;
+        if (_selectedNames.Count == 0) return;
 
-        var selectedObjects = _document.Map.Root.Find(x => x.Data.OfType<ITextured>().Any(t => textures.Contains(t.Texture.Name))).ToList();
+        var selectedObjects = _document.Map.Root.Find(x => x.Data.OfType<ITextured>().Any(t => _selectedNames.Contains(t.Texture.Name))).ToList();
         var deselectedObjects = _document.Selection.Except(selectedObjects).ToList();
         MapDocumentOperation.Perform(_document, new Transaction(new Select(selectedObjects), new Deselect(deselectedObjects)));
         Close(DialogResult.None);
@@ -575,9 +708,7 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private void RemoveSelection(object sender, RoutedEventArgs e)
     {
-        if (_settingsManager == null) return;
-        var selection = new HashSet<string>(GetHighlightedTextures(), StringComparer.InvariantCultureIgnoreCase);
-        if (selection.Count == 0) return;
+        if (_settingsManager == null || _selectedNames.Count == 0) return;
 
         var selectedFolder = (FavouriteCombo.SelectedItem as FolderChoice)?.Folder;
         var nodes = new List<FavouriteTextureFolder>();
@@ -586,7 +717,7 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
         foreach (var node in nodes)
         {
-            node.Items.RemoveAll(selection.Contains);
+            node.Items.RemoveAll(_selectedNames.Contains);
         }
 
         PopulateFavourites(selectedFolder);
@@ -659,6 +790,9 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
     private void ClearThumbnailCache()
     {
         _loadCts?.Cancel();
+        _loadCts?.Dispose();
+        _loadCts = null;
+        _loadingThumbnails.Clear();
         foreach (var kv in _thumbnailCache)
         {
             kv.Value?.Dispose();
@@ -668,12 +802,13 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private void DisposeResources()
     {
-        _loadCts?.Cancel();
-        _loadCts?.Dispose();
-        _loadCts = null;
+        _filterDebounceCts?.Cancel();
+        _filterDebounceCts?.Dispose();
+        _filterDebounceCts = null;
         ClearThumbnailCache();
         _streamSource?.Dispose();
         _streamSource = null;
+        _loadSemaphore.Dispose();
     }
 
     private static readonly Dictionary<string, Memory> _memory = new();
@@ -708,13 +843,27 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         public override string ToString() => Name;
     }
 
+    private sealed class TextureRow
+    {
+        public List<TextureTile> Tiles { get; }
+        public TextureRow(List<TextureTile> tiles) => Tiles = tiles;
+    }
+
     private sealed class TextureTile : INotifyPropertyChanged
     {
+        private static readonly IBrush NormalBorderBrush = Brushes.Gray;
+        private static readonly IBrush SelectedBorderBrush = Brushes.Red;
+        private static readonly IBrush NormalBackground = Brushes.Transparent;
+        private static readonly IBrush SelectedBackground = new SolidColorBrush(Color.FromArgb(64, 255, 64, 64));
+        private static readonly Thickness NormalThickness = new(1);
+        private static readonly Thickness SelectedThickness = new(2);
+
         private Bitmap _thumbnail;
+        private bool _isSelected;
 
         public string Name { get; }
         public int ImageSize { get; }
-        public int TileWidth => ImageSize + 8;
+        public int TileWidth => ImageSize + 10;
 
         public Bitmap Thumbnail
         {
@@ -727,11 +876,30 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
             }
         }
 
-        public TextureTile(string name, int imageSize, Bitmap thumbnail)
+        public bool IsSelected
+        {
+            get => _isSelected;
+            set
+            {
+                if (_isSelected == value) return;
+                _isSelected = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(TileBorderBrush));
+                OnPropertyChanged(nameof(TileBackground));
+                OnPropertyChanged(nameof(TileBorderThickness));
+            }
+        }
+
+        public IBrush TileBorderBrush => _isSelected ? SelectedBorderBrush : NormalBorderBrush;
+        public IBrush TileBackground => _isSelected ? SelectedBackground : NormalBackground;
+        public Thickness TileBorderThickness => _isSelected ? SelectedThickness : NormalThickness;
+
+        public TextureTile(string name, int imageSize, Bitmap thumbnail, bool isSelected)
         {
             Name = name;
             ImageSize = imageSize;
             _thumbnail = thumbnail;
+            _isSelected = isSelected;
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

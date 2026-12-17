@@ -14,6 +14,11 @@
                   Background="White"
                   SelectionMode="Single"
                   SelectionChanged="SelectedPackageChanged">
+            <TreeView.Styles>
+                <Style Selector="TreeViewItem">
+                    <Setter Property="IsExpanded" Value="True" />
+                </Style>
+            </TreeView.Styles>
             <TreeView.ItemTemplate>
                 <TreeDataTemplate ItemsSource="{Binding Children}">
                     <TextBlock Text="{Binding DisplayText}" />
@@ -37,43 +42,61 @@
                 BorderBrush="Gray" BorderThickness="1" Background="Black">
             <ListBox Name="TextureGrid"
                      Background="Black"
-                     SelectionMode="Multiple"
+                     SelectionMode="Single"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      ScrollViewer.VerticalScrollBarVisibility="Auto"
-                     SelectionChanged="TextureSelectionChanged"
-                     DoubleTapped="TextureGridDoubleTapped"
+                     SizeChanged="TextureGridSizeChanged"
                      KeyDown="TextureGridKeyDown">
-                <ListBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel Orientation="Horizontal" />
-                    </ItemsPanelTemplate>
-                </ListBox.ItemsPanel>
                 <ListBox.Styles>
                     <Style Selector="ListBoxItem">
-                        <Setter Property="Padding" Value="3" />
-                        <Setter Property="Margin" Value="2" />
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
                         <Setter Property="Background" Value="Transparent" />
-                        <Setter Property="BorderThickness" Value="2" />
-                        <Setter Property="BorderBrush" Value="Transparent" />
                     </Style>
-                    <Style Selector="ListBoxItem:selected">
-                        <Setter Property="Background" Value="#334477" />
-                        <Setter Property="BorderBrush" Value="#FF4444" />
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+                    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
                     </Style>
                 </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <StackPanel Width="{Binding TileWidth}" Spacing="2">
-                            <Border Width="{Binding ImageSize}" Height="{Binding ImageSize}" Background="#111111">
-                                <Image Source="{Binding Thumbnail}" Stretch="Uniform" />
-                            </Border>
-                            <TextBlock Text="{Binding Name}"
-                                       Foreground="White"
-                                       FontSize="11"
-                                       TextTrimming="CharacterEllipsis"
-                                       HorizontalAlignment="Center"
-                                       MaxWidth="{Binding ImageSize}" />
-                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Tiles}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="{Binding TileWidth}"
+                                            Margin="2"
+                                            Padding="3"
+                                            Background="{Binding TileBackground}"
+                                            BorderBrush="{Binding TileBorderBrush}"
+                                            BorderThickness="{Binding TileBorderThickness}"
+                                            PointerPressed="TextureTilePointerPressed"
+                                            DoubleTapped="TextureTileDoubleTapped"
+                                            AttachedToVisualTree="TextureTileAttachedToVisualTree">
+                                        <StackPanel Spacing="2">
+                                            <Border Width="{Binding ImageSize}" Height="{Binding ImageSize}" Background="#111111">
+                                                <Image Source="{Binding Thumbnail}"
+                                                       Stretch="Uniform"
+                                                       StretchDirection="DownOnly"
+                                                       RenderOptions.BitmapInterpolationMode="LowQuality" />
+                                            </Border>
+                                            <TextBlock Text="{Binding Name}"
+                                                       Foreground="White"
+                                                       FontSize="11"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       HorizontalAlignment="Center"
+                                                       MaxWidth="{Binding ImageSize}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
