@@ -64,6 +64,5 @@ public partial class EnumEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

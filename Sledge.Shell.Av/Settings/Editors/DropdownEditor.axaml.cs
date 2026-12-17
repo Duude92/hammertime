@@ -61,7 +61,6 @@ public partial class DropdownEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 
 	private class DropdownValue

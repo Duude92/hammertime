@@ -9,6 +9,9 @@
 			<Setter Property="Height" Value="25"/>
 			<Setter Property="Padding" Value="0"/>
 		</Style>
+		<Style Selector="TextBox">
+			<Setter Property="Cursor" Value="Ibeam"/>
+		</Style>
 		<Style Selector="HeaderedContentControl">
 			<Setter Property="Template">
 				<ControlTemplate>

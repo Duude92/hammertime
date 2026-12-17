@@ -63,6 +63,5 @@ public partial class FileAssociationsEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

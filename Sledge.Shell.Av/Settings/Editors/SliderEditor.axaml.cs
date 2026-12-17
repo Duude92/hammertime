@@ -99,6 +99,5 @@ public partial class SliderEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

@@ -32,6 +32,5 @@ public partial class BooleanEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

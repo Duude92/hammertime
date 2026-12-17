@@ -57,6 +57,5 @@ public partial class LanguageSelectionEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

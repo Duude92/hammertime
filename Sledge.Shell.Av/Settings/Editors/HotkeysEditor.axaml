@@ -64,9 +64,9 @@
 							 Height="23"
 							 Padding="0"
 							 Margin="4,0,10,0"
+							 IsReadOnly="True"
 							 VerticalContentAlignment="Center"
-							 HorizontalContentAlignment="Left"
-							 KeyDown="HotkeyCombinationKeyDown"/>
+							 HorizontalContentAlignment="Left"/>
 					<Button
 						Width="80" Height="27"
 						Content="Set"

@@ -45,7 +45,9 @@ public partial class ColorEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
+		ColorPanel.ColorChanged -= PickColor;
+		HexBox.LostFocus -= HexUnfocused;
+		HexBox.TextChanged -= UpdateHex;
 	}
 
 	private void PickColor(object sender, EventArgs e)

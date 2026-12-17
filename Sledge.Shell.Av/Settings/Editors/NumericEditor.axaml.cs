@@ -60,6 +60,5 @@ public partial class NumericEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }

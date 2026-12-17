@@ -42,6 +42,7 @@ public partial class HotkeysEditor : UserControl, ISettingEditor
 		InitializeComponent();
 		//Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
 		DataContext = this;
+		HotkeyCombination.AddHandler(InputElement.KeyDownEvent, HotkeyCombinationKeyDown, RoutingStrategies.Tunnel);
 	}
 
 	private void UpdateHotkeyList()
@@ -70,7 +71,6 @@ public partial class HotkeysEditor : UserControl, ISettingEditor
 
 		if (idx >= 0 && idx < Items.Count)
 			HotkeyList.SelectedIndex = idx;
-		HotkeyList.SelectedIndex = idx;
 
 		idx = HotkeyActionList.SelectedIndex;
 		HotkeyActionList.Items.Clear();
@@ -217,7 +217,7 @@ public partial class HotkeysEditor : UserControl, ISettingEditor
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
+		HotkeyCombination.RemoveHandler(InputElement.KeyDownEvent, HotkeyCombinationKeyDown);
 	}
 	public class HotKeyListItem 
 	{

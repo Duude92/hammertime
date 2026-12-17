@@ -30,7 +30,6 @@ namespace Sledge.Shell.Settings.Editors
 
 		public void Dispose()
 		{
-			throw new NotImplementedException();
 		}
 	}
 }
