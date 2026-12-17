@@ -44,7 +44,10 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         get => _selectedTexture;
         set => _selectedTexture = value;
     }
-
+    public TextureBrowser()
+    {
+        InitializeComponent();
+    }
     public TextureBrowser(MapDocument document)
     {
         _document = document ?? throw new ArgumentNullException(nameof(document));
@@ -427,5 +430,13 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
         }
         public void StoreValues(ISettingsStore store) => store.Set("FavouriteFolders", FavouriteTextureFolders);
         internal static SettingsManager GetInstance() => _instance;
+    }
+
+    private void RemoveSelection(object? sender, RoutedEventArgs e)
+    {
+    }
+
+    private void RenameFolder(object? sender, RoutedEventArgs e)
+    {
     }
 }
