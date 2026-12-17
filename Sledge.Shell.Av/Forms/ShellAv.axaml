@@ -46,7 +46,7 @@
     <Style Selector="Menu>MenuItem">
       <!--<Setter Property="FontSize" Value="15"/>-->
     </Style>
-    <Style Selector="StackPanel">
+    <Style Selector="StackPanel.tool_panel">
       <Style Selector="^>Button.checked">
         <Setter Property="Background" Value="{DynamicResource ThemeBorderLowBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderMidBrush}"/>
