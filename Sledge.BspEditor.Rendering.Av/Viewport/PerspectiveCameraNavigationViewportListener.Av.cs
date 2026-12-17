@@ -392,7 +392,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 if (!CursorVisible)
                 {
                     CursorClip = Rectangle.Empty;
-                    e.Sender.GetControl<Control>().Cursor = new Cursor(StandardCursorType.None);
+                    ClipCursor(IntPtr.Zero);
+                    e.Sender.GetControl<Control>().Cursor = Cursor.Default;
                     SetCapture(false);
                     viewport.ReleaseInputLock(this);
                 }
@@ -406,14 +407,14 @@ namespace Sledge.BspEditor.Rendering.Viewport
             // If we're freelooking, consume any hotKey using WASD/QE and ctrl or shift
             if (FreeLook)
             {
-                var k = (Key)key;
+                var k = (EditorKeys)key;
                 if (
-                    k.HasFlag(Key.W) || k.HasFlag(Key.A) ||
-                    k.HasFlag(Key.S) || k.HasFlag(Key.D) ||
-                    k.HasFlag(Key.Q) || k.HasFlag(Key.E)
+                    k == EditorKeys.W || k == EditorKeys.A ||
+                    k == EditorKeys.S || k == EditorKeys.D ||
+                    k == EditorKeys.Q || k == EditorKeys.E
                 )
                 {
-                    return KeyboardState.Alt;
+                    return !KeyboardState.Alt;
                 }
             }
             return false;

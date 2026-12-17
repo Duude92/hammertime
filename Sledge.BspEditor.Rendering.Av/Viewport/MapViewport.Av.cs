@@ -44,8 +44,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 });
             }
         }
-        public int Height => (int)Control.Height;
-        public int Width => (int)Control.Width;
+        public int Height => (int)Control.Bounds.Height;
+        public int Width => (int)Control.Bounds.Width;
 
         public bool Is2D => Viewport.Camera.Type == CameraType.Orthographic;
         public bool Is3D => Viewport.Camera.Type == CameraType.Perspective;
@@ -248,8 +248,21 @@ namespace Sledge.BspEditor.Rendering.Viewport
         private Point _lastMouseLocation = new Point(-1, -1);
         private Point _mouseDownLocation = new Point(-1, -1);
 
+        private static void UpdateMouseButtons(PointerEventArgs ev)
+        {
+            if (KeyboardState.Provider is AvaloniaKeyboardState av)
+            {
+                var buttons = EditorMouseButtons.None;
+                if (ev.Properties.IsLeftButtonPressed) buttons |= EditorMouseButtons.Left;
+                if (ev.Properties.IsRightButtonPressed) buttons |= EditorMouseButtons.Right;
+                if (ev.Properties.IsMiddleButtonPressed) buttons |= EditorMouseButtons.Middle;
+                av.MouseButtons = buttons;
+            }
+        }
+
         private void OnMouseMove(object sender, PointerEventArgs ev)
         {
+            UpdateMouseButtons(ev);
             var e = ev.GetPosition(sender as Control);
             if (!_lastMouseLocationKnown)
             {
@@ -284,6 +297,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void OnMouseUp(object sender, PointerReleasedEventArgs ev)
         {
+            UpdateMouseButtons(ev);
             var e = ev.GetPosition(sender as Control);
             if (!_lastMouseLocationKnown)
             {
@@ -323,6 +337,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
         private void OnMouseDown(object sender, PointerPressedEventArgs ev)
         {
+            UpdateMouseButtons(ev);
             var e = ev.GetPosition(sender as Control);
             Viewport.GetControl<Control>().Focus();
 
@@ -336,7 +351,16 @@ namespace Sledge.BspEditor.Rendering.Viewport
                 _dragging = false;
                 _dragButton = ev.Properties.IsLeftButtonPressed ? EditorMouseButtons.Left : ev.Properties.IsRightButtonPressed ? EditorMouseButtons.Right : ev.Properties.IsMiddleButtonPressed ? EditorMouseButtons.Middle : EditorMouseButtons.None;
             }
-            ListenerDoEvent(new ViewportEvent(this, new AvaloniaMouseEvent(this, ev)), (l, v) => l.MouseDown(v));
+            var ve = new ViewportEvent(this, new AvaloniaMouseEvent(this, ev));
+            ListenerDoEvent(ve, (l, v) => l.MouseDown(v));
+            if (ve.Handled)
+            {
+                _mouseDownLocation = new Point(-1, -1);
+            }
+            if (ev.ClickCount == 2)
+            {
+                ListenerDoEvent(ve, (l, v) => l.MouseDoubleClick(v));
+            }
             _lastMouseLocationKnown = true;
             _lastMouseLocation = new Point(e.X, e.Y);
         }

@@ -74,8 +74,8 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		{
 			if (e.KeyCode == EditorKeys.Space)
 			{
-				//Viewport.Control.Cursor = Cursors.Default;
-				//Viewport.Control.Capture = false;
+				_mouseDown = null;
+				viewport.Control.Cursor = Avalonia.Input.Cursor.Default;
 				e.Handled = true;
 			}
 		}
@@ -84,12 +84,10 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		{
 			if (e.KeyCode == EditorKeys.Space)
 			{
-				//Viewport.Control.Cursor = Cursors.SizeAll;
-				if (!CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick)
+				viewport.Control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.SizeAll);
+				if (!CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick && _mouseDown == null)
 				{
-					//Viewport.Control.Capture = true;
-					//var p = e.Sender.Control.PointToClient(Cursor.Position);
-					//_mouseDown = new Vector3(p.X, Viewport.Height - p.Y, 0);
+					_mouseDown = new Vector3(_mousePosition.X, viewport.Height - _mousePosition.Y, 0);
 				}
 				e.Handled = true;
 			}
@@ -140,14 +138,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		public void MouseMove(ViewportEvent e)
 		{
 			_mousePosition = new Vector2(e.X, e.Y);
-			var lmouse = false;
-			var mmouse = false;
-			//var lmouse = Control.MouseButton.HasFlag(MouseButton.Left);
-			//       var mmouse = Control.MouseButton.HasFlag(MouseButton.Middle);
+			var lmouse = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left);
+			var mmouse = KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Middle);
 			var space = KeyboardState.IsKeyDown(EditorKeys.Space);
 			if (space || mmouse)
 			{
-				//Viewport.Control.Cursor = Cursors.SizeAll;
+				viewport.Control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.SizeAll);
 				if (lmouse || mmouse || !CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick)
 				{
 					var point = new Vector3(e.X, viewport.Height - e.Y, 0);
@@ -172,10 +168,10 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			Camera.Position -= (after - before);
 
 			Oy.Publish("MapDocument:ViewportZoomStatus:UpdateValue", Camera.Zoom);
-			//if (KeyboardState.IsKeyDown(Key.ControlKey))
-			//{
-			//    Oy.Publish("MapDocument:Viewport:SetZoom", Camera.Zoom);
-			//}
+			if (KeyboardState.Ctrl)
+			{
+				Oy.Publish("MapDocument:Viewport:SetZoom", Camera.Zoom);
+			}
 		}
 
 		public void MouseUp(ViewportEvent e)
@@ -184,12 +180,14 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			var req = CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick;
 			if (space && (!req || e.Button == EditorMouseButtons.Left))
 			{
+				_mouseDown = null;
 				e.Handled = true;
 			}
 			else if (e.Button == EditorMouseButtons.Middle)
 			{
+				_mouseDown = null;
 				e.Handled = true;
-				//Viewport.Control.Cursor = Cursors.Default;
+				viewport.Control.Cursor = Avalonia.Input.Cursor.Default;
 			}
 		}
 
@@ -207,7 +205,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 			else if (e.Button == EditorMouseButtons.Middle)
 			{
 				e.Handled = true;
-				//Viewport.Control.Cursor = Cursors.SizeAll;
+				viewport.Control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.SizeAll);
 			}
 			_mouseDown = new Vector3(e.X, viewport.Height - e.Y, 0);
 		}
@@ -241,7 +239,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 		{
 			if (KeyboardState.IsKeyDown(EditorKeys.Space))
 			{
-				//Viewport.Control.Cursor = Cursors.SizeAll;
+				viewport.Control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.SizeAll);
 			}
 
 			Oy.Publish("MapDocument:ViewportZoomStatus:UpdateValue", Camera.Zoom);
@@ -249,7 +247,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 
 		public void MouseLeave(ViewportEvent e)
 		{
-			//Viewport.Control.Cursor = Cursors.Default;
+			viewport.Control.Cursor = Avalonia.Input.Cursor.Default;
 
 			Oy.Publish("MapDocument:ViewportZoomStatus:UpdateValue", 0f);
 			Oy.Publish<Vector3?>("MapDocument:ViewportMouseLocationStatus:UpdateValue", null);

@@ -323,11 +323,13 @@ public class ViewportAvHost : NativeControlHost
     }
     private void Top_PointerMoved(object sender, PointerEventArgs e)
     {
-        if (this.Bounds.Contains(e.GetPosition(this)) && !this.IsFocused)
+        var pos = e.GetPosition(this);
+        var inside = pos.X >= 0 && pos.Y >= 0 && pos.X <= Bounds.Width && pos.Y <= Bounds.Height;
+        if (inside && !this.IsFocused)
         {
             this.OnPointerEntered(e);
         }
-        else if (!this.Bounds.Contains(e.GetPosition(this)) && this.IsFocused)
+        else if (!inside && this.IsFocused)
         {
             this.OnPointerExited(e);
         }
