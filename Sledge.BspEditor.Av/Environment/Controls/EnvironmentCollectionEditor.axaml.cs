@@ -265,7 +265,6 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 
 	public void Dispose()
 	{
-		throw new NotImplementedException();
 	}
 }
 
