@@ -5,21 +5,6 @@
              mc:Ignorable="d" d:DesignWidth="285" d:DesignHeight="263"
              x:Class="Sledge.BspEditor.Editing.VisgroupPanel">
   <Panel>
-    <ListBox Name="CheckboxImages" />
-    <TreeView Name="VisgroupTree" SelectionChanged="NodeSelected" PointerPressed="NodeMouseClick">
-      <TreeView.Styles>
-        <Style Selector="TreeViewItem">
-          <!--<Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>-->
-        </Style>
-      </TreeView.Styles>
-        <!--
-      <TreeView.ItemTemplate>
-        <HierarchicalDataTemplate>
-          <TextBlock Text="{Binding Name}"
-                     AttachedToVisualTree="OnTreeItemSelected"/>
-        </HierarchicalDataTemplate>
-      </TreeView.ItemTemplate>
-        -->
-    </TreeView>
+    <TreeView Name="VisgroupTree" SelectionChanged="NodeSelected" />
   </Panel>
 </UserControl>

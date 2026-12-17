@@ -119,12 +119,11 @@ public partial class VisgroupSidebarPanel : UserControl, ISidebarComponent, IIni
 			});
 		}
 
-		//var auto = new VisgroupItem(AutoVisgroups)
-		//{
-		//	Disabled = true
-		//};
-		VisgroupItem auto = null;
-		//list.Insert(0, auto);
+		var auto = new VisgroupItem(string.IsNullOrEmpty(AutoVisgroups) ? "Auto" : AutoVisgroups)
+		{
+			Disabled = true
+		};
+		list.Insert(0, auto);
 
 		// add auto visgroups
 		var autoVisgroups = document.Map.Data.Get<AutomaticVisgroup>().ToList();

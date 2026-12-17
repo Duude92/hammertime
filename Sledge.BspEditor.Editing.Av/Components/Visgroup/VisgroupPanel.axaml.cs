@@ -1,10 +1,15 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Sledge.BspEditor.Editing.Components.Visgroup;
 using Sledge.Common;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia.Input;
 using static Sledge.BspEditor.Editing.Components.Visgroup.VisgroupItem;
 using Sledge.Common.UI;
 namespace Sledge.BspEditor.Editing;
@@ -34,15 +39,23 @@ public partial class VisgroupPanel : UserControl
 		VisgroupSelected?.Invoke(this, visgroup);
 	}
 
+	private bool _showCheckboxes = true;
+
 	/// <summary>
 	/// True to show the checkbox next to each visgroup
 	/// </summary>
 	public bool ShowCheckboxes
 	{
-		get => StateImageList != null;
-		set => StateImageList = value ? CheckboxImages : null;
+		get => _showCheckboxes;
+		set
+		{
+			_showCheckboxes = value;
+			foreach (var node in GetAllNodes())
+			{
+				node.CheckBox.IsVisible = value;
+			}
+		}
 	}
-	private ListBox StateImageList { get; set; }
 
 	/// <summary>
 	/// Get the currently selected visgroup
@@ -57,48 +70,91 @@ public partial class VisgroupPanel : UserControl
 	public VisgroupPanel()
 	{
 		InitializeComponent();
-
-		/* http://www.codeproject.com/script/Articles/ViewDownloads.aspx?aid=202435 */
-		//CheckboxImages.Images.Add("Unchecked", GetCheckboxBitmap(CheckBoxState.UncheckedNormal));
-		//CheckboxImages.Images.Add("Checked", GetCheckboxBitmap(CheckBoxState.CheckedNormal));
-		//CheckboxImages.Images.Add("Mixed", GetCheckboxBitmap(CheckBoxState.MixedNormal));
-
-		//CheckboxImages.Images.Add("UncheckedDisabled", GetCheckboxBitmap(CheckBoxState.UncheckedDisabled));
-		//CheckboxImages.Images.Add("CheckedDisabled", GetCheckboxBitmap(CheckBoxState.CheckedDisabled));
-		//CheckboxImages.Images.Add("MixedDisabled", GetCheckboxBitmap(CheckBoxState.MixedDisabled));
 	}
 
-	//private static Bitmap GetCheckboxBitmap(CheckBoxState state)
-	//{
-	//	/* http://stackoverflow.com/questions/5626031/tri-state-checkboxes-in-winforms-treeview */
-	//	var bmp = new Bitmap(16, 16);
-	//	using (var g = Graphics.FromImage(bmp))
-	//	{
-	//		CheckBoxRenderer.DrawCheckBox(g, new Point(0, 1), state);
-	//	}
-	//	return bmp;
-	//}
 	private class TreeNode : TreeViewItem
 	{
-		//public bool IsExpanded { get; set; }
-		public string StateImageKey { get; set; }
+		protected override Type StyleKeyOverride => typeof(TreeViewItem);
+
+		public CheckBox CheckBox { get; }
+		public TextBlock Label { get; }
+		public ECheckState CheckState { get; private set; }
+		public bool IsDisabled { get; private set; }
+
+		public string Text
+		{
+			get => Label.Text;
+			set => Label.Text = value;
+		}
+
+		public TreeNode(string text, ECheckState checkState, bool disabled, bool showCheckbox, Action<TreeNode> onCheckboxClicked)
+		{
+			CheckBox = new CheckBox
+			{
+				IsThreeState = true,
+				IsVisible = showCheckbox,
+				MinWidth = 0,
+				MinHeight = 0,
+				Margin = new Thickness(0, 0, 4, 0),
+				VerticalAlignment = VerticalAlignment.Center
+			};
+			CheckBox.Click += (_, _) => onCheckboxClicked(this);
+
+			Label = new TextBlock
+			{
+				Text = text,
+				VerticalAlignment = VerticalAlignment.Center
+			};
+
+			Header = new StackPanel
+			{
+				Orientation = Orientation.Horizontal,
+				VerticalAlignment = VerticalAlignment.Center,
+				Children = { CheckBox, Label }
+			};
+
+			SetCheckState(checkState, disabled);
+		}
+
+		public void SetCheckState(ECheckState state, bool disabled)
+		{
+			CheckState = state;
+			IsDisabled = disabled;
+			CheckBox.IsEnabled = !disabled;
+			CheckBox.IsChecked = state switch
+			{
+				ECheckState.Checked => true,
+				ECheckState.Unchecked => false,
+				_ => null
+			};
+		}
 
 		internal void Expand()
 		{
 			IsExpanded = true;
 		}
 	}
+
+	private void OnNodeCheckboxClicked(TreeNode node)
+	{
+		if (!ShowCheckboxes || node.IsDisabled) return;
+		if (node.Tag is not VisgroupItem vis) return;
+
+		// unchecked -> checked, checked -> unchecked, mixed -> unchecked
+		var nextState = node.CheckState == ECheckState.Unchecked
+			? ECheckState.Checked
+			: ECheckState.Unchecked;
+		node.SetCheckState(nextState, node.IsDisabled);
+		OnVisgroupToggled(vis, nextState);
+	}
+
 	private void AddNode(TreeNode parent, List<VisgroupItem> visgroups, VisgroupItem visgroup)
 	{
-		var node = new TreeNode//(visgroup.Text)
+		var node = new TreeNode(visgroup.Text, visgroup.CheckState, visgroup.Disabled, ShowCheckboxes, OnNodeCheckboxClicked)
 		{
-			Header = visgroup.Text,
-			StateImageKey = CastCheckState(visgroup.CheckState) + (visgroup.Disabled ? "Disabled" : ""),
-			// TODO: Should I use do it sonce Avalonia has themes?
-			Background = visgroup.Colour.ToBrush(),
-			Foreground = visgroup.Colour.GetIdealForegroundColour().ToBrush(),
 			Tag = visgroup
 		};
+		ApplyNodeColors(node, visgroup);
 
 		if (parent == null) VisgroupTree.Items.Add(node);
 		else parent.Items.Add(node);
@@ -118,10 +174,9 @@ public partial class VisgroupPanel : UserControl
 	/// </summary>
 	public void Update(IEnumerable<VisgroupItem> visgroups)
 	{
-		//VisgroupTree.BeginUpdate();
-
 		var state = GetExpandState();
-		//var scroll = GetTreeViewScrollPos(VisgroupTree);
+		var scrollViewer = VisgroupTree.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault();
+		var scrollOffset = scrollViewer?.Offset;
 
 		Clear();
 		var vgs = visgroups.ToList();
@@ -131,9 +186,13 @@ public partial class VisgroupPanel : UserControl
 		}
 
 		RestoreExpandState(state);
-		//SetTreeViewScrollPos(VisgroupTree, scroll);
 
-		//VisgroupTree.EndUpdate();
+		if (scrollViewer != null && scrollOffset.HasValue)
+		{
+			var targetOffset = scrollOffset.Value;
+			scrollViewer.Offset = targetOffset;
+			Dispatcher.UIThread.Post(() => scrollViewer.Offset = targetOffset, DispatcherPriority.Loaded);
+		}
 	}
 
 	private void RestoreExpandState(List<string> expanded)
@@ -151,7 +210,7 @@ public partial class VisgroupPanel : UserControl
 
 	private Dictionary<TreeNode, string> GetAllNodePaths()
 	{
-		return GetAllNodePaths(VisgroupTree.Items.OfType<TreeNode>().ToDictionary(x => x, x => x.Header as string));
+		return GetAllNodePaths(VisgroupTree.Items.OfType<TreeNode>().ToDictionary(x => x, x => x.Text));
 	}
 
 	private Dictionary<TreeNode, string> GetAllNodePaths(Dictionary<TreeNode, string> nodes)
@@ -159,7 +218,7 @@ public partial class VisgroupPanel : UserControl
 		var dic = new Dictionary<TreeNode, string>(nodes);
 
 		var children = nodes.SelectMany(x => x.Key.Items.OfType<TreeNode>().Select(n => new { x, n }))
-			.ToDictionary(x => x.n, x => x.x.Value + "/" + x.n.Header);
+			.ToDictionary(x => x.n, x => x.x.Value + "/" + x.n.Text);
 		if (children.Any())
 		{
 			foreach (var kv in GetAllNodePaths(children))
@@ -169,14 +228,6 @@ public partial class VisgroupPanel : UserControl
 		}
 
 		return dic;
-	}
-
-	/// <summary>
-	/// Convert a ECheckState into a string representation of the checkbox icon.
-	/// </summary>
-	private string CastCheckState(ECheckState state)
-	{
-		return state == ECheckState.Indeterminate ? "Mixed" : state.ToString();
 	}
 
 	private IEnumerable<TreeNode> GetAllNodes()
@@ -203,7 +254,10 @@ public partial class VisgroupPanel : UserControl
 	/// </summary>
 	public void ExpandAllNodes()
 	{
-		//VisgroupTree.ExpandAll();
+		foreach (var node in GetAllNodes())
+		{
+			node.Expand();
+		}
 	}
 
 	/// <summary>
@@ -232,13 +286,24 @@ public partial class VisgroupPanel : UserControl
 		var node = GetNodeForTag(visgroup.Tag);
 		if (node == null) return;
 
-		node.Header = visgroup.Text;
-		node.StateImageKey = CastCheckState(visgroup.CheckState);
-		node.Background = visgroup.Colour.ToBrush();
-		node.Foreground = visgroup.Colour.GetIdealForegroundColour().ToBrush();
+		node.Text = visgroup.Text;
+		node.SetCheckState(visgroup.CheckState, visgroup.Disabled);
+		ApplyNodeColors(node, visgroup);
 		if (node.Tag is VisgroupItem i) i.Tag = visgroup.Tag;
+	}
 
-		//VisgroupTree.Invalidate();
+	private static void ApplyNodeColors(TreeNode node, VisgroupItem visgroup)
+	{
+		if (visgroup.Colour.A > 0)
+		{
+			node.Background = visgroup.Colour.ToBrush();
+			node.Foreground = visgroup.Colour.GetIdealForegroundColour().ToBrush();
+		}
+		else
+		{
+			node.ClearValue(BackgroundProperty);
+			node.ClearValue(ForegroundProperty);
+		}
 	}
 
 	/// <summary>
@@ -255,9 +320,7 @@ public partial class VisgroupPanel : UserControl
 	/// </summary>
 	private ECheckState GetCheckState(TreeNode node)
 	{
-		if (node == null || node.StateImageKey.StartsWith("Unchecked")) return ECheckState.Unchecked;
-		if (node.StateImageKey.StartsWith("Checked")) return ECheckState.Checked;
-		return ECheckState.Indeterminate;
+		return node?.CheckState ?? ECheckState.Unchecked;
 	}
 
 	/// <summary>
@@ -281,84 +344,15 @@ public partial class VisgroupPanel : UserControl
 	/// <summary>
 	/// Set the ECheckState of a visgroup.
 	/// </summary>
-	//public void SetCheckState(VisgroupItem visgroup, ECheckState state)
-	//{
-	//	var node = GetNodeForTag(visgroup.Tag);
-	//	if (node == null) return;
-	//	var disabled = node.StateImageKey.EndsWith("Disabled");
-	//	node.StateImageKey = CastCheckState(state);
-	//	if (disabled) node.StateImageKey += "Disabled";
-	//}
-
-	private void NodeMouseClick(object sender, PointerPressedEventArgs ev)
+	public void SetCheckState(VisgroupItem visgroup, ECheckState state)
 	{
-		if (!ShowCheckboxes) return;
-		if (sender is TreeView tree && tree.SelectedItem is TreeNode node)
-		{
-
-
-			var e = ev.GetPosition(VisgroupTree);
-
-			// Only do something if the click is over the image (checkbox)
-			var hit = VisgroupTree.InputHitTest(e);
-			//TODO: check this
-			//if (hit.Location != TreeViewHitTestLocations.StateImage) return;
-
-			var disabled = node.StateImageKey.EndsWith("Disabled");
-			if (disabled) return;
-
-			var vis = (VisgroupItem)node.Tag;
-
-			// unchecked -> checked, checked -> unchecked, mixed -> unchecked
-			var visible = node.StateImageKey.StartsWith("Unchecked");
-			node.StateImageKey = (visible ? "Checked" : "Unchecked");
-			OnVisgroupToggled(vis, visible ? ECheckState.Checked : ECheckState.Unchecked);
-		}
+		var node = GetNodeForTag(visgroup.Tag);
+		if (node == null) return;
+		node.SetCheckState(state, node.IsDisabled);
 	}
 
 	private void NodeSelected(object sender, SelectionChangedEventArgs e)
 	{
 		OnVisgroupSelected(SelectedVisgroup);
 	}
-
-	//private void OnItemDrag(object sender, ItemDragEventArgs e)
-	//{
-	//	// todo post-beta: visgroup drag-and-drop ordering
-	//	//DoDragDrop(e.Item, DragDropEffects.Move);
-	//}
-
-	//private void OnDragDrop(object sender, DragEventArgs e)
-	//{
-	//	//MessageBox.Show("blah?");
-	//}
-
-	//private void OnDragEnter(object sender, DragEventArgs e)
-	//{
-	//	//if (e.Data.GetData(typeof (TreeNode)) != null) e.Effect = DragDropEffects.Move;
-	//}
-
-
-	//// https://stackoverflow.com/a/359896
-
-	//[DllImport("user32.dll", CharSet = CharSet.Unicode)]
-	//public static extern int GetScrollPos(IntPtr hWnd, int nBar);
-
-	//[DllImport("user32.dll", CharSet = CharSet.Unicode)]
-	//public static extern int SetScrollPos(IntPtr hWnd, int nBar, int nPos, bool bRedraw);
-
-	//private const int SbHorz = 0x0;
-	//private const int SbVert = 0x1;
-
-	//private Point GetTreeViewScrollPos(TreeView treeView)
-	//{
-	//	return new Point(
-	//		GetScrollPos(treeView.Handle, SbHorz),
-	//		GetScrollPos(treeView.Handle, SbVert));
-	//}
-	//private void SetTreeViewScrollPos(TreeView treeView, Point scrollPosition)
-	//{
-	//	SetScrollPos(treeView.Handle, SbHorz, scrollPosition.X, true);
-	//	SetScrollPos(treeView.Handle, SbVert, scrollPosition.Y, true);
-	//}
-
 }
