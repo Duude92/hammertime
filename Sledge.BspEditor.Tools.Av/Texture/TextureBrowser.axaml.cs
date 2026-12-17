@@ -285,6 +285,7 @@ public partial class TextureBrowser : Window, ITextureBrowser, IManualTranslate
 
     private void SizeChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (SizeCombo == null || TextureList == null || _document == null) return;
         SetMemory("SizeMode", SizeCombo.SelectedIndex);
         if (TextureList.SelectedItem is string name) _ = UpdateTextureDetails(name);
     }
