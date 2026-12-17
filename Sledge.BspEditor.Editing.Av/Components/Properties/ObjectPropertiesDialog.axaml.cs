@@ -224,6 +224,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         /// </summary>
         private async Task<bool> Save()
         {
+            if (!Avalonia.Threading.Dispatcher.UIThread.CheckAccess())
+            {
+                return await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(Save);
+            }
+
             if (_currentDocument == null) return true;
             var changed = _tabs.Select(x => x.Value).Where(x => x.HasChanges).ToList();
             if (!changed.Any()) return true;

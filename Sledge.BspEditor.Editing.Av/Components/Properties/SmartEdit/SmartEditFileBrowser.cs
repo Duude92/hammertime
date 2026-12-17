@@ -7,6 +7,7 @@ using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
 using NetCoreAudio;
+using Sledge.BspEditor.Controls.FileSystem;
 using Sledge.BspEditor.Documents;
 using Sledge.Common;
 using Sledge.Common.Logging;
@@ -34,11 +35,11 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
             _textBox.TextChanged += (sender, e) => OnValueChanged();
             Children.Add(_textBox);
 
-            _browseButton = new Button { Content = "Browse", Margin = new Thickness(1), Background = null };
+            _browseButton = new Button { Content = "Browse", Margin = new Thickness(1) };
             _browseButton.Click += OpenModelBrowser;
             Children.Add(_browseButton);
 
-            _previewButton = new Button { Content = "Preview", Margin = new Thickness(1), Background = null };
+            _previewButton = new Button { Content = "Preview", Margin = new Thickness(1) };
             _previewButton.Click += PreviewSelection;
             Children.Add(_previewButton);
 
@@ -62,30 +63,28 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
             return type == VariableType.Studio || type == VariableType.Sound;
         }
 
-        //private FileSystemBrowserDialog CreateDialog(IFile root, string defaultFolder = null)
-        //{
-        //	var fs = new FileSystemBrowserDialog(
-        //		root
-        //		);
-        //	switch (Property.VariableType)
-        //	{
-        //		case VariableType.Studio:
-        //			fs.Filter = "*.mdl";
-        //			fs.FilterText = "Models (*.mdl)";
-        //			break;
-        //		case VariableType.Sprite:
-        //			fs.Filter = "*.spr,*.mdl";
-        //			fs.FilterText = "Sprites (*.spr),Models (*.mdl)";
-        //			break;
-        //		case VariableType.Sound:
-        //			fs.Filter = "*.wav,*.mp3";
-        //			fs.FilterText = "Audio (*.wav, *.mp3)";
-        //			break;
-        //	}
-        //	return fs;
-        //}
+        private FileSystemBrowserDialog CreateDialog(IFile root)
+        {
+            var fs = new FileSystemBrowserDialog(root);
+            switch (Property.VariableType)
+            {
+                case VariableType.Studio:
+                    fs.Filter = "*.mdl";
+                    fs.FilterText = "Models (*.mdl)";
+                    break;
+                case VariableType.Sprite:
+                    fs.Filter = "*.spr,*.mdl";
+                    fs.FilterText = "Sprites (*.spr), Models (*.mdl)";
+                    break;
+                case VariableType.Sound:
+                    fs.Filter = "*.wav,*.mp3";
+                    fs.FilterText = "Audio (*.wav, *.mp3)";
+                    break;
+            }
+            return fs;
+        }
 
-        private void OpenModelBrowser(object sender, EventArgs e)
+        private async void OpenModelBrowser(object sender, EventArgs e)
         {
             if (!_root.TryGetTarget(out var rt)) return;
             var path = rt;
@@ -93,10 +92,10 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
             switch (Property.VariableType)
             {
                 case VariableType.Sound:
-                    path = rt.TraversePath("sound");
+                    path = rt.TraversePath("sound") ?? rt;
                     break;
                 case VariableType.Sprite:
-                    path = rt.TraversePath("sprites");
+                    path = rt.TraversePath("sprites") ?? rt;
                     break;
                 case VariableType.Studio:
                     break;
@@ -104,19 +103,21 @@ namespace Sledge.BspEditor.Editing.Components.Properties.SmartEdit
             if (!String.IsNullOrEmpty(basePath))
             {
                 var file = path.TraversePath(basePath);
-
                 var directory = Path.GetDirectoryName(file?.FullPathName);
-                path = rt.TraversePath(directory);
+                if (!String.IsNullOrEmpty(directory))
+                {
+                    path = rt.TraversePath(directory) ?? path;
+                }
             }
-            //throw new NotImplementedException("File browser is not implemented in Avalonia yet.");
-            //using (var fb = CreateDialog(path))
-            //{
-            //	if (fb.ShowDialog() == DialogResult.OK && fb.SelectedFiles.Any())
-            //	{
-            //		var f = fb.SelectedFiles.First();
-            //		_textBox.Text = GetPath(f);
-            //	}
-            //}
+
+            var owner = TopLevel.GetTopLevel(this) as Window;
+            var fb = CreateDialog(path);
+            var result = owner != null ? await fb.ShowDialog<DialogResult>(owner) : DialogResult.None;
+            if (result == DialogResult.OK && fb.SelectedFiles.Any())
+            {
+                var f = fb.SelectedFiles.First();
+                _textBox.Text = GetPath(f);
+            }
         }
 
         private void PreviewSelection(object sender, EventArgs e)
