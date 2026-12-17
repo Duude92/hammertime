@@ -131,7 +131,12 @@ namespace Sledge.Shell.Registers
 		/// <returns>True if the key was registered and was in context</returns>
 		internal bool Fire(EditorKeys keyData)
 		{
-			var cmd = KeyboardState.KeysToString(keyData, KeyboardState.CurrentModifiers);
+			return Fire(keyData, KeyboardState.CurrentModifiers);
+		}
+
+		internal bool Fire(EditorKeys keyData, EditorKeyModifiers modifiers)
+		{
+			var cmd = KeyboardState.KeysToString(keyData, modifiers);
 			var keys = (int)keyData;
 			if (_registeredFilters.OrderBy(x => x.OrderHint).Any(f => f.Filter(cmd, keys))) return false;
 

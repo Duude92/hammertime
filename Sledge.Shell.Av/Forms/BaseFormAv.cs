@@ -25,27 +25,35 @@ namespace Sledge.Shell.Forms
         /// </summary>
         protected override void OnKeyDown(KeyEventArgs args)
         {
-            var key = AvaloniaKeyboardState.ToEditorKey(args.Key);
-            // Check if we shouldn't treat this as a hotkey
-            if(CheckIgnoreHotkey(this, key))
+            if (args.Handled)
             {
                 base.OnKeyDown(args);
                 return;
             }
-            //if (source != null && CheckIgnoreHotkey(this, key))
-            //{
-            //    return base.ProcessCmdKey(ref msg, keyData);
-            //}
 
-            // Intentional non-short-circuiting | rather than ||
-            if (HotkeyRegister != null ) HotkeyRegister.Fire(key);
+            var key = AvaloniaKeyboardState.ToEditorKey(args.Key);
+            var source = FocusManager?.GetFocusedElement() as Control ?? args.Source as Control;
+
+            // Check if we shouldn't treat this as a hotkey
+            if (source != null && CheckIgnoreHotkey(source, key, args.KeyModifiers))
+            {
+                base.OnKeyDown(args);
+                return;
+            }
+
+            if (HotkeyRegister != null && HotkeyRegister.Fire(key, AvaloniaKeyboardState.ToEditorModifiers(args.KeyModifiers)))
+            {
+                args.Handled = true;
+            }
+
+            base.OnKeyDown(args);
         }
 
-        protected virtual bool CheckIgnoreHotkey(Control source, EditorKeys keyData)
+        protected virtual bool CheckIgnoreHotkey(Control source, EditorKeys keyData, KeyModifiers modifiers)
         {
-            if (source is TextBox /*|| source is RichTextBox*/)
+            if (source is TextBox)
             {
-                return IsTextBoxKey(keyData);
+                return IsTextBoxKey(keyData, modifiers);
             }
             return false;
         }
@@ -53,14 +61,14 @@ namespace Sledge.Shell.Forms
         /// <summary>
         /// Checks if the given shortcut is a shortcut that is commonly used inside textbox controls.
         /// </summary>
-        /// <param name="keyData">The shortcut</param>
+        /// <param name="keyData">The key</param>
+        /// <param name="modifiers">The active key modifiers</param>
         /// <returns>True if this is a common textbox shortcut</returns>
-        private bool IsTextBoxKey(EditorKeys keyData)
+        private bool IsTextBoxKey(EditorKeys keyData, KeyModifiers modifiers)
         {
-            var ctrl = keyData.HasFlag(EditorKeys.ControlKey);
-            var shift = keyData.HasFlag(EditorKeys.ShiftKey);
-            //var alt = keyData.HasFlag(EditorKeys.Alt);
-            var alt = keyData.HasFlag(EditorKeys.Menu);
+            var ctrl = modifiers.HasFlag(KeyModifiers.Control);
+            var shift = modifiers.HasFlag(KeyModifiers.Shift);
+            var alt = modifiers.HasFlag(KeyModifiers.Alt);
 
             // All no-mod and shift combinations should be passed through
             if (!ctrl && !alt)
@@ -71,12 +79,12 @@ namespace Sledge.Shell.Forms
             // Common commands in text boxes
             if (ctrl && !shift && !alt)
             {
-                return keyData.HasFlag(EditorKeys.A) // Select all
-                       || keyData.HasFlag(EditorKeys.X) // Cut
-                       || keyData.HasFlag(EditorKeys.C) // Copy
-                       || keyData.HasFlag(EditorKeys.V) // Paste
-                       || keyData.HasFlag(EditorKeys.Z) // Undo
-                       || keyData.HasFlag(EditorKeys.Y); // Redo
+                return keyData == EditorKeys.A // Select all
+                       || keyData == EditorKeys.X // Cut
+                       || keyData == EditorKeys.C // Copy
+                       || keyData == EditorKeys.V // Paste
+                       || keyData == EditorKeys.Z // Undo
+                       || keyData == EditorKeys.Y; // Redo
             }
 
             return false;
