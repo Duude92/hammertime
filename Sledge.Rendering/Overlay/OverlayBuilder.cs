@@ -27,7 +27,10 @@ namespace Sledge.Rendering.Overlay
             _viewport = viewport;
             _width = -1;
             _height = -1;
-            _controller = new ImGuiController(Engine.Engine.Instance.Device, viewport.ViewportFramebuffer.OutputDescription, viewport.Width, viewport.Height);
+            var vpOd = viewport.ViewportFramebuffer.OutputDescription;
+            var overlayOd = viewport.Swapchain?.Framebuffer.OutputDescription
+                ?? new OutputDescription(vpOd.DepthAttachment, vpOd.ColorAttachments);
+            _controller = new ImGuiController(Engine.Engine.Instance.Device, overlayOd, viewport.Width, viewport.Height);
         }
 
         private void Resize()
@@ -117,7 +120,7 @@ namespace Sledge.Rendering.Overlay
 
         public void Dispose()
         {
-
+            _controller?.Dispose();
         }
     }
 }
