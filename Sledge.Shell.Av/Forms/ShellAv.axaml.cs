@@ -52,6 +52,8 @@ namespace Sledge.Shell.Forms
         public new string Title { get; set; } = "Sledge Shell";
 
         private bool _suppressTabChanged;
+        private ShellDockRegion _rightDockRegion;
+        private ShellDockRegion _bottomDockRegion;
 
         public string UnsavedChanges { get; set; } = "Unsaved changes in file";
         public string SaveChangesToFile { get; set; } = "Save changes to {0}?";
@@ -157,6 +159,27 @@ namespace Sledge.Shell.Forms
             DocumentTabs.Items.Clear();
             DocumentTabs.SelectionChanged += TabChanged;
 
+            _rightDockRegion = new ShellDockRegion(
+                "RightSidebar",
+                RightSidebar,
+                RightSplitter,
+                RightToggleButton,
+                () => WorkspaceGrid.ColumnDefinitions[2].Width,
+                v => WorkspaceGrid.ColumnDefinitions[2].Width = v,
+                260,
+                "▸",
+                "◂");
+            _bottomDockRegion = new ShellDockRegion(
+                "BottomSidebar",
+                BottomSidebar,
+                BottomSplitter,
+                BottomToggleButton,
+                () => DocumentAreaGrid.RowDefinitions[2].Height,
+                v => DocumentAreaGrid.RowDefinitions[2].Height = v,
+                115,
+                "▾",
+                "▴");
+
             Oy.Subscribe<List<string>>("Shell:InstanceOpened", async a => await Dispatcher.UIThread.InvokeAsync(() => InstanceOpened(a)));
 
             Oy.Subscribe<IDocument>("Document:Opened", async d => await Dispatcher.UIThread.InvokeAsync(() => OpenDocument(d)));
@@ -173,9 +196,98 @@ namespace Sledge.Shell.Forms
 
         // Error handling
 
-        public Control[] GetDockPanels()
+        internal IEnumerable<ShellDockRegion> GetDockPanels()
         {
-            return MainDockPanel.Children.ToArray();
+            if (_rightDockRegion != null) yield return _rightDockRegion;
+            if (_bottomDockRegion != null) yield return _bottomDockRegion;
+        }
+
+        internal sealed class ShellDockRegion
+        {
+            private readonly Control _panel;
+            private readonly GridSplitter _splitter;
+            private readonly Button _toggleButton;
+            private readonly Func<GridLength> _getLength;
+            private readonly Action<GridLength> _setLength;
+            private readonly string _expandedGlyph;
+            private readonly string _collapsedGlyph;
+            private bool _hidden;
+            private int _savedDimension;
+
+            public string Name { get; }
+
+            public bool Hidden
+            {
+                get => _hidden;
+                set
+                {
+                    if (_hidden == value) return;
+                    if (value)
+                    {
+                        var current = (int)Math.Round(_getLength().Value);
+                        if (current >= 60) _savedDimension = current;
+                    }
+                    _hidden = value;
+                    Apply();
+                }
+            }
+
+            public int DockDimension
+            {
+                get
+                {
+                    if (!_hidden)
+                    {
+                        var current = (int)Math.Round(_getLength().Value);
+                        if (current >= 60) _savedDimension = current;
+                    }
+                    return _savedDimension;
+                }
+                set
+                {
+                    if (value < 60) return;
+                    _savedDimension = value;
+                    if (!_hidden)
+                    {
+                        _setLength(new GridLength(_savedDimension, GridUnitType.Pixel));
+                    }
+                }
+            }
+
+            public ShellDockRegion(
+                string name,
+                Control panel,
+                GridSplitter splitter,
+                Button toggleButton,
+                Func<GridLength> getLength,
+                Action<GridLength> setLength,
+                int defaultDimension,
+                string expandedGlyph,
+                string collapsedGlyph)
+            {
+                Name = name;
+                _panel = panel;
+                _splitter = splitter;
+                _toggleButton = toggleButton;
+                _getLength = getLength;
+                _setLength = setLength;
+                _savedDimension = defaultDimension;
+                _expandedGlyph = expandedGlyph;
+                _collapsedGlyph = collapsedGlyph;
+
+                _toggleButton.Click += (_, _) => Hidden = !Hidden;
+                Apply();
+            }
+
+            private void Apply()
+            {
+                _panel.IsVisible = !_hidden;
+                _splitter.IsVisible = !_hidden;
+                _setLength(_hidden
+                    ? new GridLength(0, GridUnitType.Pixel)
+                    : new GridLength(_savedDimension, GridUnitType.Pixel));
+                _toggleButton.Content = _hidden ? _collapsedGlyph : _expandedGlyph;
+            }
         }
 
         private readonly object _exceptionQueueLock = new object();

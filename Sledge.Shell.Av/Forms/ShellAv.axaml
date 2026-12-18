@@ -76,6 +76,19 @@
       <Setter Property="Margin" Value="4,6,4,4"/>
       <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
+    <Style Selector="Button.dock-toggle">
+      <Setter Property="Padding" Value="2,0"/>
+      <Setter Property="MinWidth" Value="14"/>
+      <Setter Property="MinHeight" Value="14"/>
+      <Setter Property="FontSize" Value="9"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="{DynamicResource ThemeBorderLowBrush}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.dock-toggle:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}"/>
+    </Style>
   </Window.Styles>
   <DockPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Name="MainDockPanel" Margin="10" >
 
@@ -101,20 +114,37 @@
       </StackPanel>
     </StackPanel>
 
-    <DockPanel Name="BottomSidebar" Height="115" DockPanel.Dock="Bottom" >
-      <TabControl Name="BottomTabs"/>
-    </DockPanel>
+    <Grid Name="WorkspaceGrid" ColumnDefinitions="*,Auto,260">
+      <Grid Grid.Column="0" Name="DocumentAreaGrid" RowDefinitions="*,Auto,115">
+        <DockPanel Grid.Row="0" HorizontalAlignment="Stretch">
+          <TabControl Name="DocumentTabs" Height="28" Margin="5,0,0,0" DockPanel.Dock="Top">
+            <TabItem Header="Tab1"/>
+            <TabItem Header="Tab2"/>
+          </TabControl>
 
-    <StackPanel Name="RightSidebarContainer" Width="260" Orientation="Vertical" DockPanel.Dock="Right"/>
+          <Panel Name="DocumentContainer" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="LightGray" Margin="3,0"/>
+        </DockPanel>
 
-    <DockPanel HorizontalAlignment="Stretch" DockPanel.Dock="Top">
-      <TabControl Name="DocumentTabs" Height="28" Margin="5,0,0,0" DockPanel.Dock="Top">
-        <TabItem Header="Tab1"/>
-        <TabItem Header="Tab2"/>
-      </TabControl>
+        <GridSplitter Grid.Row="1" Name="BottomSplitter" Height="6" ResizeDirection="Rows"
+                      Background="{DynamicResource ThemeBorderLowBrush}" HorizontalAlignment="Stretch"/>
+        <Button Grid.Row="1" Name="BottomToggleButton" Classes="dock-toggle" Content="▾"
+                HorizontalAlignment="Right" VerticalAlignment="Center" ZIndex="1"
+                ToolTip.Tip="Toggle bottom panel"/>
 
-      <Panel Name="DocumentContainer" DockPanel.Dock="Top" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="LightGray" Margin="3,0"/>
+        <DockPanel Grid.Row="2" Name="BottomSidebar">
+          <TabControl Name="BottomTabs"/>
+        </DockPanel>
+      </Grid>
 
-    </DockPanel>
+      <GridSplitter Grid.Column="1" Name="RightSplitter" Width="6" ResizeDirection="Columns"
+                    Background="{DynamicResource ThemeBorderLowBrush}" VerticalAlignment="Stretch"/>
+      <Button Grid.Column="1" Name="RightToggleButton" Classes="dock-toggle" Content="▸"
+              HorizontalAlignment="Center" VerticalAlignment="Top" ZIndex="1"
+              ToolTip.Tip="Toggle right sidebar"/>
+
+      <ScrollViewer Grid.Column="2" Name="RightSidebar" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Name="RightSidebarContainer" Orientation="Vertical"/>
+      </ScrollViewer>
+    </Grid>
   </DockPanel>
 </Window>

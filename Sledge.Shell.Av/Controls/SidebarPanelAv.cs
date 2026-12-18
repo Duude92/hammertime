@@ -16,6 +16,7 @@ namespace Sledge.Shell.Controls
 			set
 			{
 				_hidden = value;
+				if (_header != null) _header.Expanded = !_hidden;
 				if (_hidden)
 				{
 					Children.Remove(_panel);
@@ -23,9 +24,8 @@ namespace Sledge.Shell.Controls
 				else
 				{
 					if (Children.Contains(_panel)) return;
-                    Children.Add(_panel);
-                    //Controls.SetChildIndex(_panel, 0);
-                }
+					Children.Add(_panel);
+				}
 			}
 		}
 
@@ -61,10 +61,10 @@ namespace Sledge.Shell.Controls
 																							//_header.Click += HeaderClicked;
 			_header.PointerPressed += HeaderClicked;
 
-			_panel = new Panel();// {Dock = DockStyle.Top, AutoSize = true};
-			//Children.Add(_panel);
+			_panel = new Panel();
 			Children.Add(_separator);
 			Children.Add(_header);
+			Children.Add(_panel);
 
 			//CreateHandle();
 		}
@@ -92,43 +92,35 @@ namespace Sledge.Shell.Controls
 				set
 				{
 					_expanded = value;
-					//Refresh();
+					InvalidateVisual();
 				}
 			}
 
 			public SidebarHeader()
 			{
-				//DoubleBuffered = true;
 				_expanded = false;
 				Height = 24;
-				//Height = Font.Height + 12;
-				//AutoSize = false;
-				Padding = new Thickness(16, 5, 3, 1);
-				//SetStyle(ControlStyles.StandardDoubleClick, false);
-				//Cursor = Cursors.Hand;
+				HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
+				Padding = new Thickness(16, 4, 3, 1);
+				Cursor = new Cursor(StandardCursorType.Hand);
 			}
 			public override void Render(DrawingContext context)
 			{
-
-				context.DrawLine(new Pen(Brushes.DarkGray), new Point(0, 0), new Point(Width, 0));
-				context.DrawLine(new Pen(Brushes.LightGray), new Point(0, 1), new Point(Width, 1));
+				var w = Bounds.Width;
+				var h = Bounds.Height;
+				context.DrawLine(new Pen(Brushes.DarkGray), new Point(0, 0), new Point(w, 0));
+				context.DrawLine(new Pen(Brushes.LightGray), new Point(0, 1), new Point(w, 1));
 				if (_mouseIn)
 				{
-					{
-						context.FillRectangle(Brushes.DimGray, new Rect(0, 3, Width, Height - Padding.Bottom));
-					}
+					context.FillRectangle(Brushes.DimGray, new Rect(0, 2, w, Math.Max(0, h - 2)));
 				}
 				else
 				{
-					{
-						context.FillRectangle(Brushes.DimGray, new Rect(0, Height - Padding.Bottom + 2, Width, 1));
+					context.FillRectangle(Brushes.DimGray, new Rect(0, Math.Max(0, h - 1), w, 1));
+				}
 
-					}
-				}
-				//using (var brush = new SolidBrush(ForeColor))
-				{
-					//e.Graphics.FillPolygon(brush, GetTrianglePoints());
-				}
+				var triangle = new PolylineGeometry(GetTrianglePoints(), true);
+				context.DrawGeometry(Foreground ?? Brushes.Gray, null, triangle);
 				base.Render(context);
 			}
 
@@ -138,14 +130,14 @@ namespace Sledge.Shell.Controls
 			protected override void OnPointerEntered(PointerEventArgs e)
 			{
 				_mouseIn = true;
-				//Refresh();
+				InvalidateVisual();
 				base.OnPointerEntered(e);
 			}
 
 			protected override void OnPointerExited(PointerEventArgs e)
 			{
 				_mouseIn = false;
-				//Refresh();
+				InvalidateVisual();
 				base.OnPointerExited(e);
 			}
 
