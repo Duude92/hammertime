@@ -19,7 +19,7 @@
   </Window.Styles>
   <StackPanel Orientation="Vertical">
     <Grid ColumnDefinitions="256, 377" RowDefinitions="auto">
-      <Image Source="avares://Sledge.BspEditor.Editing/Resources/Sledge_Large.png" Width="256" Height="256" Margin="10,10" Grid.Column="0"/>
+      <Image Source="avares://Sledge.BspEditor.Editing.Av/Resources/sledge_large.png" Width="256" Height="256" Margin="10,10" Grid.Column="0"/>
       <StackPanel Grid.Column="1" Margin="20,10">
         <StackPanel Orientation="Horizontal">
           <TextBlock Text="Hammertime"   FontSize="20" FontWeight="Bold"/>

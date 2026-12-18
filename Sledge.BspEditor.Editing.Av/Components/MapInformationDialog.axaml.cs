@@ -78,7 +78,8 @@ public partial class MapInformationDialog : Window, IDialog
 			{
 				if (!Visible)
 				{
-					Show(); //Show(_parent.Value); 
+					if (_parent?.Value != null) Show(_parent.Value);
+					else Show();
 					Visible = true;
 				}
 				Subscribe();

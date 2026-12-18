@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Problems;
@@ -24,7 +26,7 @@ using System.Threading.Tasks;
 namespace Sledge.BspEditor.Editing;
 [Export(typeof(IDialog))]
 [AutoTranslate]
-public partial class CheckForProblemsDialog : Window, IDialog
+public partial class CheckForProblemsDialog : Window, IDialog, IManualTranslate
 {
 	[Import("Shell", typeof(Window))] private Lazy<Window> _parent;
 	[Import] private IContext _context;
@@ -38,39 +40,37 @@ public partial class CheckForProblemsDialog : Window, IDialog
 
 	public bool Visible { get; set; }
 
+	private void InvokeLater(Action action) => Dispatcher.UIThread.Post(action);
+
 	public CheckForProblemsDialog()
 	{
 		InitializeComponent();
 		_problems = new List<ProblemWrapper>();
 		_visibleOnly = true;
 		_selectedOnly = false;
-
-		//using (var icon = new Bitmap(Resources.Menu_CheckForProblems))
-		//{
-		//	var ptr = icon.GetHicon();
-		//	var ico = Icon.FromHandle(ptr);
-		//	Icon = ico;
-		//	ico.Dispose();
-		//}
 	}
 
 	public void Translate(ITranslationStringProvider strings)
 	{
-		//if (Handle == null) CreateHandle();
 		var prefix = GetType().FullName;
-		//this.InvokeLater(() =>
-		//{
-		Title = strings.GetString(prefix, "Title");
-		grpDetails.Header = strings.GetString(prefix, "Details");
-		btnGoToError.Content = strings.GetString(prefix, "GoToError");
-		btnFix.Content = strings.GetString(prefix, "FixError");
-		btnFixAllOfType.Content = strings.GetString(prefix, "FixAllOfType");
-		btnFixAll.Content = strings.GetString(prefix, "FixAll");
-		chkVisibleOnly.Content = strings.GetString(prefix, "VisibleObjectsOnly");
-		chkSelectedOnly.Content = strings.GetString(prefix, "SelectedObjectsOnly");
-		lnkExtraDetails.Content = strings.GetString(prefix, "ClickForAdditionalDetails");
-		btnClose.Content = strings.GetString(prefix, "CloseButton");
-		//});
+		this.InvokeLater(() =>
+		{
+			Title = strings.GetString(prefix, "Title") ?? Title;
+			grpDetails.Header = strings.GetString(prefix, "Details") ?? grpDetails.Header;
+			btnGoToError.Content = strings.GetString(prefix, "GoToError") ?? btnGoToError.Content;
+			btnFix.Content = strings.GetString(prefix, "FixError") ?? btnFix.Content;
+			btnFixAllOfType.Content = strings.GetString(prefix, "FixAllOfType") ?? btnFixAllOfType.Content;
+			btnFixAll.Content = strings.GetString(prefix, "FixAll") ?? btnFixAll.Content;
+			chkVisibleOnly.Content = strings.GetString(prefix, "VisibleObjectsOnly") ?? chkVisibleOnly.Content;
+			chkSelectedOnly.Content = strings.GetString(prefix, "SelectedObjectsOnly") ?? chkSelectedOnly.Content;
+			var extra = strings.GetString(prefix, "ClickForAdditionalDetails");
+			if (!string.IsNullOrEmpty(extra))
+			{
+				if (lnkExtraDetails.Content is TextBlock tb) tb.Text = extra;
+				else lnkExtraDetails.Content = extra;
+			}
+			btnClose.Content = strings.GetString(prefix, "CloseButton") ?? btnClose.Content;
+		});
 	}
 
 	protected override void OnClosing(WindowClosingEventArgs e)
@@ -92,16 +92,15 @@ public partial class CheckForProblemsDialog : Window, IDialog
 
 	public void SetVisible(IContext context, bool visible)
 	{
-		//this.InvokeLater(() =>
+		this.InvokeLater(() =>
 		{
 			if (visible)
 			{
-				//FIXME: This is broken because the parent form is not Avalonia
-				//if (!Visible) Show(_parent.Value);
 				if (!Visible)
 				{
-					Visible = !Visible;
-					Show();
+					Visible = true;
+					if (_parent?.Value != null) Show(_parent.Value);
+					else Show();
 					Subscribe();
 					DoCheck();
 				}
@@ -110,13 +109,12 @@ public partial class CheckForProblemsDialog : Window, IDialog
 			{
 				if (Visible)
 				{
-					Visible = !Visible;
+					Visible = false;
 					Hide();
 					Unsubscribe();
 				}
 			}
-		}
-		//);
+		});
 	}
 
 	private void Subscribe()
@@ -154,21 +152,25 @@ public partial class CheckForProblemsDialog : Window, IDialog
 	private async Task DoCheck(MapDocument doc)
 	{
 		_problems = doc == null ? new List<ProblemWrapper>() : await Check(doc, GetFilter(_visibleOnly, _selectedOnly));
-		//this.InvokeLater(() =>
-		//{
-		var si = ProblemsList.SelectedIndex;
-		//ProblemsList.BeginUpdate();
-		ProblemsList.Items.Clear();
-		foreach (var item in _problems.OfType<object>())
+		this.InvokeLater(() =>
 		{
-			ProblemsList.Items.Add(item);
-		}
-		//ProblemsList.Items.AddRange(_problems.OfType<object>().ToArray());
-		if (si < 0 || si >= ProblemsList.Items.Count) si = 0;
-		if (si < ProblemsList.Items.Count) ProblemsList.SelectedIndex = si;
-		//ProblemsList.EndUpdate();
-		UpdateSelectedProblem(null, null);
-		//});
+			var scrollViewer = ProblemsList.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault();
+			var savedOffset = scrollViewer?.Offset;
+			var si = ProblemsList.SelectedIndex;
+			ProblemsList.Items.Clear();
+			foreach (var item in _problems.OfType<object>())
+			{
+				ProblemsList.Items.Add(item);
+			}
+			if (si < 0 || si >= ProblemsList.Items.Count) si = 0;
+			if (si < ProblemsList.Items.Count) ProblemsList.SelectedIndex = si;
+			UpdateSelectedProblem(null, null);
+			if (scrollViewer != null && savedOffset.HasValue)
+			{
+				var offset = savedOffset.Value;
+				Dispatcher.UIThread.Post(() => scrollViewer.Offset = offset, DispatcherPriority.Loaded);
+			}
+		});
 	}
 
 	private Predicate<IMapObject> GetFilter(bool visibleOnly, bool selectedOnly)
@@ -222,7 +224,7 @@ public partial class CheckForProblemsDialog : Window, IDialog
 		var uri = sel?.Url;
 		if (uri != null)
 		{
-			Process.Start(uri.ToString());
+			Process.Start(new ProcessStartInfo(uri.ToString()) { UseShellExecute = true });
 		}
 	}
 

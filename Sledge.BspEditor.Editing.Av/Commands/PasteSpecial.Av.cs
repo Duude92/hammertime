@@ -58,8 +58,9 @@ namespace Sledge.BspEditor.Editing.Commands
 				var psd = new PasteSpecialDialog(new Box(content.Select(x => x.BoundingBox)));
 				{
 					_translator.Value.Translate(psd);
-					var parent = (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
-					if (await psd.ShowDialog<DialogResult>(parent) == DialogResult.OK) //FIXME: Owner couldn't be null
+					var parent = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+					if (parent == null) return;
+					if (await psd.ShowDialog<DialogResult>(parent) == DialogResult.OK)
 					{
 						var objs = GetPastedContent(document, content, psd);
 						if (objs.Any())

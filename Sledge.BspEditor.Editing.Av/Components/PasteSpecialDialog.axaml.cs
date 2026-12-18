@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using Sledge.Common;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
@@ -164,27 +165,26 @@ public partial class PasteSpecialDialog : Window, IManualTranslate
 
 	public void Translate(ITranslationStringProvider strings)
 	{
-		return;
-		//var prefix = GetType().FullName;
-		//this.InvokeLater(() =>
-		//{
-		//	Text = strings.GetString(prefix, "Title");
-		//	lblCopies.Text = strings.GetString(prefix, "NumberOfCopies");
-		//	grpStartPoint.Text = strings.GetString(prefix, "StartPoint");
-		//	StartOrigin.Text = strings.GetString(prefix, "StartAtOrigin");
-		//	StartOriginal.Text = strings.GetString(prefix, "StartAtCenterOfOriginal");
-		//	StartSelection.Text = strings.GetString(prefix, "StartAtCenterOfSelection");
-		//	grpGrouping.Text = strings.GetString(prefix, "Grouping");
-		//	GroupNone.Text = strings.GetString(prefix, "NoGrouping");
-		//	GroupIndividual.Text = strings.GetString(prefix, "GroupIndividual");
-		//	GroupAll.Text = strings.GetString(prefix, "GroupAll");
-		//	grpOffset.Text = strings.GetString(prefix, "Offset");
-		//	grpRotation.Text = strings.GetString(prefix, "Rotation");
-		//	UniqueEntityNames.Text = strings.GetString(prefix, "MakeEntityNamesUnique");
-		//	PrefixEntityNamesCheckbox.Text = strings.GetString(prefix, "PrevixEntityNames");
-		//	OkButton.Text = strings.GetString(prefix, "OK");
-		//	CancelButton.Text = strings.GetString(prefix, "Cancel");
-		//});
+		var prefix = GetType().FullName;
+		Dispatcher.UIThread.Post(() =>
+		{
+			Title = strings.GetString(prefix, "Title") ?? Title;
+			lblCopies.Text = strings.GetString(prefix, "NumberOfCopies") ?? lblCopies.Text;
+			grpStartPoint.Header = strings.GetString(prefix, "StartPoint") ?? grpStartPoint.Header;
+			StartOrigin.Content = strings.GetString(prefix, "StartAtOrigin") ?? StartOrigin.Content;
+			StartOriginal.Content = strings.GetString(prefix, "StartAtCenterOfOriginal") ?? StartOriginal.Content;
+			StartSelection.Content = strings.GetString(prefix, "StartAtCenterOfSelection") ?? StartSelection.Content;
+			grpGrouping.Header = strings.GetString(prefix, "Grouping") ?? grpGrouping.Header;
+			GroupNone.Content = strings.GetString(prefix, "NoGrouping") ?? GroupNone.Content;
+			GroupIndividual.Content = strings.GetString(prefix, "GroupIndividual") ?? GroupIndividual.Content;
+			GroupAll.Content = strings.GetString(prefix, "GroupAll") ?? GroupAll.Content;
+			grpOffset.Header = strings.GetString(prefix, "Offset") ?? grpOffset.Header;
+			grpRotation.Header = strings.GetString(prefix, "Rotation") ?? grpRotation.Header;
+			UniqueEntityNames.Content = strings.GetString(prefix, "MakeEntityNamesUnique") ?? UniqueEntityNames.Content;
+			PrefixEntityNamesCheckbox.Content = strings.GetString(prefix, "PrevixEntityNames") ?? PrefixEntityNamesCheckbox.Content;
+			OkButton.Content = strings.GetString(prefix, "OK") ?? OkButton.Content;
+			CancelButton.Content = strings.GetString(prefix, "Cancel") ?? CancelButton.Content;
+		});
 	}
 	protected override void OnLoaded(RoutedEventArgs e)
 	{
@@ -204,5 +204,10 @@ public partial class PasteSpecialDialog : Window, IManualTranslate
 		_lastYRotation = RotationY.Value.GetValueOrDefault();
 		_lastZRotation = RotationZ.Value.GetValueOrDefault();
 		Close(DialogResult.OK);
+	}
+
+	private void CancelButtonClicked(object? sender, RoutedEventArgs e)
+	{
+		Close(DialogResult.Cancel);
 	}
 }

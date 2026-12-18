@@ -28,7 +28,7 @@
         <StackPanel Orientation="Vertical">
           <TextBox Text="Problem details" Height="108" Width="255" IsReadOnly="True" Name="DescriptionTextBox">
           </TextBox>
-          <HyperlinkButton Name="lnkExtraDetails">
+          <HyperlinkButton Name="lnkExtraDetails" Click="OpenUrl">
             <TextBlock Text="Click here for additional information"/>
           </HyperlinkButton>
         </StackPanel>
@@ -41,8 +41,8 @@
       </StackPanel>
     </HeaderedContentControl>
     <StackPanel Orientation="Horizontal" Margin="18,3,18,3" Width="453">
-      <CheckBox Content="Visible objects only" IsChecked="True" Name="chkVisibleOnly" Checked="VisibleOnlyCheckboxChanged"/>
-      <CheckBox Content="Selected objects only" Name="chkSelectedOnly" Checked="VisibleOnlyCheckboxChanged"/>
+      <CheckBox Content="Visible objects only" IsChecked="True" Name="chkVisibleOnly" IsCheckedChanged="VisibleOnlyCheckboxChanged"/>
+      <CheckBox Content="Selected objects only" Name="chkSelectedOnly" IsCheckedChanged="VisibleOnlyCheckboxChanged"/>
       <!--TODO: FIX alignment-->
       <Button Content="Close" HorizontalAlignment="Right" Click="Close" Width="75" Name="btnClose" Margin="10,5,-175,0"/>
       <StackPanel.Styles>

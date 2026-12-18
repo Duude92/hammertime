@@ -66,8 +66,8 @@ public partial class MapTreeWindow : Window, IDialog, IManualTranslate
 			{
 				if (!Visible)
 				{
-					//Show(_parent.Value);
-					Show();
+					if (_parent?.Value != null) Show(_parent.Value);
+					else Show();
 					Visible = true;
 				}
 				Subscribe();

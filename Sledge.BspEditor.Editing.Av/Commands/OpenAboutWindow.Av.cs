@@ -1,6 +1,9 @@
+using System;
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
-using Sledge.BspEditor.Editing.Components;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Menu;
@@ -14,6 +17,8 @@ namespace Sledge.BspEditor.Editing.Commands
     [CommandID("BspEditor:Help:About")]
     public class OpenAboutWindow : ICommand
     {
+        [Import("Shell", typeof(Window))] private Lazy<Window> _parent;
+
         public string Name { get; set; } = "About Hammertime";
         public string Details { get; set; } = "View information about this application";
 
@@ -24,13 +29,16 @@ namespace Sledge.BspEditor.Editing.Commands
 
         public async Task Invoke(IContext context, CommandParameters parameters)
         {
-            //using (var vg = new AboutDialog())
-            //{
-            //    vg.ShowDialog();
-            //}
             var ad = new AboutDialog();
-            //FIXME: Show blocking window
-            ad.Show();
-		}
+            var owner = _parent?.Value ?? (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+            if (owner != null)
+            {
+                await ad.ShowDialog(owner);
+            }
+            else
+            {
+                ad.Show();
+            }
+        }
     }
 }
