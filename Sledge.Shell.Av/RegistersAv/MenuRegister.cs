@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
@@ -208,11 +209,16 @@ namespace Sledge.Shell.Registers
 				var rtn = new MenuTreeRoot(_context, ds.Description, ds);
 
 				// When the menu is closed, push an empty string to the status bar
-				//rtn.MenuMenuItem.DropDownClosed += (s, a) => { Oy.Publish("Status:Information", ""); };
+				rtn.MenuMenuItem.PropertyChanged += (s, a) =>
+				{
+					if (a.Property == MenuItem.IsSubMenuOpenProperty && a.NewValue is false)
+					{
+						Oy.Publish("Status:Information", "");
+					}
+				};
 
 				// When the menu is opened, update the state of all the menu items in this section
-				//rtn.MenuMenuItem.DropDownOpening += (s, a) => { rtn.Update(); };
-				rtn.MenuMenuItem.Click += (s, a) => { rtn.Update(); };
+				rtn.MenuMenuItem.SubmenuOpened += (s, a) => { rtn.Update(); };
 
 				// Add the node, menu, and toolbar
 				RootNodes.Add(ds.Name, rtn);
@@ -265,7 +271,8 @@ namespace Sledge.Shell.Registers
 			{
 				Section = section;
 				MenuMenuItem = new MenuItem { Header = new TextBlock { Text = text }, Tag = this };
-				ToolStrip = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Tag = this, Margin = new Thickness(2, 0) };//, LayoutStyle = ToolStripLayoutStyle.Flow };
+				ToolStrip = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Tag = this, Margin = new Thickness(2, 0) };
+				ToolStrip.Classes.Add("tool_panel");
 				Context = context;
 				_toolbarGroups = new List<MenuTreeGroup>();
 			}
@@ -376,6 +383,7 @@ namespace Sledge.Shell.Registers
 		private class MenuTreeNode : BaseMenuTreeNode
 		{
 			private IMenuItem MenuItem { get; set; }
+			private Border _menuIconBorder;
 
 			public override string OrderHint => MenuItem.OrderHint;
 
@@ -388,16 +396,36 @@ namespace Sledge.Shell.Registers
 
 				MenuItem = menuItem;
 
+				object menuIcon = null;
+				if (menuItem.Icon is IImage iconImg)
+				{
+					var img = new Image { Source = iconImg };
+					if (menuItem.IsToggle)
+					{
+						_menuIconBorder = new Border
+						{
+							Child = img,
+							BorderThickness = new Thickness(1),
+							CornerRadius = new CornerRadius(2),
+							Padding = new Thickness(1)
+						};
+						_menuIconBorder.Classes.Add("menu-icon-toggle");
+						menuIcon = _menuIconBorder;
+					}
+					else
+					{
+						menuIcon = img;
+					}
+				}
 
 				MenuMenuItem = new MenuItem
 				{
 					Header = new TextBlock { Text = menuItem.Name },
-					Icon = new Image { Source = menuItem.Icon as IImage },
+					Icon = menuIcon,
+					ToggleType = menuItem.IsToggle && menuIcon == null ? MenuItemToggleType.CheckBox : MenuItemToggleType.None,
 					Tag = this,
-					//TODO:: Implement HotKey
-					//ShortcutKeyDisplayString = menuItem.ShortcutText,
+					InputGesture = TryParseGesture(menuItem.ShortcutText),
 					IsEnabled = en,
-
 				};
 				MenuMenuItem.Click += Fire;
 				MenuMenuItem.PointerEntered += (s, a) => { Oy.Publish("Status:Information", menuItem.Description); };
@@ -417,20 +445,33 @@ namespace Sledge.Shell.Registers
 						IsEnabled = en
 					};
 					ToolbarButton.Click += Fire;
+					ToolTip.SetTip(ToolbarButton, menuItem.Name);
 					ToolbarButton.PointerEntered += (s, a) => { Oy.Publish("Status:Information", menuItem.Description); };
 					ToolbarButton.PointerExited += (s, a) => { Oy.Publish("Status:Information", ""); };
 				}
 
 				if (menuItem.IsToggle)
 				{
-					MenuMenuItem.IsChecked = menuItem.GetToggleState(context);
+					var ts = menuItem.GetToggleState(context);
+					MenuMenuItem.IsChecked = ts;
+					_menuIconBorder?.Classes.Set("checked", ts);
 					if (ToolbarButton != null)
 					{
-						if (MenuMenuItem.IsChecked)
-							ToolbarButton.Classes.Add("checked");
-						else
-							ToolbarButton.Classes.Remove("checked");
+						ToolbarButton.Classes.Set("checked", ts);
 					}
+				}
+			}
+
+			private static KeyGesture TryParseGesture(string shortcutText)
+			{
+				if (string.IsNullOrWhiteSpace(shortcutText)) return null;
+				try
+				{
+					return KeyGesture.Parse(shortcutText);
+				}
+				catch
+				{
+					return null;
 				}
 			}
 
@@ -448,12 +489,10 @@ namespace Sledge.Shell.Registers
 				{
 					var ts = MenuItem.GetToggleState(Context);
 					MenuMenuItem.IsChecked = ts;
+					_menuIconBorder?.Classes.Set("checked", ts);
 					if (ToolbarButton != null)
 					{
-						if (MenuMenuItem.IsChecked)
-							ToolbarButton.Classes.Add("checked");
-						else
-							ToolbarButton.Classes.Remove("checked");
+						ToolbarButton.Classes.Set("checked", ts);
 					}
 				}
 				base.Update();

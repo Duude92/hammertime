@@ -13,6 +13,7 @@ using LogicAndTrick.Oy;
 using Sledge.Common.Logging;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
+using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Hotkeys;
 
@@ -63,8 +64,9 @@ namespace Sledge.Shell.Registers
 
         private async Task ContextChanged(IContext context)
         {
+            var activeDocument = context.Get<IDocument>("ActiveDocument");
             var activeTool = context.Get<ITool>("ActiveTool");
-            var toolsInContext = _components.Where(x => x.IsInContext(context)).ToList();
+            var toolsInContext = _components.Where(x => (activeDocument?.Capabilities.Contains(x.ToolCapability) ?? false) && x.IsInContext(context)).ToList();
 
             // If there are any tools available, or the active tool exists
             // And if the active tool isn't in context
@@ -101,6 +103,9 @@ namespace Sledge.Shell.Registers
                     else
                         toolButton.Classes.Remove("checked");
                     toolButton.Click += async (s, ea) => await ActivateTool(tl);
+                    ToolTip.SetTip(toolButton, tl.Name);
+                    toolButton.PointerEntered += (_, _) => Oy.Publish("Status:Information", tl.Name);
+                    toolButton.PointerExited += (_, _) => Oy.Publish("Status:Information", "");
                     //var toolButton = new ToolStripButton("", tl.Icon, async (s, ea) => await ActivateTool(tl), tl.Name)
                     //{
                     //    Checked = tl == activeTool,

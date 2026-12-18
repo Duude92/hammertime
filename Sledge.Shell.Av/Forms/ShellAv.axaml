@@ -47,13 +47,13 @@
       <!--<Setter Property="FontSize" Value="15"/>-->
     </Style>
     <Style Selector="StackPanel.tool_panel">
-      <Style Selector="^>Button.checked">
-        <Setter Property="Background" Value="{DynamicResource ThemeBorderLowBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderMidBrush}"/>
-      </Style>
       <Style Selector="^>Button">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
+      </Style>
+      <Style Selector="^>Button.checked">
+        <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
       </Style>
       <Style Selector="^>Button:pointerover">
         <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}"/>
@@ -61,6 +61,14 @@
       <Style Selector="^>Button:pressed">
         <Setter Property="Background" Value="{DynamicResource ThemeForegroundBrush}"/>
       </Style>
+    </Style>
+    <Style Selector="Border.menu-icon-toggle">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style Selector="Border.menu-icon-toggle.checked">
+      <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}"/>
     </Style>
     <Style Selector="Separator.sidebar-separator">
       <Setter Property="Background" Value="{DynamicResource ThemeBorderMidBrush}"/>
@@ -81,7 +89,7 @@
       <Button>TestToolButton</Button>
     </StackPanel>
 
-    <StackPanel Name="StatusStrip" Orientation="Horizontal"  VerticalAlignment="Bottom" HorizontalAlignment="Right" DockPanel.Dock="Bottom" Height="30"/>
+    <Grid Name="StatusStrip" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" DockPanel.Dock="Bottom" Height="26"/>
 
     <StackPanel DockPanel.Dock="Left" Orientation="Vertical" Name="LeftToolStripPanel" Width="36" >
       <StackPanel Classes="tool_panel" Name="ToolsContainer" Orientation="Vertical">

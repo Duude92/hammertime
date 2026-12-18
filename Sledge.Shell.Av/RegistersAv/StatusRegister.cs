@@ -45,7 +45,16 @@ namespace Sledge.Shell.Registers
 		{
 			var si = new StatusBarItem(item);
 			_items.Add(si);
-			_shell.InvokeLater(() => _shell.StatusStrip.Children.Add(si.Label));
+			_shell.InvokeLater(() =>
+			{
+				var colIndex = _shell.StatusStrip.ColumnDefinitions.Count;
+				_shell.StatusStrip.ColumnDefinitions.Add(
+					item.Width <= 0
+						? new ColumnDefinition(1, GridUnitType.Star)
+						: new ColumnDefinition(GridLength.Auto));
+				Grid.SetColumn(si.Label, colIndex);
+				_shell.StatusStrip.Children.Add(si.Label);
+			});
 		}
 
 		private Task ContextChanged(IContext context)
@@ -69,11 +78,15 @@ namespace Sledge.Shell.Registers
 				Label = new Label
 				{
 					Content = item.Text ?? "",
-
 					Width = item.Width > 0 ? Math.Max(1, item.Width) : double.NaN,
-					HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Left,
+					HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+					HorizontalContentAlignment = item.Width <= 0
+						? Avalonia.Layout.HorizontalAlignment.Left
+						: Avalonia.Layout.HorizontalAlignment.Center,
+					VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center,
+					Padding = new Avalonia.Thickness(4, 0),
 					BorderThickness = item.HasBorder ? new Avalonia.Thickness(1) : new Avalonia.Thickness(0),
-					BorderBrush = Brushes.Black
+					BorderBrush = Brushes.Gray
 				};
 				//Label = new ToolStripStatusLabel
 				//{
