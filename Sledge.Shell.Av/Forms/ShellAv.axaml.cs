@@ -587,10 +587,13 @@ namespace Sledge.Shell.Forms
 
         private Task OpenCommandBox(string obj)
         {
-            //var cb = new CommandBox();
-            //cb.Location = new Point(Location.X + (Size.Width - cb.Width) / 2, Location.Y + (Size.Height - cb.Height) / 4);
-            //cb.StartPosition = FormStartPosition.Manual;
-            //cb.Show(this);
+            var cb = new CommandBox();
+            var scaling = RenderScaling > 0 ? RenderScaling : 1.0;
+            var x = Position.X + (int)Math.Round(((Bounds.Width - cb.Width) / 2.0) * scaling);
+            var y = Position.Y + (int)Math.Round(((Bounds.Height - 300) / 4.0) * scaling);
+            cb.WindowStartupLocation = WindowStartupLocation.Manual;
+            cb.Position = new PixelPoint(x, y);
+            cb.Show(this);
             return Task.CompletedTask;
         }
 
