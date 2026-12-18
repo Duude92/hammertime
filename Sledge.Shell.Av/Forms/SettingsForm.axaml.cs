@@ -137,12 +137,12 @@ public partial class SettingsForm : Window, IDialog
                 else
                 {
                     var pgh = new GroupHolder(sub, _translations.Value.GetSetting("@Group." + sub) ?? sub);
-                    parentNode = new TreeNode(pgh.Label) { Tag = pgh };
+                    parentNode = new TreeNode(pgh.Label) { Tag = pgh, IsExpanded = true };
                     GroupList.Items.Add(parentNode);
                     Items.Add(sub, parentNode);
                 }
             }
-            var node = new TreeNode(gh.Label) { Tag = gh };
+            var node = new TreeNode(gh.Label) { Tag = gh, IsExpanded = true };
             if (parentNode != null) parentNode.Nodes.Add(node);
             else GroupList.Items.Add(node);
             Items.Add(k.Key, node);

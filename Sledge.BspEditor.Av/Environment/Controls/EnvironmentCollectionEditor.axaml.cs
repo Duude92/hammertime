@@ -90,7 +90,7 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 		{
 			var ef = _factories.FirstOrDefault(x => x.TypeName == g.Key)?.Description ?? g.Key;
 
-			var groupNode = new TreeNode(ef);
+			var groupNode = new TreeNode(ef) { IsExpanded = true };
 			foreach (var se in g)
 			{
 				var envNode = new TreeNode(se.Name) { Tag = se };
@@ -98,7 +98,6 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 			}
 			treEnvironments.Items.Add(groupNode);
 		}
-		//treEnvironments.ExpandAll();
 	}
 
 	private void AddEnvironment(object sender, RoutedEventArgs e)
@@ -122,7 +121,7 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 		}
 	}
 
-	private void RemoveEnvironment(object sender, EventArgs e)
+	private void RemoveEnvironment(object sender, RoutedEventArgs e)
 	{
 		var node = (treEnvironments.SelectedItem as TreeNode)?.Tag as SerialisedEnvironment;
 		if (node != null && _value != null)
@@ -193,78 +192,93 @@ public partial class EnvironmentCollectionEditor : UserControl, ISettingEditor, 
 		}
 	}
 
-	private async void importProfileToolStripMenuItem_Click(object sender, EventArgs e)
+	private async void importProfileToolStripMenuItem_Click(object sender, RoutedEventArgs e)
 	{
-		var importFile = await (Application.Current.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.MainWindow.StorageProvider.
-			OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } }, AllowMultiple = false });
+		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+		if (storage == null || _value == null) return;
+
+		var importFile = await storage.OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions
+		{
+			FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } },
+			AllowMultiple = false
+		});
 
 		if (importFile == null || !importFile.Any()) return;
 		var fileDialog = importFile.First();
 
-		var gameFolder = await (Application.Current.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.MainWindow.StorageProvider.
-			OpenFolderPickerAsync(new Avalonia.Platform.Storage.FolderPickerOpenOptions { Title = "Select game base folder" });
+		var gameFolder = await storage.OpenFolderPickerAsync(new Avalonia.Platform.Storage.FolderPickerOpenOptions
+		{
+			Title = "Select game base folder"
+		});
 
 		if (gameFolder == null || !gameFolder.Any()) return;
 		var folder = gameFolder.First();
 
+		await using var stream = await fileDialog.OpenReadAsync();
+		using var reader = new StreamReader(stream);
+		var invSer = await reader.ReadToEndAsync();
+		var store = new JsonSettingsStore(invSer);
+		var ser = store.Get<SerialisedEnvironment>("Environment");
+		if (ser == null) return;
 
-		using (var file = new StreamReader(fileDialog.Path.ToString()))
-		{
-			var invSer = file.ReadToEnd();
-			JsonSettingsStore store = new JsonSettingsStore(invSer);
-			var ser = store.Get<SerialisedEnvironment>("Environment");
-			if (_value.Any(x => x.Name == ser.Name)) ser.Name += "_copy";
-			if (_value.Any(x => x.ID == ser.ID)) ser.ID = Guid.NewGuid().ToString();
-			var factory = _factories.FirstOrDefault(x => x.TypeName == ser.Type);
-			//if (factory is GoldsourceEnvironmentFactory gsFactory)
-			//{
-			//	ser.Properties.Add("BaseDirectory", folder.Path.ToString());
-			//	var env = gsFactory.InverseDeserialise(ser) as GoldsourceEnvironment;
-			//	_value.Add(gsFactory.Serialise(env));
+		if (_value.Any(x => x.Name == ser.Name)) ser.Name += "_copy";
+		if (_value.Any(x => x.ID == ser.ID)) ser.ID = Guid.NewGuid().ToString();
 
-			//	UpdateTreeNodes();
+		var factory = _factories.FirstOrDefault(x => x.TypeName == ser.Type);
+		if (factory == null) return;
 
-			//	var nodeToSelect = treEnvironments.Items.OfType<TreeNode>().SelectMany(x => x.Nodes.OfType<TreeNode>()).FirstOrDefault(x => x.Tag == ser);
-			//	if (nodeToSelect != null) treEnvironments.SelectedItem = nodeToSelect;
+		ser.Properties["BaseDirectory"] = folder.Path.LocalPath;
+		var env = factory.Deserialise(ser);
+		var added = factory.Serialise(env);
+		added.Name = ser.Name;
+		added.ID = ser.ID;
+		_value.Add(added);
 
-			//	OnValueChanged?.Invoke(this, Key);
-			//}
-		}
+		UpdateTreeNodes();
 
+		var nodeToSelect = treEnvironments.Items.OfType<TreeNode>().SelectMany(x => x.Nodes).FirstOrDefault(x => x.Tag == added);
+		if (nodeToSelect != null) treEnvironments.SelectedItem = nodeToSelect;
+
+		OnValueChanged?.Invoke(this, Key);
 	}
 
-	private async void exportProfileToolStripMenuItem_Click(object sender, EventArgs e)
+	private async void exportProfileToolStripMenuItem_Click(object sender, RoutedEventArgs e)
 	{
-		var node = (treEnvironments.SelectedItem as TreeNode).Tag as SerialisedEnvironment;
-		if (node != null && _currentEditor != null)
+		var selectedTreeNode = treEnvironments.SelectedItem as TreeNode;
+		var node = selectedTreeNode?.Tag as SerialisedEnvironment;
+		if (node == null || _currentEditor == null) return;
+
+		var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+		if (storage == null) return;
+
+		selectedTreeNode.Name = _nameBox.Text;
+		var factory = _factories.FirstOrDefault(x => x.TypeName == node.Type);
+		if (factory == null) return;
+
+		var ser = factory.Serialise(_currentEditor.Environment);
+		ser.Name = node.Name;
+		ser.ID = node.ID;
+
+		var saveFile = await storage.SaveFilePickerAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions
 		{
-			(treEnvironments.SelectedItem as TreeNode).Name = _nameBox.Text;
-			var factory = _factories.FirstOrDefault(x => x.TypeName == node.Type);
-			//if (factory != null && factory is GoldsourceEnvironmentFactory gsFactory)
-			//{
-			//	var ser = gsFactory.InverseSerialise(_currentEditor.Environment);
-			//	ser.Name = node.Name;
-			//	ser.ID = node.ID;
+			DefaultExtension = "json",
+			SuggestedFileName = $"{node.Name}.json",
+			FileTypeChoices = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } }
+		});
 
-			//	var importFile = await (Application.Current.ApplicationLifetime as ClassicDesktopStyleApplicationLifetime)?.MainWindow.StorageProvider.
-			//		OpenFilePickerAsync(new Avalonia.Platform.Storage.FilePickerOpenOptions { FileTypeFilter = new[] { new Avalonia.Platform.Storage.FilePickerFileType("JSON file") { Patterns = new[] { "*.json" } } }, AllowMultiple = false });
+		if (saveFile == null) return;
 
-			//	if (importFile != null && importFile.Any())
-			//	{
-			//		var fileDialog = importFile.First();
-			//		using (var file = new StreamWriter(fileDialog.Path.ToString()))
-			//		{
-			//			JsonSettingsStore store = new JsonSettingsStore();
-			//			store.Set("Environment", ser);
-			//			file.Write(store.ToJson());
-			//		}
-			//	}
-			//}
-		}
+		await using var stream = await saveFile.OpenWriteAsync();
+		using var writer = new StreamWriter(stream);
+		var store = new JsonSettingsStore();
+		store.Set("Environment", ser);
+		await writer.WriteAsync(store.ToJson());
 	}
 
 	public void Dispose()
 	{
+		if (_nameBox != null) _nameBox.TextChanged -= UpdateEnvironment;
+		if (_currentEditor != null) _currentEditor.EnvironmentChanged -= UpdateEnvironment;
 	}
 }
 

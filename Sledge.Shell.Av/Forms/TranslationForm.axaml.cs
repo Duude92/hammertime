@@ -22,7 +22,7 @@ public partial class TranslationForm : Window
 	private readonly IApplicationInfo _appInfo;
 	private string _appTranslationsFolder;
 	private string _userTranslationsFolder;
-	private ObservableCollection<DataTranslation> Items { get; set; } = new();
+	public ObservableCollection<DataTranslation> Items { get; set; } = new();
 
 	/// <summary>
 	/// Construct the translator form

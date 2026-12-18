@@ -1,7 +1,6 @@
 ﻿using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -12,6 +11,8 @@ using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 
 namespace Sledge.Shell.Components
 {
@@ -31,13 +32,14 @@ namespace Sledge.Shell.Components
             _logs = new LogBuffer(100);
             _control = new TextBox
             {
-                //Dock = DockStyle.Fill,
-                //Multiline = true,
-                //Font = new Font(FontFamily.GenericMonospace, 10),
-                //ScrollBars = ScrollBars.Both,
-                //WordWrap = false,
+                AcceptsReturn = true,
+                FontFamily = new FontFamily("Consolas, Courier New, monospace"),
+                FontSize = 12,
+                TextWrapping = TextWrapping.Wrap,
                 IsReadOnly = true
             };
+            ScrollViewer.SetHorizontalScrollBarVisibility(_control, ScrollBarVisibility.Disabled);
+            ScrollViewer.SetVerticalScrollBarVisibility(_control, ScrollBarVisibility.Auto);
             Oy.Subscribe<LogMessage>("Log", AppendLog);
         }
 
@@ -55,8 +57,9 @@ namespace Sledge.Shell.Components
                 _control.InvokeLater(() =>
                 {
                     _control.Text = sb.ToString();
+                    _control.CaretIndex = 0;
                     _control.SelectionStart = 0;
-                    //_control.ScrollToCaret();
+                    _control.SelectionEnd = 0;
                 });
             }
 

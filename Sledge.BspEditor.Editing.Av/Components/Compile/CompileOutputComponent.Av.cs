@@ -10,9 +10,14 @@ using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Translations;
 using Sledge.Shell;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
+using Avalonia.Controls.Primitives;
+using Avalonia.Media;
 using System.Linq;
-using Avalonia.Media.TextFormatting;
+using Color = System.Drawing.Color;
+using FontFamily = Avalonia.Media.FontFamily;
 
 namespace Sledge.BspEditor.Editing.Components.Compile
 {
@@ -20,44 +25,60 @@ namespace Sledge.BspEditor.Editing.Components.Compile
 	[Export(typeof(IBottomTabComponent))]
 	public class CompileOutputComponent : IBottomTabComponent
 	{
-		private readonly TextBox _control;
+		private readonly Border _container;
+		private readonly ScrollViewer _scrollViewer;
+		private readonly SelectableTextBlock _textBlock;
 
 		public string Title { get; set; } = "Compile";
 		public string OrderHint => "D";
-		public object Control => _control;
+		public object Control => _container;
 
 		public string CompileCompletedSuccessfully { get; set; }
 		public string CompileFailed { get; set; }
 
 		private BufferQueue<Output> _buffer;
 		private readonly Subject<int> _queue;
-		// Handle the Copy operation
-		private void CopyMenuItem_Click(object sender, EventArgs e)
+
+		private async void CopyMenuItem_Click(object sender, EventArgs e)
 		{
-			//if (_control.SelectionLength > 0)
-			//{
-			//	Clipboard.SetText(_control.SelectedText);
-			//}
+			var text = _textBlock.SelectedText;
+			if (!string.IsNullOrEmpty(text))
+			{
+				var clipboard = TopLevel.GetTopLevel(_textBlock)?.Clipboard;
+				if (clipboard != null) await clipboard.SetTextAsync(text);
+			}
 		}
+
 		public CompileOutputComponent()
 		{
-			_control = new TextBox
+			_textBlock = new SelectableTextBlock
 			{
-				//Dock = DockStyle.Fill,
-				//Multiline = true,
-				//Font = new Font(FontFamily.GenericMonospace, 8),
-				//BackColor = Color.White,
-				//ScrollBars = RichTextBoxScrollBars.Both,
-				//WordWrap = false,
-				IsReadOnly = true
+				FontFamily = new FontFamily("Consolas, Courier New, monospace"),
+				FontSize = 12,
+				TextWrapping = TextWrapping.NoWrap,
+				Padding = new Thickness(4)
 			};
-			//ContextMenuStrip contextMenu = new ContextMenuStrip();
-			//ToolStripMenuItem copyMenuItem = new ToolStripMenuItem("Copy");
-			//copyMenuItem.Click += CopyMenuItem_Click;
-			//contextMenu.Items.Add(copyMenuItem);
 
-			// Set the context menu for the RichTextBox
-			//_control.ContextMenuStrip = contextMenu;
+			var copyMenuItem = new MenuItem { Header = "Copy" };
+			copyMenuItem.Click += CopyMenuItem_Click;
+			_textBlock.ContextMenu = new ContextMenu
+			{
+				Items = { copyMenuItem }
+			};
+
+			_scrollViewer = new ScrollViewer
+			{
+				Content = _textBlock,
+				HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+				VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+			};
+
+			_container = new Border
+			{
+				Child = _scrollViewer,
+				BorderThickness = new Thickness(1),
+				BorderBrush = Avalonia.Media.Brushes.Gray
+			};
 
 
 			_buffer = new BufferQueue<Output>();
@@ -85,26 +106,23 @@ namespace Sledge.BspEditor.Editing.Components.Compile
 			_queue = new Subject<int>();
 			_queue.Publish().RefCount()
 				.Sample(TimeSpan.FromMilliseconds(1000))
-				.Subscribe(_ => _control.InvokeLater(UpdateText));
+				.Subscribe(_ => _scrollViewer.InvokeLater(UpdateText));
 		}
 
 		private void UpdateText()
 		{
-			//_control.SuspendLayout();
-
-			_control.Clear();
+			_textBlock.Inlines?.Clear();
 			foreach (var output in _buffer)
 			{
-				//_control.Select(_control.TextLength, 0);
-				//_control.SelectionColor = output.Color;
-				//_control.AppendText(output.Data);
-				_control.Text = _control.Text + '\n' + (output.Data);
+				var run = new Run(output.Data);
+				if (output.Color != Color.Black)
+				{
+					run.Foreground = new SolidColorBrush(Avalonia.Media.Color.FromArgb(output.Color.A, output.Color.R, output.Color.G, output.Color.B));
+				}
+				_textBlock.Inlines?.Add(run);
 			}
 
-			//_control.Select(_control.TextLength, 0);
-			//_control.ScrollToCaret();
-
-			//_control.ResumeLayout();
+			_scrollViewer.ScrollToEnd();
 		}
 
 		private void Clear()
