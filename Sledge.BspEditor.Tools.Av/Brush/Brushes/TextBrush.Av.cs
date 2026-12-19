@@ -62,7 +62,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
             return new List<IMapObject>();
             var length = Math.Max(1, Math.Abs((int) box.Length));
             var height = box.Height;
-            var flatten = (float) _flattenFactor.Value;
+            var flatten = Math.Max(0.1f, (float)_flattenFactor.GetValue());
             var text = _text.GetValue();
 
             var family = _fontChooser.GetFontFamily();
