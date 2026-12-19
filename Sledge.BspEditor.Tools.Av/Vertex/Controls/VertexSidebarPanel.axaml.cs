@@ -13,7 +13,7 @@ using System.ComponentModel.Composition;
 using Sledge.Shell;
 using System.Linq;
 
-namespace Sledge.BspEditor.Tools;
+namespace Sledge.BspEditor.Tools.Vertex.Controls;
 
 [Export(typeof(ISidebarComponent))]
 [OrderHint("F")]
@@ -46,9 +46,9 @@ public partial class VertexSidebarPanel : UserControl, ISidebarComponent, IManua
 		var prefix = GetType().FullName;
 		this.InvokeLater(() =>
 		{
-			Title = strings.GetString(prefix, "Title");
-			DeselectAllButton.Content = strings.GetString(prefix, "DeselectAll");
-			ResetButton.Content = strings.GetString(prefix, "ResetToOriginal");
+			Title = strings.GetString(prefix, "Title") ?? Title;
+			DeselectAllButton.Content = strings.GetString(prefix, "DeselectAll") ?? DeselectAllButton.Content;
+			ResetButton.Content = strings.GetString(prefix, "ResetToOriginal") ?? ResetButton.Content;
 		});
 	}
 

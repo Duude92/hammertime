@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="using:Sledge.BspEditor.Tools"
              mc:Ignorable="d" d:DesignWidth="234" d:DesignHeight="200"
-             x:Class="Sledge.BspEditor.Tools.VertexSidebarPanel">
+             x:Class="Sledge.BspEditor.Tools.Vertex.Controls.VertexSidebarPanel">
   <StackPanel Margin="4,3" Spacing="4">
     <WrapPanel Name="ButtonLayoutPanel" Orientation="Horizontal" MinHeight="6"/>
     <HeaderedContentControl Header="" Name="ControlPanel" HorizontalAlignment="Stretch" MinHeight="5"/>
