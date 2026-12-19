@@ -8,11 +8,11 @@
   <StackPanel Margin="4,3,4,3">
     <Button Name="MergeButton" Content="Merge overlapping vertices" Click="MergeButtonClicked"/>
     <CheckBox Name="AutoMerge" Content="Merge automatically" IsChecked="True"/>
-    <Label Name="MergeResultsLabel" Content="Merge Results"/>
+    <Label Name="MergeResultsLabel" Content="" Opacity="0"/>
     <Button Name="SplitButton" Content="Split face" Click="SplitButtonClicked"/>
     <StackPanel Orientation="Horizontal">
-      <CheckBox Name="ShowPointsCheckbox" Content="Show points" IsChecked="True"/>
-      <CheckBox Name="ShowMidpointsCheckbox" Content="Show midpoints" IsChecked="True"/>
+      <CheckBox Name="ShowPointsCheckbox" Content="Show points" IsChecked="True" IsCheckedChanged="ShowPointsChanged"/>
+      <CheckBox Name="ShowMidpointsCheckbox" Content="Show midpoints" IsChecked="True" IsCheckedChanged="ShowPointsChanged"/>
     </StackPanel>
   </StackPanel>
 </UserControl>

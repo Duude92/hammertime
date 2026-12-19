@@ -7,7 +7,7 @@
              x:Class="Sledge.BspEditor.Tools.TextureSidebarPanel">
   <StackPanel Margin="4,3,4,3">
     <Border BorderBrush="DarkGray" BorderThickness="1">
-      <Image Name="SelectionPictureBox" Height="132"/>
+      <Image Name="SelectionPictureBox" Height="132" Stretch="Uniform" StretchDirection="DownOnly"/>
     </Border>
     <Label Name="NameLabel" Content="Name"/>
     <Grid ColumnDefinitions="1*,1*" RowDefinitions="auto,auto">

@@ -140,18 +140,6 @@
 		<PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
 	</ItemGroup>
 	<ItemGroup>
-		<!-- These WinForms designer/code-behind files are superseded by the Avalonia windows. -->
-		<Compile Remove="PathTool\Forms\NodeProperties.cs" />
-		<Compile Remove="PathTool\Forms\NodeProperties.Designer.cs" />
-		<Compile Remove="PathTool\Forms\PathProperties.cs" />
-		<Compile Remove="PathTool\Forms\PathProperties.Designer.cs" />
-		<EmbeddedResource Remove="PathTool\Forms\NodeProperties.resx" />
-		<EmbeddedResource Remove="PathTool\Forms\PathProperties.resx" />
-		<Compile Remove="Texture\TextureBrowser.Designer.cs" />
-		<Compile Remove="Texture\TextureListPanel.cs" />
-		<EmbeddedResource Remove="Texture\TextureBrowser.Av.resx" />
-	</ItemGroup>
-	<ItemGroup>
 		<Compile Update="ImageRender\ImageRenderSideBarPanel.cs">
 			<SubType>UserControl</SubType>
 		</Compile>

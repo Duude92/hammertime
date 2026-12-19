@@ -11,6 +11,7 @@ namespace Sledge.BspEditor.Tools;
 public partial class NumericControl : BrushControl, INumericControl
 {
 	private decimal _value;
+	private int _precision = 2;
 
 	public decimal Minimum
 	{
@@ -44,14 +45,13 @@ public partial class NumericControl : BrushControl, INumericControl
 
 	public int Precision
 	{
-		get => 2;
-		set { return; }
+		get => _precision;
+		set
+		{
+			_precision = Math.Max(0, value);
+			if (Numeric != null) Numeric.FormatString = $"F{_precision}";
+		}
 	}
-	//public int Precision
-	//{
-	//	get => Numeric.DecimalPlaces;
-	//	set => Numeric.DecimalPlaces = value;
-	//}
 
 	public decimal Increment
 	{
@@ -62,7 +62,8 @@ public partial class NumericControl : BrushControl, INumericControl
 	public NumericControl(IBrush brush) : base(brush)
 	{
 		InitializeComponent();
-		_value = Numeric.Value.Value;
+		Numeric.FormatString = $"F{_precision}";
+		_value = Numeric.Value ?? 0;
 	}
 
 	public decimal GetValue()
@@ -72,7 +73,7 @@ public partial class NumericControl : BrushControl, INumericControl
 
 	private void ValueChanged(object sender, RoutedEventArgs e)
 	{
-		_value = Numeric?.Value.Value ?? 0;
+		_value = Numeric?.Value ?? 0;
 		OnValuesChanged(Brush);
 	}
 }

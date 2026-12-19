@@ -1,6 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
+using Avalonia.Interactivity;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex;
 using Sledge.BspEditor.Tools.Vertex.Tools;
@@ -69,26 +69,19 @@ public partial class VertexSidebarPanel : UserControl, ISidebarComponent, IManua
 		foreach (RadioButton rb in ButtonLayoutPanel.Children)
 		{
 			if (rb.Tag as Type != tool) rb.IsChecked = false;
-			else if (!rb.IsChecked.Value) rb.IsChecked = true;
+			else if (rb.IsChecked != true) rb.IsChecked = true;
 		}
-
-		//ControlPanel.Controls.Clear();
 
 		var t = _tool.CurrentSubTool;
 		if (t == null)
 		{
-			ControlPanel.Content = "";
+			ControlPanel.Header = "";
+			ControlPanel.Content = null;
 			return;
 		}
 
-		ControlPanel.Content = t.Title;
-		if (t.GetControl<Control>() != null)
-		{
-			//ControlPanel.Controls.Add(t.Control);
-			ControlPanel.Content = t.GetControl<Control>();
-			//ControlPanel.Height = t.Control.PreferredSize.Height;
-			//t.Control.Dock = DockStyle.Top;
-		}
+		ControlPanel.Header = t.Title;
+		ControlPanel.Content = t.GetControl<Control>();
 	}
 
 	public void AddToolButtons()
@@ -117,12 +110,12 @@ public partial class VertexSidebarPanel : UserControl, ISidebarComponent, IManua
 		//ButtonLayoutPanel.Size = ButtonLayoutPanel.GetPreferredSize(rdo.Size);
 	}
 
-	private void DeselectAllButtonClicked(object sender, EventArgs e)
+	private void DeselectAllButtonClicked(object sender, RoutedEventArgs e)
 	{
 		Oy.Publish("VertexTool:DeselectAll", String.Empty);
 	}
 
-	private void ResetButtonClicked(object sender, EventArgs e)
+	private void ResetButtonClicked(object sender, RoutedEventArgs e)
 	{
 		Oy.Publish("VertexTool:Reset", String.Empty);
 	}

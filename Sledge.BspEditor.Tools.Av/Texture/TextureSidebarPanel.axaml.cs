@@ -91,9 +91,9 @@ public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInit
 
 		this.Invoke(() =>
 		{
-			//var dis = SelectionPictureBox.Image;
+			var dis = SelectionPictureBox.Source as IDisposable;
 			SelectionPictureBox.Source = null;
-			//dis?.Dispose();
+			dis?.Dispose();
 		});
 
 		if (md != null)
@@ -134,7 +134,7 @@ public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInit
 			{
 				using (var ss = tc.GetStreamSource())
 				{
-					var sysbmp = (await ss.GetImage(selection, 256, 256)).First();
+					using var sysbmp = (await ss.GetImage(selection, 256, 256)).First();
 					using var ms = new MemoryStream();
 					sysbmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
 					ms.Seek(0, SeekOrigin.Begin);
@@ -145,21 +145,9 @@ public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInit
 
 		this.InvokeLater(() =>
 		{
-			//if (bmp != null)
-			//{
-			//	if (bmp.Width > SelectionPictureBox.Width || bmp.Height > SelectionPictureBox.Height)
-			//	{
-			//		SelectionPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
-			//	}
-			//	else
-			//	{
-			//		SelectionPictureBox.SizeMode = PictureBoxSizeMode.CenterImage;
-			//	}
-			//}
-
-			SelectionPictureBox.Source = null;
-
+			var dis = SelectionPictureBox.Source as IDisposable;
 			SelectionPictureBox.Source = bmp;
+			dis?.Dispose();
 			NameLabel.Content = texItem?.Name ?? "";
 			SizeLabel.Content = texItem == null ? "" : $"{texItem.Width} x {texItem.Height}";
 		});

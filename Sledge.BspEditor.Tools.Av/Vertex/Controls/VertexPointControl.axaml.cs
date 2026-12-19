@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Threading;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Tools.Vertex.Tools;
 using Sledge.Common.Easings;
@@ -6,9 +7,7 @@ using Sledge.Common.Shell.Commands;
 using Sledge.Common.Translations;
 using System;
 using System.ComponentModel.Composition;
-using System.Drawing;
 using Sledge.Shell;
-using static System.Net.Mime.MediaTypeNames;
 using Avalonia.Interactivity;
 using Sledge.UI.Common;
 using Sledge.BspEditor.Tools.Vertex.Tools.Controls;
@@ -43,12 +42,48 @@ public partial class VertexPointControl : AvaloniaControl, IVertexPointControl, 
 
     #endregion
 
+    private const int FadeTimeMs = 1000;
+    private readonly DispatcherTimer _fadeTimer;
+    private readonly Easing _fadeEasing;
+    private long _fadeLastTick;
+    private long _fadeRemaining;
+
     public VertexPointControl()
     {
         InitializeComponent();
-        //CreateHandle();
+        MergeResultsLabel.Content = "";
+        MergeResultsLabel.Opacity = 0;
+        _fadeEasing = Easing.FromType(EasingType.Sinusoidal, EasingDirection.Out);
+        _fadeTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(33)
+        };
+        _fadeTimer.Tick += (_, _) => UpdateFade();
     }
     public void InvokeLater(Action action) => this.Invoke(() => action());
+
+    private void StartFade()
+    {
+        _fadeRemaining = FadeTimeMs;
+        _fadeLastTick = System.Environment.TickCount64;
+        MergeResultsLabel.Opacity = 1;
+        _fadeTimer.Start();
+    }
+
+    private void UpdateFade()
+    {
+        var now = System.Environment.TickCount64;
+        _fadeRemaining -= (now - _fadeLastTick);
+        _fadeLastTick = now;
+        if (_fadeRemaining <= 0)
+        {
+            _fadeTimer.Stop();
+            MergeResultsLabel.Opacity = 0;
+            return;
+        }
+        var val = _fadeEasing.Evaluate(_fadeRemaining / (double)FadeTimeMs);
+        MergeResultsLabel.Opacity = Math.Clamp(val, 0, 1);
+    }
 
     private void SplitButtonClicked(object sender, RoutedEventArgs e)
     {
@@ -63,11 +98,14 @@ public partial class VertexPointControl : AvaloniaControl, IVertexPointControl, 
     public void ShowMergeResult(int mergedVertices, int removedFaces)
     {
         if (mergedVertices + removedFaces <= 0) return;
-        MergeResultsLabel.Content = String.Format(MergeResults, mergedVertices, removedFaces);
-        //MergeResultsLabel.Trigger();
+        this.InvokeLater(() =>
+        {
+            MergeResultsLabel.Content = String.Format(MergeResults ?? "Merged {0} vertices, removed {1} faces", mergedVertices, removedFaces);
+            StartFade();
+        });
     }
 
-    private void ShowPointsChanged(object sender, EventArgs e)
+    private void ShowPointsChanged(object sender, RoutedEventArgs e)
     {
         VertexPointTool.VisiblePoints v;
         var sp = ShowPointsCheckbox.IsChecked.Value;
@@ -105,64 +143,3 @@ public partial class VertexPointControl : AvaloniaControl, IVertexPointControl, 
         ShowMidpointsCheckbox.IsChecked = visiblePoints != VertexPointTool.VisiblePoints.Vertices;
     }
 }
-/*
-public class FadeLabel : Label, IDisposable
-{
-    private long _lastTick;
-    private long _remaining;
-
-    private readonly System.Windows.Forms.Timer _timer;
-    private readonly Easing _easing;
-
-    public int FadeTime { get; set; } = 1000;
-
-    public FadeLabel()
-    {
-        _easing = Easing.FromType(EasingType.Sinusoidal, EasingDirection.Out);
-        _timer = new()
-        {
-            Enabled = false,
-            Interval = 50
-        };
-        _timer.Tick += (s, e) => Tick();
-        _remaining = 0;
-    }
-
-    private void Tick()
-    {
-        var tick = DateTime.Now.Ticks / 10000;
-        _remaining -= (tick - _lastTick);
-        _lastTick = tick;
-        if (_remaining <= 0) _timer.Stop();
-        //Invalidate();
-        //Refresh();
-    }
-
-    public void Trigger()
-    {
-        _remaining = FadeTime;
-        _lastTick = DateTime.Now.Ticks / 10000;
-        _timer.Start();
-    }
-
-    public void Dispose() => Dispose(true);
-    protected void Dispose(bool disposing)
-    {
-        if (disposing) _timer.Dispose();
-        //base.Dispose(disposing);
-    }
-
-    //protected override void OnPaint(PaintEventArgs e)
-    //{
-    //	var val = _easing.Evaluate((_remaining * 1d) / FadeTime);
-    //	val = Math.Min(1, Math.Max(0, val));
-    //	var a = (int)(val * 255);
-    //	var c = Color.FromArgb(a, ForeColor);
-
-    //	using (var brush = new SolidBrush(c))
-    //	{
-    //		e.Graphics.DrawString(Text, Font, brush, ClientRectangle);
-    //	}
-    //}
-}
-*/
