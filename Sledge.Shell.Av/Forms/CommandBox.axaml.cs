@@ -21,6 +21,10 @@ namespace Sledge.Shell.Forms
         public CommandBox()
         {
             InitializeComponent();
+            if (Design.IsDesignMode)
+            {
+                return;
+            }
             _providers = Common.Container.GetMany<IActivatorProvider>().ToList();
 
             SearchBox.TextChanged += SearchBoxTextChanged;
@@ -120,7 +124,7 @@ namespace Sledge.Shell.Forms
             UpdateActiveComponent();
         }
 
-        private void SetActiveComponent(CommandItem item)
+        public void SetActiveComponent(CommandItem item)
         {
             var idx = SearchResults.Children.OfType<CommandItem>().ToList().IndexOf(item);
             if (idx >= 0)
@@ -139,7 +143,7 @@ namespace Sledge.Shell.Forms
             }
         }
 
-        private async Task Activate(IActivator activator)
+        public async Task Activate(IActivator activator)
         {
             if (_activating) return;
             _activating = true;
@@ -154,7 +158,7 @@ namespace Sledge.Shell.Forms
             }
         }
 
-        private sealed class CommandItem : Border
+        public sealed class CommandItem : Border
         {
             public IActivator Activator { get; }
 
@@ -170,7 +174,9 @@ namespace Sledge.Shell.Forms
                     UpdateActive();
                 }
             }
-
+            public CommandItem()
+            {
+            }
             public CommandItem(IActivator activator, CommandBox owner)
             {
                 Activator = activator;

@@ -10,11 +10,11 @@
         WindowStartupLocation="Manual"
         Background="Transparent">
     <Window.Styles>
-        <Style Selector="Border.command-item">
+        <Style Selector=":is(Border).command-item">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
-        <Style Selector="Border.command-item.active">
+        <Style Selector=":is(Border).command-item.active">
             <Setter Property="Background" Value="{DynamicResource ThemeAccentBrush4}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}" />
         </Style>
@@ -27,7 +27,7 @@
             <TextBox x:Name="SearchBox"
                      Watermark="Search commands..." />
             <StackPanel x:Name="SearchResults"
-                        Spacing="1" />
+                        Spacing="1"/>
         </StackPanel>
     </Border>
 </Window>
