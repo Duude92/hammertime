@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Sledge.BspEditor.Environment;
 using Sledge.BspEditor.Environment.Controls;
 using Sledge.Common;
@@ -8,11 +10,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AvGrid = Avalonia.Controls.Grid;
 
 namespace Sledge.BspEditor;
 
 public partial class EnvironmentSelectionForm : Window, IDisposable, IEnvironmentSelection
 {
+	private const double MaxButtonWidth = 300;
 	private readonly IEnumerable<SerialisedEnvironment> _environments;
 
 	public SerialisedEnvironment SelectedEnvironment { get; private set; }
@@ -31,22 +35,36 @@ public partial class EnvironmentSelectionForm : Window, IDisposable, IEnvironmen
 		GameTable.Children.Clear();
 		foreach (var g in _environments.GroupBy(x => x.Type).OrderBy(x => x.Key))
 		{
-			//GameTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
-			var esp = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Margin = new Thickness(5) };
-			esp.Children.Add(new Label { Content = g.Key, FontWeight = Avalonia.Media.FontWeight.Bold /*Font = new Font(Font, FontStyle.Bold), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft */});
-			esp.Children.Add(new Label { Content = "" });
-			GameTable.Children.Add(esp);
+			GameTable.Children.Add(new Label
+			{
+				Content = g.Key,
+				FontWeight = FontWeight.Bold,
+				Margin = new Thickness(0, 5, 0, 2)
+			});
+
 			foreach (var game in g)
 			{
-				var gsp = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal };
+				var row = new AvGrid();
+				row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto) { SharedSizeGroup = "EnvironmentButton" });
 
-				//GameTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
-				gsp.Children.Add(new Label { Content = game.Name,/* Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft*/ });
-				var btn = new Button { Content = @">>", Width = 40, Margin = new Thickness(5,2,5,2)};
+				var btn = new Button
+				{
+					Content = new TextBlock
+					{
+						Text = game.Name,
+						TextWrapping = TextWrapping.Wrap,
+						TextTrimming = TextTrimming.CharacterEllipsis
+					},
+					HorizontalAlignment = HorizontalAlignment.Stretch,
+					HorizontalContentAlignment = HorizontalAlignment.Left,
+					MaxWidth = MaxButtonWidth,
+					Margin = new Thickness(0, 2, 0, 2)
+				};
+				ToolTip.SetTip(btn, game.Name);
 				var btnGame = game;
 				btn.Click += (s, ev) => SelectGame(btnGame);
-				gsp.Children.Add(btn);
-				GameTable.Children.Add(gsp);
+				row.Children.Add(btn);
+				GameTable.Children.Add(row);
 			}
 		}
 
