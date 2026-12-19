@@ -96,7 +96,7 @@ namespace UI.Shell.Registers
 					}
 				}
 
-				_tree.ResetItems(_menuItems.Values);
+				_tree?.ResetItems(_menuItems.Values);
 			});
 		}
 
