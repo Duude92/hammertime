@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
@@ -145,6 +146,36 @@ public partial class TextureSidebarPanel : UserControl, ISidebarComponent, IInit
 
 		this.InvokeLater(() =>
 		{
+			if (bmp != null)
+			{
+				const double minPreviewSize = 64;
+				var w = (double)bmp.PixelSize.Width;
+				var h = (double)bmp.PixelSize.Height;
+
+				if (w > 0 && h > 0 && w < minPreviewSize && h < minPreviewSize)
+				{
+					var scale = Math.Min(minPreviewSize / w, minPreviewSize / h);
+					SelectionPictureBox.Width = w * scale;
+					SelectionPictureBox.Height = h * scale;
+					SelectionPictureBox.Stretch = Stretch.Uniform;
+					SelectionPictureBox.StretchDirection = StretchDirection.UpOnly;
+					RenderOptions.SetBitmapInterpolationMode(SelectionPictureBox, BitmapInterpolationMode.None);
+				}
+				else
+				{
+					SelectionPictureBox.Width = double.NaN;
+					SelectionPictureBox.Height = double.NaN;
+					SelectionPictureBox.Stretch = Stretch.Uniform;
+					SelectionPictureBox.StretchDirection = StretchDirection.DownOnly;
+					RenderOptions.SetBitmapInterpolationMode(SelectionPictureBox, BitmapInterpolationMode.MediumQuality);
+				}
+			}
+			else
+			{
+				SelectionPictureBox.Width = double.NaN;
+				SelectionPictureBox.Height = double.NaN;
+			}
+
 			var dis = SelectionPictureBox.Source as IDisposable;
 			SelectionPictureBox.Source = bmp;
 			dis?.Dispose();

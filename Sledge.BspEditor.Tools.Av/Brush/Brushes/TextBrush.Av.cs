@@ -197,6 +197,11 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
                         }
                     }
 
+                    if (polyPts.Count >= 3 && tolerance > 1.0f)
+                    {
+                        polyPts = SimplifyContour(polyPts, (tolerance - 1.0f) * 0.5);
+                    }
+
                     if (polyPts.Count >= 3)
                     {
                         polygons.Add(new Polygon(polyPts));
@@ -284,6 +289,29 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
                 var y = (inv * inv * p0.Y + 2f * weight * inv * t * p1.Y + t * t * p2.Y) / denom;
                 output.Add(new SKPoint(x, y));
             }
+        }
+
+        private static List<PolygonPoint> SimplifyContour(List<PolygonPoint> points, double epsilon)
+        {
+            if (points.Count <= 3 || epsilon <= 0) return points;
+
+            var epsSq = epsilon * epsilon;
+            var result = new List<PolygonPoint>(points.Count) { points[0] };
+            for (var i = 1; i < points.Count - 1; i++)
+            {
+                var prev = result[^1];
+                var curr = points[i];
+                var next = points[i + 1];
+                if (PointToLineDistanceSq(
+                        new SKPoint((float)curr.X, (float)curr.Y),
+                        new SKPoint((float)prev.X, (float)prev.Y),
+                        new SKPoint((float)next.X, (float)next.Y)) > epsSq)
+                {
+                    result.Add(curr);
+                }
+            }
+            result.Add(points[^1]);
+            return result.Count >= 3 ? result : points;
         }
 
         private static SKPoint Midpoint(SKPoint a, SKPoint b) => new((a.X + b.X) * 0.5f, (a.Y + b.Y) * 0.5f);
