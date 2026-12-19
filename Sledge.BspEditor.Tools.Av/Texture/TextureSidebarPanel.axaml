@@ -10,14 +10,15 @@
       <Image Name="SelectionPictureBox" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Border>
     <Label Name="NameLabel" Content="Name"/>
-    <Grid ColumnDefinitions="1*,1*" RowDefinitions="auto,auto">
-      <Label  Grid.Column ="0" Grid.Row="0" Name="SizeLabel" Content="Size" Margin="2"/>
-      <Button Grid.Column ="1" Grid.Row="0" Name="BrowseButton" Content="Browse..." Click="BrowseButtonClicked"/>
-      <Button Grid.Column ="0" Grid.Row="1" Name="ApplyButton" Content="Apply" Click="ApplyButtonClicked"/>
-      <Button Grid.Column ="1" Grid.Row="1" Name="ReplaceButton" Content="Replace..." Click="ReplaceButtonClicked"/>
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="4" RowSpacing="2">
+      <Label  Grid.Column="0" Grid.Row="0" Name="SizeLabel" Content="Size" VerticalAlignment="Center" Margin="2"/>
+      <Button Grid.Column="1" Grid.Row="0" Name="BrowseButton" Content="Browse..." Click="BrowseButtonClicked"/>
+      <Button Grid.Column="0" Grid.Row="1" Name="ApplyButton" Content="Apply" Click="ApplyButtonClicked"/>
+      <Button Grid.Column="1" Grid.Row="1" Name="ReplaceButton" Content="Replace..." Click="ReplaceButtonClicked"/>
       <Grid.Styles>
         <Style Selector="Button">
-          <Setter Property="Margin" Value="2,1"/>
+          <Setter Property="HorizontalAlignment" Value="Stretch"/>
+          <Setter Property="HorizontalContentAlignment" Value="Center"/>
         </Style>
       </Grid.Styles>
     </Grid>

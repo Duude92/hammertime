@@ -4,22 +4,19 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="using:Sledge.BspEditor.Tools"
              mc:Ignorable="d" d:DesignWidth="234" d:DesignHeight="200"
-             Width="234" MinHeight="78"
              x:Class="Sledge.BspEditor.Tools.VertexSidebarPanel">
-  <DockPanel Margin="4,3,4,3">
-    <StackPanel Name="ButtonLayoutPanel" Orientation="Horizontal" DockPanel.Dock="Top" Width="230" MinHeight="6"/>
-    <HeaderedContentControl Header="" Name="ControlPanel" DockPanel.Dock="Top" Width="230" MinHeight="5"/>
-    <StackPanel Width="230" Height="39" Orientation="Horizontal">
-      <Button Name="DeselectAllButton" Content="Deselect All" Click="DeselectAllButtonClicked"/>
-      <Button Name="ResetButton" Content="Reset to Original" Click="ResetButtonClicked"/>
-      <StackPanel.Styles>
+  <StackPanel Margin="4,3" Spacing="4">
+    <WrapPanel Name="ButtonLayoutPanel" Orientation="Horizontal" MinHeight="6"/>
+    <HeaderedContentControl Header="" Name="ControlPanel" HorizontalAlignment="Stretch" MinHeight="5"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+      <Button Grid.Column="0" Name="DeselectAllButton" Content="Deselect All" Click="DeselectAllButtonClicked"/>
+      <Button Grid.Column="1" Name="ResetButton" Content="Reset to Original" Click="ResetButtonClicked"/>
+      <Grid.Styles>
         <Style Selector="Button">
-          <Setter Property="Width" Value="111"/>
-          <Setter Property="Height" Value="27"/>
-          <Setter Property="Margin" Value="2,2,1,0"/>
+          <Setter Property="HorizontalAlignment" Value="Stretch"/>
+          <Setter Property="HorizontalContentAlignment" Value="Center"/>
         </Style>
-      </StackPanel.Styles>
-    </StackPanel>
-  </DockPanel>
-
+      </Grid.Styles>
+    </Grid>
+  </StackPanel>
 </UserControl>

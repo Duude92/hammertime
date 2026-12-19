@@ -15,6 +15,7 @@
     <StackPanel.Styles>
       <Style Selector="Button,TextBox,ComboBox">
         <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
       </Style>
     </StackPanel.Styles>
   </StackPanel>

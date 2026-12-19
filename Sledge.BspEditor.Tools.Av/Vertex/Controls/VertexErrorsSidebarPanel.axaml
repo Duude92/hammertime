@@ -3,11 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="257" d:DesignHeight="148"
-             Width="257" Height="148"
-             MinWidth="233" MinHeight="58"
+             MinHeight="58"
              x:Class="Sledge.BspEditor.Tools.VertexErrorsSidebarPanel">
-  <ListBox Name="ErrorList" Margin="4,3,4,3">
-    
-  </ListBox>
-
+  <ListBox Name="ErrorList" Margin="4,3" MinHeight="52" MaxHeight="200"/>
 </UserControl>

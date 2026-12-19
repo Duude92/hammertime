@@ -2,15 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="271" d:DesignHeight="158"
-             Width="271" Height="158"
+             mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="120"
              x:Class="Sledge.BspEditor.Tools.BrushSidebarPanel">
-  <StackPanel Margin="4,3,4,3" Name="MainPanel">
-    <DockPanel Width="259" Height="65">
-      <Label DockPanel.Dock="Left" Name="BrushTypeLabel" Content="Brush Type:"/>
-      <ComboBox DockPanel.Dock="Top" Name="BrushTypeList" SelectionChanged="SelectedBrushTypeChanged"/>
-      <CheckBox DockPanel.Dock="Bottom" Content="Round created vertices" Name="RoundCreatedVerticesCheckbox" Checked="RoundCreatedVerticesChanged"/>
-    </DockPanel>
-    
+  <StackPanel Margin="4,3" Spacing="4" Name="MainPanel">
+    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="4">
+      <Label Grid.Row="0" Grid.Column="0" Name="BrushTypeLabel" Content="Brush Type:" VerticalAlignment="Center"/>
+      <ComboBox Grid.Row="0" Grid.Column="1" Name="BrushTypeList" HorizontalAlignment="Stretch" SelectionChanged="SelectedBrushTypeChanged"/>
+      <CheckBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Round created vertices" Name="RoundCreatedVerticesCheckbox" Checked="RoundCreatedVerticesChanged"/>
+    </Grid>
   </StackPanel>
 </UserControl>

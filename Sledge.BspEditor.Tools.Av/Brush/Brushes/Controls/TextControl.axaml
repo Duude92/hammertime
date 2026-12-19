@@ -2,10 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="30"
              x:Class="Sledge.BspEditor.Tools.TextControl">
-  <StackPanel Orientation="Horizontal">
-    <Label Name="Label" Content="Text"/>
-    <TextBox Name="TextBox" TextChanged="ValueChanged"/>
-  </StackPanel>
+  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+    <Label Grid.Column="0" Name="Label" Content="Text" VerticalAlignment="Center"/>
+    <TextBox Grid.Column="1" Name="TextBox" HorizontalAlignment="Stretch" TextChanged="ValueChanged"/>
+  </Grid>
 </UserControl>

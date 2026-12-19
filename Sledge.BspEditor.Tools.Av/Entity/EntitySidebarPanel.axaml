@@ -4,9 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="58"
              x:Class="Sledge.BspEditor.Tools.EntitySidebarPanel">
-  <StackPanel Margin="4,3,4,3">
+  <StackPanel Margin="4,3" Spacing="2">
     <Label Name="EntityTypeLabel" Content="Entity Type:"/>
-    <ComboBox Name="EntityTypeList" SelectionChanged="EntityTypeList_SelectedIndexChanged"/>
+    <ComboBox Name="EntityTypeList" HorizontalAlignment="Stretch" SelectionChanged="EntityTypeList_SelectedIndexChanged"/>
   </StackPanel>
 
 </UserControl>
