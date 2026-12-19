@@ -3,17 +3,18 @@
 ## Overview
 - **Project**: Hammertime (open-source fork of Sledge), a GoldSource / Source map editor alternative to Valve Hammer Editor.
 - **Tech Stack**: .NET (`net6.0` for Avalonia UI projects), Veldrid (DirectX 10) for rendering, MEF (`System.ComponentModel.Composition` / `System.Composition`) for plugin/component discovery, `LogicAndTrick.Oy` for pub/sub messaging.
-- **Dual UI Frontends**: Most UI projects exist in two variants:
-  - `.Av` — Avalonia UI (`Avalonia` 11.3.4, `Avalonia.Themes.Simple`)
-  - `.Wf` — Legacy WinForms UI
+- **Dual UI Frontends**: Core UI libraries are merged into one project per backend using the `UI.<Area>` namespace hierarchy:
+  - `HammerTime.UI.Av` — Avalonia UI (`Avalonia` 11.3.4, `Avalonia.Themes.Simple`, `RootNamespace=UI`), plus thin entry point `Sledge.Editor.Av` and addons `HammerTime.GoldSource.Av` / `HammerTime.Source.Av`.
+  - `HammerTime.UI.Wf` — Legacy WinForms UI (`net6.0-windows7.0`, `RootNamespace=UI`), plus thin entry point `Sledge.Editor` (`Sledge.Editor.Wf.csproj`) and addons `HammerTime.GoldSource.Wf` / `HammerTime.Source.Wf`.
 - **Solution**: `HammerTime.sln`
 
 ## Project Groups
-- **Shell**: `Sledge.Shell`, `Sledge.Shell.Av`, `Sledge.Shell.Wf` — Main window (`Shell`), docking/sidebars, menus, toolbars, settings, bootstrapping.
-- **Editor Entry Points**: `Sledge.Editor.Av` (Avalonia), `Sledge.Editor` (`Sledge.Editor.Wf.csproj`, WinForms).
-- **BSP Editor & Tools**: `Sledge.BspEditor`, `Sledge.BspEditor.Av` / `.Wf`, `Sledge.BspEditor.Editing` / `.Av` / `.Wf`, `Sledge.BspEditor.Rendering` / `.Av` / `.Wf`, `Sledge.BspEditor.Tools` / `.Av` / `.Wf`.
-- **Game Support**: `HammerTime.GoldSource` / `.Av` / `.Wf`, `HammerTime.Source` / `.Av` / `.Wf`, `HammerTime.Formats.Copy`.
-- **Core Libraries**: `Sledge.Common` / `.Av` / `.Wf`, `Sledge.DataStructures`, `Sledge.FileSystem`, `Sledge.Packages`, `Sledge.Providers`, `Sledge.QuickForms` / `.Api` / `.Av`, `Sledge.Rendering` / `.Av` / `.Wf`.
+- **Merged UI Libraries**:
+  - `HammerTime.UI.Av` (`UI.*`) — Subfolders: `Common/`, `QuickForms/`, `Rendering/`, `Shell/`, `BspEditor/`, `BspEditor.Rendering/`, `BspEditor.Editing/`, `BspEditor.Tools/`. Links all 5 resource directories into `Resources/` (`avares://HammerTime.UI.Av/Resources/...`).
+  - `HammerTime.UI.Wf` (`UI.*`) — Subfolders: `Common/`, `QuickForms/`, `Rendering/`, `Shell/`, `BspEditor/`, `BspEditor.Rendering/`, `BspEditor.Editing/`, `BspEditor.Tools/`.
+- **Editor Entry Points**: `Sledge.Editor.Av` (Avalonia `WinExe`), `Sledge.Editor` (`Sledge.Editor.Wf.csproj`, WinForms `WinExe`).
+- **Core Libraries (UI-agnostic, `Sledge.*`)**: `Sledge.Common`, `Sledge.DataStructures`, `Sledge.FileSystem`, `Sledge.Packages`, `Sledge.Providers`, `Sledge.QuickForms.Api`, `Sledge.Rendering`, `Sledge.Shell`, `Sledge.BspEditor`, `Sledge.BspEditor.Rendering`, `Sledge.BspEditor.Editing`, `Sledge.BspEditor.Tools`.
+- **Game Support & Addons**: `HammerTime.Formats.Copy`, `HammerTime.GoldSource` / `.Av` / `.Wf`, `HammerTime.Source` / `.Av` / `.Wf`.
 
 ## Files & Key Functions
 
@@ -61,6 +62,7 @@
 - `Sledge.Shell/Registers/DocumentRegister.cs` — Manages `OpenDocuments`, `IDocumentLoader`s, file associations, and `OpenDocument` / `NewDocument` / `SaveDocument` / `RequestCloseDocument` / `ForceCloseDocument`.
 - `Sledge.Shell/Registers/CommandRegister.cs` — MEF-exported `IStartupHook` / `IActivatorProvider` storing registered `ICommand`s and handling `Command:Run`. `SearchActivators(string)` filters `_commands.Values` using case-sensitive `StringComparison.Ordinal` with no null guard on `Name`, wrapping matches in `CommandActivator` (`Sledge.Shell/Commands/CommandActivator.cs`).
 - `Sledge.Shell/Commands/OpenCommandBox.cs` — Publishes `Shell:OpenCommandBox` with `[DefaultHotkey("Ctrl+Space")]` (changed from `Ctrl+T` to avoid colliding with `TieToEntity.cs`).
+- `Sledge.Shell/Translations/TranslationsProvider.cs` — Loads and applies translations (`[AutoTranslate]` & `IManualTranslate`); `LookupString`/`LookupSetting` fall back from `UI.<rest>` keys to `Sledge.<rest>` keys so existing `Translations/*.json` files remain compatible with `HammerTime.UI.Av`/`HammerTime.UI.Wf`.
 
 ### `Sledge.Rendering`, `Sledge.Rendering.Av` & `Sledge.BspEditor.Rendering.Av` (Rendering, Viewports & Input)
 - `Sledge.Rendering/Cameras/ICamera.cs`, `OrthographicCamera.cs`, `PerspectiveCamera.cs` — Camera interfaces and implementations with internal `_lock` guarding mutable state (`Position`, `Angles`, `Zoom`, `FOV`, `ClipDistance`, `Width`, `Height`, `ViewType`) and movement/matrix methods; `Snapshot()` returns an atomic point-in-time copy of the camera for render-thread consistency.
@@ -119,5 +121,7 @@
 - `Sledge.BspEditor.Tools.Av/Vertex/Controls/VertexErrorsSidebarPanel.axaml` — `MinHeight="58"`, `ErrorList` `MinHeight="52" MaxHeight="200"`.
 
 ## Commands
-- Build Avalonia shell: `$env:DOTNET_CLI_TELEMETRY_OPTOUT=1; dotnet build Sledge.Shell.Av/Sledge.Shell.Av.csproj --no-restore --disable-build-servers`
+- Build Avalonia UI library: `$env:DOTNET_CLI_TELEMETRY_OPTOUT=1; dotnet build HammerTime.UI.Av/HammerTime.UI.Av.csproj --no-restore --disable-build-servers`
 - Build Avalonia editor: `$env:DOTNET_CLI_TELEMETRY_OPTOUT=1; dotnet build Sledge.Editor.Av/Sledge.Editor.Av.csproj --no-restore --disable-build-servers`
+- Build WinForms editor: `$env:DOTNET_CLI_TELEMETRY_OPTOUT=1; dotnet build Sledge.Editor/Sledge.Editor.Wf.csproj --no-restore --disable-build-servers`
+- Build full solution: `$env:DOTNET_CLI_TELEMETRY_OPTOUT=1; dotnet build HammerTime.sln --no-restore --disable-build-servers`

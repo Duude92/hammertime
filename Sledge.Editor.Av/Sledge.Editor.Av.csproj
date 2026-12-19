@@ -139,14 +139,8 @@
 		<ApplicationIcon>..\Sledge.Editor\Resources\Sledge.ico</ApplicationIcon>
 	</PropertyGroup>
 	<ItemGroup>
-    <ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Editing.Av\Sledge.BspEditor.Editing.Av.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Rendering.Av\Sledge.BspEditor.Rendering.Av.csproj" />
-    <ProjectReference Include="..\Sledge.BspEditor.Tools.Av\Sledge.BspEditor.Tools.Av.csproj" />
+    <ProjectReference Include="..\HammerTime.UI.Av\HammerTime.UI.Av.csproj" />
     <ProjectReference Include="..\HammerTime.GoldSource.Av\HammerTime.GoldSource.Av.csproj" />
     <ProjectReference Include="..\HammerTime.Source.Av\HammerTime.Source.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
-    <ProjectReference Include="..\Sledge.QuickForms.Av\Sledge.QuickForms.Av.csproj" />
-    <ProjectReference Include="..\Sledge.Shell.Av\Sledge.Shell.Av.csproj" />
   </ItemGroup>
 </Project>

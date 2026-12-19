@@ -6,8 +6,7 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\HammerTime.Source\HammerTime.Source.csproj" />
-		<ProjectReference Include="..\Sledge.BspEditor.Av\Sledge.BspEditor.Av.csproj" />
-		<ProjectReference Include="..\Sledge.Common.Av\Sledge.Common.Av.csproj" />
+		<ProjectReference Include="..\HammerTime.UI.Av\HammerTime.UI.Av.csproj" />
 		<PackageReference Include="Avalonia" Version="11.3.4" />
 	</ItemGroup>
 </Project>

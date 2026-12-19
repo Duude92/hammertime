@@ -1,4 +1,4 @@
-using Sledge.BspEditor.Environment.Controls;
+using UI.BspEditor.Environment.Controls;
 
 namespace Sledge.BspEditor.Environment.Goldsource
 {

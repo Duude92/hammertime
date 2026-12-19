@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading;
-using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.Editor
 {

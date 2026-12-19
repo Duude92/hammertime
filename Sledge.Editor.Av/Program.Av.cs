@@ -2,7 +2,8 @@
 using System.Globalization;
 using System.Threading;
 using Sledge.QuickForms;
-using Sledge.Shell;
+using UI.QuickForms;
+using UI.Shell;
 using Avalonia;
 
 namespace Sledge.Editor

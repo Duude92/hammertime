@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:controls="using:UI.Common.Controls"
+             xmlns:angle="using:UI.BspEditor.Editing.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="UI.BspEditor.Editing.Components.Properties.Tabs.ClassInfoTab">
+    <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto">
+        <DockPanel>
+            <Grid ColumnDefinitions="auto,*" DockPanel.Dock="Top">
+                <TextBlock Text="Class:" Name="lblClass"/>
+               <!-- <AutoCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/> -->
+               <controls:SmartCompleteBox Name="cmbClass" Grid.Column="1" TextChanged="ClassChanged"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" DockPanel.Dock="Top">
+                <TextBlock Text="Keyvalues:" Name="lblKeyValues"/>
+                <Button Content="Copy" Name="btnCopy" Click="BtnCopy_Click"/>
+                <Button Content="Paste" Name="btnPaste" Click="BtnPaste_Click"/>
+            </StackPanel>
+
+            <DataGrid Margin="4,3,4,3"
+                      AutoGenerateColumns="False"
+                      CanUserSortColumns="False"
+                      CanUserResizeColumns="True"
+                      IsReadOnly="True"
+                      Name="lstKeyValues">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Property Name" Binding="{Binding Key}" Width="1*" />
+                    <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="2*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+        <StackPanel Grid.Column="1">
+            <Grid ColumnDefinitions="*,auto,auto">
+                <angle:AngleControl Name="angAngles" Grid.Column="1" AngleChangedEvent="SetAngleValue"/>
+                <StackPanel Grid.Column="2">
+                    <ToggleButton Content="Smart Edit" IsChecked="True" IsCheckedChanged="SmartEditToggled" Name="btnSmartEdit"/>
+                    <Button Content="Help" Name="btnHelp"/>
+                </StackPanel>
+            </Grid>
+            <StackPanel Name="pnlSmartEdit"/>
+            <Label Content="Help:" Name="lblHelp"/>
+            <Border BorderThickness="2" BorderBrush="DarkGray">
+                <TextBlock TextWrapping="Wrap" IsEnabled="False" Name="txtHelp"/>
+            </Border>
+            <Label Content="Comments:" Name="lblComments"/>
+            <Border BorderThickness="2" BorderBrush="DarkGray" IsEnabled="False">
+                <TextBlock TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+        <DockPanel Grid.Row="1">
+            <Button Content="Add" Name="btnAdd" Click="AddKeyClicked"/>
+            <Button Content="Delete" Name="btnDelete" Click="DeleteKeyClicked"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

@@ -11,7 +11,7 @@ using Sledge.DataStructures.GameData;
 using Sledge.FileSystem;
 using Sledge.Providers.GameData;
 using Sledge.Providers.Texture;
-using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.BspEditor.Environment.Goldsource
 {
