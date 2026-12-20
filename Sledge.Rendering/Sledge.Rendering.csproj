@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -233,4 +233,16 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HammerTime.Tests" />
+  </ItemGroup>
+  <Target Name="EmitInternalsVisibleToForTests" BeforeTargets="CoreCompile" Condition="'@(InternalsVisibleTo)' != ''">
+    <PropertyGroup>
+      <_InternalsVisibleToFile>$(IntermediateOutputPath)InternalsVisibleTo.g.cs</_InternalsVisibleToFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_InternalsVisibleToFile)" Lines="@(InternalsVisibleTo->'[assembly: System.Runtime.CompilerServices.InternalsVisibleTo(&quot;%(Identity)&quot;)]')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(_InternalsVisibleToFile)" />
+    </ItemGroup>
+  </Target>
 </Project>
