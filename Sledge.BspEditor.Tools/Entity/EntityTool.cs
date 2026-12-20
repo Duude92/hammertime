@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -19,6 +18,7 @@ using Sledge.BspEditor.Tools.Properties;
 using Sledge.Common;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
+using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
@@ -28,6 +28,7 @@ using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Entity
 {
@@ -38,6 +39,7 @@ namespace Sledge.BspEditor.Tools.Entity
 	[DefaultHotkey("Shift+E")]
 	public class EntityTool : BaseTool, ISettingsContainer
 	{
+		public static readonly Capability EntityToolCapability = Capability.Create("EntityTool");
 		private enum EntityState
 		{
 			None,
@@ -48,6 +50,7 @@ namespace Sledge.BspEditor.Tools.Entity
 		private Vector3 _location;
 		private EntityState _state;
 		private string _activeEntity;
+		[Import] private IEntityToolMenuFactory _menuFactory { get; set; }
 
 		public string CreateObject { get; set; } = "Create {0}";
 
@@ -58,6 +61,7 @@ namespace Sledge.BspEditor.Tools.Entity
 		[Setting("ResetEntityTypeOnCreation")] private bool _resetEntityTypeOnCreation = false;
 
 		string ISettingsContainer.Name => "Sledge.BspEditor.Tools.EntityTool";
+		public override Capability ToolCapability => EntityToolCapability;
 		public bool ValuesLoaded { get; private set; } = false;
 
 		IEnumerable<SettingKey> ISettingsContainer.GetKeys()
@@ -94,13 +98,13 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override void DocumentChanged()
 		{
-			Task.Factory.StartNew(BuildMenu);
+			_ = BuildMenu();
 			base.DocumentChanged();
 		}
 
-		private ToolStripItem[] _menu;
+		private object[] _menu;
 
-		private async void BuildMenu()
+		private async Task BuildMenu()
 		{
 			_menu = null;
 			var document = GetDocument();
@@ -109,33 +113,8 @@ namespace Sledge.BspEditor.Tools.Entity
 			var gd = await document.Environment.GetGameData();
 			if (gd == null) return;
 
-			var items = new List<ToolStripItem>();
-			var classes = gd.Classes.Where(x => x.ClassType != ClassType.Base && x.ClassType != ClassType.Solid).ToList();
-			var groups = classes.GroupBy(x => x.Name.Split('_')[0]);
-			foreach (var g in groups)
-			{
-				var mi = new ToolStripMenuItem(g.Key);
-				var l = g.ToList();
-				if (l.Count == 1)
-				{
-					var cls = l[0];
-					mi.Text = cls.Name;
-					mi.Tag = cls;
-					mi.Click += (s, e) => CreateEntity(_location, cls.Name);
-				}
-				else
-				{
-					var subs = l.Select(x =>
-					{
-						var item = new ToolStripMenuItem(x.Name) { Tag = x };
-						item.Click += (s, e) => CreateEntity(_location, x.Name);
-						return item;
-					}).OfType<ToolStripItem>().ToArray();
-					mi.DropDownItems.AddRange(subs);
-				}
-				items.Add(mi);
-			}
-			_menu = items.ToArray();
+			var classes = gd.Classes.Where(x => x.ClassType != ClassType.Base && x.ClassType != ClassType.Solid);
+			_menu = _menuFactory?.CreateMenuItems(classes, name => CreateEntity(_location, name)) ?? Array.Empty<object>();
 		}
 
 		public override System.Drawing.Image GetIcon()
@@ -150,7 +129,7 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		protected override IEnumerable<Subscription> Subscribe()
 		{
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 			{
 				b.Clear();
 				b.AddCallback(String.Format(CreateObject, _activeEntity), () => CreateEntity(_location));
@@ -164,9 +143,9 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		// 3D interaction
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 
 			// Get the ray that is cast from the clicked point along the viewport frustrum
 			var (rs, re) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
@@ -182,50 +161,50 @@ namespace Sledge.BspEditor.Tools.Entity
 
 		// 2D interaction
 
-		protected override void MouseEnter(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseEnter(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.Control.Cursor = Cursors.Cross;
+			viewport.Cursor = Sledge.Common.EditorCursor.Cross;
 		}
 
-		protected override void MouseLeave(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseLeave(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			viewport.Control.Cursor = Cursors.Cross;
+			viewport.Cursor = Sledge.Common.EditorCursor.Cross;
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
+			if (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right) return;
 
 			_state = EntityState.Moving;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			_state = EntityState.Drawn;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void MouseMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (!Control.MouseButtons.HasFlag(MouseButtons.Left)) return;
+			if (!KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Left)) return;
 			if (_state != EntityState.Moving) return;
 			var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 			_location = camera.GetUnusedCoordinate(_location) + loc;
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			switch (e.KeyCode)
 			{
-				case Keys.Enter:
+				case EditorKeys.Enter:
 					CreateEntity(document, _location);
 					_state = EntityState.None;
 					break;
-				case Keys.Escape:
+				case EditorKeys.Escape:
 					_state = EntityState.None;
 					break;
 			}

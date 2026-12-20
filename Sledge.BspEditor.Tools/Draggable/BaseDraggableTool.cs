@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
@@ -12,8 +11,8 @@ using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Resources;
 using Sledge.Rendering.Viewports;
 using Sledge.BspEditor.Primitives.MapObjects;
-using System.Collections.Concurrent;
 using Sledge.Common.Threading;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Draggable
 {
@@ -30,35 +29,35 @@ namespace Sledge.BspEditor.Tools.Draggable
         }
 
         #region Virtual events
-        protected virtual void OnDraggableMouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableMouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
         {
 
         }
-        protected virtual void OnDraggableMouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableMouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
         {
 
         }
-        protected virtual void OnDraggableClicked(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
-        {
-
-        }
-
-        protected virtual void OnDraggableDragStarted(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableClicked(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
         {
 
         }
 
-        protected virtual void OnDraggableDragMoving(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableDragStarted(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
         {
 
         }
 
-        protected virtual void OnDraggableDragMoved(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableDragMoving(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
         {
 
         }
 
-        protected virtual void OnDraggableDragEnded(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
+        protected virtual void OnDraggableDragMoved(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 previousPosition, Vector3 position, IDraggable draggable)
+        {
+
+        }
+
+        protected virtual void OnDraggableDragEnded(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position, IDraggable draggable)
         {
 
         }
@@ -74,11 +73,11 @@ namespace Sledge.BspEditor.Tools.Draggable
 			var hit = document.Map.Root.GetIntersectionsForVisibleObjects(ray).FirstOrDefault();
 			return hit?.Intersection;
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (CurrentDraggable == null) return;
 
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 
 			var intersection = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
 			if (!intersection.HasValue) return;
@@ -87,7 +86,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			if (!e.Handled) CurrentDraggable.MouseDown(document, viewport, camera, e, intersection.Value);
 
 		}
-		protected override void MouseUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			if (CurrentDraggable == null) return;
 			var intersection = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
@@ -95,9 +94,9 @@ namespace Sledge.BspEditor.Tools.Draggable
 			//OnDraggableMouseUp(document, viewport, camera, e, intersection.Value, CurrentDraggable);
 			if (!e.Handled) CurrentDraggable.MouseUp(document, viewport, camera, e, intersection.Value);
 		}
-		protected override void DragStart(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void DragStart(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			if (CurrentDraggable == null) return;
 			var point = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
 			if (!point.HasValue) return;
@@ -107,9 +106,9 @@ namespace Sledge.BspEditor.Tools.Draggable
 			_lastDragPoint = point;
 		}
 
-		protected override void DragMove(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void DragMove(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			if (CurrentDraggable == null || !_lastDragPoint.HasValue) return;
 			var point = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
 			if (!point.HasValue) return;
@@ -120,9 +119,9 @@ namespace Sledge.BspEditor.Tools.Draggable
 			_lastDragPoint = point;
 		}
 
-		protected override void DragEnd(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void DragEnd(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			if (CurrentDraggable == null) return;
 			var point = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
 
@@ -133,9 +132,9 @@ namespace Sledge.BspEditor.Tools.Draggable
 			_lastDragPoint = null;
 		}
 
-		protected override void MouseClick(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseClick(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
-            if (e.Dragging || e.Button != MouseButtons.Left) return;
+            if (e.Dragging || e.Button != EditorMouseButtons.Left) return;
             if (CurrentDraggable == null) return;
             var point = camera.ScreenToWorld(e.X, e.Y);
             point = camera.Flatten(point);
@@ -143,7 +142,7 @@ namespace Sledge.BspEditor.Tools.Draggable
             if (!e.Handled) CurrentDraggable.Click(document, viewport, camera, e, point);
         }
 
-        protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
             if (CurrentDraggable == null) return;
             var point = camera.ScreenToWorld(e.X, e.Y);
@@ -152,7 +151,7 @@ namespace Sledge.BspEditor.Tools.Draggable
             if (!e.Handled) CurrentDraggable.MouseDown(document, viewport, camera, e, point);
         }
 
-        protected override void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
             if (CurrentDraggable == null) return;
             var point = camera.ScreenToWorld(e.X, e.Y);
@@ -161,9 +160,9 @@ namespace Sledge.BspEditor.Tools.Draggable
             if (!e.Handled) CurrentDraggable.MouseUp(document, viewport, camera, e, point);
         }
 
-        protected override void MouseMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
-            if (e.Dragging || e.Button == MouseButtons.Left) return;
+            if (e.Dragging || e.Button == EditorMouseButtons.Left) return;
             var point = camera.ScreenToWorld(e.X, e.Y);
             point = camera.Flatten(point);
             IDraggable drag = null;
@@ -188,9 +187,9 @@ namespace Sledge.BspEditor.Tools.Draggable
                 CurrentDraggable?.Highlight(document, viewport);
             }
         }
-		protected override void MouseMove(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseMove(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Dragging || e.Button == MouseButtons.Left) return;
+			if (e.Dragging || e.Button == EditorMouseButtons.Left) return;
             var point = GetMouseIntersectionPoint(document, camera, new Vector3(e.X, e.Y, 0));
             if (!point.HasValue) return;
 			IDraggable drag = null;
@@ -216,9 +215,9 @@ namespace Sledge.BspEditor.Tools.Draggable
 			}
 		}
 
-		protected override void DragStart(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void DragStart(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
-            if (e.Button != MouseButtons.Left) return;
+            if (e.Button != EditorMouseButtons.Left) return;
             if (CurrentDraggable == null) return;
             var point = camera.Flatten(camera.ScreenToWorld(e.X, e.Y));
             OnDraggableDragStarted(document, viewport, camera, e, point, CurrentDraggable);
@@ -226,9 +225,9 @@ namespace Sledge.BspEditor.Tools.Draggable
             _lastDragPoint = point;
         }
 
-        protected override void DragMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void DragMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
-            if (e.Button != MouseButtons.Left) return;
+            if (e.Button != EditorMouseButtons.Left) return;
             if (CurrentDraggable == null || !_lastDragPoint.HasValue) return;
             var point = camera.Flatten(camera.ScreenToWorld(e.X, e.Y));
             var last = _lastDragPoint.Value;
@@ -238,9 +237,9 @@ namespace Sledge.BspEditor.Tools.Draggable
             _lastDragPoint = point;
         }
 
-        protected override void DragEnd(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void DragEnd(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
-            if (e.Button != MouseButtons.Left) return;
+            if (e.Button != EditorMouseButtons.Left) return;
             if (CurrentDraggable == null) return;
             var point = camera.ScreenToWorld(e.X, e.Y);
             point = camera.Flatten(point);

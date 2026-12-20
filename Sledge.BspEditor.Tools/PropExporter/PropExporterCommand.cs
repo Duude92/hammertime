@@ -1,4 +1,4 @@
-﻿using Sledge.BspEditor.Commands;
+using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Menu;
@@ -16,12 +16,13 @@ using Version = Sledge.Providers.Model.Mdl10.Format.Version;
 using Sledge.DataStructures.Geometric;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Mutation;
-using System.Windows.Forms;
-using Sledge.BspEditor.Environment.Goldsource;
 using Sledge.Common.Shell.Settings;
 using System.IO;
 using Sledge.Common.Translations;
 using Box = Sledge.DataStructures.Geometric.Box;
+using Sledge.BspEditor.IMessageBox;
+using Sledge.Common;
+using Sledge.Shell.Controls;
 
 namespace Sledge.BspEditor.Tools.PropExporter
 {
@@ -37,26 +38,20 @@ namespace Sledge.BspEditor.Tools.PropExporter
 
 		public bool ValuesLoaded => true;
 		public string lastPath = null;
-
-		private string[] _filterTextures = new string[]
-		{
-			"null",
-			"sky",
-			"origin"
-		};
+		[Import("SaveFileDialogFactory")] private IFileDialogFactory _saveFileDialogFactory;
 
 		protected async override Task Invoke(MapDocument document, CommandParameters parameters)
 		{
 			if (document.Selection.IsEmpty || !document.Selection.OfType<Solid>().Any())
 			{
-				MessageBox.Show("Nothing to build.\nTry to select objects to build prop.", "Build error.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				IMessageBoxFactory.Show("Nothing to build.\nTry to select objects to build prop.", "Build error.", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
-			var defaultPath = string.IsNullOrEmpty(lastPath) ? (document.Environment as GoldsourceEnvironment).BaseDirectory : lastPath;
-			SaveFileDialog dialog = new SaveFileDialog();
-			dialog.InitialDirectory = defaultPath;
+			var defaultPath = string.IsNullOrEmpty(lastPath) ? document.Environment.BaseDirectory : lastPath;
+			var dialog = _saveFileDialogFactory.CreateFileDialog();
+            dialog.InitialDirectory = defaultPath;
 			dialog.Filter = "Models (*.mdl)|*.mdl";
-			if (dialog.ShowDialog() != DialogResult.OK) return;
+			if (await dialog.ShowDialogAsync() != DialogResult.OK) return;
 			var path = dialog.FileName;
 			lastPath = Path.GetDirectoryName(path);
 			var selection = document.Selection;
@@ -168,7 +163,7 @@ namespace Sledge.BspEditor.Tools.PropExporter
 			var textures1 = await Task.WhenAll(textures.Select(async x =>
 			{
 				var texFile = texturesCollection.FirstOrDefault(t => t.Name.ToLower().Equals(x.Name.ToLower()));
-				var image = await streamsource.GetImage(x.Name, texFile.Width, texFile.Height);
+				var image = await streamsource.GetRawImage(x.Name, texFile.Width, texFile.Height);
 				{
 					return new Sledge.Providers.Model.Mdl10.Format.Texture(GetBitmapDataWithPalette(image.First(), texFile.Height, texFile.Width), new TextureHeader
 					{
@@ -181,7 +176,8 @@ namespace Sledge.BspEditor.Tools.PropExporter
 				}
 			}
 			));
-			textures1 = textures1.Where(t => !_filterTextures.Contains(t.Header.Name)).ToArray();
+			var filterTextures = document.Environment.NonRenderableTextures;
+			textures1 = textures1.Where(t => !filterTextures.Contains(t.Header.Name.ToLower())).ToArray();
 			model.Textures = textures1.ToList();
 			model.Skins = new List<SkinFamily> { new SkinFamily {
 				Textures = new short[] {0,0,0,0,0,0,0},
@@ -199,7 +195,7 @@ namespace Sledge.BspEditor.Tools.PropExporter
 			}).ToList();
 			var filteredMeshes = faces
 				.GroupBy(f => f.Texture.Name)
-				.Where(g => !_filterTextures.Contains(g.First().Texture.Name.ToLower()));
+				.Where(g => !filterTextures.Contains(g.First().Texture.Name.ToLower()));
 			var allMeshVertices = filteredMeshes.SelectMany(g => g.SelectMany(f => f.Vertices)).Distinct();
 			meshVertices = meshVertices.Where(v => allMeshVertices.Contains(v.Vertex)).ToList();
 

@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Numerics;
-using System.Windows.Forms;
 using SixLabors.ImageSharp.PixelFormats;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Interfaces;
@@ -20,7 +19,9 @@ namespace Sledge.Rendering.Engine
 	[Export]
 	public class EngineInterface
 	{
-		public event EventHandler<IViewport> ViewportCreated
+        [Import("Engine")] private Engine _engineImport;
+
+        public event EventHandler<IViewport> ViewportCreated
 		{
 			add => Engine.Instance.ViewportCreated += value;
 			remove => Engine.Instance.ViewportCreated -= value;
@@ -120,6 +121,15 @@ namespace Sledge.Rendering.Engine
 			return Engine.Instance.Context.ResourceLoader.UploadTexture(name, width, height, data, sampleType, layerCount);
 		}
 		/// <summary>
+		/// Retrieve a texture by name.
+		/// </summary>
+		/// <param name="name">Name of the texture</param>
+		/// <returns>Previously uploaded texture</returns>
+		public Texture GetTexture(string name)
+		{
+			return Engine.Instance.Context.ResourceLoader.GetTexture(name);
+		}
+		/// <summary>
 		/// Upload a cubemap to the engine.
 		/// A texture is a resource that is internally managed by the engine.
 		/// Call <see cref="DestroyResource"/> to destroy a texture.
@@ -157,13 +167,19 @@ namespace Sledge.Rendering.Engine
 			}
 		}
 
+		public event Action<GraphicsBackend> RestartRequired
+		{
+			add => Engine.Instance.RestartRequired += value;
+			remove => Engine.Instance.RestartRequired -= value;
+		}
+
 		/// <summary>
 		/// Create a new viewport for the engine.
 		/// </summary>
 		/// <returns>The viewport</returns>
-		public IViewport CreateViewport(Control parent)
+		public IViewport CreateViewport()
 		{
-			return Engine.Instance.CreateViewport(parent);
+			return Engine.Instance.CreateViewport();
 		}
 
 		public IDisposable Pause()
@@ -189,9 +205,9 @@ namespace Sledge.Rendering.Engine
 		//TODO: Move this to the DisplayData? if baking approach be more reliable
 		public Vector3 GetLightAnglesRadians() => Engine.Instance.LightAngle;
 
-		public void SetControlHost(Control table)
+		public void SetControlHost(IntPtr handle, uint width, uint height)
 		{
-			Engine.Instance.SetControlHost(table);
+			Engine.Instance.SetControlHost(handle, width, height);
 		}
 
 		public void Resize(int v1, int v2)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -16,8 +15,9 @@ using Sledge.BspEditor.Primitives.MapObjectData;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
-using Sledge.BspEditor.Tools.Vertex.Controls;
 using Sledge.BspEditor.Tools.Vertex.Selection;
+using Sledge.Common;
+using Sledge.Common.Shell.Documents;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
@@ -28,21 +28,24 @@ using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Vertex.Tools
 {
-	[AutoTranslate]
+    [AutoTranslate]
     [Export(typeof(VertexSubtool))]
     public class VertexFaceEditTool : VertexSubtool
     {
-        private readonly VertexEditFaceControl _control;
+        public static readonly Capability VertexFaceEditToolCapability = Capability.Create("VertexFaceEditTool");
+
+        private readonly IControl _control;
 
         public override string OrderHint => "F";
         public override string GetName() => "Face editing";
-        public override Control Control => _control;
-        
+        public override T GetControl<T>() => _control is T ? (T)_control : default(T);
+
         private readonly List<SolidFace> _selectedFaces;
+        public override Capability ToolCapability => VertexFaceEditToolCapability;
 
         [ImportingConstructor]
         public VertexFaceEditTool(
-            [Import] Lazy<VertexEditFaceControl> control
+            [Import("VertexEditFaceControl")] Lazy<IControl> control
         )
         {
             _control = control.Value;
@@ -55,15 +58,15 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
             yield return Oy.Subscribe<int>("VertexEditFaceTool:Poke", v => Poke(v));
             yield return Oy.Subscribe<int>("VertexEditFaceTool:Bevel", v => Bevel(v));
             yield return Oy.Subscribe<int>("VertexEditFaceTool:Extrude", v => Extrude(v));
-		}
+        }
         private void Extrude(int num)
         {
-			foreach (var solidFace in _selectedFaces)
-			{
-				BevelFace(solidFace, num, false);
-			}
-			UpdateSolids(_selectedFaces.Select(x => x.Solid).ToList());
-		}
+            foreach (var solidFace in _selectedFaces)
+            {
+                BevelFace(solidFace, num, false);
+            }
+            UpdateSolids(_selectedFaces.Select(x => x.Solid).ToList());
+        }
         private void Poke(int num)
         {
             foreach (var solidFace in _selectedFaces)
@@ -124,15 +127,15 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
             // Scale the face a bit and move it away by the bevel distance
             var origin = face.Origin;
-            face.Transform(Matrix4x4.CreateScale(Vector3.One * (bevel?0.9f:1f), origin));
+            face.Transform(Matrix4x4.CreateScale(Vector3.One * (bevel ? 0.9f : 1f), origin));
             face.Transform(Matrix4x4.CreateTranslation(face.Plane.Normal * num));
 
             var vertList = face.Vertices.ToList();
 
-			var document = GetDocument();
+            var document = GetDocument();
 
-			var parentGroup = solidFace.Solid.Real.Hierarchy.Parent as Group;
-            if(parentGroup == null)
+            var parentGroup = solidFace.Solid.Real.Hierarchy.Parent as Group;
+            if (parentGroup == null)
             {
                 parentGroup = new Group(document.Map.NumberGenerator.Next("MapObject"));
                 var groupTransaction = new Transaction(new Attach(solidFace.Solid.Real.Hierarchy.Parent.ID, parentGroup));
@@ -141,31 +144,31 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
             }
 
 
-			var solid1 = new Solid(document.Map.NumberGenerator.Next("MapObject"));
+            var solid1 = new Solid(document.Map.NumberGenerator.Next("MapObject"));
             var solid1v = new VertexSolid(solid1);
             var solid12 = solid1v.Copy;
 
-			var transaction = new Transaction();
-			transaction.Add(new Attach(document.Map.Root.ID, solid1v.Real));
-			// Create a face for each new edge -> old edge
-			foreach (var edge in face.GetEdges())
+            var transaction = new Transaction();
+            transaction.Add(new Attach(document.Map.Root.ID, solid1v.Real));
+            // Create a face for each new edge -> old edge
+            foreach (var edge in face.GetEdges())
             {
                 var startIndex = vertList.FindIndex(x => x.Position.EquivalentTo(edge.Start));
                 var endIndex = vertList.FindIndex(x => x.Position.EquivalentTo(edge.End));
-				var verts = new[] { vertexPositions[startIndex], vertexPositions[endIndex], edge.End, edge.Start };
+                var verts = new[] { vertexPositions[startIndex], vertexPositions[endIndex], edge.End, edge.Start };
                 var texture = face.Texture.Clone();
                 {
                     var neighbouringFace = solid.Faces.FirstOrDefault(f =>
                     f.Vertices.Where(v => v.Position == vertexPositions[startIndex]).Any() &&
                     f.Vertices.Where(v => v.Position == vertexPositions[endIndex]).Any()
                     );
-                    if(neighbouringFace != null)
+                    if (neighbouringFace != null)
                     {
                         texture = neighbouringFace.Texture.Clone();
                         if (neighbouringFace.Texture.Name.ToLower().Equals("null"))
                             texture.Name = face.Texture.Name;
                     }
-				}
+                }
                 var f = new Face(document.Map.NumberGenerator.Next("Face"))
                 {
                     Plane = new DataStructures.Geometric.Plane(verts[0], verts[1], verts[3]),
@@ -174,45 +177,45 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
                 f.Vertices.AddRange(verts);
                 solid1.Data.Add(f);
 
-			}
-			if (!bevel)
+            }
+            if (!bevel)
             {
                 solid.Faces.Remove(face);
 
                 var tex = face.Texture.Clone();
                 tex.Name = "null";
 
-				var f = new MutableFace(vertexPositions, tex);
+                var f = new MutableFace(vertexPositions, tex);
 
 
                 var fb = new MutableFace(vertexPositions.Reverse<Vector3>(), tex);
 
                 solid.Faces.Add(f);
-				solid1.Data.Add(fb.ToFace(document.Map.NumberGenerator));
+                solid1.Data.Add(fb.ToFace(document.Map.NumberGenerator));
                 solid1.Data.Add(face.ToFace(document.Map.NumberGenerator));
                 solid1v.IsDirty = true;
 
                 transaction.Add(new Select(solid1));
                 transaction.Add(new Attach(parentGroup.ID, solid1));
 
-			}
+            }
             solid1.DescendantsChanged();
-			MapDocumentOperation.Perform(document, transaction);
-		}
+            MapDocumentOperation.Perform(document, transaction);
+        }
 
-		#endregion
+        #endregion
 
-		#region 3D interaction
+        #region 3D interaction
 
-		private Vector3? GetIntersectionPoint(MutableFace face, Line line)
+        private Vector3? GetIntersectionPoint(MutableFace face, Line line)
         {
             return new Polygon(face.Vertices.Select(x => x.Position)).GetIntersectionPoint(line);
         }
-        
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera,
+
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera,
             ViewportEvent e)
         {
-            if (e.Button != MouseButtons.Left) return;
+            if (e.Button != EditorMouseButtons.Left) return;
 
             e.Handled = true;
 
@@ -225,13 +228,13 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
 
             // Sort the list of intersecting elements by distance from ray origin
             var clickedFace = hits
-                .SelectMany(x => x.Copy.Faces.Select(f => new { Solid = x, Face = f}))
+                .SelectMany(x => x.Copy.Faces.Select(f => new { Solid = x, Face = f }))
                 .Select(x => new { Item = x, Intersection = GetIntersectionPoint(x.Face, ray) })
                 .Where(x => x.Intersection != null)
                 .OrderBy(x => (x.Intersection.Value - ray.Start).Length())
                 .Select(x => x.Item)
                 .FirstOrDefault();
-            
+
 
             var faces = new List<SolidFace>();
             if (clickedFace != null)
@@ -239,7 +242,7 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
                 if (KeyboardState.Shift) faces.AddRange(clickedFace.Solid.Copy.Faces.Select(x => new SolidFace(clickedFace.Solid, x)));
                 else faces.Add(new SolidFace(clickedFace.Solid, clickedFace.Face));
             }
-            
+
             if (!KeyboardState.Ctrl) ClearSelection();
             _selectedFaces.AddRange(faces);
 
@@ -313,10 +316,10 @@ namespace Sledge.BspEditor.Tools.Vertex.Tools
                     indices.Add(vo + i);
                 }
 
-                groups.Add(new BufferGroup(PipelineType.TexturedAlpha, CameraType.Perspective, face.Face.Origin, (uint) io, (uint)(indices.Count - io)));
+                groups.Add(new BufferGroup(PipelineType.TexturedAlpha, CameraType.Perspective, face.Face.Origin, (uint)io, (uint)(indices.Count - io)));
             }
 
-            builder.Append(verts, indices.Select(x => (uint) x), groups);
+            builder.Append(verts, indices.Select(x => (uint)x), groups);
         }
 
         private class SolidFace

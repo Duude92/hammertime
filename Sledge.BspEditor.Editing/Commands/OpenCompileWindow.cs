@@ -2,19 +2,18 @@ using System;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Compile;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Editing.Components.Compile;
 using Sledge.BspEditor.Editing.Components.Compile.Profiles;
 using Sledge.BspEditor.Editing.Components.Compile.Specification;
+using Sledge.BspEditor.Editing.DialogApi;
 using Sledge.BspEditor.Editing.Properties;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
-using Sledge.Shell;
+using Sledge.Common;
 
 namespace Sledge.BspEditor.Editing.Commands
 {
@@ -26,15 +25,18 @@ namespace Sledge.BspEditor.Editing.Commands
     [DefaultHotkey("F9")]
     public class OpenCompileWindow : BaseCommand
     {
+        private readonly Lazy<ICompileDialogFactory> _compileDialogFactory;
         private readonly Lazy<CompileSpecificationRegister> _compileSpecificationRegister;
         private readonly Lazy<BuildProfileRegister> _buildProfileRegister;
 
         [ImportingConstructor]
         public OpenCompileWindow(
             [Import] Lazy<CompileSpecificationRegister> compileSpecificationRegister,
-            [Import] Lazy<BuildProfileRegister> buildProfileRegister
+            [Import] Lazy<BuildProfileRegister> buildProfileRegister,
+            [Import] Lazy<ICompileDialogFactory> compileDialogFactory
         )
         {
+            _compileDialogFactory = compileDialogFactory;
             _compileSpecificationRegister = compileSpecificationRegister;
             _buildProfileRegister = buildProfileRegister;
         }
@@ -47,9 +49,9 @@ namespace Sledge.BspEditor.Editing.Commands
             var spec = _compileSpecificationRegister.Value.GetCompileSpecificationsForEngine(document.Environment.Engine).FirstOrDefault();
             if (spec == null) return;
 
-            using (var cd = new CompileDialog(spec, _buildProfileRegister.Value))
+            var cd = _compileDialogFactory.Value.Create(spec, _buildProfileRegister.Value);
             {
-                if (await cd.ShowDialogAsync() == DialogResult.OK)
+                if (await cd.ShowDialogAsync() == Common.DialogResult.OK)
                 {
                     var arguments = cd.SelectedBatchArguments;
                     var batch = await document.Environment.CreateBatch(arguments, new BatchOptions());

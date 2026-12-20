@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net6.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HammerTime.GoldSource\HammerTime.GoldSource.csproj" />
+    <ProjectReference Include="..\HammerTime.UI.Wf\HammerTime.UI.Wf.csproj" />
+  </ItemGroup>
+</Project>

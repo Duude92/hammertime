@@ -1,6 +1,5 @@
 using System.Drawing;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.DataStructures.Geometric;
@@ -25,12 +24,12 @@ namespace Sledge.BspEditor.Tools.Draggable
             Position = Vector3.Zero;
         }
 
-        public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             
         }
 
-        public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             var width = Width;
             var screenPosition = camera.WorldToScreen(Position);
@@ -38,24 +37,24 @@ namespace Sledge.BspEditor.Tools.Draggable
             return diff.X < width && diff.Y < width;
         }
 
-        protected virtual void SetMoveCursor(MapViewport viewport)
+        protected virtual void SetMoveCursor(IMapViewport viewport)
         {
-            viewport.Control.Cursor = Cursors.SizeAll;
+            viewport.Cursor = Sledge.Common.EditorCursor.Move;
         }
 
-        public override void Highlight(MapDocument document, MapViewport viewport)
+        public override void Highlight(MapDocument document, IMapViewport viewport)
         {
             Highlighted = true;
             SetMoveCursor(viewport);
         }
 
-        public override void Unhighlight(MapDocument document, MapViewport viewport)
+        public override void Unhighlight(MapDocument document, IMapViewport viewport)
         {
             Highlighted = false;
-            viewport.Control.Cursor = Cursors.Default;
+            viewport.Cursor = Sledge.Common.EditorCursor.Default;
         }
 
-        public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+        public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
         {
             Position = camera.Expand(position) + camera.GetUnusedCoordinate(Position);
             base.Drag(document, viewport, camera, e, lastPosition, position);

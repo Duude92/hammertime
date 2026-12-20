@@ -179,7 +179,7 @@ namespace Sledge.Providers.Model.Mdl10
 								Texture = texturePosition,
 								TextureLayer = (uint)mesh.Header.SkinRef,
 								Bone = (uint)x.VertexBone,
-								Flags = Flags
+								Flags = Flags // Always 0 during ctor
 							});
 							indices.Add(vi);
 							wireframeIndices.Add(vi);
@@ -246,11 +246,21 @@ namespace Sledge.Providers.Model.Mdl10
 			//
 		}
 
-		internal uint[] GetLayerSet(int skinId)
+		public uint[] GetLayerSet(int skinId)
 		{
 			var skin = skinId % Model.Skins.Count;
 
 			return _skins[skin];
+		}
+		// This required to solve source engine textures loading issue. Source engie has separate material for each model
+		public string[] GetTextureName()
+		{
+			return null ;
+		}
+
+		public void SetTexture(Rendering.Resources.Texture[] textures)
+		{
+			return;
 		}
 	}
 }

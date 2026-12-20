@@ -4,7 +4,6 @@ using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -25,6 +24,7 @@ using Sledge.Rendering.Resources;
 using Sledge.Rendering.Viewports;
 using Sledge.Shell.Input;
 using Plane = Sledge.DataStructures.Geometric.Plane;
+using Sledge.Common.Shell.Documents;
 
 namespace Sledge.BspEditor.Tools.Clip
 {
@@ -33,7 +33,8 @@ namespace Sledge.BspEditor.Tools.Clip
     [DefaultHotkey("Shift+X")]
     public class ClipTool : BaseTool
     {
-        public enum ClipState
+        public static readonly Capability ClipToolCapability = Capability.Create("ClipTool");
+		public enum ClipState
         {
             None,
             Drawing,
@@ -75,6 +76,7 @@ namespace Sledge.BspEditor.Tools.Clip
         {
             return "Clip Tool";
         }
+        public override Capability ToolCapability => ClipToolCapability;
 
         protected override IEnumerable<Subscription> Subscribe()
         {
@@ -115,7 +117,7 @@ namespace Sledge.BspEditor.Tools.Clip
             return ClipState.None;
         }
 
-        protected override void MouseDown(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             _prevState = _state;
 
@@ -132,12 +134,12 @@ namespace Sledge.BspEditor.Tools.Clip
             }
         }
 
-        protected override void MouseUp(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseUp(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             _state = _state == ClipState.Drawing ? _prevState : ClipState.Drawn;
         }
 
-        protected override void MouseMove(MapDocument document, MapViewport vp, OrthographicCamera camera, ViewportEvent e)
+        protected override void MouseMove(MapDocument document, IMapViewport vp, OrthographicCamera camera, ViewportEvent e)
         {
             var viewport = vp;
 
@@ -189,29 +191,29 @@ namespace Sledge.BspEditor.Tools.Clip
 
             if (st != ClipState.None || _state != ClipState.None && _state != ClipState.Drawn)
             {
-                viewport.Control.Cursor = Cursors.Cross;
+                viewport.Cursor = Sledge.Common.EditorCursor.Cross;
             }
             else
             {
-                viewport.Control.Cursor = Cursors.Default;
+                viewport.Cursor = Sledge.Common.EditorCursor.Default;
             }
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
         {
             OnKeyDown(document, viewport, e);
             base.KeyDown(document, viewport, camera, e);
         }
 
-        protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             OnKeyDown(document, viewport, e);
             base.KeyDown(document, viewport, camera, e);
         }
 
-        private void OnKeyDown(MapDocument document, MapViewport viewport, ViewportEvent e)
+        private void OnKeyDown(MapDocument document, IMapViewport viewport, ViewportEvent e)
         {
-            if (e.KeyCode == Keys.Enter && _state != ClipState.None)
+            if (e.KeyCode == EditorKeys.Enter && _state != ClipState.None)
             {
                 if (!_clipPlanePoint1.Value.EquivalentTo(_clipPlanePoint2.Value)
                     && !_clipPlanePoint2.Value.EquivalentTo(_clipPlanePoint3.Value)
@@ -220,7 +222,7 @@ namespace Sledge.BspEditor.Tools.Clip
                     PerformClip(document);
                 }
             }
-            if (e.KeyCode == Keys.Escape || e.KeyCode == Keys.Enter) // Escape cancels, Enter commits and resets
+            if (e.KeyCode == EditorKeys.Escape || e.KeyCode == EditorKeys.Enter) // Escape cancels, Enter commits and resets
             {
                 _clipPlanePoint1 = _clipPlanePoint2 = _clipPlanePoint3 = _drawingPoint = null;
                 _state = _prevState = ClipState.None;

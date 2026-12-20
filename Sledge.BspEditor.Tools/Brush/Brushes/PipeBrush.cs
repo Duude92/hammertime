@@ -23,22 +23,23 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class PipeBrush : IBrush, IInitialiseHook
     {
-        private NumericControl _numSides;
-        private NumericControl _wallWidth;
+        [Import] private IBrushControlFactory _brushControlFactory;
+        private INumericControl _numSides;
+        private INumericControl _wallWidth;
         
         public string NumberOfSides { get; set; }
         public string WallWidth { get; set; }
 
         public async Task OnInitialise()
         {
-            _numSides = new NumericControl(this) { LabelText = NumberOfSides };
-            _wallWidth = new NumericControl(this) { LabelText = WallWidth, Minimum = 1, Maximum = 1024, Value = 32, Precision = 1 };
+            _numSides =  _brushControlFactory.Create<INumericControl>(this, c => c.LabelText = NumberOfSides);
+            _wallWidth = _brushControlFactory.Create<INumericControl>(this, c => { c.LabelText = WallWidth; c.Minimum = 1; c.Maximum = 1024; c.Value = 32; c.Precision = 1; });
         }
 
         public string Name { get; set; } = "Pipe";
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _numSides;
             yield return _wallWidth;

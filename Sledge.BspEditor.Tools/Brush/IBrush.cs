@@ -10,7 +10,7 @@ namespace Sledge.BspEditor.Tools.Brush
     {
         string Name { get; }
         bool CanRound { get; }
-        IEnumerable<BrushControl> GetControls();
+        IEnumerable<IBrushControl> GetControls();
         IEnumerable<IMapObject> Create(UniqueNumberGenerator idGenerator, Box box, string texture, int roundDecimals);
     }
 }

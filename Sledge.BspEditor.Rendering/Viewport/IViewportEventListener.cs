@@ -5,7 +5,7 @@ namespace Sledge.BspEditor.Rendering.Viewport
 {
     public interface IViewportEventListener : IHotkeyFilter, IDisposable
     {
-        MapViewport Viewport { get; set; }
+        IMapViewport Viewport { get; set; }
 
         bool IsActive();
 

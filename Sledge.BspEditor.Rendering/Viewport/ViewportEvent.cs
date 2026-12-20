@@ -1,25 +1,25 @@
 ﻿using System;
 using System.Numerics;
-using System.Windows.Forms;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Rendering.Viewport
 {
     public class ViewportEvent : EventArgs
     {
-        public MapViewport Sender { get; set; }
+        public IMapViewport Sender { get; set; }
         public bool Handled { get; set; }
 
         // Key
-        public Keys Modifiers { get; set; }
+        public EditorKeyModifiers Modifiers { get; set; }
         public bool Control { get; set; }
         public bool Shift { get; set; }
         public bool Alt { get; set; }
-        public Keys KeyCode { get; set; }
+        public EditorKeys KeyCode { get; set; }
         public int KeyValue { get; set; }
         public char KeyChar { get; set; }
 
         // Mouse
-        public MouseButtons Button { get; set; }
+        public EditorMouseButtons Button { get; set; }
         public int Clicks { get; set; }
         public int X { get; set; }
         public int Y { get; set; }
@@ -43,12 +43,12 @@ namespace Sledge.BspEditor.Rendering.Viewport
         public Vector3 CameraPosition { get; set; }
         public decimal CameraZoom { get; set; }
 
-        public ViewportEvent(MapViewport sender, EventArgs e = null)
+        public ViewportEvent(IMapViewport sender, EventArgs e = null)
         {
             Sender = sender;
         }
 
-        public ViewportEvent(MapViewport sender, KeyEventArgs e)
+        public ViewportEvent(IMapViewport sender, IEditorKeyboardEvent e)
         {
             Sender = sender;
             Modifiers = e.Modifiers;
@@ -57,15 +57,10 @@ namespace Sledge.BspEditor.Rendering.Viewport
             Alt = e.Alt;
             KeyCode = e.KeyCode;
             KeyValue = e.KeyValue;
-        }
-
-        public ViewportEvent(MapViewport sender, KeyPressEventArgs e)
-        {
-            Sender = sender;
             KeyChar = e.KeyChar;
         }
 
-        public ViewportEvent(MapViewport sender, MouseEventArgs e)
+        public ViewportEvent(IMapViewport sender, IEditorMouseEvent e)
         {
             Sender = sender;
             Button = e.Button;

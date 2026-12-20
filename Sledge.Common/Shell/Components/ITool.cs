@@ -1,5 +1,5 @@
-﻿using System.Drawing;
-using Sledge.Common.Shell.Context;
+﻿using Sledge.Common.Shell.Context;
+using Sledge.Common.Shell.Documents;
 
 namespace Sledge.Common.Shell.Components
 {
@@ -11,11 +11,15 @@ namespace Sledge.Common.Shell.Components
         /// <summary>
         /// The tool's icon
         /// </summary>
-        Image Icon { get; }
+        object Icon { get; }
 
         /// <summary>
         /// The tool's name
         /// </summary>
         string Name { get; }
+        /// <summary>
+        /// The tool's id to filter tools
+        /// </summary>
+        Capability ToolCapability { get; }
     }
 }

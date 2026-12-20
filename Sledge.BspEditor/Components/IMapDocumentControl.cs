@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Components
 {
@@ -22,7 +21,7 @@ namespace Sledge.BspEditor.Components
         /// <summary>
         /// The control itself
         /// </summary>
-        Control Control { get; }
+        object Control { get; }
 
         /// <summary>
         /// Get a string that represents the viewport type and any additional settings that should be persisted

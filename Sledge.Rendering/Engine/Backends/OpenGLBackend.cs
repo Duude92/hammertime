@@ -1,10 +1,9 @@
-﻿using Sledge.Common.Logging;
+using Sledge.Common.Logging;
 using Sledge.Common.Shell.Context;
 using Sledge.Rendering.Shaders;
 using System;
 using System.IO;
 using System.Reflection;
-using System.Windows.Forms;
 using Veldrid;
 using Veldrid.SPIRV;
 using Vortice.Dxc;
@@ -102,7 +101,7 @@ namespace Sledge.Rendering.Engine.Backends
 		private static readonly Assembly ResourceAssembly = Assembly.GetExecutingAssembly();
 		private OpenglSwapchainAdapter _swapchain;
 
-		public Swapchain CreateSwapchain(Control control, GraphicsDeviceOptions options)
+		public Swapchain CreateSwapchain(IntPtr handle, uint width, uint height, GraphicsDeviceOptions options)
 		{
 			_swapchain = new OpenglSwapchainAdapter(_context.Device);
 			return _swapchain;

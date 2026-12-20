@@ -22,7 +22,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
         {
         }
 
-        public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             if (Handle == ResizeHandle.Center)
             {
@@ -35,7 +35,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
             return base.CanDrag(document, viewport, camera, e, position);
         }
 
-        protected override Vector3 GetResizeOrigin(MapViewport viewport, OrthographicCamera camera, Vector3 position)
+        protected override Vector3 GetResizeOrigin(IMapViewport viewport, OrthographicCamera camera, Vector3 position)
         {
             if (Handle == ResizeHandle.Center)
             {
@@ -73,7 +73,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
             }
         }
 
-        public Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
+        public Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
         {
             Matrix4x4 resizeMatrix;
             if (Handle == ResizeHandle.Center)

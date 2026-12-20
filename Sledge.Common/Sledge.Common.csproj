@@ -93,6 +93,11 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Colour.Av.cs" />
+    <Compile Remove="Shell\Menu\CommandMenuItem.Av.cs" />
+    <Compile Remove="Shell\Menu\IMenuItem.Av.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy" Version="1.2.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="System.ComponentModel" Version="4.3.0" />

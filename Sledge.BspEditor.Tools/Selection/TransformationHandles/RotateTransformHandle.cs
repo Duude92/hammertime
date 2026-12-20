@@ -1,28 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Globalization;
-using System.Linq;
 using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using LogicAndTrick.Oy;
-using Newtonsoft.Json.Linq;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Modification;
-using Sledge.BspEditor.Modification.Operations.Data;
-using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Primitives.MapData;
-using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
-using Sledge.Common;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports;
-using static System.Windows.Forms.AxHost;
 using KeyboardState = Sledge.Shell.Input.KeyboardState;
 
 namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
@@ -40,107 +26,27 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 			_origin = origin;
 		}
 
-		protected override void SetCursorForHandle(MapViewport viewport, ResizeHandle handle)
+		protected override void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
 		{
-			var ct = ToolCursors.RotateCursor;
-			viewport.Control.Cursor = ct;
+			viewport.Cursor = Sledge.Common.EditorCursor.Rotate;
 		}
 
-		public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			_rotateStart = _rotateEnd = position;
 			base.StartDrag(document, viewport, camera, e, position);
 		}
 
-		public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			_rotateEnd = position;
 		}
 
-		public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
-			var transformation = document.Map.Data.GetOne<TransformationFlags>() ?? new TransformationFlags();
-
-			var selection = document.Selection.Where(x => x is Sledge.BspEditor.Primitives.MapObjects.Entity).OfType<Primitives.MapObjects.Entity>();
-			var tsn = new Transaction();
-
-			foreach (var entity in selection)
-			{
-				if (entity.EntityData.Properties.TryGetValue("angles", out var angleString))
-				{
-
-					var initialAngles = angleString.Split(' ');
-					var initial = NumericsExtensions.Parse(initialAngles[0], initialAngles[1], initialAngles[2], System.Globalization.NumberStyles.Float, CultureInfo.InvariantCulture);
-
-					var origin = camera.ZeroUnusedCoordinate((_rotateStart.Value + _rotateEnd.Value) / 2);
-					if (_origin != null) origin = _origin.Position;
-
-					var forigin = camera.Flatten(origin);
-
-					var origv = Vector3.Normalize(_rotateStart.Value - forigin);
-					var newv = Vector3.Normalize(_rotateEnd.Value - forigin);
-
-					Vector3 previousLocalRotationRadians = new Vector3(
-						MathHelper.DegreesToRadians(initial.X),
-						MathHelper.DegreesToRadians(initial.Y),
-						MathHelper.DegreesToRadians(initial.Z));
-					Matrix4x4 yawMatrix = Matrix4x4.CreateRotationY(-previousLocalRotationRadians.X);
-					Matrix4x4 pitchMatrix = Matrix4x4.CreateRotationX(previousLocalRotationRadians.Z);
-					Matrix4x4 rollMatrix = Matrix4x4.CreateRotationZ(previousLocalRotationRadians.Y);
-
-					Matrix4x4 rotationMatrix = pitchMatrix * yawMatrix * rollMatrix;
-
-					// Now, newLocalRotationDegrees contains the updated local rotation in degrees
-
-					Matrix4x4 viewRotation = Matrix4x4.Identity;
-					if (camera is OrthographicCamera orthographic)
-					{
-
-						var dot = origv.Dot(newv);
-
-						var angle = Math.Acos(Math.Max(-1, Math.Min(1, dot)));
-						if ((origv.Cross(newv).Z < 0)) angle *= -1;
-
-						var roundingDegrees = 15f;
-						if (KeyboardState.Alt) roundingDegrees = 1;
-
-						var deg = angle * (180 / Math.PI);
-						float rnd = (float)(Math.Round(deg / roundingDegrees) * roundingDegrees);
-
-						var anglerad = (float)(rnd * (Math.PI / 180));
-						switch (orthographic.ViewType)
-						{
-							case OrthographicCamera.OrthographicType.Top:
-								viewRotation = Matrix4x4.CreateRotationZ(anglerad);
-								break;
-							case OrthographicCamera.OrthographicType.Front:
-								viewRotation = Matrix4x4.CreateRotationX(anglerad);
-								break;
-							case OrthographicCamera.OrthographicType.Side:
-								viewRotation = Matrix4x4.CreateRotationY(-anglerad);
-								break;
-							default:
-								break;
-						}
-
-						rotationMatrix *= viewRotation;
-						if (transformation.KeepRotationAngle && !entity.Hierarchy.HasChildren)
-						{
-							var newLocalRotationDegrees = MathHelper.ExtractEulerAngles(rotationMatrix);
-
-							var op = new EditEntityDataProperties(entity.ID, new Dictionary<string, string>() {
-						{"angles", $"{Math.Round( MathHelper.RadiansToDegrees( newLocalRotationDegrees.Y))} {Math.Round( MathHelper.RadiansToDegrees( -newLocalRotationDegrees.Z))} {Math.Round(MathHelper.RadiansToDegrees(-newLocalRotationDegrees.X))}" }});
-
-							tsn.Add(op);
-						}
-					}
-				}
-			}
-				((Action)(async () => await MapDocumentOperation.Perform(document, tsn)))();
 			_rotateStart = _rotateEnd = null;
 			base.EndDrag(document, viewport, camera, e, position);
 		}
-
 
 
 		public override void Render(IViewport viewport, OrthographicCamera camera, Vector3 worldMin, Vector3 worldMax, I2DRenderer im)
@@ -154,7 +60,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 			im.AddCircle(spos.ToVector2(), radius, Color.Black);
 		}
 
-		public Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
+		public Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
 		{
 			var origin = camera.ZeroUnusedCoordinate((state.OrigStart + state.OrigEnd) / 2);
 			if (_origin != null) origin = _origin.Position;

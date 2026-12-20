@@ -86,13 +86,33 @@ namespace Sledge.Shell.Translations
 			else Inject(ty, target);
 		}
 
+		private string LookupString(string key)
+		{
+			var val = _catalog.GetString(Language, key);
+			if (val == null && key != null && key.StartsWith("UI.", StringComparison.Ordinal))
+			{
+				val = _catalog.GetString(Language, "Sledge." + key.Substring(3));
+			}
+			return val;
+		}
+
+		private string LookupSetting(string key)
+		{
+			var val = _catalog.GetSetting(Language, key);
+			if (val == null && key != null && key.StartsWith("UI.", StringComparison.Ordinal))
+			{
+				val = _catalog.GetSetting(Language, "Sledge." + key.Substring(3));
+			}
+			return val;
+		}
+
 		private void Inject(Type type, object target)
 		{
 			var props = type.GetProperties().Where(x => x.PropertyType == typeof(string) && x.CanWrite);
 			foreach (var prop in props)
 			{
 				var path = type.FullName + '.' + prop.Name;
-				var val = _catalog.GetString(Language, path);
+				var val = LookupString(path);
 				if (val != null) prop.SetValue(target, val);
 			}
 		}
@@ -100,13 +120,13 @@ namespace Sledge.Shell.Translations
 		public string GetString(params string[] path)
 		{
 			var key = String.Join(".", path);
-			return _catalog.GetString(Language, key);
+			return LookupString(key);
 		}
 
 		public string GetSetting(params string[] path)
 		{
 			var key = String.Join(".", path);
-			return _catalog.GetSetting(Language, key);
+			return LookupSetting(key);
 		}
 
 		// Settings container

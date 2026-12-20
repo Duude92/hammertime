@@ -1,4 +1,4 @@
-﻿using LogicAndTrick.Oy;
+using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Modification.Operations.Selection;
@@ -29,16 +29,19 @@ using System.Threading.Tasks;
 using static Sledge.BspEditor.Primitives.MapObjects.MapObjectExtensions;
 using Sledge.Common.Shell.Context;
 using Sledge.Formats.Map.Formats;
-using System.Windows.Forms;
 using System.IO;
+using Sledge.Common.Shell.Documents;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Prefab
 {
     [Export(typeof(ITool))]
 	[OrderHint("I")]
 	[AutoTranslate]
-	internal class PrefabTool : BaseDraggableTool
+	public class PrefabTool : BaseDraggableTool
 	{
+		public static readonly Capability PrefabToolCapability = Capability.Create("PrefabTool");
+
 		private int _selectionBoxBackgroundOpacity = 64;
 
 		private BoxDraggableState _state;
@@ -56,14 +59,16 @@ namespace Sledge.BspEditor.Tools.Prefab
 		public override Image GetIcon() => Resources.Tool_Prefab;
 
 		public override string GetName() => "PrefabTool";
+		public override Capability ToolCapability => PrefabToolCapability;
 
 		public PrefabTool()
 		{
-			_state = new BoxDraggableState(this);
-
-			_state.BoxColour = Color.Turquoise;
-			_state.FillColour = Color.FromArgb(_selectionBoxBackgroundOpacity, Color.Green);
-			_state.State.Changed += BoxChanged;
+            _state = new BoxDraggableState(this)
+            {
+                BoxColour = Color.Turquoise,
+                FillColour = Color.FromArgb(_selectionBoxBackgroundOpacity, Color.Green)
+            };
+            _state.State.Changed += BoxChanged;
 			States.Add(_state);
 			Usage = ToolUsage.Both;
 
@@ -318,12 +323,12 @@ namespace Sledge.BspEditor.Tools.Prefab
 				await Convert(builder, document, child, resourceCollector);
 			}
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			var tf = document.Map.Data.GetOne<DisplayFlags>() ?? new DisplayFlags();
 			IgnoreOptions iopt = (tf.HideClipTextures ? IgnoreOptions.IgnoreClip : IgnoreOptions.None) | (tf.HideNullTextures ? IgnoreOptions.IgnoreNull : IgnoreOptions.None);
 
-			if (e.Button == MouseButtons.Right) return;
+			if (e.Button == EditorMouseButtons.Right) return;
 
 			var (rayStart, rayEnd) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
 			var ray = new Line(rayStart, rayEnd);

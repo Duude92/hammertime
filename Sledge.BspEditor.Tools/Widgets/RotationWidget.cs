@@ -1,13 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Selection;
+using Sledge.Common.Shell.Documents;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
@@ -22,7 +22,8 @@ namespace Sledge.BspEditor.Tools.Widgets
 {
     public class RotationWidget : Widget
     {
-        public RotationWidget(MapDocument document)
+        public static readonly Capability RotationWidgetCapability = Capability.Create("RotationWidget");
+		public RotationWidget(MapDocument document)
         {
             SetDocument(document);
         }
@@ -32,7 +33,7 @@ namespace Sledge.BspEditor.Tools.Widgets
         public override bool IsScaleTransformation => false;
 
 		public override SelectionBoxDraggableState.TransformationMode WidgetTransformationMode => SelectionBoxDraggableState.TransformationMode.Rotate;
-
+		public override Capability ToolCapability => RotationWidgetCapability;
 		#region Line cache
 
 		protected override void UpdateCache(IViewport viewport, PerspectiveCamera camera)
@@ -56,8 +57,8 @@ namespace Sledge.BspEditor.Tools.Widgets
             cache.CameraLocation = ccl;
             cache.CameraLookAt = ccla;
             cache.PivotPoint = Pivot;
-            cache.Width = viewport.Width;
-            cache.Height = viewport.Height;
+            cache.Width = (int)viewport.Width;
+            cache.Height = (int)viewport.Height;
 
             var normal = (ccl - origin).Normalise();
             var right = normal.Cross(Vector3.UnitZ).Normalise();
@@ -115,7 +116,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 
         #endregion
 
-        protected override Matrix4x4? GetTransformationMatrix(MapViewport viewport)
+        protected override Matrix4x4? GetTransformationMatrix(IMapViewport viewport)
         {
             if (_mouseMovePoint == null || _mouseDownPoint == null) return null;
 

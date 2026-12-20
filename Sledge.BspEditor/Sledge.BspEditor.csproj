@@ -7,7 +7,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.BspEditor</RootNamespace>
     <AssemblyName>Sledge.BspEditor</AssemblyName>
-    <TargetFramework>net6.0-windows7.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <Platforms>AnyCPU;x86;x64</Platforms>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
@@ -78,6 +78,8 @@
     <GeneratedAssemblyInfoFile>assemblyinfo.cs</GeneratedAssemblyInfoFile>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Components\ClipboardSidebarPanel.axaml" />
+    <None Remove="Controls\Layout\ViewportWindow.axaml" />
     <None Remove="Translations\Sledge.BspEditor.zh_cn.json" />
   </ItemGroup>
   <ItemGroup>
@@ -119,6 +121,19 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Remove="Components\ClipboardSidebarPanel.axaml.cs" />
+    <Compile Remove="Components\IMapDocumentControl.Av.cs" />
+    <Compile Remove="Components\MapDocumentContainer.Av.cs" />
+    <Compile Remove="Components\MapDocumentControlHost.Av.cs" />
+    <Compile Remove="Controls\Layout\MapDocumentControlWindowConfiguration.Av.cs" />
+    <Compile Remove="Controls\Layout\ViewportWindow.axaml.cs" />
+    <Compile Remove="Controls\TableSplitControl.Av.cs" />
+    <Compile Remove="Documents\BspSourceDocumentLoader.Av.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Components\MapDocumentControlHost.Av.resx" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="app.config" />
     <None Include="Resources\SquareGrid.png" />
     <Content Include="Resources\DottedGrid.png" />
@@ -154,8 +169,21 @@
   <ItemGroup>
     <PackageReference Include="LogicAndTrick.Oy" Version="1.2.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Sledge.Formats" Version="1.3.0" />
-    <PackageReference Include="System.Numerics.Vectors" Version="4.5.0" />
-    <PackageReference Include="System.Resources.Extensions" Version="7.0.0" />
+    <PackageReference Include="Sledge.Formats" Version="1.3.3" />
+    <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

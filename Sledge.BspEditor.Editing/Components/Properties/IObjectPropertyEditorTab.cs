@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Primitives.MapObjects;
@@ -24,10 +23,7 @@ namespace Sledge.BspEditor.Editing.Components.Properties
         /// </summary>
         string Name { get; }
 
-        /// <summary>
-        /// The actual control of the editor tab
-        /// </summary>
-        Control Control { get; }
+
 
         /// <summary>
         /// True if the tab properties have been modified by the user since the last object set

@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -21,16 +20,17 @@ using Sledge.BspEditor.Tools.Draggable;
 using Sledge.BspEditor.Tools.Properties;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Context;
+using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using Sledge.DataStructures.Geometric;
 using Sledge.Providers.Texture;
 using Sledge.Rendering.Cameras;
-using Sledge.Rendering.Engine;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 
 namespace Sledge.BspEditor.Tools.Brush
 {
@@ -42,7 +42,7 @@ namespace Sledge.BspEditor.Tools.Brush
 	[DefaultHotkey("Shift+B")]
 	public class BrushTool : BaseDraggableTool, ISettingsContainer
 	{
-		[Import] private EngineInterface _engine;
+		public static readonly Capability BrushToolCapability = Capability.Create("BrushTool");
 
 		private bool _updatePreview;
 		private List<IMapObject> _preview;
@@ -54,7 +54,7 @@ namespace Sledge.BspEditor.Tools.Brush
 		public string CreateObject { get; set; } = "Create Object";
 
 		public bool ValuesLoaded { get; private set; } = false;
-
+		public override Capability ToolCapability => BrushToolCapability;
 
 		// Settings
 
@@ -108,7 +108,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			{
 				_updatePreview = true;
 			});
-			yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", x =>
+			yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", x =>
 			{
 				x.Clear();
 				x.AddCallback(String.Format(CreateObject, _activeBrush?.Name), () =>
@@ -175,10 +175,10 @@ namespace Sledge.BspEditor.Tools.Brush
 			return "BrushTool";
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
-			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
+			if (e.KeyCode == EditorKeys.Enter) Confirm(document, viewport);
+			else if (e.KeyCode == EditorKeys.Escape) Cancel(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 
@@ -193,10 +193,10 @@ namespace Sledge.BspEditor.Tools.Brush
 				box.State.End += translate;
 			}
 		}
-		protected override void KeyDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.KeyCode == Keys.Enter) Confirm(document, viewport);
-			else if (e.KeyCode == Keys.Escape) Cancel(document, viewport);
+			if (e.KeyCode == EditorKeys.Enter) Confirm(document, viewport);
+			else if (e.KeyCode == EditorKeys.Escape) Cancel(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 		}
@@ -250,7 +250,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			return created.FirstOrDefault();
 		}
 
-		private void Confirm(MapDocument document, MapViewport viewport)
+		private void Confirm(MapDocument document, IMapViewport viewport)
 		{
 			if (box.State.Action != BoxAction.Drawn) return;
 			var bbox = new Box(box.State.Start, box.State.End);
@@ -271,7 +271,7 @@ namespace Sledge.BspEditor.Tools.Brush
 			}
 		}
 
-		private void Cancel(MapDocument document, MapViewport viewport)
+		private void Cancel(MapDocument document, IMapViewport viewport)
 		{
 			box.RememberedDimensions = new Box(box.State.Start, box.State.End);
 			_preview = null;

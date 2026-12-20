@@ -33,7 +33,7 @@ namespace Sledge.BspEditor.Tools.Grid
             public string ID => "Sledge.BspEditor.Tools.Grid.GridMenuItem." + GridFactory.GetType().Name;
             public string Name => GridFactory.Name;
             public string Description => GridFactory.Details;
-            public Image Icon => GridFactory.Icon;
+            public object Icon => GridFactory.Icon;
             public bool AllowedInToolbar => false;
             public string Section => "Map";
             public string Path => "";

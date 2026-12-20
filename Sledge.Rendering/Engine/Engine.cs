@@ -1,6 +1,6 @@
-﻿using OpenTK.Graphics;
+using OpenTK.Graphics;
 using OpenTK.Platform;
-using Vortice.Direct3D;
+using Sledge.Common;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Interfaces;
 using Sledge.Rendering.Pipelines;
@@ -8,28 +8,32 @@ using Sledge.Rendering.Renderables;
 using Sledge.Rendering.Viewports;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading;
-using System.Windows.Forms;
 using Veldrid;
 using Veldrid.OpenGL;
+using Vortice.Direct3D;
 
 namespace Sledge.Rendering.Engine
 {
+	[Export("Engine")]
 	public class Engine : IDisposable
 	{
-		internal static Engine Instance { get; } = new Engine();
-		public static EngineInterface Interface { get; } = new EngineInterface();
-
+		public static Engine Instance { get; private set; }
+		public static EngineInterface Interface => Instance._engineInterface.Value;
+		[Import] private Lazy<EngineInterface> _engineInterface;
+		[Import] private IViewportFactory _viewportFactory;
+		[Import("Shell")] private Lazy<IApp> _shell;
 		public GraphicsDevice Device { get; private set; }
 		public Thread RenderThread { get; private set; }
 		public Scene Scene { get; }
 		internal bool IsShadowsEnabled { get; set; } = false;
 		internal Vector3 LightAngle { get; set; } = Vector3.Zero;
-		internal RenderContext Context { get; private set; }
+		public RenderContext Context { get; private set; }
 
 		private CancellationTokenSource _token;
 
@@ -48,10 +52,18 @@ namespace Sledge.Rendering.Engine
 
 		private ViewProjectionBuffer _lightData;
 		private ViewProjectionBuffer _cameraBuffer;
-
-		private Engine()
+		[ImportingConstructor]
+		private Engine(
+                    [Import]  Lazy<EngineInterface> engineInterface,
+        [Import]  IViewportFactory viewportFactory,
+        [Import("Shell")]  Lazy<IApp> shell
+			)
 		{
-			_options = new GraphicsDeviceOptions
+			_engineInterface = engineInterface;
+			_viewportFactory = viewportFactory;
+			_shell = shell;
+            Instance = this;
+            _options = new GraphicsDeviceOptions
 			{
 				HasMainSwapchain = true,
 				ResourceBindingModel = ResourceBindingModel.Improved,
@@ -112,7 +124,9 @@ namespace Sledge.Rendering.Engine
 			SwapchainOverlayPipeline = new SwapchainOverlayPipeline();
 			SwapchainOverlayPipeline.Create(Context, TextureSampleCount.Count1);
 
-			Application.ApplicationExit += Shutdown;
+			InitPipelines();
+
+			_shell.Value.ApplicationExit += Shutdown;
 		}
 
 		private void InitPipelineGroups()
@@ -157,8 +171,9 @@ namespace Sledge.Rendering.Engine
 			var fl = dxd?.FeatureLevel ?? FeatureLevel.Level_10_0; // Just assume it's DX10, whatever
 			if (fl < FeatureLevel.Level_10_0)
 			{
-				MessageBox.Show($"Sledge requires DirectX 10, but your computer only has version {fl}.", "Unsupported graphics card!");
-				Environment.Exit(1);
+                //MessageBox.Show($"Sledge requires DirectX 10, but your computer only has version {fl}.", "Unsupported graphics card!");
+                throw new NotSupportedException($"Sledge requires DirectX 10, but your computer only has version {fl}.");
+                Environment.Exit(1);
 			}
 			Features.FeatureLevel = fl;
 		}
@@ -188,7 +203,7 @@ namespace Sledge.Rendering.Engine
 			_pipelines.SelectMany(x => x.Value).ToList().ForEach(x => x.Dispose());
 			_pipelines.Clear();
 
-			_renderTargets.ForEach(x => x.Dispose());
+			_renderTargets.ToList().ForEach(x => x.Dispose());
 			_renderTargets.Clear();
 
 			Device.Dispose();
@@ -198,7 +213,7 @@ namespace Sledge.Rendering.Engine
 		private void Shutdown(object sender, EventArgs e)
 		{
 			Dispose();
-			Application.ApplicationExit -= Shutdown;
+			_shell.Value.ApplicationExit -= Shutdown;
 		}
 
 		// Render loop
@@ -224,7 +239,9 @@ namespace Sledge.Rendering.Engine
 		private int _paused = 0;
 		private TextureSampleCount _sampleCount = TextureSampleCount.Count1;
 		private Point? _resize;
-		private Control _hostControl;
+		private IntPtr _hostHandle;
+		private uint _hostWidth;
+		private uint _hostHeight;
 		private GraphicsBackend _renderApi = GraphicsBackend.None;
 		private readonly ManualResetEvent _pauseThreadEvent = new ManualResetEvent(false);
 
@@ -285,6 +302,7 @@ namespace Sledge.Rendering.Engine
 
 				foreach (var rt in _renderTargets)
 				{
+					if (rt.ViewportFramebuffer == null) continue;
 					rt.Update(frame);
 					rt.Overlay.Build(overlays);
 					if (rt.IsFocused || rt.ShouldRender(frame))
@@ -404,11 +422,14 @@ namespace Sledge.Rendering.Engine
 
 		internal event EventHandler<IViewport> ViewportCreated;
 		internal event EventHandler<IViewport> ViewportDestroyed;
+		internal event Action<GraphicsBackend> RestartRequired;
 
-		internal void SetControlHost(Control control)
+		internal void SetControlHost(IntPtr handle, uint width, uint height)
 		{
-			if (_hostControl == control) return;
-			_hostControl = control;
+			if (_hostHandle == handle && handle != IntPtr.Zero) return;
+			_hostHandle = handle;
+			_hostWidth = Math.Max(1u, width);
+			_hostHeight = Math.Max(1u, height);
 			CreateDevice();
 		}
 		internal void SetGraphicsBackend(GraphicsBackend renderApi)
@@ -419,26 +440,28 @@ namespace Sledge.Rendering.Engine
 		}
 		private void CreateDevice()
 		{
-			if (_hostControl == null || _renderApi == GraphicsBackend.None) return;
-			CreateDevice(_hostControl, _renderApi);
+			if (_hostHandle == IntPtr.Zero || _renderApi == GraphicsBackend.None) return;
+			CreateDevice(_hostHandle, _hostWidth, _hostHeight, _renderApi);
 		}
-		private void CreateDevice(Control control, GraphicsBackend backend)
+		private void CreateDevice(IntPtr handle, uint width, uint height, GraphicsBackend backend)
 		{
 			if (Device != null && Device?.BackendType != (Veldrid.GraphicsBackend)(backend))
 			{
 				using (Pause())
 				{
-
-					var result = MessageBox.Show($"Changing graphics backend requires restarting Sledge.", "Graphics backend changed", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
-					if (result == DialogResult.Cancel) return;
 					Stop();
-					Application.Restart();
+					RestartRequired?.Invoke(backend);
 				}
 				return;
 			}
 			GraphicsDevice CreateOpenglDevice()
 			{
-				var WindowInfo = Utilities.CreateWindowsWindowInfo(control.Handle);
+				if (!OperatingSystem.IsWindows())
+				{
+					throw new PlatformNotSupportedException("OpenGL context creation currently supports Windows only.");
+				}
+
+				var WindowInfo = Utilities.CreateWindowsWindowInfo(handle);
 
 				GraphicsMode mode = new GraphicsMode(new ColorFormat(32), 24, 8, 0);
 				var _openTKContext = new GraphicsContext(mode, WindowInfo);
@@ -495,15 +518,14 @@ namespace Sledge.Rendering.Engine
 			};
 
 			Initialize();
-			Swapchain = Context.GraphicBackend.CreateSwapchain(control, _options);
+			Swapchain = Context.GraphicBackend.CreateSwapchain(handle, width, height, _options);
 
 		}
-		internal IViewport CreateViewport(Control parent)
+		internal IViewport CreateViewport()
 		{
 			lock (_lock)
 			{
-				var control = new Viewports.Viewport(Device, _options, _sampleCount);
-				parent.Controls.Add(control);
+				var control = _viewportFactory.CreateViewport(Device, _options, _sampleCount);
 				control.Disposed += DestroyViewport;
 
 				_renderTargets.Add(control);
@@ -529,35 +551,37 @@ namespace Sledge.Rendering.Engine
 				Scene.Remove((IRenderable)t.Overlay);
 				Scene.Remove((IUpdateable)t.Overlay);
 
-				t.Control.Disposed -= DestroyViewport;
+				t.Disposed -= DestroyViewport;
 				t.Dispose();
 			}
 		}
 
 		internal void SetMSAA(int mSAAoption)
 		{
-			if (mSAAoption != (int)_sampleCount)
+			if (mSAAoption == (int)_sampleCount) return;
+
 			lock (_lock)
 			{
+				_sampleCount = (TextureSampleCount)mSAAoption;
+				if (Device == null) return;
+
 				using (Pause())
 				{
-
-				_sampleCount = (TextureSampleCount)mSAAoption;
 					ClearPipelines();
-				InitPipelines();
+					InitPipelines();
 
-				foreach (var rt in _renderTargets)
-				{
-					Scene.Remove((IRenderable)rt.Overlay);
-					Scene.Remove((IUpdateable)rt.Overlay);
-					rt.InitFramebuffer(_sampleCount);
-					Scene.Add((IRenderable)rt.Overlay);
-					Scene.Add((IUpdateable)rt.Overlay);
-				}
+					foreach (var rt in _renderTargets)
+					{
+						Scene.Remove((IRenderable)rt.Overlay);
+						Scene.Remove((IUpdateable)rt.Overlay);
+						rt.InitFramebuffer(_sampleCount);
+						Scene.Add((IRenderable)rt.Overlay);
+						Scene.Add((IUpdateable)rt.Overlay);
+					}
 					if (!_started)
-					Start();
+						Start();
+				}
 			}
-		}
 		}
 
 		public void Resize(int v1, int v2)

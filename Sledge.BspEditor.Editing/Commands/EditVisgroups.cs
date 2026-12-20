@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Commands;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Editing.Components.Visgroup;
@@ -21,16 +20,17 @@ namespace Sledge.BspEditor.Editing.Commands
     public class EditVisgroups : BaseCommand
     {
         [Import] private Lazy<ITranslationStringProvider> _translator;
+        [Import] private Lazy<IVisgroupEditFormFactory> _formFactory;
 
         public override string Name { get; set; } = "Edit visgroups";
         public override string Details { get; set; } = "View and edit map visgroups";
 
         protected override async Task Invoke(MapDocument document, CommandParameters parameters)
         {
-            using (var vg = new VisgroupEditForm(document))
+            var vg = _formFactory.Value.Create(document);
             {
                 _translator.Value.Translate(vg);
-                if (vg.ShowDialog() == DialogResult.OK)
+                if (await vg.ShowDialogAsync() == Sledge.Common.DialogResult.OK)
                 {
                     var nv = new List<Visgroup>();
                     var cv = new List<Visgroup>();

@@ -1,18 +1,15 @@
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Environment;
-using Sledge.BspEditor.Environment.Goldsource;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Primitives.MapData;
 using Sledge.BspEditor.Primitives.MapObjectData;
 using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Converters;
 using Sledge.BspEditor.Rendering.Resources;
-using Sledge.Common;
 using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hooks;
 using Sledge.DataStructures.GameData;
-using Sledge.DataStructures.Geometric;
 using Sledge.FileSystem;
 using Sledge.Rendering.Engine;
 using Sledge.Rendering.Interfaces;
@@ -24,10 +21,7 @@ using System.ComponentModel.Composition;
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
-using System.Reflection.Metadata;
 using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Sledge.BspEditor.Rendering.Scene
 {
@@ -164,8 +158,9 @@ namespace Sledge.BspEditor.Rendering.Scene
 		}
 		private async Task LoadSkybox()
 		{
-			if (_activeDocument.TryGetTarget(out var md) && md?.Environment is GoldsourceEnvironment environment1)
+			if (_activeDocument.TryGetTarget(out var md))
 			{
+				var env = md.Environment;
 				var data = md.Map.Root.Data.Get<EntityData>().First();
 				var dd = md.Map.Data.GetOne<DisplayData>() ?? new DisplayData();
 
@@ -176,7 +171,7 @@ namespace Sledge.BspEditor.Rendering.Scene
 
 				md.Map.Data.Replace(dd);
 
-				var sky = environment1.GetSkyboxes().FirstOrDefault(x => x.Name == skyname);
+				var sky = env.GetSkyboxes().FirstOrDefault(x => x.Name == skyname);
 				if (sky == null) return;
 
 				UpdateScene(md, null);

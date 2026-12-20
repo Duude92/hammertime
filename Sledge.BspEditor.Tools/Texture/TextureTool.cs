@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Diagnostics;
@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -20,24 +19,30 @@ using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Properties;
 using Sledge.Common.Shell.Components;
+using Sledge.Common.Shell.Documents;
 using Sledge.Common.Shell.Hotkeys;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Pipelines;
 using Sledge.Rendering.Primitives;
 using Sledge.Rendering.Resources;
+using Sledge.Shell.Input;
 using Face = Sledge.BspEditor.Primitives.MapObjectData.Face;
 using KeyboardState = Sledge.Shell.Input.KeyboardState;
 
 namespace Sledge.BspEditor.Tools.Texture
 {
-    [Export(typeof(ITool))]
+	[Export(typeof(ITool))]
     [Export]
     [OrderHint("J")]
     [DefaultHotkey("Shift+A")]
     public class TextureTool : BaseTool
     {
-        private ClickAction _leftClickAction = ClickAction.Lift | ClickAction.Select;
+        public static readonly Capability TextureToolCapability = Capability.Create("TextureTool");
+        public static readonly Capability TextureToolLightmapCapable = Capability.Create("TextureTool.LightmapCapable");
+        public static readonly Capability TextureToolDisplacementCapable = Capability.Create("TextureTool.DisplacementCapable");
+
+		private ClickAction _leftClickAction = ClickAction.Lift | ClickAction.Select;
         private ClickAction _rightClickAction = ClickAction.Apply | ClickAction.Values;
 
         public TextureTool()
@@ -54,6 +59,7 @@ namespace Sledge.BspEditor.Tools.Texture
         {
             return "Texture Application Tool";
         }
+		public override Capability ToolCapability => TextureToolCapability;
 
         private FaceSelection GetSelection(MapDocument document)
         {
@@ -96,7 +102,7 @@ namespace Sledge.BspEditor.Tools.Texture
 
         protected override IEnumerable<Subscription> Subscribe()
         {
-            yield return Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+            yield return Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
             {
                 b.Intercepted = true;
             });
@@ -134,10 +140,10 @@ namespace Sledge.BspEditor.Tools.Texture
             await base.ToolDeselected();
         }
 
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             var vp = viewport;
-            if (vp == null || (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right)) return;
+            if (vp == null || (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right)) return;
 
             var (start, end) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
             var ray = new Line(start, end);
@@ -157,8 +163,8 @@ namespace Sledge.BspEditor.Tools.Texture
 
             if (clickedFace == null) return;
 
-            if (e.Button == MouseButtons.Left) SelectFace(document, camera, clickedFace.Face, clickedFace.Solid);
-            else if (e.Button == MouseButtons.Right) ApplyFace(document, camera, clickedFace.Face, clickedFace.Solid);
+            if (e.Button == EditorMouseButtons.Left) SelectFace(document, camera, clickedFace.Face, clickedFace.Solid);
+            else if (e.Button == EditorMouseButtons.Right) ApplyFace(document, camera, clickedFace.Face, clickedFace.Solid);
         }
 
         private Task SelectFace(MapDocument document, PerspectiveCamera camera, Face face, IMapObject parent)

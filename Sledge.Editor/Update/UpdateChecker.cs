@@ -12,6 +12,7 @@ using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.Editor.Update
 {
@@ -25,7 +26,16 @@ namespace Sledge.Editor.Update
 		private string _updateFileToInstall;
 
 		[Setting("CheckForUpdates")] private bool _checkForUpdates = true;
-
+		[Setting("Architecture")] private string _architecture = "x86";
+		public static string Architecture
+		{
+			get => _instance._architecture;
+			set
+			{
+				_instance._architecture = value;
+			}
+		}
+		private static UpdateChecker _instance;
 		public string UpdateDownloadedTitle { get; set; }
 		public string UpdateDownloadedMessage { get; set; }
 
@@ -33,6 +43,7 @@ namespace Sledge.Editor.Update
 		public UpdateChecker([Import("Shell")] Form shell)
 		{
 			_shell = shell;
+			_instance = this;
 		}
 
 		public Task OnInitialise()

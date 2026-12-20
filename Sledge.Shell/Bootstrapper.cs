@@ -13,7 +13,7 @@ namespace Sledge.Shell
     /// The class that bootstraps the whole thing.
     /// </summary>
     [Export]
-    internal class Bootstrapper
+    public class Bootstrapper
     {
         private readonly List<IStartupHook> _startupHooks;
         private readonly List<IUIStartupHook> _uiStartupHooks;
