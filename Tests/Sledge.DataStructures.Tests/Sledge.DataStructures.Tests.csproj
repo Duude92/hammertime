@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Sledge.DataStructures\Sledge.DataStructures.csproj" />
+  </ItemGroup>
+</Project>

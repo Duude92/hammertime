@@ -234,7 +234,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="HammerTime.Tests" />
+    <InternalsVisibleTo Include="Sledge.Rendering.Tests" />
   </ItemGroup>
   <Target Name="EmitInternalsVisibleToForTests" BeforeTargets="CoreCompile" Condition="'@(InternalsVisibleTo)' != ''">
     <PropertyGroup>

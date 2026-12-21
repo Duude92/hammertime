@@ -22,13 +22,15 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: |
-          6.0.x
-          8.0.x
+        dotnet-version: 6.0.x
     - name: Restore dependencies
       run: dotnet restore
     - name: Run tests
-      run: dotnet test HammerTime.Tests/HammerTime.Tests.csproj -c Release --no-restore
+      run: |
+        Get-ChildItem Tests/*/*.Tests.csproj | ForEach-Object {
+          dotnet test $_.FullName -c Release --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
     - name: Extract version from tag
       id: version
       run: |

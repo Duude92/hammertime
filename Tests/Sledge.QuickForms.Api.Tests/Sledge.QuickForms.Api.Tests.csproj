@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Sledge.QuickForms.Api\Sledge.QuickForms.Api.csproj" />
+  </ItemGroup>
+</Project>
