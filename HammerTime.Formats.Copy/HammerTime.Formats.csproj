@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
@@ -35,6 +35,10 @@
     <Reference Include="Sledge.Formats.Map">
       <HintPath>..\Resources\Sledge.Formats.Map.dll</HintPath>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HammerTime.Formats.Tests" />
   </ItemGroup>
 
 </Project>
