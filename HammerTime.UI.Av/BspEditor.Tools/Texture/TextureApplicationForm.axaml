@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="502" d:DesignHeight="524"
+        x:Class="UI.BspEditor.Tools.Texture.TextureApplicationForm"
+        Padding="3,4,3,4"
+        Title="TextureApplicationForm">
+    <Grid RowDefinitions="*,auto,*,auto" ColumnDefinitions="*,*,*" ColumnSpacing="4" RowSpacing="3">
+        <DropDownButton Name="LeftClickActionButton" Content="Left click: Lift" Grid.Row="3" />
+        <DropDownButton Name="RightClickActionButton" Content="Right click: Apply" Grid.Row="3" Grid.Column="1" />
+        <TextBox Name="RecentFilterTextbox" Grid.Row="3" Grid.Column="2" />
+        <Border BorderBrush="Green" BorderThickness="1" Grid.Row="2" Grid.ColumnSpan="2">
+            <Panel Name="SelectedTextureListPanel" />
+        </Border>
+        <Grid Grid.Row="2" Grid.Column="2" RowDefinitions="*,auto">
+            <Border BorderBrush="Green" BorderThickness="1" >
+                <Panel Name="RecentTextureListPanel"  />
+            </Border>
+            <TextBox Name="FilterRecentLabel" Grid.Row="1" Text="Filter Recent:" />
+        </Grid>
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,auto">
+            <TextBox Name="TextureDetailsLabel" />
+            <Button Name="apply_null" Content="NULL" Grid.Column="1" Width="100" />
+        </Grid>
+        <ToggleButton Name="HideMaskCheckbox" Content="Hide Mask" Grid.Row="1" Grid.Column="2" />
+        <HeaderedContentControl Name="JustifyGroup" Header="Justify" Grid.Row="0" Grid.Column="2" >
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*,*,*,*">
+                <Grid.Styles>
+                    <Style Selector="Button">
+                        <Setter Property="Margin" Value="2"/>
+                    </Style>
+                </Grid.Styles>
+                <Button Name="JustifyLeftButton" Content="L" Grid.Column="0" Grid.Row="1" />
+                <Button Name="JustifyCenterButton" Content="C" Grid.Column="1" Grid.Row="1" />
+                <Button Name="JustifyRightButton" Content="R" Grid.Column="2" Grid.Row="1" />
+
+                <Button Name="RRightButton" Content="↱" Grid.Column="0" Grid.Row="0" />
+                <Button Name="JustifyTopButton" Content="T" Grid.Column="1" Grid.Row="0" />
+                <Button Name="RLeftButton" Content="↰" Grid.Column="2" Grid.Row="0" />
+
+                <Button Name="JustifyBottomButton" Content="B" Grid.Column="1" Grid.Row="2" />
+
+                <Button Name="JustifyFitButton" Content="Fit" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" />
+                <CheckBox Name="TreatAsOneCheckbox" Content="Treat as One" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3" />
+            </Grid>
+        </HeaderedContentControl>
+        <Grid RowDefinitions="auto,auto,auto" Grid.Column="1">
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBox Text="RotationLabel" />
+                <NumericUpDown Name="RotationValue"/>
+            </StackPanel>
+            <Grid Name="lightmapGrp" Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*" Margin="0,5">
+                <TextBox Name="LightmapLabel" Text="Lightmap" />
+                <NumericUpDown Name="LightmapValue" Grid.Column="1"/>
+                <Button Content="SmoothingGroupsButton" Grid.ColumnSpan="2" Grid.Row="1"/>
+            </Grid>
+            <HeaderedContentControl Name="AlignGroup" Header="Align" Grid.Row="2" Margin="0,5">
+                <Grid ColumnDefinitions="*,*" >
+                    <RadioButton Name="AlignToWorldCheckbox" Content="World"/>
+                    <RadioButton Name="AlignToFaceCheckbox" Content="Face" Grid.Column="1"/>
+                </Grid>
+            </HeaderedContentControl>
+        </Grid>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto,auto">
+            <Grid.Styles>
+                <Style Selector="Button">
+                    <Setter Property="Margin" Value="2"/>
+                </Style>
+            </Grid.Styles>
+            <Grid Name="tableLayoutPanel1" Grid.ColumnSpan="2" ColumnDefinitions="auto,auto,auto" RowDefinitions="auto,auto,auto">
+                <Grid.Styles>
+                    <Style Selector="Grid > UserControl">
+                        <Setter Property="BorderBrush" Value="#A0A0A0"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        <Setter Property="Padding" Value="4"/>
+                    </Style>
+                </Grid.Styles>
+                <TextBox Name="ScaleLabel" Text="Scale" Grid.Row="0" Grid.Column="1"/>
+                <TextBox Name="ShiftLabel" Text="Shift" Grid.Row="0" Grid.Column="2"/>
+                <TextBox Text="X" Grid.Row="1" Grid.Column="0"/>
+                <TextBox Text="Y" Grid.Row="2" Grid.Column="0"/>
+                <NumericUpDown Name="ScaleXValue" Grid.Row="1" Grid.Column="1"/>
+                <NumericUpDown Name="ScaleYValue" Grid.Row="2" Grid.Column="1"/>
+                <NumericUpDown Name="ShiftXValue" Grid.Row="1" Grid.Column="2"/>
+                <NumericUpDown Name="ShiftYValue" Grid.Row="2" Grid.Column="2"/>
+            </Grid>
+            <Button Grid.Row="1" Grid.Column="0" Name="BrowseButton" Content="Browse..."/>
+            <Button Grid.Row="1" Grid.Column="1" Name="ResetButton" Content="Reset"/>
+            <Button Grid.Row="2" Grid.Column="0" Name="ApplyButton" Content="Apply"/>
+            <Button Grid.Row="2" Grid.Column="1" Name="CancelButton" Content="Cancel"/>
+        </Grid>
+    </Grid>
+</Window>
