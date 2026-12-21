@@ -2,13 +2,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="502" d:DesignHeight="524"
-        Width="502" Height="524"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="400"
+        Width="400" Height="400"
         CanResize="False"
         CanMinimize="False"
         CanMaximize="False"
         x:Class="UI.BspEditor.Tools.Texture.TextureApplicationForm"
-        Padding="3,4,3,4"
+        Padding="3"
         Title="TextureApplicationForm">
     <Grid RowDefinitions="*,auto,*,auto" ColumnDefinitions="*,*,*" ColumnSpacing="4" RowSpacing="3">
         <DropDownButton Name="LeftClickActionButton" Content="Left click: Lift" Grid.Row="3">
@@ -36,11 +36,16 @@
             <Button Name="apply_null" Content="NULL" Grid.Column="1" Width="100" />
         </Grid>
         <ToggleButton Name="HideMaskCheckbox" Content="Hide Mask" Grid.Row="1" Grid.Column="2" />
-        <HeaderedContentControl Name="JustifyGroup" Header="Justify" Grid.Row="0" Grid.Column="2" >
-            <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*,*,*,*">
+        <HeaderedContentControl Name="JustifyGroup" Header="Justify" Grid.Row="0" Grid.Column="2" Padding="2" VerticalAlignment="Top">
+            <Grid ColumnDefinitions="auto,auto,auto" RowDefinitions="auto,auto,auto,auto,auto" HorizontalAlignment="Center">
                 <Grid.Styles>
                     <Style Selector="Button">
-                        <Setter Property="Margin" Value="2"/>
+                        <Setter Property="Margin" Value="1"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="MinWidth" Value="0"/>
+                        <Setter Property="MinHeight" Value="0"/>
+                        <Setter Property="Width" Value="24"/>
+                        <Setter Property="Height" Value="24"/>
                     </Style>
                 </Grid.Styles>
                 <Button Name="JustifyLeftButton" Content="L" Grid.Column="0" Grid.Row="1" />
@@ -53,50 +58,67 @@
 
                 <Button Name="JustifyBottomButton" Content="B" Grid.Column="1" Grid.Row="2" />
 
-                <Button Name="JustifyFitButton" Content="Fit" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" />
-                <CheckBox Name="TreatAsOneCheckbox" Content="Treat as One" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3" />
+                <Button Name="JustifyFitButton" Content="Fit" Grid.Column="0" Grid.Row="3" Grid.ColumnSpan="3" Width="NaN" HorizontalAlignment="Stretch" />
+                <CheckBox Name="TreatAsOneCheckbox" Content="Treat as One" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3" Margin="2,2,0,0" />
             </Grid>
         </HeaderedContentControl>
-        <Grid RowDefinitions="auto,auto,auto" Grid.Column="1">
-            <StackPanel Orientation="Horizontal" Margin="0,5">
+        <Grid RowDefinitions="auto,auto,auto" Grid.Column="1" Margin="0,5">
+            <Grid ColumnDefinitions="*,auto" Margin="0,5">
                 <TextBlock Name="RotationLabel" Text="Rotation" />
-                <NumericUpDown Name="RotationValue" Minimum="-360" Maximum="360" FormatString="F2" />
-            </StackPanel>
-            <Grid Name="lightmapGrp" Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*" Margin="0,5">
-                <TextBlock Name="LightmapLabel" Text="Lightmap" />
-                <NumericUpDown Name="LightmapValue" Grid.Column="1" Minimum="1" Maximum="512" Value="16" />
-                <Button Name="SmoothingGroupsButton" Content="Smoothing Groups" IsEnabled="False" Grid.ColumnSpan="2" Grid.Row="1"/>
+                <NumericUpDown Name="RotationValue" Minimum="-360" Maximum="360" FormatString="F2" Grid.Column="1" Width="60"/>
             </Grid>
-            <HeaderedContentControl Name="AlignGroup" Header="Align" Grid.Row="2" Margin="0,5">
+            <Grid Name="lightmapGrp" Grid.Row="1" ColumnDefinitions="*,auto" RowDefinitions="*,*" Margin="0,5">
+                <TextBlock Name="LightmapLabel" Text="Lightmap" />
+                <NumericUpDown Name="LightmapValue" Grid.Column="1" Minimum="1" Maximum="512" Value="16" Width="60" />
+                <Button Margin="0,10" Name="SmoothingGroupsButton" Content="Smoothing Groups" IsEnabled="False" Grid.ColumnSpan="2" Grid.Row="1"/>
+            </Grid>
+            <HeaderedContentControl Name="AlignGroup" Header="Align" Grid.Row="2" >
                 <Grid ColumnDefinitions="*,*" >
                     <CheckBox Name="AlignToWorldCheckbox" Content="World" IsThreeState="True" />
                     <CheckBox Name="AlignToFaceCheckbox" Content="Face" IsThreeState="True" Grid.Column="1" />
                 </Grid>
             </HeaderedContentControl>
         </Grid>
-        <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto,auto">
+        <Grid ColumnDefinitions="*,*" RowDefinitions="*,auto,auto" Margin="5">
             <Grid.Styles>
                 <Style Selector="Button">
                     <Setter Property="Margin" Value="2"/>
                 </Style>
             </Grid.Styles>
-            <Grid Name="tableLayoutPanel1" Grid.ColumnSpan="2" ColumnDefinitions="auto,auto,auto" RowDefinitions="auto,auto,auto">
-                <Grid.Styles>
-                    <Style Selector="Grid > UserControl">
-                        <Setter Property="BorderBrush" Value="#A0A0A0"/>
-                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                        <Setter Property="Padding" Value="4"/>
-                    </Style>
-                </Grid.Styles>
-                <TextBlock Name="ScaleLabel" Text="Scale" Grid.Row="0" Grid.Column="1"/>
-                <TextBlock Name="ShiftLabel" Text="Shift" Grid.Row="0" Grid.Column="2"/>
-                <TextBlock Text="X" Grid.Row="1" Grid.Column="0"/>
-                <TextBlock Text="Y" Grid.Row="2" Grid.Column="0"/>
-                <NumericUpDown Name="ScaleXValue" Grid.Row="1" Grid.Column="1" Minimum="-4096" Maximum="4096" Increment="0.01" FormatString="F4" Value="1" />
-                <NumericUpDown Name="ScaleYValue" Grid.Row="2" Grid.Column="1" Minimum="-4096" Maximum="4096" Increment="0.01" FormatString="F4" Value="1" />
-                <NumericUpDown Name="ShiftXValue" Grid.Row="1" Grid.Column="2" Minimum="-4096" Maximum="4096" Value="0.1" />
-                <NumericUpDown Name="ShiftYValue" Grid.Row="2" Grid.Column="2" Minimum="-4096" Maximum="4096" Value="0.1" />
-            </Grid>
+            <Border BorderBrush="{DynamicResource ThemeBorderMidBrush}" BorderThickness="1" Grid.ColumnSpan="2" VerticalAlignment="Top">
+                <Grid Name="tableLayoutPanel1" ColumnDefinitions="auto,auto,*,auto,*" RowDefinitions="auto,auto,auto,auto,auto" >
+                    <Grid.Styles>
+                        <Style Selector="Border">
+                            <Setter Property="Background" Value="{DynamicResource ThemeBorderMidBrush}"/>
+                        </Style>
+                        <Style Selector="Border.horizontal">
+                            <Setter Property="Height" Value="1"/>
+                            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                            <Setter Property="Margin" Value="0,2"/>
+                        </Style>
+                        <Style Selector="Border.vertical">
+                            <Setter Property="Width" Value="1"/>
+                            <Setter Property="VerticalAlignment" Value="Stretch"/>
+                            <Setter Property="Margin" Value="2,0"/>
+                        </Style>
+                        <Style Selector="NumericUpDown">
+                            <Setter Property="Width" Value="50"/>
+                        </Style>
+                    </Grid.Styles>
+                    <TextBlock Name="ScaleLabel" Text="Scale" Grid.Row="0" Grid.Column="2"/>
+                    <TextBlock Name="ShiftLabel" Text="Shift" Grid.Row="0" Grid.Column="4"/>
+                    <TextBlock Text="X" Grid.Row="2" Grid.Column="0"/>
+                    <TextBlock Text="Y" Grid.Row="4" Grid.Column="0"/>
+                    <NumericUpDown Name="ScaleXValue" Grid.Row="2" Grid.Column="2" Minimum="-4096" Maximum="4096" Increment="0.01" FormatString="F2" Value="1" />
+                    <NumericUpDown Name="ScaleYValue" Grid.Row="4" Grid.Column="2" Minimum="-4096" Maximum="4096" Increment="0.01" FormatString="F2" Value="1" />
+                    <NumericUpDown Name="ShiftXValue" Grid.Row="2" Grid.Column="4" Minimum="-4096" Maximum="4096" Value="0.1" />
+                    <NumericUpDown Name="ShiftYValue" Grid.Row="4" Grid.Column="4" Minimum="-4096" Maximum="4096" Value="0.1" />
+                    <Border Classes="horizontal" Grid.Row="1"  Grid.ColumnSpan="5"/>
+                    <Border Classes="horizontal" Grid.Row="3" Grid.ColumnSpan="5"/>
+                    <Border Classes="vertical" Grid.Column="1" Grid.RowSpan="5"/>
+                    <Border Classes="vertical" Grid.Column="3" Grid.RowSpan="5"/>
+                </Grid>
+            </Border>
             <Button Grid.Row="1" Grid.Column="0" Name="BrowseButton" Content="Browse..."/>
             <Button Grid.Row="1" Grid.Column="1" Name="ResetButton" Content="Reset"/>
             <Button Grid.Row="2" Grid.Column="0" Name="ApplyButton" Content="Apply"/>
