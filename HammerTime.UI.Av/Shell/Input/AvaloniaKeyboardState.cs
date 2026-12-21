@@ -33,6 +33,21 @@ namespace UI.Shell.Input
             _currentKeys.Remove(ToEditorKey(key));
         }
 
+        public void UpdateModifiers(KeyModifiers modifiers)
+        {
+            CurrentModifiers = ToEditorModifiers(modifiers);
+            if (!Ctrl) _currentKeys.Remove(EditorKeys.ControlKey);
+            if (!Shift) _currentKeys.Remove(EditorKeys.ShiftKey);
+            if (!Alt) _currentKeys.Remove(EditorKeys.Menu);
+        }
+
+        public void Clear()
+        {
+            CurrentModifiers = EditorKeyModifiers.None;
+            MouseButtons = EditorMouseButtons.None;
+            _currentKeys.Clear();
+        }
+
         public bool IsKeyDown(EditorKeys key) => _currentKeys.Contains(key);
         public bool IsKeyToggled(EditorKeys key) => _currentKeys.Contains(key);
 

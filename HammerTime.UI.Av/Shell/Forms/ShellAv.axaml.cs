@@ -105,14 +105,20 @@ namespace UI.Shell.Forms
             {
                 _keyboardState.KeyUp(e.Key, e.KeyModifiers);
             };
+            this.Deactivated += (s, e) =>
+            {
+                _keyboardState?.Clear();
+            };
             this.PointerPressed += (s, e) =>
             {
+                _keyboardState?.UpdateModifiers(e.KeyModifiers);
                 if (e.Properties.IsLeftButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Left;
                 if (e.Properties.IsRightButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Right;
                 if (e.Properties.IsMiddleButtonPressed) _keyboardState.MouseButtons |= EditorMouseButtons.Middle;
             };
             this.PointerReleased += (s, e) =>
             {
+                _keyboardState?.UpdateModifiers(e.KeyModifiers);
                 var released = e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonReleased ? EditorMouseButtons.Left :
                     e.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonReleased ? EditorMouseButtons.Right :
                     e.Properties.PointerUpdateKind == PointerUpdateKind.MiddleButtonReleased ? EditorMouseButtons.Middle : EditorMouseButtons.None;

@@ -259,6 +259,7 @@ namespace UI.BspEditor.Rendering.Viewport
         {
             if (KeyboardState.Provider is AvaloniaKeyboardState av)
             {
+                av.UpdateModifiers(ev.KeyModifiers);
                 var buttons = EditorMouseButtons.None;
                 if (ev.Properties.IsLeftButtonPressed) buttons |= EditorMouseButtons.Left;
                 if (ev.Properties.IsRightButtonPressed) buttons |= EditorMouseButtons.Right;
