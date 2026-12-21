@@ -42,6 +42,10 @@ namespace UI.BspEditor.Rendering.Viewport
 					EditorCursor.ResizeWestEast => Cursors.SizeWE,
 					EditorCursor.ResizeNorthWestSouthEast => Cursors.SizeNWSE,
 					EditorCursor.ResizeNorthEastSouthWest => Cursors.SizeNESW,
+					EditorCursor.ResizeTopLeftCorner => Cursors.SizeNWSE,
+					EditorCursor.ResizeTopRightCorner => Cursors.SizeNESW,
+					EditorCursor.ResizeBottomLeftCorner => Cursors.SizeNESW,
+					EditorCursor.ResizeBottomRightCorner => Cursors.SizeNWSE,
 					EditorCursor.Rotate => Cursors.Hand,
 					_ => Cursors.Default
 				};

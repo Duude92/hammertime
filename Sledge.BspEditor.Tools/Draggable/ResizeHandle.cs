@@ -16,11 +16,11 @@ namespace Sledge.BspEditor.Tools.Draggable
             switch (handle)
             {
                 case ResizeHandle.TopLeft:
-                    return Sledge.Common.EditorCursor.ResizeNorthWestSouthEast;
+                    return Sledge.Common.EditorCursor.ResizeTopLeftCorner;
                 case ResizeHandle.Top:
                     return Sledge.Common.EditorCursor.ResizeNorthSouth;
                 case ResizeHandle.TopRight:
-                    return Sledge.Common.EditorCursor.ResizeNorthEastSouthWest;
+                    return Sledge.Common.EditorCursor.ResizeTopRightCorner;
                 case ResizeHandle.Left:
                     return Sledge.Common.EditorCursor.ResizeWestEast;
                 case ResizeHandle.Center:
@@ -28,11 +28,11 @@ namespace Sledge.BspEditor.Tools.Draggable
                 case ResizeHandle.Right:
                     return Sledge.Common.EditorCursor.ResizeWestEast;
                 case ResizeHandle.BottomLeft:
-                    return Sledge.Common.EditorCursor.ResizeNorthEastSouthWest;
+                    return Sledge.Common.EditorCursor.ResizeBottomLeftCorner;
                 case ResizeHandle.Bottom:
                     return Sledge.Common.EditorCursor.ResizeNorthSouth;
                 case ResizeHandle.BottomRight:
-                    return Sledge.Common.EditorCursor.ResizeNorthWestSouthEast;
+                    return Sledge.Common.EditorCursor.ResizeBottomRightCorner;
                 default:
                     throw new ArgumentOutOfRangeException("handle");
             }
