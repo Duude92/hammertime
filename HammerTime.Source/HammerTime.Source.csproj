@@ -23,4 +23,8 @@
 		<Folder Include="Formats\" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="HammerTime.Source.Tests" />
+	</ItemGroup>
+
 </Project>

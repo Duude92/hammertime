@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.csproj" />
+  </ItemGroup>
+</Project>
