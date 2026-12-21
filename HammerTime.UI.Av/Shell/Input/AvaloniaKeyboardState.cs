@@ -62,6 +62,8 @@ namespace UI.Shell.Input
                 case Key.LeftAlt:
                 case Key.RightAlt: return EditorKeys.Menu;
                 case Key.Return: return EditorKeys.Enter;
+                case Key.OemOpenBrackets: return EditorKeys.OemOpenBrackets;
+                case Key.OemCloseBrackets: return EditorKeys.Oem6;
             }
 
             return Enum.TryParse(key.ToString(), true, out EditorKeys editorKey)
