@@ -8,11 +8,15 @@ using UI.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Rendering.Viewport;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.LogicalTree;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using LogicAndTrick.Oy;
 using UI.BspEditor.Rendering.Input;
 using Sledge.Common;
@@ -30,6 +34,7 @@ namespace UI.BspEditor.Rendering.Viewport
 
         public Control Control => Viewport.GetControl<Control>();
         private TopLevel _topLevel;
+        private static readonly Lazy<Cursor> RotateCursor = new(LoadRotateCursor);
         private EditorCursor _cursor;
         public EditorCursor Cursor
         {
@@ -37,22 +42,113 @@ namespace UI.BspEditor.Rendering.Viewport
             set
             {
                 _cursor = value;
-                Control.Cursor = new Cursor(value switch
+                Control.Cursor = value == EditorCursor.Rotate
+                    ? RotateCursor.Value
+                    : new Cursor(value switch
+                    {
+                        EditorCursor.Cross => StandardCursorType.Cross,
+                        EditorCursor.Move => StandardCursorType.SizeAll,
+                        EditorCursor.ResizeNorthSouth => StandardCursorType.SizeNorthSouth,
+                        EditorCursor.ResizeWestEast => StandardCursorType.SizeWestEast,
+                        EditorCursor.ResizeNorthWestSouthEast => StandardCursorType.TopLeftCorner,
+                        EditorCursor.ResizeNorthEastSouthWest => StandardCursorType.TopRightCorner,
+                        EditorCursor.ResizeTopLeftCorner => StandardCursorType.TopLeftCorner,
+                        EditorCursor.ResizeTopRightCorner => StandardCursorType.TopRightCorner,
+                        EditorCursor.ResizeBottomLeftCorner => StandardCursorType.BottomLeftCorner,
+                        EditorCursor.ResizeBottomRightCorner => StandardCursorType.BottomRightCorner,
+                        EditorCursor.Empty => StandardCursorType.None,
+                        _ => StandardCursorType.Arrow
+                    });
+            }
+        }
+
+        private static Cursor LoadRotateCursor()
+        {
+            try
+            {
+                var uri = new Uri("avares://HammerTime.UI.Av/Resources/Cursor_Rotate.cur");
+                using var stream = AssetLoader.Open(uri);
+                using var ms = new MemoryStream();
+                stream.CopyTo(ms);
+                var data = ms.ToArray();
+
+                // .cur header: reserved (2), type=2 (2), count (2), then 16-byte directory entry
+                if (data.Length < 22 || BitConverter.ToUInt16(data, 2) != 2 || BitConverter.ToUInt16(data, 4) < 1)
                 {
-                    EditorCursor.Cross => StandardCursorType.Cross,
-                    EditorCursor.Move => StandardCursorType.SizeAll,
-                    EditorCursor.ResizeNorthSouth => StandardCursorType.SizeNorthSouth,
-                    EditorCursor.ResizeWestEast => StandardCursorType.SizeWestEast,
-                    EditorCursor.ResizeNorthWestSouthEast => StandardCursorType.TopLeftCorner,
-                    EditorCursor.ResizeNorthEastSouthWest => StandardCursorType.TopRightCorner,
-                    EditorCursor.ResizeTopLeftCorner => StandardCursorType.TopLeftCorner,
-                    EditorCursor.ResizeTopRightCorner => StandardCursorType.TopRightCorner,
-                    EditorCursor.ResizeBottomLeftCorner => StandardCursorType.BottomLeftCorner,
-                    EditorCursor.ResizeBottomRightCorner => StandardCursorType.BottomRightCorner,
-                    EditorCursor.Rotate => StandardCursorType.Hand,
-                    EditorCursor.Empty => StandardCursorType.None,
-                    _ => StandardCursorType.Arrow
-                });
+                    return new Cursor(StandardCursorType.Hand);
+                }
+
+                var hotX = BitConverter.ToUInt16(data, 10);
+                var hotY = BitConverter.ToUInt16(data, 12);
+                var imgOffset = (int)BitConverter.ToUInt32(data, 18);
+                if (imgOffset + 40 > data.Length) return new Cursor(StandardCursorType.Hand);
+
+                var headerSize = (int)BitConverter.ToUInt32(data, imgOffset);
+                var width = BitConverter.ToInt32(data, imgOffset + 4);
+                var height = BitConverter.ToInt32(data, imgOffset + 8) / 2;
+                var bpp = BitConverter.ToUInt16(data, imgOffset + 14);
+                var compression = BitConverter.ToUInt32(data, imgOffset + 16);
+                var clrUsed = (int)BitConverter.ToUInt32(data, imgOffset + 32);
+
+                if (bpp != 4 || compression != 0 || width <= 0 || height <= 0)
+                {
+                    return new Cursor(StandardCursorType.Hand);
+                }
+
+                var paletteCount = clrUsed > 0 ? clrUsed : 16;
+                var paletteOffset = imgOffset + headerSize;
+                var xorOffset = paletteOffset + paletteCount * 4;
+                var xorStride = ((width * 4 + 31) / 32) * 4;
+                var andOffset = xorOffset + xorStride * height;
+                var andStride = ((width + 31) / 32) * 4;
+                if (andOffset + andStride * height > data.Length)
+                {
+                    return new Cursor(StandardCursorType.Hand);
+                }
+
+                var bgra = new byte[width * height * 4];
+                for (var y = 0; y < height; y++)
+                {
+                    var srcRow = height - 1 - y; // DIB rows are bottom-up
+                    var xorRow = xorOffset + srcRow * xorStride;
+                    var andRow = andOffset + srcRow * andStride;
+
+                    for (var x = 0; x < width; x++)
+                    {
+                        var xorByte = data[xorRow + (x >> 1)];
+                        var paletteIndex = (x & 1) == 0 ? (xorByte >> 4) & 0xF : xorByte & 0xF;
+                        var andByte = data[andRow + (x >> 3)];
+                        var transparent = ((andByte >> (7 - (x & 7))) & 1) == 1;
+
+                        var dst = (y * width + x) * 4;
+                        if (transparent)
+                        {
+                            continue;
+                        }
+
+                        var pal = paletteOffset + paletteIndex * 4;
+                        bgra[dst] = data[pal];         // B
+                        bgra[dst + 1] = data[pal + 1]; // G
+                        bgra[dst + 2] = data[pal + 2]; // R
+                        bgra[dst + 3] = 255;           // A
+                    }
+                }
+
+                var bitmap = new WriteableBitmap(
+                    new PixelSize(width, height),
+                    new Vector(96, 96),
+                    PixelFormat.Bgra8888,
+                    AlphaFormat.Unpremul);
+                using (var fb = bitmap.Lock())
+                {
+                    Marshal.Copy(bgra, 0, fb.Address, bgra.Length);
+                }
+
+                return new Cursor(bitmap, new PixelPoint(hotX, hotY));
+            }
+            catch
+            {
+                return new Cursor(StandardCursorType.Hand);
             }
         }
         public int Height => (int)Control.Bounds.Height;
