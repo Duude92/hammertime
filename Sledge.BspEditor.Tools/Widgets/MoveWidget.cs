@@ -179,7 +179,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 			return plane.EvalAtPoint(end) < 0.5f ? (origin - worldDirection) : end;
 
 		}
-		protected override Matrix4x4? GetTransformationMatrix(MapViewport viewport)
+		protected override Matrix4x4? GetTransformationMatrix(IMapViewport viewport)
 		{
 			if (_mouseMovePoint == null || _mouseDownPoint == null) return null;
 
@@ -276,8 +276,8 @@ namespace Sledge.BspEditor.Tools.Widgets
 			cache.CameraLocation = ccl;
 			cache.CameraLookAt = ccla;
 			cache.PivotPoint = Pivot;
-			cache.Width = viewport.Width;
-			cache.Height = viewport.Height;
+			cache.Width = (int)	viewport.Width;
+			cache.Height = (int)viewport.Height;
 
 			cache.Cache[AxisType.Outer].Clear();
 			cache.Cache[AxisType.X].Clear();

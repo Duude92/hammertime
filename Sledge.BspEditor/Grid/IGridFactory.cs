@@ -22,7 +22,7 @@ namespace Sledge.BspEditor.Grid
         /// <summary>
         /// An icon for this grid type
         /// </summary>
-        Image Icon { get; }
+        object Icon { get; }
 
         /// <summary>
         /// Create a grid for the provided environment

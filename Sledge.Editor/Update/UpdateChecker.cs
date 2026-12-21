@@ -12,6 +12,7 @@ using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Settings;
 using Sledge.Common.Translations;
 using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.Editor.Update
 {

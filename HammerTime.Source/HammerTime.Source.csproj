@@ -1,10 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net6.0-windows</TargetFramework>
+		<TargetFramework>net6.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<UseWindowsForms>true</UseWindowsForms>
 
 	</PropertyGroup>
 
@@ -18,12 +17,6 @@
 		<ProjectReference Include="..\Sledge.BspEditor.Rendering\Sledge.BspEditor.Rendering.csproj" />
 		<ProjectReference Include="..\Sledge.BspEditor.Tools\Sledge.BspEditor.Tools.csproj" />
 		<ProjectReference Include="..\Sledge.BspEditor\Sledge.BspEditor.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Compile Update="Environment\Source\SourceEnvironmentEditor.cs">
-			<SubType>UserControl</SubType>
-		</Compile>
 	</ItemGroup>
 
 	<ItemGroup>

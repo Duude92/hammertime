@@ -1,4 +1,4 @@
-﻿using LogicAndTrick.Oy;
+using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations.Data;
@@ -22,7 +22,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using static Sledge.BspEditor.Tools.Draggable.PathState;
 
 namespace Sledge.BspEditor.Tools.PathTool
@@ -129,9 +128,9 @@ namespace Sledge.BspEditor.Tools.PathTool
 		{
 			yield break;
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button == MouseButtons.Left)
+			if (e.Button == EditorMouseButtons.Left)
 			{
 				var clicked = GetClicked(viewport, camera, e);
 				Select(clicked, false);
@@ -139,13 +138,13 @@ namespace Sledge.BspEditor.Tools.PathTool
 			}
 			base.MouseDown(document, viewport, camera, e);
 		}
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			if (e.Button == MouseButtons.Left)
+			if (e.Button == EditorMouseButtons.Left)
 			{
 				if (_shiftPressed)
 				{
-					if (e.Button != MouseButtons.Left && e.Button != MouseButtons.Right) return;
+					if (e.Button != EditorMouseButtons.Left && e.Button != EditorMouseButtons.Right) return;
 					var hl = States.OfType<PathState>().Where(s => s.IsSelected).ToList();
 					var loc = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
 
@@ -179,7 +178,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			base.MouseDown(document, viewport, camera, e);
 		}
 
-		private List<PathNodeHandle> GetClicked(MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		private List<PathNodeHandle> GetClicked(IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			var l = camera.EyeLocation;
 			var pos = new Vector3((float)l.X, (float)l.Y, (float)l.Z);
@@ -195,7 +194,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			return clicked.ToList();
 
 		}
-		private List<PathNodeHandle> GetClicked(MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		private List<PathNodeHandle> GetClicked(IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			var spheres = States.OfType<PathState>();
 
@@ -209,7 +208,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 			return clicked;
 		}
 
-		private static List<PathNodeHandle> GetClickedAt(MapViewport viewport, IEnumerable<PathState> spheres, Vector3 pos, Vector3 p, int d)
+		private static List<PathNodeHandle> GetClickedAt(IMapViewport viewport, IEnumerable<PathState> spheres, Vector3 pos, Vector3 p, int d)
 		{
 			return (from point in spheres.SelectMany(s => s.Handles)
 					let c = viewport.Viewport.Camera.WorldToScreen(point.Origin)
@@ -225,11 +224,11 @@ namespace Sledge.BspEditor.Tools.PathTool
 			spheres.SelectMany(s => s.Handles).ToList().ForEach(x => x.IsSelected = points.Contains(x) ? !x.IsSelected : (toggle && x.IsSelected));
 		}
 
-		protected override void KeyDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			_shiftPressed = e.KeyCode == Keys.ShiftKey;
-			_controlPressed = e.KeyCode == Keys.ControlKey;
-			if (e.KeyCode == Keys.Enter) ConfirmSelection(document, viewport);
+			_shiftPressed = e.KeyCode == EditorKeys.ShiftKey;
+			_controlPressed = e.KeyCode == EditorKeys.ControlKey;
+			if (e.KeyCode == EditorKeys.Enter) ConfirmSelection(document, viewport);
 
 			base.KeyDown(document, viewport, camera, e);
 
@@ -246,7 +245,7 @@ namespace Sledge.BspEditor.Tools.PathTool
 		}
 
 
-		private void ConfirmSelection(MapDocument document, MapViewport viewport)
+		private void ConfirmSelection(MapDocument document, IMapViewport viewport)
 		{
 			if (box.State.Action != BoxAction.Drawn) return;
 			var bbox = box.State.GetSelectionBox();
@@ -264,19 +263,19 @@ namespace Sledge.BspEditor.Tools.PathTool
 			Select(inBox, toggle);
 			return inBox.Any();
 		}
-		protected override void KeyUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void KeyUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
 			base.KeyUp(document, viewport, camera, e);
 		}
-		protected override void KeyUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void KeyUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
-			_shiftPressed = (!(e.KeyCode == Keys.ShiftKey) && _shiftPressed);
-			_controlPressed = (!(e.KeyCode == Keys.ControlKey) && _controlPressed);
+			_shiftPressed = (!(e.KeyCode == EditorKeys.ShiftKey) && _shiftPressed);
+			_controlPressed = (!(e.KeyCode == EditorKeys.ControlKey) && _controlPressed);
 
 			base.KeyUp(document, viewport, camera, e);
 		}
 
-		protected override void DragStart(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void DragStart(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			base.DragStart(document, viewport, camera, e);
 		}

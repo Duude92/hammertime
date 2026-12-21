@@ -7,7 +7,7 @@ namespace Sledge.Shell.Commands
     /// <summary>
     /// An activator that wraps a command
     /// </summary>
-    internal class CommandActivator : IActivator
+    public class CommandActivator : IActivator
     {
         private readonly ICommand _command;
         public string Group => "Commands";

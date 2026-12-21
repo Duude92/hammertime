@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
@@ -144,7 +143,7 @@ namespace Sledge.BspEditor.Tools.Vertex
 
 		#region Tool switching
 
-		internal VertexSubtool CurrentSubTool
+		public VertexSubtool CurrentSubTool
 		{
 			get { return Children.OfType<VertexSubtool>().FirstOrDefault(x => x.Active); }
 			set
@@ -203,9 +202,9 @@ namespace Sledge.BspEditor.Tools.Vertex
 		/// <param name="viewport">The viewport that was clicked</param>
 		/// <param name="camera"></param>
 		/// <param name="e">The click event</param>
-		protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
 		{
-			if (e.Button != MouseButtons.Left) return;
+			if (e.Button != EditorMouseButtons.Left) return;
 			// First, get the ray that is cast from the clicked point along the viewport frustrum
 			var (start, end) = camera.CastRayFromScreen(new Vector3(e.X, e.Y, 0));
 			var ray = new Line(start, end);
@@ -243,7 +242,7 @@ namespace Sledge.BspEditor.Tools.Vertex
 			return GetLineIntersections(document, box).FirstOrDefault();
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			// Get the first element that intersects with the box, selecting or deselecting as needed
 			var closestObject = SelectionTest(document, camera, e) as Solid;

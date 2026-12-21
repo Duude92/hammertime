@@ -17,7 +17,7 @@ namespace Sledge.BspEditor.Tools.Draggable
             Changed?.Invoke(this, EventArgs.Empty);
         }
 
-        public MapViewport Viewport { get; set; }
+        public IMapViewport Viewport { get; set; }
         private BoxAction _action;
         public BoxAction Action
         {
@@ -68,7 +68,7 @@ namespace Sledge.BspEditor.Tools.Draggable
             OnChanged();
         }
 
-        public void Resize(ResizeHandle handle, MapViewport viewport, OrthographicCamera camera, Vector3 position)
+        public void Resize(ResizeHandle handle, IMapViewport viewport, OrthographicCamera camera, Vector3 position)
         {
             var fs = camera.Flatten(Start);
             var fe = camera.Flatten(End);

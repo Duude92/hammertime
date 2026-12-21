@@ -4,7 +4,10 @@ using System.Windows.Forms;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Translations;
 using Sledge.Editor.Properties;
+using Sledge.QuickForms;
+using UI.QuickForms;
 using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.Editor
 {
@@ -24,6 +27,7 @@ namespace Sledge.Editor
 
         public Task OnInitialise()
         {
+            QuickFormFactory.Current = new QuickFormFactoryAdapter();
             _shell.InvokeLater(() =>
             {
                 _shell.Icon = Resources.Sledge;

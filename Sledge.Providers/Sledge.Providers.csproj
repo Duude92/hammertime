@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Sledge.Providers</RootNamespace>
     <AssemblyName>Sledge.Providers</AssemblyName>
-    <TargetFramework>net6.0-windows7.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
     <Platforms>AnyCPU;x86;x64</Platforms>
@@ -124,7 +124,7 @@
     <PackageReference Include="System.Numerics.Vectors">
       <Version>4.6.1</Version>
     </PackageReference>
-    <PackageReference Include="System.Resources.Extensions" Version="7.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="9.0.8" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

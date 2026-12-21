@@ -1,28 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Globalization;
-using System.Linq;
 using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using LogicAndTrick.Oy;
-using Newtonsoft.Json.Linq;
 using Sledge.BspEditor.Documents;
-using Sledge.BspEditor.Modification;
-using Sledge.BspEditor.Modification.Operations.Data;
-using Sledge.BspEditor.Modification.Operations.Mutation;
 using Sledge.BspEditor.Primitives.MapData;
-using Sledge.BspEditor.Primitives.MapObjects;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.BspEditor.Tools.Draggable;
-using Sledge.Common;
 using Sledge.DataStructures.Geometric;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
 using Sledge.Rendering.Viewports;
-using static System.Windows.Forms.AxHost;
 using KeyboardState = Sledge.Shell.Input.KeyboardState;
 
 namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
@@ -40,24 +26,23 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 			_origin = origin;
 		}
 
-		protected override void SetCursorForHandle(MapViewport viewport, ResizeHandle handle)
+		protected override void SetCursorForHandle(IMapViewport viewport, ResizeHandle handle)
 		{
-			var ct = ToolCursors.RotateCursor;
-			viewport.Control.Cursor = ct;
+			viewport.Cursor = Sledge.Common.EditorCursor.Rotate;
 		}
 
-		public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			_rotateStart = _rotateEnd = position;
 			base.StartDrag(document, viewport, camera, e, position);
 		}
 
-		public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			_rotateEnd = position;
 		}
 
-		public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			_rotateStart = _rotateEnd = null;
 			base.EndDrag(document, viewport, camera, e, position);
@@ -75,7 +60,7 @@ namespace Sledge.BspEditor.Tools.Selection.TransformationHandles
 			im.AddCircle(spos.ToVector2(), radius, Color.Black);
 		}
 
-		public Matrix4x4? GetTransformationMatrix(MapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
+		public Matrix4x4? GetTransformationMatrix(IMapViewport viewport, OrthographicCamera camera, BoxState state, MapDocument doc)
 		{
 			var origin = camera.ZeroUnusedCoordinate((state.OrigStart + state.OrigEnd) / 2);
 			if (_origin != null) origin = _origin.Position;

@@ -12,7 +12,7 @@ namespace Sledge.Shell.Commands
     /// Opens the command box
     /// </summary>
     [Export(typeof(ICommand))]
-    [DefaultHotkey("Ctrl+T")]
+    [DefaultHotkey("Ctrl+Space")]
     [AutoTranslate]
     public class OpenCommandBox : ICommand
     {

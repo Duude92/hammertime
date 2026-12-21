@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Resources;
 using Sledge.BspEditor.Rendering.Viewport;
@@ -58,8 +57,8 @@ namespace Sledge.BspEditor.Tools.Widgets
             cache.CameraLocation = ccl;
             cache.CameraLookAt = ccla;
             cache.PivotPoint = Pivot;
-            cache.Width = viewport.Width;
-            cache.Height = viewport.Height;
+            cache.Width = (int)viewport.Width;
+            cache.Height = (int)viewport.Height;
 
             var normal = (ccl - origin).Normalise();
             var right = normal.Cross(Vector3.UnitZ).Normalise();
@@ -117,7 +116,7 @@ namespace Sledge.BspEditor.Tools.Widgets
 
         #endregion
 
-        protected override Matrix4x4? GetTransformationMatrix(MapViewport viewport)
+        protected override Matrix4x4? GetTransformationMatrix(IMapViewport viewport)
         {
             if (_mouseMovePoint == null || _mouseDownPoint == null) return null;
 

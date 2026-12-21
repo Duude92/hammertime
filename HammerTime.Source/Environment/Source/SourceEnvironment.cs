@@ -186,8 +186,8 @@ namespace HammerTime.Source.BspEditor.Environment.Source
 				CameraTool.CameraToolCapability,
 				TextureTool.TextureToolLightmapCapable,
 				TextureTool.TextureToolDisplacementCapable,
-				Controls.Inputs.InputsCapable,
-				Controls.Outputs.OutputsFeature
+				SourceCapabilities.Inputs,
+				SourceCapabilities.Outputs
 		};
 		public void AddData(IEnvironmentData data)
 		{

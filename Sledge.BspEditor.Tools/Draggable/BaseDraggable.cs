@@ -33,57 +33,57 @@ namespace Sledge.BspEditor.Tools.Draggable
             DragEnded?.Invoke(this, EventArgs.Empty);
         }
 
-        public virtual void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public virtual void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             OnDragStarted();
         }
 
-        public virtual void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+        public virtual void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
         {
             OnDragMoved();
         }
 
-        public virtual void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public virtual void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             OnDragEnded();
         }
-		public virtual void StartDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
+		public virtual void StartDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
 		{
 			OnDragStarted();
 		}
 
-		public virtual void Drag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public virtual void Drag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			OnDragMoved();
 		}
 
-		public virtual void EndDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
+		public virtual void EndDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
 		{
 			OnDragEnded();
 		}
 
-		public virtual void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public virtual void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
 
         }
 
-        public virtual void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+        public virtual void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
         {
             
         }
 
-        public abstract void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position);
-        public abstract bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position);
-        public abstract void Highlight(MapDocument document, MapViewport viewport);
-        public abstract void Unhighlight(MapDocument document, MapViewport viewport);
+        public abstract void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position);
+        public abstract bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position);
+        public abstract void Highlight(MapDocument document, IMapViewport viewport);
+        public abstract void Unhighlight(MapDocument document, IMapViewport viewport);
         public abstract void Render(MapDocument document, BufferBuilder builder);
         public abstract void Render(IViewport viewport, OrthographicCamera camera, Vector3 worldMin, Vector3 worldMax, I2DRenderer im);
         public abstract void Render(IViewport viewport, PerspectiveCamera camera, I2DRenderer im);
 
-		public void MouseUp(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
+		public void MouseUp(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position)
 		{
 		}
 
-        public virtual bool CanDrag(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position) => false;
+        public virtual bool CanDrag(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e, Vector3 position) => false;
 	}
 }

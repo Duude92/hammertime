@@ -30,6 +30,7 @@ namespace Sledge.BspEditor.Rendering.Converters
 			var converter = _converters.FirstOrDefault(x=>x.Value is SkyboxConverter).Value;
             if (converter == null) return;
             var buffer = builder.GetBufferForGroup(0);
+            if(buffer == null) return;
             await converter.Convert(buffer, document, null, resourceCollector);
 		}
 

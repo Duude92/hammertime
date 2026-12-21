@@ -1,13 +1,13 @@
 ﻿using System;
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Modification;
 using Sledge.BspEditor.Modification.Operations;
 using Sledge.BspEditor.Primitives.MapData;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
+using Sledge.Common;
 using Sledge.Common.Translations;
 
 namespace Sledge.BspEditor.Tools.Texture
@@ -18,6 +18,7 @@ namespace Sledge.BspEditor.Tools.Texture
     public class BrowseActiveTexture : ICommand
     {
         [Import] private Lazy<ITranslationStringProvider> _translation;
+        [Import] private ITextureBrowserFactory _textureBrowserFactory;
 
         public string Name { get; set; } = "Open texture browser";
         public string Details { get; set; } = "Open texture browser";
@@ -31,16 +32,15 @@ namespace Sledge.BspEditor.Tools.Texture
         {
             var md = context.Get<MapDocument>("ActiveDocument");
             if (md == null) return;
-            using (var tb = new TextureBrowser(md))
-            {
+            var tb = _textureBrowserFactory.Create(md);
+
                 await tb.Initialise(_translation.Value);
-                if (tb.ShowDialog() == DialogResult.OK && !String.IsNullOrWhiteSpace(tb.SelectedTexture))
+                if (await tb.ShowDialogAsync() == DialogResult.OK && !String.IsNullOrWhiteSpace(tb.SelectedTexture))
                 {
                     var tex = tb.SelectedTexture;
                     var at = new ActiveTexture {Name = tex};
                     MapDocumentOperation.Perform(md, new TrivialOperation(x => x.Map.Data.Replace(at), x => x.Update(at)));
                 }
-            }
         }
     }
 }

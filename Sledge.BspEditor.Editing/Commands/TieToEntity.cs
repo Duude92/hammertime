@@ -22,7 +22,6 @@ using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Sledge.BspEditor.Editing.Commands
 {
@@ -83,7 +82,7 @@ namespace Sledge.BspEditor.Editing.Commands
 			{
 				// One entity selected, user chooses to merge or create a new entity
 				using (
-					var qf = new QuickForm(EntitySelectedTitle) { Width = 400 }
+					var qf = QuickFormFactory.Current.Create(EntitySelectedTitle, new QuickFormOptions { Width = 400 })
 						.Label(String.Format(OneEntitySelectedMessage, existingEntities[0].EntityData?.Name))
 						.DialogButtons(
 							(KeepExisting, DialogResult.Yes),
@@ -101,7 +100,7 @@ namespace Sledge.BspEditor.Editing.Commands
 			{
 				// Multiple entities selected, user chooses which one to keep
 				using (
-					var qf = new QuickForm(EntitySelectedTitle) { Width = 400 }
+					var qf = QuickFormFactory.Current.Create(EntitySelectedTitle, new QuickFormOptions { Width = 400 })
 						.Label(MultipleEntitiesSelectedMessage)
 						.ComboBox("Entity", "", existingEntities.Select(x => new EntityContainer { Entity = x }))
 						.OkCancel(OK, Cancel)
@@ -145,7 +144,7 @@ namespace Sledge.BspEditor.Editing.Commands
 				{
 					var newKey = defaultEntityClass.Properties.FirstOrDefault(x => (x.Name ?? "").ToLower() == property);
 
-					var value = ClassInfoTab.GetDefaultOption(newKey);
+					var value = IClassInfoTab.GetDefaultOption(newKey);
 
 					existing.EntityData.Properties.Add(property, value);
 				}

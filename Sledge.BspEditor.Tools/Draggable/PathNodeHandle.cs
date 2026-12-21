@@ -1,4 +1,4 @@
-﻿using LogicAndTrick.Oy;
+using LogicAndTrick.Oy;
 using Sledge.BspEditor.Documents;
 using Sledge.BspEditor.Rendering.Viewport;
 using Sledge.DataStructures.Geometric;
@@ -11,7 +11,6 @@ using System.Collections.Generic;
 using System;
 using System.Drawing;
 using System.Numerics;
-using System.Windows.Forms;
 using System.Linq;
 using Sledge.Rendering.Primitives;
 using Sledge.BspEditor.Modification;
@@ -45,12 +44,12 @@ namespace Sledge.BspEditor.Tools.Draggable
 			Properties = new Dictionary<string, string>();
 		}
 		private Subscription _subscription;
-		private void Subscribe() => _subscription = Oy.Subscribe<RightClickMenuBuilder>("MapViewport:RightClick", b =>
+		private void Subscribe() => _subscription = Oy.Subscribe<IMenuBuilder>("MapViewport:RightClick", b =>
 		{
 			MenuBuilderSubscribe(b);
 		});
 
-		private void MenuBuilderSubscribe(RightClickMenuBuilder b)
+		private void MenuBuilderSubscribe(IMenuBuilder b)
 		{
 			b.Clear();
 			b.AddCommand("BspEditor:PathToolDeleteNodes");
@@ -66,7 +65,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			b.AddCommand("BspEditor:PathToolConvertPath", new[] { Path });
 		}
 
-		public override bool CanDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override bool CanDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			const int width = 5;
 			var screenPosition = camera.WorldToScreen(_position);
@@ -74,20 +73,20 @@ namespace Sledge.BspEditor.Tools.Draggable
 			return diff.X < width && diff.Y < width;
 		}
 
-		public override void Click(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void Click(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 		}
-		public override void Highlight(MapDocument document, MapViewport viewport)
+		public override void Highlight(MapDocument document, IMapViewport viewport)
 		{
 			Subscribe();
 			IsHighlighted = true;
-			viewport.Control.Cursor = Cursors.SizeAll;
+			viewport.Cursor = Sledge.Common.EditorCursor.Move;
 		}
-		public override void Unhighlight(MapDocument document, MapViewport viewport)
+		public override void Unhighlight(MapDocument document, IMapViewport viewport)
 		{
 			_subscription.Dispose();
 			IsHighlighted = false;
-			viewport.Control.Cursor = Cursors.Default;
+			viewport.Cursor = Sledge.Common.EditorCursor.Default;
 		}
 
 		public override void Render(MapDocument document, BufferBuilder builder)
@@ -203,13 +202,13 @@ namespace Sledge.BspEditor.Tools.Draggable
 			return;
 		}
 
-		public override void StartDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void StartDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			IsDragging = true;
 			_draggingPosion = camera.ZeroUnusedCoordinate(position);
 			base.StartDrag(document, viewport, camera, e, position);
 		}
-		public override void Drag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
+		public override void Drag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 lastPosition, Vector3 position)
 		{
 			if (IsDragging)
 			{
@@ -219,7 +218,7 @@ namespace Sledge.BspEditor.Tools.Draggable
 			}
 			base.Drag(document, viewport, camera, e, lastPosition, position);
 		}
-		public override void EndDrag(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
+		public override void EndDrag(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e, Vector3 position)
 		{
 			IsDragging = false;
 			base.EndDrag(document, viewport, camera, e, position);

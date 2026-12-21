@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace Sledge.BspEditor.Tools.ShadowBake.BVH
 {
-	internal class BVHAbstract
+	public class BVHAbstract
 	{
 		public Box Bounds;
 		public static int GroupId = 0;

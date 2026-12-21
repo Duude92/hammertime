@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using ImGuiNET;
@@ -13,7 +13,7 @@ using Veldrid;
 
 namespace Sledge.Rendering.Overlay
 {
-    public class ViewportOverlay : IRenderable, IUpdateable
+    public class ViewportOverlay : IViewportOverlay
     {
         private readonly IViewport _viewport;
 
@@ -22,12 +22,13 @@ namespace Sledge.Rendering.Overlay
 
         private readonly ImGuiController _controller;
 
-        internal ViewportOverlay(IViewport viewport)
+        public ViewportOverlay(IViewport viewport)
         {
             _viewport = viewport;
             _width = -1;
             _height = -1;
-            _controller = new ImGuiController(Engine.Engine.Instance.Device, viewport.ViewportFramebuffer.OutputDescription, viewport.Width, viewport.Height);
+            var vpOd = viewport.ViewportFramebuffer.OutputDescription;
+            _controller = new ImGuiController(Engine.Engine.Instance.Device, vpOd, viewport.Width, viewport.Height);
         }
 
         private void Resize()
@@ -117,7 +118,7 @@ namespace Sledge.Rendering.Overlay
 
         public void Dispose()
         {
-
+            _controller?.Dispose();
         }
     }
 }

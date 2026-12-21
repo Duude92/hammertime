@@ -21,13 +21,14 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class TetrahedronBrush : IBrush, IInitialiseHook
     {
-        private BooleanControl _useCentroid;
+        [Import] private IBrushControlFactory _controlFactory;
+        private IBooleanControl _useCentroid;
         
         public string TopVertexAtCentroid { get; set; }
 
         public Task OnInitialise()
         {
-            _useCentroid = new BooleanControl(this) { LabelText = TopVertexAtCentroid, Checked = false };
+            _useCentroid = _controlFactory.Create<IBooleanControl>(this, c => { c.LabelText = TopVertexAtCentroid; c.Checked = false; });
             return Task.CompletedTask;
         }
 
@@ -35,7 +36,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
 
         public bool CanRound => true;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _useCentroid;
         }

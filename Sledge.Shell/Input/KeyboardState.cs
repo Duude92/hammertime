@@ -1,110 +1,73 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
 
 namespace Sledge.Shell.Input
 {
-    /// <summary>
-    /// Performs polling on the current keyboard state.
-    /// </summary>
-    /// Most of this is adapted from:
-    /// http://www.switchonthecode.com/tutorials/winforms-accessing-mouse-and-keyboard-state
+    /// <summary>Platform-neutral access to the active UI's keyboard and mouse state.</summary>
     public static class KeyboardState
     {
-        private static readonly Dictionary<string, string> KeyStringReplacements;
-
-        static KeyboardState()
+        private sealed class EmptyProvider : IKeyboardStateProvider
         {
-            KeyStringReplacements = new Dictionary<string, string>
-                                        {
-                                            {"Add", "+"},
-                                            {"Oemplus", "+"},
-                                            {"Subtract", "-"},
-                                            {"OemMinus", "-"},
-                                            {"Separator", "-"},
-                                            {"Decimal", "."},
-                                            {"OemPeriod", "."},
-                                            {"Divide", "/"},
-                                            {"OemQuestion", "/"},
-                                            {"Multiply", "*"},
-                                            {"OemBackslash", "\\"},
-                                            {"Oem5", "\\"},
-                                            {"OemCloseBrackets", "]"},
-                                            {"Oem6", "]"},
-                                            {"OemOpenBrackets", "["},
-                                            {"OemPipe", "|"},
-                                            {"OemQuotes", "'"},
-                                            {"Oem7", "'"},
-                                            {"OemSemicolon", ";"},
-                                            {"Oem1", ";"},
-                                            {"Oemcomma", ","},
-                                            {"Oemtilde", "`"},
-                                            {"Back", "Backspace"},
-                                            {"Return", "Enter"},
-                                            {"Next", "PageDown"},
-                                            {"Prior", "PageUp"},
-                                            {"D1", "1"},
-                                            {"D2", "2"},
-                                            {"D3", "3"},
-                                            {"D4", "4"},
-                                            {"D5", "5"},
-                                            {"D6", "6"},
-                                            {"D7", "7"},
-                                            {"D8", "8"},
-                                            {"D9", "9"},
-                                            {"D0", "0"},
-                                            {"Delete", "Del"}
-                                        };
+            public bool Ctrl => false;
+            public bool Shift => false;
+            public bool Alt => false;
+            public bool CapsLocked => false;
+            public bool ScrollLocked => false;
+            public bool NumLocked => false;
+            public EditorKeyModifiers CurrentModifiers => EditorKeyModifiers.None;
+            public EditorMouseButtons MouseButtons => EditorMouseButtons.None;
+            public bool IsKeyDown(EditorKeys key) => false;
+            public bool IsKeyToggled(EditorKeys key) => false;
         }
 
-        public static bool Ctrl => IsModifierKeyDown(Keys.Control);
-        public static bool Shift => IsModifierKeyDown(Keys.Shift);
-        public static bool Alt => IsModifierKeyDown(Keys.Alt);
-        public static bool CapsLocked => IsKeyToggled(Keys.CapsLock);
-        public static bool ScrollLocked => IsKeyToggled(Keys.Scroll);
-        public static bool NumLocked => IsKeyToggled(Keys.NumLock);
+        private static readonly IKeyboardStateProvider Empty = new EmptyProvider();
+        private static IKeyboardStateProvider _provider = Empty;
 
-        private static bool IsModifierKeyDown(Keys k)
+        public static IKeyboardStateProvider Provider
         {
-            return (Control.ModifierKeys & k) == k;
+            get => _provider;
+            set => _provider = value ?? Empty;
         }
 
-        [DllImport("user32.dll", CharSet = CharSet.Auto, ExactSpelling = true)]
-        private static extern short GetKeyState(int keyCode);
+        public static bool Ctrl => Provider.Ctrl;
+        public static bool Shift => Provider.Shift;
+        public static bool Alt => Provider.Alt;
+        public static bool CapsLocked => Provider.CapsLocked;
+        public static bool ScrollLocked => Provider.ScrollLocked;
+        public static bool NumLocked => Provider.NumLocked;
+        public static EditorKeyModifiers CurrentModifiers => Provider.CurrentModifiers;
+        public static EditorMouseButtons MouseButtons => Provider.MouseButtons;
 
-        public static bool IsKeyDown(Keys key)
+        public static bool IsKeyDown(EditorKeys key) => Provider.IsKeyDown(key);
+        public static bool IsAnyKeyDown(params EditorKeys[] keys) => keys.Any(IsKeyDown);
+        public static bool IsKeyToggled(EditorKeys key) => Provider.IsKeyToggled(key);
+
+        public static string KeysToString(EditorKeys key, EditorKeyModifiers modifiers = EditorKeyModifiers.None)
         {
-            // Key is down if the high bit is 1
-            return (GetKeyState((int)key) & 0x8000) == 0x8000;
-        }
+            if (key == EditorKeys.None) return string.Empty;
 
-        public static bool IsAnyKeyDown(params Keys[] keys)
-        {
-            return keys.Any(IsKeyDown);
-        }
-
-        private static bool IsKeyToggled(Keys key)
-        {
-            // Key is toggled if the low bit is 1
-            return (GetKeyState((int) key) & 0x0001) == 0x0001;
-        }
-
-        public static string KeysToString(Keys key)
-        {
-            // KeysConverter seems to ignore the invariant culture, manually replicate the results
-            var mods = key & Keys.Modifiers;
-            var keycode = key & Keys.KeyCode;
-            if (keycode == Keys.None) return "";
-
-            var str = keycode.ToString();
-            if (KeyStringReplacements.ContainsKey(str)) str = KeyStringReplacements[str];
+            var name = key.ToString();
+            if (KeyNames.TryGetValue(name, out var replacement)) name = replacement;
 
             // Modifier order: Ctrl+Alt+Shift+Key
-            return (mods.HasFlag(Keys.Control) ? "Ctrl+" : "")
-                   + (mods.HasFlag(Keys.Alt) ? "Alt+" : "")
-                   + (mods.HasFlag(Keys.Shift) ? "Shift+" : "")
-                   + str;
+            return (modifiers.HasFlag(EditorKeyModifiers.Control) ? "Ctrl+" : string.Empty)
+                   + (modifiers.HasFlag(EditorKeyModifiers.Alt) ? "Alt+" : string.Empty)
+                   + (modifiers.HasFlag(EditorKeyModifiers.Shift) ? "Shift+" : string.Empty)
+                   + name;
         }
+
+        private static readonly Dictionary<string, string> KeyNames = new Dictionary<string, string>
+        {
+            ["Add"] = "+", ["Oemplus"] = "+", ["Subtract"] = "-", ["OemMinus"] = "-",
+            ["Separator"] = "-", ["Decimal"] = ".", ["OemPeriod"] = ".", ["Divide"] = "/",
+            ["OemQuestion"] = "/", ["Multiply"] = "*", ["OemBackslash"] = "\\", ["Oem5"] = "\\",
+            ["OemCloseBrackets"] = "]", ["Oem6"] = "]", ["OemOpenBrackets"] = "[", ["OemPipe"] = "|",
+            ["OemQuotes"] = "'", ["Oem7"] = "'", ["OemSemicolon"] = ";", ["Oem1"] = ";",
+            ["Oemcomma"] = ",", ["Oemtilde"] = "`", ["Back"] = "Backspace", ["Return"] = "Enter",
+            ["Next"] = "PageDown", ["Prior"] = "PageUp", ["D0"] = "0", ["D1"] = "1", ["D2"] = "2",
+            ["D3"] = "3", ["D4"] = "4", ["D5"] = "5", ["D6"] = "6", ["D7"] = "7", ["D8"] = "8",
+            ["D9"] = "9", ["Delete"] = "Del"
+        };
     }
 }

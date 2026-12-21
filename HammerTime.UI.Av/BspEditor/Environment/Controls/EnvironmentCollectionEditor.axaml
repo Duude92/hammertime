@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 MaxHeight="{Binding $parent[1].Bounds.Height}"
+
+			 x:Class="UI.BspEditor.Environment.Controls.EnvironmentCollectionEditor">
+	<Grid
+		Name="EnvironmentCollectionEditorPanel"
+		ColumnDefinitions="auto,*"
+		RowDefinitions="*,auto">
+		<TreeView
+			Name="treEnvironments"
+			d:DesignHeight="200"
+			SelectionChanged="EnvironmentSelected">
+			<TreeView.Styles>
+				<Style Selector="TreeViewItem">
+					<Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+				</Style>
+			</TreeView.Styles>
+			<TreeView.ItemTemplate>
+				<TreeDataTemplate ItemsSource="{Binding Nodes}">
+					<TextBlock Text="{Binding Name}"/>
+				</TreeDataTemplate>
+			</TreeView.ItemTemplate>
+		</TreeView>
+		<WrapPanel
+			Grid.Row="1">
+			<DropDownButton
+				Name="btnAdd"
+				Content="Add"
+				Margin="2"/>
+			<Button
+				Name="btnRemove"
+				Content="Remove"
+				Click="RemoveEnvironment"
+				Margin="2"/>
+			<DropDownButton
+				Name="importBtn"
+				Content="Import"
+				Margin="2">
+				<DropDownButton.Flyout>
+					<MenuFlyout>
+						<MenuItem Header="Import Profile" Click="importProfileToolStripMenuItem_Click"/>
+						<MenuItem Header="Export Profile" Click="exportProfileToolStripMenuItem_Click"/>
+					</MenuFlyout>
+				</DropDownButton.Flyout>
+			</DropDownButton>
+		</WrapPanel>
+		<DockPanel Grid.Column="1"
+				   Name="pnlSettings"/>
+	</Grid>
+</UserControl>

@@ -1,0 +1,49 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="UI.BspEditor.Controls.Layout.LayoutSettings"
+        Title="Layout Settings"
+        Width="400" Height="430"
+        MinWidth="380" MinHeight="380"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="8" ColumnSpacing="8">
+    <!-- Window selector -->
+    <Grid Grid.Row="0" Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+      <TextBlock x:Name="lblWindow" Grid.Column="0" Text="Window" VerticalAlignment="Center" />
+      <ComboBox x:Name="WindowDropDown" Grid.Column="1" HorizontalAlignment="Stretch"
+                SelectionChanged="WindowDropDownSelectedIndexChanged" />
+    </Grid>
+
+    <!-- Layout grid preview -->
+    <Grid x:Name="TableLayout" Grid.Row="1" Grid.Column="0" RowSpacing="4" ColumnSpacing="4" />
+
+    <!-- Rows spinner -->
+    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4" VerticalAlignment="Top">
+      <TextBlock x:Name="lblRows" Text="Rows" />
+      <NumericUpDown x:Name="Rows" Minimum="1" Maximum="4" Increment="1" FormatString="0" Value="2"
+                     Width="70" ValueChanged="RowsValueChanged" />
+    </StackPanel>
+
+    <!-- Columns spinner + Cancel / Apply -->
+    <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="8">
+      <TextBlock x:Name="lblColumns" Grid.Column="0" Text="Columns" VerticalAlignment="Center" />
+      <NumericUpDown x:Name="Columns" Grid.Column="1" Minimum="1" Maximum="4" Increment="1" FormatString="0" Value="2"
+                     Width="70" ValueChanged="ColumnsValueChanged" />
+      <Button x:Name="btnCancel" Grid.Column="3" Content="Cancel" Width="75" Click="CancelButtonClick" />
+      <Button x:Name="btnApply" Grid.Column="4" Content="Apply" Width="75" Click="ApplyButtonClick" />
+    </Grid>
+
+    <!-- Instructions -->
+    <TextBlock x:Name="lblInstructions" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+               TextWrapping="Wrap"
+               Text="Each rectangle represents a viewport.&#10;Click and drag rectangles to combine viewports.&#10;Click a combined viewport to un-combine it." />
+
+    <!-- Presets -->
+    <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Spacing="4">
+      <TextBlock x:Name="lblPreset" Text="Click to try a preset layout:" />
+      <StackPanel x:Name="PresetButtonPanel" Orientation="Horizontal" Spacing="4" />
+    </StackPanel>
+  </Grid>
+</Window>

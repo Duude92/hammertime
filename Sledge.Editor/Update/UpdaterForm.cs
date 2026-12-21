@@ -1,7 +1,7 @@
 ﻿using LogicAndTrick.Oy;
 using Sledge.Common.Translations;
 using Sledge.Editor.Properties;
-using Sledge.Shell.Forms;
+using UI.Shell.Forms;
 using System;
 using System.Diagnostics;
 using System.IO;

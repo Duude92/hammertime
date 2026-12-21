@@ -47,7 +47,7 @@ namespace Sledge.BspEditor.Tools.Decal
         }
 		public override Capability ToolCapability => DecalToolCapability;
 
-        protected override void MouseDown(MapDocument document, MapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
+        protected override void MouseDown(MapDocument document, IMapViewport viewport, PerspectiveCamera camera, ViewportEvent e)
         {
             var vp = viewport;
             if (vp == null) return;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Drawing;
@@ -19,7 +19,9 @@ namespace Sledge.Rendering.Engine
 	[Export]
 	public class EngineInterface
 	{
-		public event EventHandler<IViewport> ViewportCreated
+        [Import("Engine")] private Engine _engineImport;
+
+        public event EventHandler<IViewport> ViewportCreated
 		{
 			add => Engine.Instance.ViewportCreated += value;
 			remove => Engine.Instance.ViewportCreated -= value;
@@ -165,6 +167,12 @@ namespace Sledge.Rendering.Engine
 			}
 		}
 
+		public event Action<GraphicsBackend> RestartRequired
+		{
+			add => Engine.Instance.RestartRequired += value;
+			remove => Engine.Instance.RestartRequired -= value;
+		}
+
 		/// <summary>
 		/// Create a new viewport for the engine.
 		/// </summary>
@@ -196,6 +204,22 @@ namespace Sledge.Rendering.Engine
 		public void SetLightAngles(Vector3 angles) => Engine.Instance.LightAngle = Vector3.Multiply(angles, (float)Math.PI / 180f);
 		//TODO: Move this to the DisplayData? if baking approach be more reliable
 		public Vector3 GetLightAnglesRadians() => Engine.Instance.LightAngle;
+
+		public void SetControlHost(IntPtr handle, uint width, uint height)
+		{
+			Engine.Instance.SetControlHost(handle, width, height);
+		}
+
+		public void Resize(int v1, int v2)
+		{
+			Engine.Instance.Resize(v1, v2);
+		}
+
+		public void SetGraphicsBackend(GraphicsBackend renderApi)
+		{
+			Engine.Instance.SetGraphicsBackend(renderApi);
+		}
+
 		public bool ShadowsEnabled { get => Engine.Instance.IsShadowsEnabled; set => Engine.Instance.IsShadowsEnabled = value; }
 	}
 }

@@ -11,6 +11,7 @@ using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Menu;
 using Sledge.Common.Translations;
 using Sledge.Shell;
+using UI.Shell;
 
 namespace Sledge.Editor.Update
 {

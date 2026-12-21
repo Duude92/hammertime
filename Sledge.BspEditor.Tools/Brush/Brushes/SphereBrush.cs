@@ -23,13 +23,14 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
     [AutoTranslate]
     public class SphereBrush : IBrush, IInitialiseHook
     {
-        private NumericControl _numSides;
+        [Import] private IBrushControlFactory _controlFactory;
+        private INumericControl _numSides;
         
         public string NumberOfSides { get; set; }
 
         public Task OnInitialise()
         {
-            _numSides = new NumericControl(this) { LabelText = NumberOfSides };
+            _numSides = _controlFactory.Create<INumericControl>(this, c => c.LabelText = NumberOfSides);
             return Task.CompletedTask;
         }
 
@@ -37,7 +38,7 @@ namespace Sledge.BspEditor.Tools.Brush.Brushes
 
         public bool CanRound => false;
 
-        public IEnumerable<BrushControl> GetControls()
+        public IEnumerable<IBrushControl> GetControls()
         {
             yield return _numSides;
         }

@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using LogicAndTrick.Oy;
 using Sledge.BspEditor.Components;
 using Sledge.BspEditor.Documents;
@@ -40,11 +39,11 @@ namespace Sledge.BspEditor.Tools
 		private State _state;
 		private Camera _stateCamera;
 
-		private readonly Lazy<MapDocumentControlHost> _controlHost;
+		private readonly Lazy<IMapDocumentControlHost> _controlHost;
 
 		[ImportingConstructor]
 		public CameraTool(
-			[Import] Lazy<MapDocumentControlHost> controlHost
+			[Import] Lazy<IMapDocumentControlHost> controlHost
 		)
 		{
 			_controlHost = controlHost;
@@ -125,7 +124,7 @@ namespace Sledge.BspEditor.Tools
 
 		private Tuple<Vector3, Vector3> GetViewportCamera()
 		{
-			var cam = _controlHost.Value.GetControls().OfType<ViewportMapDocumentControl>().Select(x => x.Camera).OfType<PerspectiveCamera>().FirstOrDefault();
+			var cam = _controlHost.Value.GetControls().OfType<IViewportMapDocumentControl>().Select(x => x.Camera).OfType<PerspectiveCamera>().FirstOrDefault();
 			if (cam == null) return null;
 
 			var pos = cam.Position;
@@ -137,7 +136,7 @@ namespace Sledge.BspEditor.Tools
 
 		private void SetViewportCamera(Vector3 position, Vector3 look)
 		{
-			var cam = _controlHost.Value.GetControls().OfType<ViewportMapDocumentControl>().Select(x => x.Camera).OfType<PerspectiveCamera>().FirstOrDefault();
+			var cam = _controlHost.Value.GetControls().OfType<IViewportMapDocumentControl>().Select(x => x.Camera).OfType<PerspectiveCamera>().FirstOrDefault();
 			if (cam == null) return;
 
 			look = (look - position).Normalise() + position;
@@ -196,7 +195,7 @@ namespace Sledge.BspEditor.Tools
 			return cameras;
 		}
 
-		protected override void MouseDown(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseDown(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			var vp = viewport;
 			if (vp == null) return;
@@ -219,24 +218,24 @@ namespace Sledge.BspEditor.Tools
 			}
 		}
 
-		protected override void MouseUp(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseUp(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			_state = State.None;
 		}
 
-		protected override void MouseMove(MapDocument document, MapViewport viewport, OrthographicCamera camera, ViewportEvent e)
+		protected override void MouseMove(MapDocument document, IMapViewport viewport, OrthographicCamera camera, ViewportEvent e)
 		{
 			var vp = viewport;
 			if (vp == null) return;
 
 			var p = SnapIfNeeded(camera.ScreenToWorld(e.X, e.Y));
-			var cursor = Cursors.Default;
+			var cursor = Sledge.Common.EditorCursor.Default;
 
 			switch (_state)
 			{
 				case State.None:
 					var st = GetStateAtPoint(document, e.X, e.Y, camera, out _stateCamera);
-					if (st != State.None) cursor = Cursors.SizeAll;
+					if (st != State.None) cursor = Sledge.Common.EditorCursor.Move;
 					break;
 				case State.MovingPosition:
 					if (_stateCamera == null) break;
@@ -253,7 +252,7 @@ namespace Sledge.BspEditor.Tools
 					SetViewportCamera(_stateCamera.EyePosition, _stateCamera.LookPosition);
 					break;
 			}
-			vp.Control.Cursor = cursor;
+			vp.Cursor = cursor;
 		}
 
 		protected override void Render(MapDocument document, IViewport viewport, OrthographicCamera camera, Vector3 worldMin, Vector3 worldMax, I2DRenderer im)
