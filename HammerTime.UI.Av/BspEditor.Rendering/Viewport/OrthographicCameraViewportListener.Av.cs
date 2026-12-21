@@ -17,7 +17,7 @@ namespace UI.BspEditor.Rendering.Viewport
 {
 	public class OrthographicCameraViewportListener : IViewportEventListener
 	{
-		public string OrderHint => "W";
+		public string OrderHint => (_panning || KeyboardState.IsKeyDown(EditorKeys.Space) || KeyboardState.MouseButtons.HasFlag(EditorMouseButtons.Middle)) ? "A" : "W";
 		public IMapViewport Viewport { get; set; }
 		private MapViewport viewport => Viewport as MapViewport;
 
@@ -183,7 +183,17 @@ namespace UI.BspEditor.Rendering.Viewport
 		{
 			var space = KeyboardState.IsKeyDown(EditorKeys.Space);
 			var req = CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick;
-			if (space && (!req || e.Button == EditorMouseButtons.Left))
+			if (_panning && (e.Button == EditorMouseButtons.Left || e.Button == EditorMouseButtons.Middle))
+			{
+				_panning = false;
+				_mouseDown = null;
+				e.Handled = true;
+				if (!space)
+				{
+					viewport.Control.Cursor = Avalonia.Input.Cursor.Default;
+				}
+			}
+			else if (space && (!req || e.Button == EditorMouseButtons.Left))
 			{
 				_mouseDown = null;
 				e.Handled = true;
@@ -196,6 +206,7 @@ namespace UI.BspEditor.Rendering.Viewport
 			}
 		}
 
+		private bool _panning;
 		private Vector3? _mouseDown;
 		private Vector2 _mousePosition;
 
@@ -205,10 +216,12 @@ namespace UI.BspEditor.Rendering.Viewport
 			var req = CameraNavigationViewportSettings.Camera2DPanRequiresMouseClick;
 			if (space && (!req || e.Button == EditorMouseButtons.Left))
 			{
+				_panning = true;
 				e.Handled = true;
 			}
 			else if (e.Button == EditorMouseButtons.Middle)
 			{
+				_panning = true;
 				e.Handled = true;
 				viewport.Control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.SizeAll);
 			}
@@ -217,7 +230,10 @@ namespace UI.BspEditor.Rendering.Viewport
 
 		public void MouseClick(ViewportEvent e)
 		{
-
+			if (_panning || KeyboardState.IsKeyDown(EditorKeys.Space) || e.Button == EditorMouseButtons.Middle)
+			{
+				e.Handled = true;
+			}
 		}
 
 		public void MouseDoubleClick(ViewportEvent e)
@@ -227,17 +243,26 @@ namespace UI.BspEditor.Rendering.Viewport
 
 		public void DragStart(ViewportEvent e)
 		{
-
+			if (_panning || KeyboardState.IsKeyDown(EditorKeys.Space) || e.Button == EditorMouseButtons.Middle)
+			{
+				e.Handled = true;
+			}
 		}
 
 		public void DragMove(ViewportEvent e)
 		{
-
+			if (_panning || KeyboardState.IsKeyDown(EditorKeys.Space) || e.Button == EditorMouseButtons.Middle)
+			{
+				e.Handled = true;
+			}
 		}
 
 		public void DragEnd(ViewportEvent e)
 		{
-
+			if (_panning || KeyboardState.IsKeyDown(EditorKeys.Space) || e.Button == EditorMouseButtons.Middle)
+			{
+				e.Handled = true;
+			}
 		}
 
 		public void MouseEnter(ViewportEvent e)

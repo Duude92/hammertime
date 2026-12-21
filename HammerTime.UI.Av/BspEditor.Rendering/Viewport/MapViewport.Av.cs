@@ -360,13 +360,9 @@ namespace UI.BspEditor.Rendering.Viewport
             }
             var ve = new ViewportEvent(this, new AvaloniaMouseEvent(this, ev));
             ListenerDoEvent(ve, (l, v) => l.MouseDown(v));
-            if (ve.Handled)
-            {
-                _mouseDownLocation = new Point(-1, -1);
-            }
             if (ev.ClickCount == 2)
             {
-                ListenerDoEvent(ve, (l, v) => l.MouseDoubleClick(v));
+                ListenerDoEvent(new ViewportEvent(this, new AvaloniaMouseEvent(this, ev)), (l, v) => l.MouseDoubleClick(v));
             }
             _lastMouseLocationKnown = true;
             _lastMouseLocation = new Point(e.X, e.Y);

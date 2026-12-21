@@ -27,13 +27,16 @@ namespace UI.BspEditor.Rendering.Input
             {
                 buttons = e.Properties.IsLeftButtonPressed ? EditorMouseButtons.Left : e.Properties.IsRightButtonPressed ? EditorMouseButtons.Right : e.Properties.IsMiddleButtonPressed ? EditorMouseButtons.Middle : EditorMouseButtons.None;
                 clicks = e1.ClickCount;
-
             }
-            if (e is PointerReleasedEventArgs e2)
+            else if (e is PointerReleasedEventArgs e2)
             {
                 buttons = e.Properties.PointerUpdateKind == PointerUpdateKind.LeftButtonReleased ? EditorMouseButtons.Left :
                             e.Properties.PointerUpdateKind == PointerUpdateKind.RightButtonReleased ? EditorMouseButtons.Right :
                             e.Properties.PointerUpdateKind == PointerUpdateKind.MiddleButtonReleased ? EditorMouseButtons.Middle : EditorMouseButtons.None;
+            }
+            else
+            {
+                buttons = e.Properties.IsLeftButtonPressed ? EditorMouseButtons.Left : e.Properties.IsRightButtonPressed ? EditorMouseButtons.Right : e.Properties.IsMiddleButtonPressed ? EditorMouseButtons.Middle : EditorMouseButtons.None;
             }
             if (e is PointerWheelEventArgs wheel)
             {
