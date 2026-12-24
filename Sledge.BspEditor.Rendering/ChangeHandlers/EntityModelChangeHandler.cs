@@ -71,8 +71,6 @@ namespace Sledge.BspEditor.Rendering.ChangeHandlers
                 }
 
                 var renderable = _resourceCollection.Value.CreateModelRenderable(change.Document.Environment, model);
-                renderable.SkinId = entity.EntityData.Get<int>("skin", 0);
-                renderable.BodyGroup = entity.EntityData.Get<int>("body", 0);
 				var sd = new EntityModel(modelName, renderable);
                 UpdateSequence(sd, modelDetails);
 
@@ -106,6 +104,8 @@ namespace Sledge.BspEditor.Rendering.ChangeHandlers
             
             entityModel.Renderable.Sequence = seq;
 
+            entityModel.Renderable.SkinId = modelDetails.Skin;
+            entityModel.Renderable.BodyGroup = modelDetails.Body;
             entityModel.Renderable.Origin = modelDetails.Origin;
             entityModel.Renderable.Angles = modelDetails.Angles;
         }
@@ -154,6 +154,9 @@ namespace Sledge.BspEditor.Rendering.ChangeHandlers
                 var seqVal = entity.EntityData.Get("sequence", seqProp?.DefaultValue);
                 if (!string.IsNullOrWhiteSpace(seqVal) && int.TryParse(seqVal, out var v)) details.Sequence = v;
 
+                details.Skin = entity.EntityData.Get<int>("skin", 0);
+                details.Body = entity.EntityData.Get<int>("body", 0);
+
                 details.Origin = entity.Data.GetOne<Origin>()?.Location ?? entity.BoundingBox.Center;
 
                 var ang = entity.EntityData.GetVector3("angles");
@@ -169,6 +172,8 @@ namespace Sledge.BspEditor.Rendering.ChangeHandlers
         {
             public string Name { get; set; }
             public int Sequence { get; set; } = -1;
+            public int Skin { get; set; }
+            public int Body { get; set; }
             public Vector3 Origin { get; set; }
             public Vector3 Angles { get; set; }
         }

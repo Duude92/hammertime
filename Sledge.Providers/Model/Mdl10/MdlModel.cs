@@ -32,7 +32,6 @@ namespace Sledge.Providers.Model.Mdl10
 		private List<Rectangle> _originalRectangles;
 		private Buffer _buffer;
 		private uint _numTexturedIndices;
-		private uint _numWireframeIndices;
 		private uint[][] _skins;
 
 		private string TextureName => $"{nameof(MdlModel)}::{_guid}";
@@ -201,7 +200,6 @@ namespace Sledge.Providers.Model.Mdl10
 			_buffer.Update(vertices, flatIndices);
 
 			_numTexturedIndices = (uint)(flatIndices.Length - wireframeIndices.Count);
-			_numWireframeIndices = (uint)wireframeIndices.Count;
 		}
 
 		public void Render(RenderContext context, IPipeline pipeline, IViewport viewport, CommandList cl, int skinId, int bodyGroup)
@@ -211,27 +209,32 @@ namespace Sledge.Providers.Model.Mdl10
 			if (pipeline.Type == PipelineType.TexturedModel)
 			{
 				_textureResource.BindTo(cl, 1);
-				uint ci = 0;
-
-				var bodyPartId = bodyGroup;
-
-				foreach (var bpi in _bodyPartIndices)
-				{
-					var body = bodyPartId % bpi.Length;
-					bodyPartId /= bpi.Length;
-					for (var model_index = 0; model_index < bpi.Length; model_index++)
-					{
-						var model = bpi[model_index];
-
-						if (model_index == body)
-							cl.DrawIndexed(model, 1, ci, 0, 0);
-						ci += model;
-					}
-				}
+				DrawBodyGroup(cl, bodyGroup, 0, 1);
 			}
 			else if (pipeline.Type == PipelineType.WireframeModel)
 			{
-				cl.DrawIndexed(_numWireframeIndices, 1, _numTexturedIndices, 0, 0);
+				DrawBodyGroup(cl, bodyGroup, _numTexturedIndices, 2);
+			}
+		}
+
+		private void DrawBodyGroup(CommandList cl, int bodyGroup, uint indexOffset, uint indexMultiplier)
+		{
+			uint ci = 0;
+			var bodyPartId = bodyGroup < 0 ? 0 : bodyGroup;
+
+			foreach (var bpi in _bodyPartIndices)
+			{
+				if (bpi.Length == 0) continue;
+				var body = bodyPartId % bpi.Length;
+				bodyPartId /= bpi.Length;
+				for (var modelIndex = 0; modelIndex < bpi.Length; modelIndex++)
+				{
+					var model = bpi[modelIndex];
+
+					if (modelIndex == body && model > 0)
+						cl.DrawIndexed(model * indexMultiplier, 1, indexOffset + ci * indexMultiplier, 0, 0);
+					ci += model;
+				}
 			}
 		}
 
