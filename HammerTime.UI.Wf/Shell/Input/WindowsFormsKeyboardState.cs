@@ -1,4 +1,4 @@
-using System.Runtime.InteropServices;
+using Sledge.Common.Platform;
 using UI.Shell.Input;
 using Sledge.Shell.Input;
 using System.Windows.Forms;
@@ -25,19 +25,15 @@ namespace UI.Shell.Input
         {
             return (Control.ModifierKeys & k) == k;
         }
-        [DllImport("user32.dll", CharSet = CharSet.Auto, ExactSpelling = true)]
-        private static extern short GetKeyState(int keyCode);
 
         public bool IsKeyDown(EditorKeys key)
         {
-            // Key is down if the high bit is 1
-            return (GetKeyState((int)key) & 0x8000) == 0x8000;
+            return PlatformServices.Window.IsKeyDown((int)key);
         }
 
         public bool IsKeyToggled(EditorKeys key)
         {
-            // Key is toggled if the low bit is 1
-            return (GetKeyState((int)key) & 0x0001) == 0x0001;
+            return PlatformServices.Window.IsKeyToggled((int)key);
         }
 
         public static EditorKeys ToEditorKey(Keys key)

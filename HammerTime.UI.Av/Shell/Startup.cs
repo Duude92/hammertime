@@ -25,6 +25,11 @@ namespace UI.Shell
 		public static event EventHandler<AggregateCatalog> BuildCatalog;
 
 		/// <summary>
+		/// Optional hook to configure the Avalonia platform backend (e.g. UsePlatformDetect on non-Windows hosts).
+		/// </summary>
+		public static Func<AppBuilder, AppBuilder> ConfigurePlatform { get; set; }
+
+		/// <summary>
 		/// Run the shell as an application using a container from the application catalog
 		/// </summary>
 		public static void Run()
@@ -85,11 +90,23 @@ namespace UI.Shell
 
 			Oy.UnhandledException += (s, e) => UnhandledException(e.Exception);
 
-            AppBuilder.Configure(() => new SingleInstanceAv(container))
-            .UseWin32()
-            .UseSkia()
-            .LogToTrace()
-            .StartWithClassicDesktopLifetime(new string[0]);
+			var appBuilder = AppBuilder.Configure(() => new SingleInstanceAv(container));
+			if (ConfigurePlatform != null)
+			{
+				appBuilder = ConfigurePlatform(appBuilder);
+			}
+			else
+			{
+#if OS_WINDOWS
+				appBuilder = appBuilder.UseWin32().UseSkia();
+#else
+				appBuilder = appBuilder.UseSkia();
+#endif
+			}
+
+			appBuilder
+				.LogToTrace()
+				.StartWithClassicDesktopLifetime(new string[0]);
 
 		}
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Globalization;
 using System.Threading;
 using Sledge.QuickForms;
@@ -29,6 +29,9 @@ namespace Sledge.Editor
 			Thread.CurrentThread.CurrentCulture = forceDecimalCulture;
 
 			QuickFormFactory.Current = new QuickFormFactoryAdapter();
+#if !OS_WINDOWS
+			Startup.ConfigurePlatform = builder => builder.UsePlatformDetect();
+#endif
 
 			// We're finished ruining the culture, let's run the app now.
 			Startup.Run();

@@ -1,10 +1,11 @@
 using Sledge.Common;
+using Sledge.Common.Platform;
 using Sledge.Common.Shell.Settings;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Diagnostics;
 using System.IO;
+using System.Linq;
 
 namespace Sledge.BspEditor.Tools.Plugins
 {
@@ -25,27 +26,16 @@ namespace Sledge.BspEditor.Tools.Plugins
 			_app.Value.ApplicationExit += (handle, args) =>
 			{
 				if (!_shouldUpdatePlugin) return;
-				string arguments = "";
 
 				var files = Directory.GetFiles("./plugins/decompiler/");
 				if (_includeDecompiler)
 				{
-					arguments = "/C copy .\\plugins\\decompiler\\* .\\";
+					PlatformServices.Shell.SchedulePostExitFileCopy("./plugins/decompiler", ".");
 				}
 				else
 				{
-					arguments = "/C timeout 2 & del";
-					foreach (var file in files)
-					{
-						arguments += " " + Path.GetFileName(file);
-					}
+					PlatformServices.Shell.SchedulePostExitFileDelete(files.Select(Path.GetFileName), delaySeconds: 2);
 				}
-				ProcessStartInfo startInfo = new ProcessStartInfo
-				{
-					FileName = "cmd.exe",
-					Arguments = arguments,
-				};
-				Process.Start(startInfo);
 			};
 		}
 

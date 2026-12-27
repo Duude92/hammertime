@@ -1,5 +1,3 @@
-﻿using SharpDX.Direct3D11;
-using SharpDX.DXGI;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using Sledge.Rendering.Engine;

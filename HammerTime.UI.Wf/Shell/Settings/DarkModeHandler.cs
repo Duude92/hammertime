@@ -1,6 +1,7 @@
 using LogicAndTrick.Oy;
 using UI.Shell.Settings;
 using Sledge.Shell.Settings;
+using Sledge.Common.Platform;
 using Sledge.Common.Shell.Components;
 using Sledge.Common.Shell.Hooks;
 using Sledge.Common.Shell.Settings;
@@ -8,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.Drawing;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -101,12 +101,7 @@ namespace UI.Shell.Settings
         }
         private static void DarkMode(IntPtr handle, bool dark)
         {
-            var attribute = DWMWA_USE_IMMERSIVE_DARK_MODE;
-
-            int useImmersiveDarkMode = dark ? 1 : 0;
-
-
-            DwmSetWindowAttribute(handle, (int)attribute, ref useImmersiveDarkMode, sizeof(int));
+            PlatformServices.Window.SetWindowDarkMode(handle, dark);
         }
         public IEnumerable<SettingKey> GetKeys()
         {
@@ -126,10 +121,6 @@ namespace UI.Shell.Settings
         {
             store.Set("UseDarkMode", _useDarkMode);
         }
-        [DllImport("dwmapi.dll")]
-        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
-        private const int DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19;
-        private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
 
     }
 }

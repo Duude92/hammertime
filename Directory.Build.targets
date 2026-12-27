@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      TargetOS can be explicitly overridden on the command line:
+        dotnet build -p:TargetOS=Windows
+        dotnet build -p:TargetOS=Linux
+        dotnet build -p:TargetOS=OSX
+      Otherwise it defaults to Windows for windows-targeted TFMs (e.g. net6.0-windows7.0)
+      or automatically matches the current build host OS.
+    -->
+    <TargetOS Condition="'$(TargetOS)' == '' and $(TargetFramework.Contains('windows'))">Windows</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' and $([MSBuild]::IsOSPlatform('Linux'))">Linux</TargetOS>
+    <TargetOS Condition="'$(TargetOS)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">OSX</TargetOS>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetOS)' == 'Windows'">
+    <DefineConstants>$(DefineConstants);OS_WINDOWS</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetOS)' == 'Linux'">
+    <DefineConstants>$(DefineConstants);OS_LINUX</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetOS)' == 'OSX'">
+    <DefineConstants>$(DefineConstants);OS_OSX</DefineConstants>
+  </PropertyGroup>
+</Project>

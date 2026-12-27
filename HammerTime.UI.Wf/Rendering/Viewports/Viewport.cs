@@ -3,10 +3,10 @@ using UI.Rendering.Viewports;
 using Sledge.Rendering.Viewports;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Overlay;
+using Sledge.Rendering.Platform;
 using Sledge.Rendering.Viewports.ViewportResolver;
 using System;
 using System.ComponentModel.Composition;
-using System.Diagnostics;
 using System.Windows.Forms;
 using Veldrid;
 
@@ -17,7 +17,6 @@ namespace UI.Rendering.Viewports
     public class Viewport : Control, IViewport, IControl
 	{
 		private static int _nextId = 1;
-		private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;
 
 		private bool _resizeRequired;
 
@@ -61,7 +60,6 @@ namespace UI.Rendering.Viewports
 			DoubleBuffered = false;
 
 			var hWnd = Handle; // Will call CreateHandle internally
-			var hInstance = HInstance;
 
 			uint w = (uint)Width, h = (uint)Height;
 			if (w <= 0) w = 1;
@@ -70,7 +68,7 @@ namespace UI.Rendering.Viewports
 			ID = _nextId++;
 			Camera = new PerspectiveCamera { Width = Width, Height = Height };
 
-			var source = SwapchainSource.CreateWin32(hWnd, hInstance);
+			var source = GraphicsPlatform.Current.CreateSwapchainSource(hWnd);
 			var desc = new SwapchainDescription(source, w, h, options.SwapchainDepthFormat, options.SyncToVerticalBlank);
 			Swapchain = graphics.ResourceFactory.CreateSwapchain(desc);
 

@@ -1,5 +1,6 @@
 using System.ComponentModel.Composition;
 using System.Threading.Tasks;
+using Sledge.Common.Platform;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Menu;
@@ -23,7 +24,7 @@ namespace Sledge.BspEditor.Editing.Commands
 
         public async Task Invoke(IContext context, CommandParameters parameters)
         {
-            System.Diagnostics.Process.Start( new System.Diagnostics.ProcessStartInfo { FileName = "https://github.com/Duude92/hammertime", UseShellExecute = true });
+            PlatformServices.Shell.OpenUrl("https://github.com/Duude92/hammertime");
         }
     }
 }

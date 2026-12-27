@@ -1,8 +1,8 @@
-﻿using SharpDX.Direct3D;
 using Sledge.Common;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Interfaces;
 using Sledge.Rendering.Pipelines;
+using Sledge.Rendering.Platform;
 using Sledge.Rendering.Renderables;
 using Sledge.Rendering.Viewports;
 using System;
@@ -64,8 +64,8 @@ namespace Sledge.Rendering.Engine
 				SwapchainDepthFormat = PixelFormat.R32_Float,
 			};
 
-			Device = GraphicsDevice.CreateD3D11(_options);
-			DetectFeatures(Device);
+			Device = GraphicsPlatform.Current.CreateGraphicsDevice(_options);
+			GraphicsPlatform.Current.DetectFeatures(Device);
 			Scene = new Scene();
 
 			_commandList = Device.ResourceFactory.CreateCommandList();
@@ -130,20 +130,6 @@ namespace Sledge.Rendering.Engine
 			AddPipeline(new ShadowOverlayPipeline(_lightData));
 
 			_shell.Value.ApplicationExit += Shutdown;
-		}
-
-		private void DetectFeatures(GraphicsDevice device)
-		{
-			var dev = device.GetType().GetProperty("Device");
-			var dxd = dev?.GetValue(device) as SharpDX.Direct3D11.Device;
-			var fl = dxd?.FeatureLevel ?? FeatureLevel.Level_10_0; // Just assume it's DX10, whatever
-			if (fl < FeatureLevel.Level_10_0)
-			{
-                //MessageBox.Show($"Sledge requires DirectX 10, but your computer only has version {fl}.", "Unsupported graphics card!");
-                throw new NotSupportedException($"Sledge requires DirectX 10, but your computer only has version {fl}.");
-                Environment.Exit(1);
-			}
-			Features.FeatureLevel = fl;
 		}
 
 		internal void SetClearColour(CameraType type, RgbaFloat colour)

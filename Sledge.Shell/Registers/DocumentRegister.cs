@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using LogicAndTrick.Oy;
-using Microsoft.Win32;
+using Sledge.Common.Platform;
 using Sledge.Common.Shell.Commands;
 using Sledge.Common.Shell.Context;
 using Sledge.Common.Shell.Documents;
@@ -280,105 +280,24 @@ namespace Sledge.Shell.Registers
 
 		private void RegisterExtensionHandlers()
 		{
-			try
-			{
-				using (var root = Registry.CurrentUser.OpenSubKey("Software\\Classes", true))
-				{
-					if (root == null) return;
-
-					foreach (var ext in _loaders.SelectMany(x => x.SupportedFileExtensions))
-					{
-						foreach (var extension in ext.Extensions)
-						{
-							using (var progId = root.CreateSubKey(_programId + extension + "." + _programIdVer))
-							{
-								if (progId == null) continue;
-
-								progId.SetValue("", ext.Description);
-
-								using (var di = progId.CreateSubKey("DefaultIcon"))
-								{
-									di?.SetValue("", ExecutableLocation() + ",-40001");
-								}
-
-								using (var comm = progId.CreateSubKey("shell\\open\\command"))
-								{
-									comm?.SetValue("", "\"" + ExecutableLocation() + "\" \"%1\"");
-								}
-
-								progId.SetValue("AppUserModelID", _programId);
-							}
-						}
-					}
-				}
-			}
-			catch (UnauthorizedAccessException)
-			{
-				// security exception or some such
-			}
+			PlatformServices.FileAssociations.RegisterExtensions(
+				_programId,
+				_programIdVer,
+				ExecutableLocation(),
+				_loaders.SelectMany(x => x.SupportedFileExtensions));
 		}
 
 		private void AssociateExtensionHandlers(IEnumerable<string> extensions)
 		{
-			try
-			{
-				using (var root = Registry.CurrentUser.OpenSubKey("Software\\Classes", true))
-				{
-					if (root == null) return;
-
-					foreach (var extension in extensions)
-					{
-						using (var ext = root.CreateSubKey(extension))
-						{
-							if (ext == null) return;
-							ext.SetValue("", _programId + extension + "." + _programIdVer);
-							ext.SetValue("PerceivedType", "Document");
-
-							using (var openWith = ext.CreateSubKey("OpenWithProgIds"))
-							{
-								openWith?.SetValue(_programId + extension + "." + _programIdVer, string.Empty);
-							}
-						}
-					}
-				}
-			}
-			catch (UnauthorizedAccessException)
-			{
-				// security exception or some such
-			}
+			PlatformServices.FileAssociations.AssociateExtensions(_programId, _programIdVer, extensions);
 		}
 
 		private IEnumerable<string> GetRegisteredExtensionAssociations()
 		{
-			var associations = new List<string>();
-			try
-			{
-				using (var root = Registry.CurrentUser.OpenSubKey("Software\\Classes"))
-				{
-					if (root == null) return Enumerable.Empty<string>();
-
-					foreach (var ft in _loaders.SelectMany(x => x.SupportedFileExtensions))
-					{
-						foreach (var extension in ft.Extensions)
-						{
-							using (var ext = root.OpenSubKey(extension))
-							{
-								if (ext == null) continue;
-								if (Convert.ToString(ext.GetValue("")) == _programId + extension + "." + _programIdVer)
-								{
-									associations.Add(extension);
-								}
-							}
-						}
-					}
-				}
-			}
-			catch (UnauthorizedAccessException)
-			{
-				// security exception or some such
-			}
-
-			return associations;
+			var candidateExtensions = _loaders
+				.SelectMany(x => x.SupportedFileExtensions)
+				.SelectMany(x => x.Extensions);
+			return PlatformServices.FileAssociations.GetRegisteredExtensions(_programId, _programIdVer, candidateExtensions);
 		}
 	}
 }

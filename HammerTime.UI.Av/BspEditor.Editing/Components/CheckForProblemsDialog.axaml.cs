@@ -226,7 +226,7 @@ public partial class CheckForProblemsDialog : Window, IDialog, IManualTranslate
 		var uri = sel?.Url;
 		if (uri != null)
 		{
-			Process.Start(new ProcessStartInfo(uri.ToString()) { UseShellExecute = true });
+			Sledge.Common.Platform.PlatformServices.Shell.OpenUrl(uri.ToString());
 		}
 	}
 

@@ -1,16 +1,20 @@
-﻿using SharpDX.Direct3D;
+#if OS_WINDOWS
+using SharpDX.Direct3D;
+#endif
 
 namespace Sledge.Rendering.Engine
 {
     public static class Features
     {
+#if OS_WINDOWS
         public static FeatureLevel FeatureLevel { get; set; }
+#endif
 
-        public static bool IndirectBuffers => DirectX11OrHigher;
+        public static bool IndirectBuffers { get; set; }
 
-        public static bool DirectX10 => FeatureLevel >= FeatureLevel.Level_10_0 && FeatureLevel < FeatureLevel.Level_11_0;
-        public static bool DirectX11 => FeatureLevel >= FeatureLevel.Level_11_0 && FeatureLevel < FeatureLevel.Level_12_0;
-        public static bool DirectX10OrHigher => FeatureLevel >= FeatureLevel.Level_10_0;
-        public static bool DirectX11OrHigher => FeatureLevel >= FeatureLevel.Level_11_0;
+        public static bool DirectX10 { get; set; }
+        public static bool DirectX11 { get; set; }
+        public static bool DirectX10OrHigher { get; set; }
+        public static bool DirectX11OrHigher { get; set; }
     }
 }

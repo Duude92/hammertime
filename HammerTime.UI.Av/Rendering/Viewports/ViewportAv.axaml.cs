@@ -6,21 +6,20 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Sledge.Common.Platform;
 using Sledge.Rendering.Cameras;
 using Sledge.Rendering.Engine;
 using Sledge.Rendering.Overlay;
+using Sledge.Rendering.Platform;
 using Sledge.Rendering.Viewports;
 using Sledge.Rendering.Viewports.ViewportResolver;
 using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Veldrid;
 namespace UI.Rendering;
 
 public class ViewportAvHost : NativeControlHost
 {
     private static int _nextId = 1;
-    private static readonly IntPtr HInstance = Process.GetCurrentProcess().Handle;
 
     private bool _resizeRequired;
     private bool _forceRender;
@@ -94,7 +93,7 @@ public class ViewportAvHost : NativeControlHost
             if (w > 10000 || h > 10000) { w = 800; h = 600; }
 
             Swapchain?.Dispose();
-            var source = SwapchainSource.CreateWin32(Hwnd, HInstance);
+            var source = GraphicsPlatform.Current.CreateSwapchainSource(Hwnd);
             var desc = new SwapchainDescription(source, w, h, _options.SwapchainDepthFormat, _options.SyncToVerticalBlank);
             Swapchain = _device.ResourceFactory.CreateSwapchain(desc);
 
@@ -271,16 +270,10 @@ public class ViewportAvHost : NativeControlHost
         var handle = base.CreateNativeControlCore(parent);
         var childHwnd = handle.Handle;
 
-        // Keep hit testing routed through Avalonia. Avalonia's NativeControlHost parent
-        // HWND is WS_EX_LAYERED; setting WS_EX_TRANSPARENT on it (and on the child HWND)
-        // makes Win32 route all pointer and wheel events through to the Avalonia TopLevel.
-        var parentExStyle = GetWindowLongPtr(parentHwnd, GwlExStyle);
-        SetWindowLongPtr(parentHwnd, GwlExStyle,
-            new IntPtr(parentExStyle.ToInt64() | WsExTransparent));
-
-        var childExStyle = GetWindowLongPtr(childHwnd, GwlExStyle);
-        SetWindowLongPtr(childHwnd, GwlExStyle,
-            new IntPtr(childExStyle.ToInt64() | WsExTransparent));
+        // Keep hit testing routed through Avalonia (e.g. WS_EX_TRANSPARENT on Win32)
+        // so all pointer and wheel events reach the Avalonia TopLevel.
+        PlatformServices.Window.SetHitTestTransparent(parentHwnd, true);
+        PlatformServices.Window.SetHitTestTransparent(childHwnd, true);
 
         Hwnd = childHwnd;
         if (_device != null)
@@ -337,28 +330,6 @@ public class ViewportAvHost : NativeControlHost
             this.OnPointerExited(e);
         }
     }
-    private const int GwlExStyle = -20;
-    private const int WsExTransparent = 0x00000020;
-
-    private static IntPtr GetWindowLongPtr(IntPtr hwnd, int index) => IntPtr.Size == 8
-        ? GetWindowLongPtr64(hwnd, index)
-        : new IntPtr(GetWindowLong32(hwnd, index));
-
-    private static IntPtr SetWindowLongPtr(IntPtr hwnd, int index, IntPtr value) => IntPtr.Size == 8
-        ? SetWindowLongPtr64(hwnd, index, value)
-        : new IntPtr(SetWindowLong32(hwnd, index, unchecked((int)value.ToInt64())));
-
-    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW", SetLastError = true)]
-    private static extern IntPtr GetWindowLongPtr64(IntPtr hwnd, int index);
-
-    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW", SetLastError = true)]
-    private static extern IntPtr SetWindowLongPtr64(IntPtr hwnd, int index, IntPtr value);
-
-    [DllImport("user32.dll", EntryPoint = "GetWindowLongW", SetLastError = true)]
-    private static extern int GetWindowLong32(IntPtr hwnd, int index);
-
-    [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
-    private static extern int SetWindowLong32(IntPtr hwnd, int index, int value);
 }
 public partial class ViewportAv : UserControl, IAvaloniaViewport
 {

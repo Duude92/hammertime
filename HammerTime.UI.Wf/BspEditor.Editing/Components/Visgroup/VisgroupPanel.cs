@@ -5,10 +5,10 @@ using Sledge.BspEditor.Editing.Components.Visgroup;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
 using Sledge.Common;
+using Sledge.Common.Platform;
 
 namespace UI.BspEditor.Editing.Components.Visgroup
 {
@@ -331,26 +331,14 @@ namespace UI.BspEditor.Editing.Components.Visgroup
 
 
         // https://stackoverflow.com/a/359896
-
-        [DllImport("user32.dll",  CharSet = CharSet.Unicode)]
-        public static extern int GetScrollPos(IntPtr hWnd, int nBar);
-
-        [DllImport("user32.dll",  CharSet = CharSet.Unicode)]
-        public static extern int SetScrollPos(IntPtr hWnd, int nBar, int nPos, bool bRedraw);
-
-        private const int SbHorz = 0x0;
-        private const int SbVert = 0x1;
-
         private Point GetTreeViewScrollPos(TreeView treeView)
         {
-            return new Point(
-                GetScrollPos(treeView.Handle, SbHorz), 
-                GetScrollPos(treeView.Handle, SbVert));
+            var pos = PlatformServices.Window.GetScrollPosition(treeView.Handle);
+            return new Point(pos.X, pos.Y);
         }
         private void SetTreeViewScrollPos(TreeView treeView, Point scrollPosition)
         {
-            SetScrollPos(treeView.Handle, SbHorz, scrollPosition.X, true);
-            SetScrollPos(treeView.Handle, SbVert, scrollPosition.Y, true); 
+            PlatformServices.Window.SetScrollPosition(treeView.Handle, scrollPosition.X, scrollPosition.Y);
         }
     }
 }
