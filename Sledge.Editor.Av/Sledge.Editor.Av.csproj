@@ -133,6 +133,7 @@
   </ItemGroup>
 	<ItemGroup>
 		<AvaloniaResource Include="..\Sledge.Editor\Resources\**" Link="Resources\%(RecursiveDir)%(Filename)%(Extension)" />
+		<Content Include="..\Sledge.Editor\Translations\*.json" Link="Translations\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 	<PropertyGroup>
 		<StartupObject>Sledge.Editor.Program</StartupObject>

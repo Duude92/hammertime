@@ -25,11 +25,11 @@ namespace Sledge.Editor.Update
 		private string _updateFileToInstall;
 
 		[Setting("CheckForUpdates")] private bool _checkForUpdates = true;
-		[Setting("Architecture")] private string _architecture = "x86";
+		[Setting("Architecture")] private string _architecture = Environment.Is64BitProcess ? "x64" : "x86";
 
 		public static string Architecture
 		{
-			get => _instance?._architecture ?? "x86";
+			get => _instance?._architecture ?? (Environment.Is64BitProcess ? "x64" : "x86");
 			set
 			{
 				if (_instance != null)
