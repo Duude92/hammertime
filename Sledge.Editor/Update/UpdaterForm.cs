@@ -1,26 +1,31 @@
-﻿using LogicAndTrick.Oy;
-using Sledge.Common.Translations;
-using Sledge.Editor.Properties;
-using UI.Shell.Forms;
-using System;
-using System.Diagnostics;
+﻿using System;
 using System.IO;
-using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using LogicAndTrick.Oy;
+using Sledge.Common.Platform;
+using Sledge.Common.Translations;
+using Sledge.Editor.Properties;
+using Sledge.Shell.Update;
+using UI.Shell.Forms;
 
 namespace Sledge.Editor.Update
 {
 	public partial class UpdaterForm : BaseForm
 	{
+		private readonly IUpdateService _updateService;
+		private readonly string _downloadingLabel;
+		private readonly CancellationTokenSource _tokenSource = new CancellationTokenSource();
+
 		private UpdateReleaseDetails _details;
 		private string _filename;
-		private readonly string _downloadingLabel;
-		public UpdaterForm(UpdateReleaseDetails details, ITranslationStringProvider translations)
+
+		public UpdaterForm(UpdateReleaseDetails details, IUpdateService updateService, ITranslationStringProvider translations)
 		{
 			_details = details;
-			_filename = Path.Combine(Path.GetTempPath(), details.FileName);
+			_updateService = updateService;
+			_filename = _updateService.GetDownloadFilePath(details);
 
 			InitializeComponent();
 			archBox.Text = UpdateChecker.Architecture ?? "x86";
@@ -34,53 +39,75 @@ namespace Sledge.Editor.Update
 
 			ReleaseDetails.Text = $"{_details.Name}\r\n\r\n{_details.Changelog.Replace("\r", "").Replace("\n", "\r\n")}";
 		}
-		private async Task UpdateDetails()
-		{
-			_details = await CheckForUpdates.GetLatestReleaseDetails();
-			_filename = Path.Combine(Path.GetTempPath(), _details.FileName);
-		}
 
-		private readonly CancellationTokenSource _tokenSource = new CancellationTokenSource();
+		private async Task UpdateDetailsAsync()
+		{
+			try
+			{
+				var updated = await _updateService.GetLatestReleaseDetailsAsync(UpdateChecker.Architecture, _tokenSource.Token);
+				if (updated != null && updated.Exists)
+				{
+					_details = updated;
+					_filename = _updateService.GetDownloadFilePath(_details);
+				}
+			}
+			catch (OperationCanceledException)
+			{
+				// Form closed while refreshing release details
+			}
+			catch (Exception ex)
+			{
+				if (!IsDisposed)
+				{
+					MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				}
+			}
+		}
 
 		private void UpdaterFormFormClosing(object sender, FormClosingEventArgs e)
 		{
 			_tokenSource.Cancel();
 		}
 
-		private void DownloadButtonClicked(object sender, EventArgs e)
-		{
-			DownloadUpdate(_details.DownloadUrl, _filename, _tokenSource.Token);
-		}
-
-		private Task DownloadUpdate(string url, string file, CancellationToken token)
+		private async void DownloadButtonClicked(object sender, EventArgs e)
 		{
 			StartButton.Enabled = false;
+			archBox.Enabled = false;
 
-			var tcs = new TaskCompletionSource<bool>();
-			var wc = new WebClient();
+			var progress = new Progress<UpdateDownloadProgress>(UpdateProgress);
 
-			wc.Headers.Add(HttpRequestHeader.UserAgent, "LogicAndTrick/sledge");
-			wc.Headers.Remove(HttpRequestHeader.Accept);
-			wc.Headers.Add(HttpRequestHeader.Accept, "application/octet-stream");
-
-			wc.DownloadFileCompleted += (obj, args) =>
+			try
 			{
-				tcs.SetResult(true);
-				Oy.Publish("Sledge:Editor:UpdateDownloaded", _filename);
-				if (InvokeRequired) BeginInvoke(new Action(Close));
-				else Close();
-			};
-			wc.DownloadProgressChanged += UpdateProgress;
-			token.Register(wc.CancelAsync);
-			wc.DownloadFileAsync(new Uri(url), file);
-			return tcs.Task;
+				var downloadedFile = await _updateService.DownloadUpdateAsync(_details, _filename, progress, _tokenSource.Token);
+				await Oy.Publish("Sledge:Editor:UpdateDownloaded", downloadedFile);
+				if (!IsDisposed)
+				{
+					if (InvokeRequired) BeginInvoke(new Action(Close));
+					else Close();
+				}
+			}
+			catch (OperationCanceledException)
+			{
+				// Download cancelled by closing the dialog
+			}
+			catch (Exception ex)
+			{
+				if (!IsDisposed)
+				{
+					MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+					StartButton.Enabled = true;
+					archBox.Enabled = true;
+				}
+			}
 		}
 
-		private void UpdateProgress(object sender, DownloadProgressChangedEventArgs e)
+		private void UpdateProgress(UpdateDownloadProgress progress)
 		{
-			ProgressBar.Value = e.ProgressPercentage;
+			if (IsDisposed) return;
+
+			ProgressBar.Value = Math.Clamp(progress.ProgressPercentage, ProgressBar.Minimum, ProgressBar.Maximum);
 			if (!ProgressBar.Visible) ProgressBar.Visible = true;
-			StatusLabel.Text = $"{_downloadingLabel} {Path.GetFileName(_filename)}, {e.ProgressPercentage:0}%";
+			StatusLabel.Text = $"{_downloadingLabel} {Path.GetFileName(_filename)}, {progress.ProgressPercentage:0}%";
 		}
 
 		private void CancelButtonClicked(object sender, EventArgs e)
@@ -90,13 +117,13 @@ namespace Sledge.Editor.Update
 
 		private void ReleaseNotesLinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 		{
-			Process.Start("https://github.com/Duude92/hammertime/pull/1");
+			PlatformServices.Shell.OpenUrl(_updateService.ReleaseNotesUrl);
 		}
 
 		private async void archBox_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			UpdateChecker.Architecture = archBox.Text;
-			await UpdateDetails();
+			await UpdateDetailsAsync();
 		}
 	}
 }
