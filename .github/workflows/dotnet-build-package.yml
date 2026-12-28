@@ -97,7 +97,7 @@ jobs:
       with:
         name: build-avalonia-x64
         path: ./dist/avalonia-x64
-    - name: Release
+    - name: Release (latest)
       uses: marvinpinto/action-automatic-releases@latest
       with:
         repo_token: "${{ secrets.GITHUB_TOKEN }}"
@@ -108,3 +108,14 @@ jobs:
             ./dist/avalonia-x86/*
             ./dist/avalonia-x64/*
         automatic_release_tag: latest
+    - name: Release (${{ github.ref_name }})
+      uses: marvinpinto/action-automatic-releases@latest
+      with:
+        repo_token: "${{ secrets.GITHUB_TOKEN }}"
+        title: "${{ github.ref_name }}"
+        prerelease: false
+        files: |
+            ./dist/winforms-x86/*
+            ./dist/winforms-x64/*
+            ./dist/avalonia-x86/*
+            ./dist/avalonia-x64/*

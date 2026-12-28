@@ -140,7 +140,7 @@
 - `Sledge.BspEditor.Tools.Av/Vertex/Controls/VertexErrorsSidebarPanel.axaml` — `MinHeight="58"`, `ErrorList` `MinHeight="52" MaxHeight="200"`.
 
 ## CI / Packaging
-- `.github/workflows/dotnet-build-package.yml` — Tag-triggered (`v*`) release workflow with a 2×2 matrix (`arch`: `x86`/`x64` × `editor`: `winforms` [`Sledge.Editor/Sledge.Editor.Wf.csproj`] / `avalonia` [`Sledge.Editor.Av/Sledge.Editor.Av.csproj`]; both output `Hammertime.Editor.exe`). Builds each editor project separately into `./bin/`, patches `Build/Sledge.Editor.New.Installer.nsi` per UI/arch/version, packages NSIS installer (`Hammertime.Editor.<ui>.<version>.<arch>.exe`) + zip (`HammerTime.<ui>.<arch>.zip`), and publishes all 4 artifacts to the `latest` GitHub release.
+- `.github/workflows/dotnet-build-package.yml` — Tag-triggered (`v*`) release workflow with a 2×2 matrix (`arch`: `x86`/`x64` × `editor`: `winforms` [`Sledge.Editor/Sledge.Editor.Wf.csproj`] / `avalonia` [`Sledge.Editor.Av/Sledge.Editor.Av.csproj`]; both output `Hammertime.Editor.exe`). Builds each editor project separately into `./bin/`, patches `Build/Sledge.Editor.New.Installer.nsi` per UI/arch/version, packages NSIS installer (`Hammertime.Editor.<ui>.<version>.<arch>.exe`) + zip (`HammerTime.<ui>.<arch>.zip`), and publishes all 4 artifacts to both the `latest` release and the pushed version tag release (`${{ github.ref_name }}`).
 - `Build/Sledge.Editor.New.Installer.nsi` — NSIS installer template (`OutFile "../Hammertime.Editor.{version}.{arch}.exe"`, shortcuts/exec default to `Hammertime.Editor.exe`, patched per build in CI).
 
 ## Commands
