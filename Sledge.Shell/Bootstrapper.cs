@@ -71,6 +71,16 @@ namespace Sledge.Shell
             }
         }
 
+        private static string GetHookOrderKey(object hook)
+        {
+            var fullName = hook.GetType().FullName ?? "";
+            if (fullName.StartsWith("UI.", StringComparison.Ordinal))
+            {
+                return "Sledge." + fullName.Substring(3);
+            }
+            return fullName;
+        }
+
         /// <summary>
         /// Run all UI startup hooks
         /// </summary>
@@ -88,7 +98,7 @@ namespace Sledge.Shell
         /// <returns>The running task</returns>
         public async Task Startup()
         {
-            foreach (var export in _startupHooks.OrderBy(x => x.GetType().FullName))
+            foreach (var export in _startupHooks.OrderBy(GetHookOrderKey))
             {
                 await Handle("Startup hook", export, h => h.OnStartup());
             }
@@ -100,7 +110,7 @@ namespace Sledge.Shell
         /// <returns>The running task</returns>
         public async Task Initialise()
         {
-            foreach (var export in _initialiseHooks.OrderBy(x => x.GetType().FullName))
+            foreach (var export in _initialiseHooks.OrderBy(GetHookOrderKey))
             {
                 await Handle("Initialise hook", export, h => h.OnInitialise());
             }
@@ -112,7 +122,7 @@ namespace Sledge.Shell
         /// <returns>False if shutdown cannot continue</returns>
         public async Task<bool> ShuttingDown()
         {
-            foreach (var export in _shuttingDownHooks.OrderBy(x => x.GetType().FullName))
+            foreach (var export in _shuttingDownHooks.OrderBy(GetHookOrderKey))
             {
                 try
                 {
@@ -144,7 +154,7 @@ namespace Sledge.Shell
         /// <returns>The running task</returns>
         public async Task Shutdown()
         {
-            foreach (var export in _shutdownHooks.OrderBy(x => x.GetType().FullName))
+            foreach (var export in _shutdownHooks.OrderBy(GetHookOrderKey))
             {
                 await Handle("Shutdown hook", export, h => h.OnShutdown());
             }
