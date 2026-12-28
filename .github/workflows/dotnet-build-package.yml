@@ -15,6 +15,11 @@ jobs:
     strategy:
       matrix:
         arch: [x86, x64]
+        editor:
+          - ui: winforms
+            project: Sledge.Editor/Sledge.Editor.Wf.csproj
+          - ui: avalonia
+            project: Sledge.Editor.Av/Sledge.Editor.Av.csproj
     steps:
     - uses: actions/checkout@v3
       with:
@@ -24,7 +29,7 @@ jobs:
       with:
         dotnet-version: 6.0.x
     - name: Restore dependencies
-      run: dotnet restore
+      run: dotnet restore ${{ matrix.editor.project }}
     - name: Extract version from tag
       id: version
       run: |
@@ -34,19 +39,20 @@ jobs:
       run: |
         .\SetVersionNumberConsole.ps1 -ver $env:version
     - name: Build
-      run: dotnet build -c Release -p:Platform=${{ matrix.arch }} --output ./bin/
+      run: dotnet build ${{ matrix.editor.project }} -c Release -p:Platform=${{ matrix.arch }} --output ./bin/
     - name: Write build time
       run: date +"%Y-%m-%d %H:%M" > ./bin/build && echo "latest" >> ./bin/build
     - name: Copy prefabs
       run: cp "./Resources/prefabs" "./bin" -r
     - name: Cleaning output symbols
       run: del ./bin/*.pdb
-    - name: Set app version
+    - name: Configure installer script
       run: |
-        Set-Content -Path ./Build/Sledge.Editor.New.Installer.nsi -Value ((Get-Content './Build/Sledge.Editor.New.Installer.nsi' -Raw) -replace "{version}", "$env:version")
-    - name: Set app arch
-      run: |
-        Set-Content -Path ./Build/Sledge.Editor.New.Installer.nsi -Value ((Get-Content './Build/Sledge.Editor.New.Installer.nsi' -Raw) -replace "{arch}", "${{ matrix.arch }}")
+        $nsi = Get-Content './Build/Sledge.Editor.New.Installer.nsi' -Raw
+        $nsi = $nsi -replace 'Hammertime\.Editor\.\{version\}\.\{arch\}\.exe', "Hammertime.Editor.${{ matrix.editor.ui }}.$env:version.${{ matrix.arch }}.exe"
+        $nsi = $nsi -replace '\{version\}', "$env:version"
+        $nsi = $nsi -replace '\{arch\}', "${{ matrix.arch }}"
+        Set-Content -Path ./Build/Sledge.Editor.New.Installer.nsi -Value $nsi
     - name: 'Install makensis (choco)'
       run: choco install nsis
     - name: Build installer
@@ -57,36 +63,48 @@ jobs:
       uses: vimtor/action-zip@v1.1
       with:
         files: ./bin/
-        dest: ./HammerTime.${{ matrix.arch }}.zip
+        dest: ./HammerTime.${{ matrix.editor.ui }}.${{ matrix.arch }}.zip
     - name: Save Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: build-${{ matrix.arch }}
+        name: build-${{ matrix.editor.ui }}-${{ matrix.arch }}
         path: |
             ./Hammertime.*.exe
-            ./Hammertime.${{ matrix.arch }}.zip
+            ./HammerTime.${{ matrix.editor.ui }}.${{ matrix.arch }}.zip
 
   release:
     permissions: write-all
     runs-on: windows-latest
     needs: build
     steps:
-    - name: Download x86 artifact
+    - name: Download winforms x86 artifact
       uses: actions/download-artifact@v5
-      with: 
-        name: build-x86
-        path: ./dist/x86
-    - name: Download x64 artifact
+      with:
+        name: build-winforms-x86
+        path: ./dist/winforms-x86
+    - name: Download winforms x64 artifact
       uses: actions/download-artifact@v5
-      with: 
-        name: build-x64
-        path: ./dist/x64
+      with:
+        name: build-winforms-x64
+        path: ./dist/winforms-x64
+    - name: Download avalonia x86 artifact
+      uses: actions/download-artifact@v5
+      with:
+        name: build-avalonia-x86
+        path: ./dist/avalonia-x86
+    - name: Download avalonia x64 artifact
+      uses: actions/download-artifact@v5
+      with:
+        name: build-avalonia-x64
+        path: ./dist/avalonia-x64
     - name: Release
       uses: marvinpinto/action-automatic-releases@latest
       with:
         repo_token: "${{ secrets.GITHUB_TOKEN }}"
         prerelease: false
         files: |
-            ./dist/x86/*
-            ./dist/x64/*
+            ./dist/winforms-x86/*
+            ./dist/winforms-x64/*
+            ./dist/avalonia-x86/*
+            ./dist/avalonia-x64/*
         automatic_release_tag: latest
