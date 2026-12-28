@@ -41,7 +41,7 @@ namespace UI.BspEditor.Tools.Selection
 
 			Oy.Subscribe<String>("SelectTool:SetShow3DWidgets", x =>
 			{
-				Show3DWidgetsCheckbox.Checked = x == "1";
+				SetCheckState(Show3DWidgetsCheckbox, x == "1");
 			});
 			Oy.Subscribe<IDocument>("Document:Activated", DocumentActivated);
 		}
@@ -76,13 +76,11 @@ namespace UI.BspEditor.Tools.Selection
 			_selectedType = tt;
 			SetCheckState();
 		}
-		private delegate void SetCheckStateCallback(CheckBox checkBox, bool state);
 		private void SetCheckState(CheckBox checkBox, bool state)
 		{
 			if (checkBox.InvokeRequired)
 			{
-				SetCheckStateCallback callback = new SetCheckStateCallback(SetCheckState);
-				this.Invoke(callback, new object[] { checkBox, state });
+				checkBox.BeginInvoke(new Action(() => checkBox.Checked = state));
 			}
 			else
 			{
