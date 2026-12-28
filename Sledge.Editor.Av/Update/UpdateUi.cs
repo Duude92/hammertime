@@ -12,6 +12,8 @@ namespace Sledge.Editor.Update
     [Export(typeof(IUpdateUi))]
     public class AvaloniaUpdateUi : IUpdateUi
     {
+        public string UiFlavor => "avalonia";
+
         private readonly Window _shell;
         private readonly IUpdateService _updateService;
         private readonly ITranslationStringProvider _translation;

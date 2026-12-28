@@ -28,7 +28,7 @@ namespace Sledge.Editor.Update
 			_filename = _updateService.GetDownloadFilePath(details);
 
 			InitializeComponent();
-			archBox.Text = UpdateChecker.Architecture ?? "x86";
+			archBox.Text = UpdateChecker.Architecture ?? (Environment.Is64BitProcess ? "x64" : "x86");
 
 			var prefix = GetType().FullName;
 

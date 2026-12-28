@@ -14,12 +14,19 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        arch: [x86, x64]
-        editor:
+        include:
           - ui: winforms
+            arch: x86
             project: Sledge.Editor/Sledge.Editor.Wf.csproj
+            installer: Hammertime.Editor.{version}.x86.exe
+          - ui: winforms
+            arch: x64
+            project: Sledge.Editor/Sledge.Editor.Wf.csproj
+            installer: Hammertime.Editor.{version}.x64.exe
           - ui: avalonia
+            arch: x64
             project: Sledge.Editor.Av/Sledge.Editor.Av.csproj
+            installer: Hammertime.Editor.avalonia.x64.{version}.exe
     steps:
     - uses: actions/checkout@v3
       with:
@@ -29,7 +36,7 @@ jobs:
       with:
         dotnet-version: 6.0.x
     - name: Restore dependencies
-      run: dotnet restore ${{ matrix.editor.project }}
+      run: dotnet restore ${{ matrix.project }}
     - name: Extract version from tag
       id: version
       run: |
@@ -39,7 +46,7 @@ jobs:
       run: |
         .\SetVersionNumberConsole.ps1 -ver $env:version
     - name: Build
-      run: dotnet build ${{ matrix.editor.project }} -c Release -p:Platform=${{ matrix.arch }} --output ./bin/
+      run: dotnet build ${{ matrix.project }} -c Release -p:Platform=${{ matrix.arch }} --output ./bin/
     - name: Write build time
       run: date +"%Y-%m-%d %H:%M" > ./bin/build && echo "latest" >> ./bin/build
     - name: Copy prefabs
@@ -49,7 +56,7 @@ jobs:
     - name: Configure installer script
       run: |
         $nsi = Get-Content './Build/Sledge.Editor.New.Installer.nsi' -Raw
-        $nsi = $nsi -replace 'Hammertime\.Editor\.\{version\}\.\{arch\}\.exe', "Hammertime.Editor.${{ matrix.editor.ui }}.$env:version.${{ matrix.arch }}.exe"
+        $nsi = $nsi -replace 'Hammertime\.Editor\.\{version\}\.\{arch\}\.exe', "${{ matrix.installer }}"
         $nsi = $nsi -replace '\{version\}', "$env:version"
         $nsi = $nsi -replace '\{arch\}', "${{ matrix.arch }}"
         Set-Content -Path ./Build/Sledge.Editor.New.Installer.nsi -Value $nsi
@@ -63,14 +70,14 @@ jobs:
       uses: vimtor/action-zip@v1.1
       with:
         files: ./bin/
-        dest: ./HammerTime.${{ matrix.editor.ui }}.${{ matrix.arch }}.zip
+        dest: ./HammerTime.${{ matrix.ui }}.${{ matrix.arch }}.zip
     - name: Save Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: build-${{ matrix.editor.ui }}-${{ matrix.arch }}
+        name: build-${{ matrix.ui }}-${{ matrix.arch }}
         path: |
             ./Hammertime.*.exe
-            ./HammerTime.${{ matrix.editor.ui }}.${{ matrix.arch }}.zip
+            ./HammerTime.${{ matrix.ui }}.${{ matrix.arch }}.zip
 
   release:
     permissions: write-all
@@ -87,11 +94,6 @@ jobs:
       with:
         name: build-winforms-x64
         path: ./dist/winforms-x64
-    - name: Download avalonia x86 artifact
-      uses: actions/download-artifact@v5
-      with:
-        name: build-avalonia-x86
-        path: ./dist/avalonia-x86
     - name: Download avalonia x64 artifact
       uses: actions/download-artifact@v5
       with:
@@ -105,7 +107,6 @@ jobs:
         files: |
             ./dist/winforms-x86/*
             ./dist/winforms-x64/*
-            ./dist/avalonia-x86/*
             ./dist/avalonia-x64/*
         automatic_release_tag: latest
     - name: Release (${{ github.ref_name }})
@@ -117,5 +118,4 @@ jobs:
         files: |
             ./dist/winforms-x86/*
             ./dist/winforms-x64/*
-            ./dist/avalonia-x86/*
             ./dist/avalonia-x64/*

@@ -3,6 +3,7 @@ using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -16,9 +17,9 @@ namespace Sledge.Shell.Update
 	{
 		string ReleaseNotesUrl { get; }
 		BuildInfo GetBuildInfo(string buildFilePath = "./build");
-		Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string architecture, CancellationToken cancellationToken = default);
-		Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string tag, string architecture, CancellationToken cancellationToken = default);
-		Task<UpdateCheckResult> CheckForUpdatesAsync(string architecture, CancellationToken cancellationToken = default);
+		Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string architecture, CancellationToken cancellationToken = default, string uiFlavor = null);
+		Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string tag, string architecture, CancellationToken cancellationToken = default, string uiFlavor = null);
+		Task<UpdateCheckResult> CheckForUpdatesAsync(string architecture, CancellationToken cancellationToken = default, string uiFlavor = null);
 		string GetDownloadFilePath(UpdateReleaseDetails details);
 		Task<string> DownloadUpdateAsync(
 			UpdateReleaseDetails details,
@@ -76,31 +77,41 @@ namespace Sledge.Shell.Update
 			}
 		}
 
-		public Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string architecture, CancellationToken cancellationToken = default)
+		private static string ResolveUiFlavor(string uiFlavor)
 		{
-			var buildInfo = GetBuildInfo();
-			return GetLatestReleaseDetailsAsync(buildInfo.Tag, architecture, cancellationToken);
+			if (!string.IsNullOrWhiteSpace(uiFlavor)) return uiFlavor;
+
+			return AppDomain.CurrentDomain.GetAssemblies()
+				.Any(a => string.Equals(a.GetName().Name, "HammerTime.UI.Av", StringComparison.OrdinalIgnoreCase))
+				? "avalonia"
+				: "winforms";
 		}
 
-		public async Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string tag, string architecture, CancellationToken cancellationToken = default)
+		public Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string architecture, CancellationToken cancellationToken = default, string uiFlavor = null)
+		{
+			var buildInfo = GetBuildInfo();
+			return GetLatestReleaseDetailsAsync(buildInfo.Tag, architecture, cancellationToken, uiFlavor);
+		}
+
+		public async Task<UpdateReleaseDetails> GetLatestReleaseDetailsAsync(string tag, string architecture, CancellationToken cancellationToken = default, string uiFlavor = null)
 		{
 			using (var request = new HttpRequestMessage(HttpMethod.Get, GithubReleasesApiUrl))
 			using (var response = await HttpClient.SendAsync(request, cancellationToken).ConfigureAwait(false))
 			{
 				response.EnsureSuccessStatusCode();
 				var json = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-				return new UpdateReleaseDetails(json, tag, architecture);
+				return new UpdateReleaseDetails(json, tag, architecture, ResolveUiFlavor(uiFlavor));
 			}
 		}
 
-		public async Task<UpdateCheckResult> CheckForUpdatesAsync(string architecture, CancellationToken cancellationToken = default)
+		public async Task<UpdateCheckResult> CheckForUpdatesAsync(string architecture, CancellationToken cancellationToken = default, string uiFlavor = null)
 		{
 			var buildInfo = GetBuildInfo();
 
 			UpdateReleaseDetails details;
 			try
 			{
-				details = await GetLatestReleaseDetailsAsync(buildInfo.Tag, architecture, cancellationToken).ConfigureAwait(false);
+				details = await GetLatestReleaseDetailsAsync(buildInfo.Tag, architecture, cancellationToken, uiFlavor).ConfigureAwait(false);
 			}
 			catch (HttpRequestException ex)
 			{

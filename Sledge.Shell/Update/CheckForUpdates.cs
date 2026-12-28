@@ -45,8 +45,8 @@ namespace Sledge.Editor.Update
 		public async Task Invoke(IContext context, CommandParameters parameters)
 		{
 			var silent = parameters.Get("Silent", false);
-			var result = await _updateService.CheckForUpdatesAsync(UpdateChecker.Architecture);
 			var ui = _updateUi?.Value;
+			var result = await _updateService.CheckForUpdatesAsync(UpdateChecker.Architecture, uiFlavor: ui?.UiFlavor);
 
 			switch (result.Status)
 			{

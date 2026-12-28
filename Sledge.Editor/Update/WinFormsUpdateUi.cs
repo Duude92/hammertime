@@ -10,6 +10,8 @@ namespace Sledge.Editor.Update
 	[Export(typeof(IUpdateUi))]
 	public class WinFormsUpdateUi : IUpdateUi
 	{
+		public string UiFlavor => "winforms";
+
 		private readonly Form _shell;
 		private readonly IUpdateService _updateService;
 		private readonly ITranslationStringProvider _translation;

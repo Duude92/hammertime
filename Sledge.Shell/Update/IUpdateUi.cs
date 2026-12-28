@@ -11,6 +11,7 @@ namespace Sledge.Shell.Update
 
 	public interface IUpdateUi
 	{
+		string UiFlavor { get; }
 		void ShowUpdateAvailable(UpdateReleaseDetails details);
 		void ShowNoUpdates(string title, string message);
 		void ShowUpdateError(string title, string message);
